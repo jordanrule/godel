@@ -10,6 +10,7 @@ import urllib.error
 
 from .core import apply_edits, command, digest, final_json, guard, save_json, verify
 from .inference import ContextLimit, InferenceError
+from .schemas import candidate_schema, plan_schema
 
 
 SAFETY = """Work in Rust/Verus. Preserve executable code, all original signatures,
@@ -97,6 +98,9 @@ class Session:
         self.helper_base = None
         self.counter = 0
         self.reuse_cached = False
+        self.iterations = 0
+        self.phase = "preflight"
+        self.first_solve = None
 
     @property
     def remaining(self):
@@ -107,12 +111,21 @@ class Session:
             raise Exhausted("wall_time")
 
     def event(self, value):
+        value = {**value, "elapsed": time.monotonic() - self.started,
+                 "calls": self.calls, "verifier_calls": self.verifier_calls,
+                 "output_tokens": self.output_tokens, "iteration": self.iterations,
+                 "phase": self.phase}
         self.events.append(value)
         # Append each event immediately; interrupted runs retain completed work.
         with (self.directory / "events.jsonl").open("a") as stream:
             stream.write(json.dumps(value) + "\n")
 
-    def ask(self, role, prompt):
+    def iteration(self, phase, **details):
+        self.iterations += 1
+        self.phase = phase
+        self.event({"kind": "iteration", **details})
+
+    def ask(self, role, prompt, schema=None):
         self.check()
         if self.verifier_calls >= self.limits.verifier_calls:
             raise Exhausted("verifier_budget")
@@ -129,11 +142,14 @@ class Session:
         usage["reserved_tokens"] += cap
         save_json(self.directory / f"call-{call_id}.json", {
             "role": role, "prompt": prompt, "max_tokens": cap, "status": "started",
+            "schema": schema if self.config.get("constrained_output") else None,
         })
         try:
+            kwargs = {"schema": schema} if self.config.get("constrained_output") else {}
             response = self.models[role].generate(
                 prompt, cap, (self.seed + call_id) % (2 ** 32),
                 min(self.remaining, self.config["request_timeout"]), self.limits.temperature,
+                **kwargs,
             )
         except (InferenceError, urllib.error.URLError, TimeoutError, OSError,
                 ValueError, KeyError) as error:
@@ -147,12 +163,14 @@ class Session:
                         "error": str(error), "reserved_tokens": reserved})
             save_json(self.directory / f"call-{call_id}.json", {
                 "role": role, "prompt": prompt, "status": "inference_error", "error": str(error),
+                "schema": schema if self.config.get("constrained_output") else None,
             })
             if isinstance(error, InferenceError):
                 raise
             raise InferenceError(str(error)) from error
         save_json(self.directory / f"call-{call_id}.json", {
             "role": role, "prompt": prompt, "response": response,
+            "schema": schema if self.config.get("constrained_output") else None,
         })
         used = response["usage"]["completion_tokens"]
         self.output_tokens -= cap - used
@@ -186,7 +204,8 @@ class Session:
 Prioritize invariants, quantified facts, state-machine preservation, witnesses,
 and applicable library lemmas. Return exactly:
 {"actions":[{"instruction":"one concrete proof step or approach","prior":0.5}]}
-Each prior must be finite and in (0,1]. These are scheduling priors, not proof credit.""")
+Each prior must be finite and in (0,1]. These are scheduling priors, not proof credit.""",
+                             schema=plan_schema(self.limits.branches))
             if set(value) != {"actions"} or not isinstance(value["actions"], list):
                 raise InvalidModelOutput("Expected actions array")
             actions = value["actions"]
@@ -199,18 +218,26 @@ Each prior must be finite and in (0,1]. These are scheduling priors, not proof c
                         or not math.isfinite(action["prior"]) or not 0 < action["prior"] <= 1):
                     raise InvalidModelOutput("Invalid action instruction/prior")
             total = sum(a["prior"] for a in actions)
-            return sorted([dict(a, prior=a["prior"] / total) for a in actions],
-                          key=lambda a: -a["prior"])
+            actions = sorted([dict(a, prior=a["prior"] / total) for a in actions],
+                             key=lambda a: -a["prior"])
+            self.event({"kind": "expansion", "source_sha256": digest(state.source),
+                        "depth": state.depth, "actions": actions})
+            return actions
         except InvalidModelOutput as error:
             self.event({"kind": "invalid_plan", "error": str(error)})
             return []
 
     def propose(self, state, instruction, whole=False, helper=None, extension_base=None):
+        self.event({"kind": "proposal", "parent_sha256": digest(state.source),
+                    "depth": state.depth + 1, "instruction": instruction,
+                    "whole_file": whole, "helper": helper})
         protocol = ('Return exactly {"source":"the complete Verus file"}.'
                     if whole else 'Return exactly {"edits":[{"old":"unique exact existing text",'
                     '"new":"replacement text"}]}. Edits are applied in order.')
         try:
-            value = self.ask("coder", SAFETY + self.context(state) + "\n" + instruction + "\n" + protocol)
+            schema = candidate_schema(state.source, whole) if self.config.get("constrained_output") else None
+            value = self.ask("coder", SAFETY + self.context(state) + "\n" + instruction + "\n" + protocol,
+                             schema=schema)
             if whole:
                 if set(value) != {"source"} or not isinstance(value["source"], str) or not value["source"]:
                     raise ValueError("Expected complete source")
@@ -219,7 +246,7 @@ Each prior must be finite and in (0,1]. These are scheduling priors, not proof c
                 source = apply_edits(state.source, value)
         except (InvalidModelOutput, ValueError) as error:
             self.event({"kind": "invalid_candidate", "error": str(error),
-                        "parent_sha256": digest(state.source)})
+                        "parent_sha256": digest(state.source), "depth": state.depth + 1})
             return State(state.source, "invalid_output", str(error), state.depth + 1, parent=state)
         return self.evaluate(source, state, helper=helper, extension_base=extension_base)
 
@@ -245,7 +272,8 @@ Each prior must be finite and in (0,1]. These are scheduling priors, not proof c
         path.write_text(source)
         record = {"kind": "candidate", "index": index, "source_sha256": key[0],
                   "parent_sha256": digest(parent.source) if parent else None, "status": "checking",
-                  "helper": helper, "guard_checks": []}
+                  "helper": helper, "guard_checks": [],
+                  "depth": parent.depth + 1 if parent else 0}
         save_json(self.directory / f"candidate-{index}.json", record)
         safety = guard(self.original, path, self.config["guard"],
                        min(self.remaining, self.config["verify_timeout"]))
@@ -296,6 +324,11 @@ Each prior must be finite and in (0,1]. These are scheduling priors, not proof c
         save_json(self.directory / f"candidate-{index}.json", record)
         if status == "verified":
             self.solved = node
+            self.first_solve = {
+                "iteration": self.iterations, "calls": self.calls,
+                "verifier_calls": self.verifier_calls,
+                "candidate_index": index, "seconds": time.monotonic() - self.started,
+            }
             (self.directory / "proof.rs").write_text(source)
         return node
 
@@ -304,6 +337,8 @@ Each prior must be finite and in (0,1]. These are scheduling priors, not proof c
         self.helper_base.write_text(state.source)
 
     def summary(self, method, status):
+        proposals = [e for e in self.events if e["kind"] == "proposal"]
+        fanout = Counter(e["parent_sha256"] for e in proposals)
         return {
             "id": self.task["id"], "family": self.task["family"], "method": method,
             "solved": self.solved is not None, "status": status,
@@ -313,4 +348,13 @@ Each prior must be finite and in (0,1]. These are scheduling priors, not proof c
             "candidate_statuses": dict(Counter(e["status"] for e in self.events
                                                if e["kind"] == "candidate")),
             "event_counts": dict(Counter(e["kind"] for e in self.events)),
+            "search": {
+                "iterations": self.iterations, "proposals": len(proposals),
+                "expanded_states": sum(e["kind"] == "expansion" for e in self.events),
+                "max_depth": max([e["depth"] for e in proposals] + [0]),
+                "max_fanout": max(fanout.values(), default=0),
+                "sibling_proposals": sum(max(0, n - 1) for n in fanout.values()),
+                "rollout_proposals": sum(e["phase"] == "rollout" for e in proposals),
+                "first_solve": self.first_solve if self.solved else None,
+            },
         }

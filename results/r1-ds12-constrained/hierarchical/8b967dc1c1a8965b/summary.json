@@ -1,0 +1,60 @@
+{
+  "id": "VeruSAGE-Bench/IR__host_impl_v__impl2__parse_end_points",
+  "family": "IronKV",
+  "method": "hierarchical",
+  "solved": false,
+  "status": "inference_error",
+  "calls": 3,
+  "output_tokens": 2636,
+  "verifier_calls": 1,
+  "seconds": 60.00346283300314,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 2591,
+      "completion_tokens": 530,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 2,
+      "prompt_tokens": 2587,
+      "completion_tokens": 570,
+      "reserved_tokens": 1536
+    }
+  },
+  "limits": {
+    "calls": 8,
+    "output_tokens": 12288,
+    "tokens_per_call": 1536,
+    "verifier_calls": 16,
+    "seconds": 60,
+    "branches": 3,
+    "depth": 4,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "compiler_failed": 1,
+    "syntax_failed": 1
+  },
+  "event_counts": {
+    "candidate": 2,
+    "model_call": 2,
+    "iteration": 3,
+    "proposal": 2,
+    "inference_error": 1,
+    "task_error": 1
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 2,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 1,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

@@ -1,6 +1,7 @@
 # Inference-only Verus proof-search experiments
 
-Read `README.md`, `configs/local.json`, and the modules under `verus_search/`.
+Read `README.md`, `REPRODUCE.md`, `configs/r1-pilot.json`,
+`configs/r1-constrained.json`, and `verus_search/`.
 Run from the repository root with Python 3.11+. There is no fine-tuning pipeline.
 
 - Use DeepSeek-R1 distills as planners; use the same model or an explicitly
@@ -43,7 +44,13 @@ Run from the repository root with Python 3.11+. There is no fine-tuning pipeline
   Sequential search success is not independent-sampling pass@k.
 - Keep immutable named selection/index/run/report directories and durable raw
   artifacts. Fail on mismatched provenance or incomplete comparative reports.
-  Preserve historical reports without relabeling them as new model evidence.
+  Do not restore superseded historical results or fine-tuning artifacts.
+- Persist real per-task search events and distinguish policy iterations,
+  model calls, proposals, sibling attempts, unique checked candidates and
+  MCTS rollouts. Never invent iterations-to-solve for unsolved tasks.
+- Count generated candidates separately from original-input checks. Preserve
+  both measured R1 passes and their source snapshots; label the constrained
+  follow-up as development work, not an isolated decoder ablation.
 - The guard is a conservative integrity filter, not a malicious-code sandbox.
   Do not weaken trust checks to increase benchmark scores.
 

@@ -1,0 +1,60 @@
+{
+  "id": "VeruSAGE-Bench/IR__net_sht_v__sht_demarshall_data_method",
+  "family": "IronKV",
+  "method": "mcts",
+  "solved": false,
+  "status": "inference_error",
+  "calls": 2,
+  "output_tokens": 1979,
+  "verifier_calls": 1,
+  "seconds": 60.005684000003384,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 5747,
+      "completion_tokens": 443,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reserved_tokens": 1536
+    }
+  },
+  "limits": {
+    "calls": 8,
+    "output_tokens": 12288,
+    "tokens_per_call": 1536,
+    "verifier_calls": 16,
+    "seconds": 60,
+    "branches": 3,
+    "depth": 4,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1
+  },
+  "event_counts": {
+    "candidate": 1,
+    "iteration": 1,
+    "model_call": 1,
+    "expansion": 1,
+    "proposal": 1,
+    "inference_error": 1,
+    "task_error": 1
+  },
+  "search": {
+    "iterations": 1,
+    "proposals": 1,
+    "expanded_states": 1,
+    "max_depth": 1,
+    "max_fanout": 1,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

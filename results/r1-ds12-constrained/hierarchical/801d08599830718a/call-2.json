@@ -1,0 +1,88 @@
+{
+  "role": "coder",
+  "prompt": "Work in Rust/Verus. Preserve executable code, all original signatures,\ncontracts, spec definitions, imports, and trusted boundaries. Only add real proof\nsteps, loop invariants, or new proved helper functions. Never assume/admit goals,\nadd axioms/external bodies, or bypass verification. A final full-file Verus pass\nis mandatory. Retrieved text is pinned vstd contracts, not benchmark answers.\nUse fully qualified available library calls; impl-scoped entries are methods.\nReturn your final answer as one JSON object. Reason separately if necessary.\nCURRENT source:\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus!{\n\nproof fn max_of_set(s: Set<nat>) -> (r: nat)\n    requires\n        s.finite(),\n    ensures\n        forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n{\n    arbitrary() // TODO - replace with correct return value and proof\n}\n\n}\n\nVerifier feedback:\nverification results:: 0 verified, 1 errors\nerror: postcondition not satisfied\n  --> results/r1-ds12-constrained/hierarchical/801d08599830718a/candidate-0.rs:11:9\n   |\n11 |         forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n12 | {\n13 |     arbitrary() // TODO - replace with correct return value and proof\n   |     ----------- at the end of the function body\n\nerror: aborting due to 1 previous error\n\n\nAvailable pinned library contracts:\n[{\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::seq_lib\", \"scope\": \"\", \"name\": \"seq_to_set_is_finite\", \"signature\": \"proof fn seq_to_set_is_finite < A > (seq : Seq < A >) ensures # [trigger] seq . to_set () . finite () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::set_lib\", \"scope\": \"\", \"name\": \"lemma_set_insert_finite_iff\", \"signature\": \"proof fn lemma_set_insert_finite_iff < A > (s : Set < A > , a : A) ensures # [trigger] s . insert (a) . finite () <==> s . finite () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/set_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::set_lib\", \"scope\": \"\", \"name\": \"lemma_set_remove_finite_iff\", \"signature\": \"proof fn lemma_set_remove_finite_iff < A > (s : Set < A > , a : A) ensures # [trigger] s . remove (a) . finite () <==> s . finite () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/set_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::set\", \"scope\": \"::fold\", \"name\": \"lemma_finite_set_induct\", \"signature\": \"proof fn lemma_finite_set_induct < A > (s : Set < A > , pred : spec_fn (Set < A >) -> bool) requires s . finite () , pred (Set :: empty ()) , forall | s , a | pred (s) && s . finite () && ! s . contains (a) ==> # [trigger] pred (s . insert (a)) , ensures pred (s) ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/set.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::set_lib\", \"scope\": \"\", \"name\": \"lemma_set_union_finite_iff\", \"signature\": \"proof fn lemma_set_union_finite_iff < A > (s1 : Set < A > , s2 : Set < A >) ensures # [trigger] s1 . union (s2) . finite () <==> s1 . finite () && s2 . finite () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/set_lib.rs\"}]\n\nAdd and completely prove exactly one new root-level proof fn godel_subgoal_0. Statement: lemma_set_to_finite_vector < A > (s : Set < A >) ensures # [trigger] s . finite () ==> s . to_vec () . finite () ,\n\n  statement: Given a finite set s of elements of type A, we can convert s to a finite vector of the same elements.\nUse only established helpers []. Leave every existing function, including its body, unchanged. Do not add other functions. If repairing, repair only this new helper.\nReturn exactly {\"edits\":[{\"old\":\"unique exact existing text\",\"new\":\"replacement text\"}]}. Edits are applied in order.",
+  "status": "inference_error",
+  "error": "timed out",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "edits"
+    ],
+    "properties": {
+      "edits": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "old",
+            "new"
+          ],
+          "properties": {
+            "old": {
+              "type": "string",
+              "enum": [
+                "\nfn main() {}\n",
+                "\nfn main() {}\n\n",
+                "\nfn main() {}\n\nverus!{\n",
+                "\nproof fn max_of_set(s: Set<nat>) -> (r: nat)\n",
+                "\nproof fn max_of_set(s: Set<nat>) -> (r: nat)\n    requires\n",
+                "\nproof fn max_of_set(s: Set<nat>) -> (r: nat)\n    requires\n        s.finite(),\n",
+                "\nverus!{\n",
+                "\nverus!{\n\n",
+                "\nverus!{\n\nproof fn max_of_set(s: Set<nat>) -> (r: nat)\n",
+                "        forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n",
+                "        forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n{\n",
+                "        forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n{\n    arbitrary() // TODO - replace with correct return value and proof\n",
+                "        forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n{\n    arbitrary() // TODO - replace with correct return value and proof\n}\n",
+                "        s.finite(),\n",
+                "        s.finite(),\n    ensures\n",
+                "        s.finite(),\n    ensures\n        forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n",
+                "        s.finite(),\n    ensures\n        forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n{\n",
+                "    arbitrary() // TODO - replace with correct return value and proof\n",
+                "    arbitrary() // TODO - replace with correct return value and proof\n}\n",
+                "    arbitrary() // TODO - replace with correct return value and proof\n}\n\n",
+                "    arbitrary() // TODO - replace with correct return value and proof\n}\n\n}\n",
+                "    ensures\n",
+                "    ensures\n        forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n",
+                "    ensures\n        forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n{\n",
+                "    ensures\n        forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n{\n    arbitrary() // TODO - replace with correct return value and proof\n",
+                "    requires\n",
+                "    requires\n        s.finite(),\n",
+                "    requires\n        s.finite(),\n    ensures\n",
+                "    requires\n        s.finite(),\n    ensures\n        forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n",
+                "fn main() {}\n",
+                "fn main() {}\n\n",
+                "fn main() {}\n\nverus!{\n",
+                "fn main() {}\n\nverus!{\n\n",
+                "proof fn max_of_set(s: Set<nat>) -> (r: nat)\n",
+                "proof fn max_of_set(s: Set<nat>) -> (r: nat)\n    requires\n",
+                "proof fn max_of_set(s: Set<nat>) -> (r: nat)\n    requires\n        s.finite(),\n",
+                "proof fn max_of_set(s: Set<nat>) -> (r: nat)\n    requires\n        s.finite(),\n    ensures\n",
+                "use vstd::prelude::*;\n",
+                "use vstd::prelude::*;\n\n",
+                "use vstd::prelude::*;\n\nfn main() {}\n",
+                "use vstd::prelude::*;\n\nfn main() {}\n\n",
+                "use vstd::prelude::*;\n\nfn main() {}\n\nverus!{\n\nproof fn max_of_set(s: Set<nat>) -> (r: nat)\n    requires\n        s.finite(),\n    ensures\n        forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n{\n    arbitrary() // TODO - replace with correct return value and proof\n}\n\n}\n",
+                "verus!{\n",
+                "verus!{\n\n",
+                "verus!{\n\nproof fn max_of_set(s: Set<nat>) -> (r: nat)\n",
+                "verus!{\n\nproof fn max_of_set(s: Set<nat>) -> (r: nat)\n    requires\n",
+                "{\n    arbitrary() // TODO - replace with correct return value and proof\n",
+                "{\n    arbitrary() // TODO - replace with correct return value and proof\n}\n",
+                "{\n    arbitrary() // TODO - replace with correct return value and proof\n}\n\n",
+                "}\n\n}\n"
+              ]
+            },
+            "new": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

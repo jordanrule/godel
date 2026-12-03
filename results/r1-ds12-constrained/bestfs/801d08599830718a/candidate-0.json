@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 0,
+  "source_sha256": "eebeafc8cca6511e054600c4e08d59a180bdda6376ca20ec2d8c4fd7669f222c",
+  "parent_sha256": null,
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 0,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: postcondition not satisfied\n  --> results/r1-ds12-constrained/bestfs/801d08599830718a/candidate-0.rs:11:9\n   |\n11 |         forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n12 | {\n13 |     arbitrary() // TODO - replace with correct return value and proof\n   |     ----------- at the end of the function body\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

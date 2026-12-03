@@ -1,0 +1,27 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "69a84c43db41dd400dc9b9fcceea33595cfc920771467fb107a81dfcd529ee65",
+  "parent_sha256": "4859f61f1298d21f28bbd090e4476cb346e6dda9cb67314deb76a5c422087a4f",
+  "status": "unsafe_edit",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "Unsafe change detected in the body of executable function: exec fn serialized_size (& self)\nDisallowed changes made to impl block: Vec < T >\nDisallowed changes made to Verus macros in the original files.\n",
+        "stderr": "Disallowed proof/program changes\n",
+        "status": "rejected"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 1,
+    "stdout": "Unsafe change detected in the body of executable function: exec fn serialized_size (& self)\nDisallowed changes made to impl block: Vec < T >\nDisallowed changes made to Verus macros in the original files.\n",
+    "stderr": "Disallowed proof/program changes\n",
+    "status": "rejected"
+  },
+  "verification": null
+}

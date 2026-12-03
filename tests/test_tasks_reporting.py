@@ -127,7 +127,8 @@ class ReportingTests(unittest.TestCase):
             self.assertEqual(summary["roles"]["planner"]["completion_tokens"], 14)
             self.assertEqual(summary["candidate_statuses"]["proof_failed"], 2)
             self.assertIn("1/118 selected", (root / "report" / "report.md").read_text())
-            for name in ("solved_percent", "calls", "output_tokens", "verifier_calls", "seconds"):
+            for name in ("solved_percent", "calls", "output_tokens", "verifier_calls", "seconds",
+                         "solve-calls", "search-work"):
                 ElementTree.parse(root / "report" / f"{name}.svg")
             self.assertIn("planner_prompt_tokens", (root / "report" / "comparison.csv").read_text())
             with self.assertRaises(FileExistsError):
@@ -182,6 +183,10 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(result["verifier_calls"], 2)
             self.assertEqual(result["calls"], 2)
             self.assertTrue((root / "run" / "report" / "report.md").is_file())
+            traces = list((root / "run" / "report" / "traces").rglob("*.svg"))
+            self.assertEqual(len(traces), 1)
+            ElementTree.parse(traces[0])
+            self.assertIn("verified", traces[0].read_text())
             self.assertEqual(len(list((root / "run").rglob("proof.rs"))), 1)
 
     def test_scoped_verification_args_cannot_masquerade_as_full_file_run(self):

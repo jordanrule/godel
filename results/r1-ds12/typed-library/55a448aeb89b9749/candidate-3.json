@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "273e8bd5e38750fc0615cd5eaff2afc09a7f5cda76484ecc9c75e739dac5e395",
+  "parent_sha256": "500b7e3740d33d694256cac70499416f14f6c5846049c18a27cd6d036947d2d6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0282]: type annotations needed\n   --> results/r1-ds12/typed-library/55a448aeb89b9749/candidate-3.rs:499:5\n    |\n499 |     vstd::seq_lib::lemma_seq_properties();\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot infer type of the type parameter `A` declared on the function `lemma_seq_properties`\n    |\nhelp: consider specifying the generic argument\n    |\n499 |     vstd::seq_lib::lemma_seq_properties::<A>();\n    |                                        +++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

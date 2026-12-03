@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-03",
+  "kind": "exploratory-development-follow-up",
+  "initial_pass": "../r1-ds12",
+  "same_as_initial_pass": [
+    "12 selected tasks and selection seed",
+    "DeepSeek-R1-Distill-Qwen-7B Q4_K_M GGUF bytes",
+    "single-model planner/coder roles",
+    "server, chat template, context, thinking budget, sampling",
+    "verifier, Z3, guard, and contract index",
+    "search algorithms, call/token/verifier/depth/branch/repair limits"
+  ],
+  "changes": {
+    "final_answer_json_schemas": true,
+    "edit_protocol": "One unique 1-4-line anchor, at most 1024 characters; optional complete-source anchor at most 8192 characters",
+    "planner_priors": [0.2, 0.4, 0.6, 0.8, 1.0],
+    "wall_seconds_per_task_method": 60,
+    "request_timeout_seconds": 55
+  },
+  "rationale": "First-pass format failures prevented any neural source from reaching Verus. Shorter follow-up ceilings fit the unchanged total two-hour authorization.",
+  "interpretation": "Not held-out, not an isolated decoder ablation, and not pooled with the initial pass.",
+  "generated_neural_source_outcomes": {
+    "guard_checked": 22,
+    "syntax_rejected": 14,
+    "integrity_rejected": 8,
+    "reached_verifier": 0,
+    "solved": 0
+  },
+  "total_new_model_downloads_bytes_both_passes": 4683073504,
+  "measured_search_seconds_both_passes_rounded": 5257.82,
+  "inference_server_stopped_after_completion": true
+}

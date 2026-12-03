@@ -1,0 +1,59 @@
+{
+  "id": "VeruSAGE-Bench/AL__always_and_equality",
+  "family": "Anvil",
+  "method": "best-of-n",
+  "solved": false,
+  "status": "invalid_candidate",
+  "calls": 2,
+  "output_tokens": 1981,
+  "verifier_calls": 1,
+  "seconds": 81.00564679098898,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 1477,
+      "completion_tokens": 445,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 1,
+      "prompt_tokens": 1465,
+      "completion_tokens": 1536,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 8,
+    "output_tokens": 12288,
+    "tokens_per_call": 1536,
+    "verifier_calls": 16,
+    "seconds": 105,
+    "branches": 3,
+    "depth": 4,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1
+  },
+  "event_counts": {
+    "candidate": 1,
+    "model_call": 2,
+    "expansion": 1,
+    "iteration": 1,
+    "proposal": 1,
+    "invalid_candidate": 1
+  },
+  "search": {
+    "iterations": 1,
+    "proposals": 1,
+    "expanded_states": 1,
+    "max_depth": 1,
+    "max_fanout": 1,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

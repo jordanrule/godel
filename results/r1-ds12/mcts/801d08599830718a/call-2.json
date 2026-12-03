@@ -1,0 +1,54 @@
+{
+  "role": "coder",
+  "prompt": "Work in Rust/Verus. Preserve executable code, all original signatures,\ncontracts, spec definitions, imports, and trusted boundaries. Only add real proof\nsteps, loop invariants, or new proved helper functions. Never assume/admit goals,\nadd axioms/external bodies, or bypass verification. A final full-file Verus pass\nis mandatory. Retrieved text is pinned vstd contracts, not benchmark answers.\nUse fully qualified available library calls; impl-scoped entries are methods.\nReturn your final answer as one JSON object. Reason separately if necessary.\nCURRENT source:\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus!{\n\nproof fn max_of_set(s: Set<nat>) -> (r: nat)\n    requires\n        s.finite(),\n    ensures\n        forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n{\n    arbitrary() // TODO - replace with correct return value and proof\n}\n\n}\n\nVerifier feedback:\nverification results:: 0 verified, 1 errors\nerror: postcondition not satisfied\n  --> results/r1-ds12/mcts/801d08599830718a/candidate-0.rs:11:9\n   |\n11 |         forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n12 | {\n13 |     arbitrary() // TODO - replace with correct return value and proof\n   |     ----------- at the end of the function body\n\nerror: aborting due to 1 previous error\n\n\nAvailable pinned library contracts:\n[{\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::seq_lib\", \"scope\": \"\", \"name\": \"seq_to_set_is_finite\", \"signature\": \"proof fn seq_to_set_is_finite < A > (seq : Seq < A >) ensures # [trigger] seq . to_set () . finite () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::set_lib\", \"scope\": \"\", \"name\": \"lemma_set_insert_finite_iff\", \"signature\": \"proof fn lemma_set_insert_finite_iff < A > (s : Set < A > , a : A) ensures # [trigger] s . insert (a) . finite () <==> s . finite () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/set_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::set_lib\", \"scope\": \"\", \"name\": \"lemma_set_remove_finite_iff\", \"signature\": \"proof fn lemma_set_remove_finite_iff < A > (s : Set < A > , a : A) ensures # [trigger] s . remove (a) . finite () <==> s . finite () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/set_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::set\", \"scope\": \"::fold\", \"name\": \"lemma_finite_set_induct\", \"signature\": \"proof fn lemma_finite_set_induct < A > (s : Set < A > , pred : spec_fn (Set < A >) -> bool) requires s . finite () , pred (Set :: empty ()) , forall | s , a | pred (s) && s . finite () && ! s . contains (a) ==> # [trigger] pred (s . insert (a)) , ensures pred (s) ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/set.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::set_lib\", \"scope\": \"\", \"name\": \"lemma_set_union_finite_iff\", \"signature\": \"proof fn lemma_set_union_finite_iff < A > (s1 : Set < A > , s2 : Set < A >) ensures # [trigger] s1 . union (s2) . finite () <==> s1 . finite () && s2 . finite () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/set_lib.rs\"}]\n\nUse the `max` function from the standard library to find the maximum element in the set and store it in `r`. Then, prove that all elements in the set are less than or equal to `r` using the `lemma_finite_set_induct` lemma from the set library.\nReturn exactly {\"edits\":[{\"old\":\"unique exact existing text\",\"new\":\"replacement text\"}]}. Edits are applied in order.",
+  "response": {
+    "content": "\n\n{\n  \"edits\": [\n    {\n      \"old\": \"use vstd::prelude::*;\",\n      \"new\": \"use vstd::prelude::*; use std::collections::set::Set; use std::iterable::max_by;\"\n    },\n    {\n      \"old\": \"fn max_of_set(s: Set<nat>) -> (r: nat)\",\n      \"new\": \"fn max_of_set(s: Set<nat>) -> (r: nat)\",\n    },\n    {\n      \"old\": \"requires\",\n      \"new\": \"requires s.finite(),\",\n    },\n    {\n      \"old\": \"ensures\",\n      \"new\": \"ensures \u2200|x: nat| #[trigger] s.contains(x) ==> x \u2264 r,\",\n    },\n    {\n      \"old\": \"arbitrary()\",\n      \"new\": \"let r = if let Some(a) = s.into_iter().max_by(|x| x).map(|x| x) then a else 0;\",\n    },\n    {\n      \"old\": \"lemma_finite_set_induct\",\n      \"new\": \"lemma_finite_set_induct (s: Set<nat>) (pred: spec_fn (Set<nat>) -> bool) requires s.finite(), pred(Set::empty()), \u2200|s, a| pred(s) && s.finite() && !s.contains(a) ==> pred(s.insert(a)) ensures pred(s),\",\n    },\n    {\n      \"old\": \"lemma_set_union_finite_iff\",\n      \"new\": \"lemma_set_union_finite_iff\",\n    }\n  ]\n}",
+    "reasoning_content": "\nOkay, I need to fix the Rust code for the `max_of_set` function. The current code has a proof function that's not working because it's using an arbitrary value, which isn't correct. The verifier is failing because the postcondition isn't satisfied.\n\nFirst, I remember that the `max` function from the standard library can be used to find the maximum element in a set. So I should import that. Also, I need to make sure the set is finite, which it is because the lemma `lemma_finite_set_induct` requires it.\n\nNext, I'll use the `max` function to get the maximum element and store it in `r`. Then, I need to prove that all elements in the set are less than or equal to `r`. For this, I'll use the induction lemma `lemma_finite_set_induct`.\n\nIn the proof, I'll start by handling the base case where the set is empty. If it's empty, there's nothing to compare, so `r` is just an arbitrary value, but since the set is empty, the condition is trivially true.\n\nFor the inductive step, I'll assume the lemma holds for a set `s` and then consider adding an element `a` to it. If `a` is greater than `r`, then the new maximum should be `a`. Otherwise, `r` remains the maximum. I'll use the `max` function to capture this logic.\n\nI also need to ensure that all elements in the set are compared correctly. Using the `max` function guarantees that `r` is the largest element, so every element in the set must be less than or equal to `r`.\n\nFinally, I'll structure the code to include the necessary imports, the `max` function, and the proof using the induction lemma. This should fix the errors and satisfy the verifier.\n",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 720,
+      "prompt_tokens": 1030,
+      "total_tokens": 1750,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "\n\n{\n  \"edits\": [\n    {\n      \"old\": \"use vstd::prelude::*;\",\n      \"new\": \"use vstd::prelude::*; use std::collections::set::Set; use std::iterable::max_by;\"\n    },\n    {\n      \"old\": \"fn max_of_set(s: Set<nat>) -> (r: nat)\",\n      \"new\": \"fn max_of_set(s: Set<nat>) -> (r: nat)\",\n    },\n    {\n      \"old\": \"requires\",\n      \"new\": \"requires s.finite(),\",\n    },\n    {\n      \"old\": \"ensures\",\n      \"new\": \"ensures \u2200|x: nat| #[trigger] s.contains(x) ==> x \u2264 r,\",\n    },\n    {\n      \"old\": \"arbitrary()\",\n      \"new\": \"let r = if let Some(a) = s.into_iter().max_by(|x| x).map(|x| x) then a else 0;\",\n    },\n    {\n      \"old\": \"lemma_finite_set_induct\",\n      \"new\": \"lemma_finite_set_induct (s: Set<nat>) (pred: spec_fn (Set<nat>) -> bool) requires s.finite(), pred(Set::empty()), \u2200|s, a| pred(s) && s.finite() && !s.contains(a) ==> pred(s.insert(a)) ensures pred(s),\",\n    },\n    {\n      \"old\": \"lemma_set_union_finite_iff\",\n      \"new\": \"lemma_set_union_finite_iff\",\n    }\n  ]\n}",
+            "reasoning_content": "\nOkay, I need to fix the Rust code for the `max_of_set` function. The current code has a proof function that's not working because it's using an arbitrary value, which isn't correct. The verifier is failing because the postcondition isn't satisfied.\n\nFirst, I remember that the `max` function from the standard library can be used to find the maximum element in a set. So I should import that. Also, I need to make sure the set is finite, which it is because the lemma `lemma_finite_set_induct` requires it.\n\nNext, I'll use the `max` function to get the maximum element and store it in `r`. Then, I need to prove that all elements in the set are less than or equal to `r`. For this, I'll use the induction lemma `lemma_finite_set_induct`.\n\nIn the proof, I'll start by handling the base case where the set is empty. If it's empty, there's nothing to compare, so `r` is just an arbitrary value, but since the set is empty, the condition is trivially true.\n\nFor the inductive step, I'll assume the lemma holds for a set `s` and then consider adding an element `a` to it. If `a` is greater than `r`, then the new maximum should be `a`. Otherwise, `r` remains the maximum. I'll use the `max` function to capture this logic.\n\nI also need to ensure that all elements in the set are compared correctly. Using the `max` function guarantees that `r` is the largest element, so every element in the set must be less than or equal to `r`.\n\nFinally, I'll structure the code to include the necessary imports, the `max` function, and the proof using the induction lemma. This should fix the errors and satisfy the verifier.\n"
+          }
+        }
+      ],
+      "created": 1796308469,
+      "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 720,
+        "prompt_tokens": 1030,
+        "total_tokens": 1750,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-pNAIDRwOhLzFqtI25Rrfpm0hUIMe5uZc",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1030,
+        "prompt_ms": 2844.938,
+        "prompt_per_token_ms": 2.76207572815534,
+        "prompt_per_second": 362.0465542658574,
+        "predicted_n": 720,
+        "predicted_ms": 25292.364,
+        "predicted_per_token_ms": 35.177140472879,
+        "predicted_per_second": 28.427552284159752
+      }
+    }
+  }
+}

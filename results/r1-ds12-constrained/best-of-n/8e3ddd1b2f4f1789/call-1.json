@@ -1,0 +1,92 @@
+{
+  "role": "planner",
+  "prompt": "Work in Rust/Verus. Preserve executable code, all original signatures,\ncontracts, spec definitions, imports, and trusted boundaries. Only add real proof\nsteps, loop invariants, or new proved helper functions. Never assume/admit goals,\nadd axioms/external bodies, or bypass verification. A final full-file Verus pass\nis mandatory. Retrieved text is pinned vstd contracts, not benchmark answers.\nUse fully qualified available library calls; impl-scoped entries are methods.\nReturn your final answer as one JSON object. Reason separately if necessary.\nCURRENT source:\nuse vstd::prelude::*;\n\nfn main() {}\npub type LogicalLogIdx = int;\npub type LogIdx = nat;\n\nverus!{\n\n// File: constants.rs\npub open const LOG_SIZE: usize = 512 * 1024;\n\n// File: spec/cyclicbuffer.rs\n/// converts the logical to the physical log index\npub open spec fn log_entry_idx(logical: LogicalLogIdx, buffer_size: nat) -> LogIdx\n    recommends\n        buffer_size == LOG_SIZE,\n{\n    (logical % (buffer_size as int)) as nat\n}\n\n/// predicate to check whether a log entry is alive\npub open spec fn log_entry_is_alive(\n    alive_bits: Map<LogIdx, bool>,\n    logical: LogicalLogIdx,\n    buffer_size: nat,\n) -> bool\n    recommends\n        buffer_size == LOG_SIZE,\n{\n    let phys_id = log_entry_idx(logical, buffer_size);\n    alive_bits[phys_id as nat] == log_entry_alive_value(logical, buffer_size)\n}\n\n/// the value the alive but must have for the entry to be alive, this flips on wrap around\npub open spec fn log_entry_alive_value(logical: LogicalLogIdx, buffer_size: nat) -> bool\n    recommends\n        buffer_size == LOG_SIZE,\n{\n    ((logical / buffer_size as int) % 2) == 0\n}\n\nspec fn add_buffersize(i: int, buffer_size: nat) -> int {\n    i + buffer_size\n}\n\nproof fn log_entry_alive_wrap_around_helper(\n    alive_bits: Map<LogIdx, bool>,\n    buffer_size: nat,\n    low: nat,\n    high: nat,\n)\n    requires\n        buffer_size == LOG_SIZE,\n        forall|i: nat| i < buffer_size <==> alive_bits.contains_key(i),\n        low <= high <= low + buffer_size,\n        forall|i: int|\n            low <= i < high ==> !#[trigger] log_entry_is_alive( alive_bits, add_buffersize(i, buffer_size), buffer_size),\n    ensures\n        forall|i: int|\n            low + buffer_size <= i < high + buffer_size ==> !#[trigger] log_entry_is_alive( alive_bits, i, buffer_size),\n{\n}\n\n}\n\nVerifier feedback:\nverification results:: 1 verified, 1 errors\nerror: postcondition not satisfied\n  --> results/r1-ds12-constrained/best-of-n/8e3ddd1b2f4f1789/candidate-0.rs:59:9\n   |\n46 |   proof fn log_entry_alive_wrap_around_helper(\n   |  _______-\n47 | |     alive_bits: Map<LogIdx, bool>,\n48 | |     buffer_size: nat,\n49 | |     low: nat,\n50 | |     high: nat,\n51 | | )\n   | |_- at the end of the function body\n...\n59 | /         forall|i: int|\n60 | |             low + buffer_size <= i < high + buffer_size ==> !#[trigger] log_entry_is_alive( alive_bits, i, buffer_size),\n   | |_______________________________________________________________________________________________________________________^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n\nAvailable pinned library contracts:\n[{\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::map_lib\", \"scope\": \"::impl<< K , V >>  for Map < K , V >\", \"name\": \"contains_key\", \"signature\": \"open spec fn contains_key (self , k : K) -> bool\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/map_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::arithmetic::div_mod\", \"scope\": \"\", \"name\": \"lemma_mod_add_multiples_vanish\", \"signature\": \"proof fn lemma_mod_add_multiples_vanish (b : int , m : int) requires 0 < m , ensures (m + b) % m == # [trigger] (b % m) ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/arithmetic/div_mod.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::set_lib\", \"scope\": \"\", \"name\": \"lemma_map_size\", \"signature\": \"proof fn lemma_map_size < A , B > (x : Set < A > , y : Set < B > , f : spec_fn (A) -> B) requires injective (f) , forall | a : A | x . contains (a) ==> y . contains (# [trigger] f (a)) , forall | b : B | (# [trigger] y . contains (b)) ==> exists | a : A | x . contains (a) && f (a) == b , x . finite () , ensures y . finite () , x . len () == y . len () , decreases x . len () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/set_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::arithmetic::div_mod\", \"scope\": \"\", \"name\": \"lemma_small_mod\", \"signature\": \"proof fn lemma_small_mod (x : nat , m : nat) requires x < m , 0 < m , ensures x % m == x ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/arithmetic/div_mod.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::arithmetic::div_mod\", \"scope\": \"\", \"name\": \"lemma_add_mod_noop\", \"signature\": \"proof fn lemma_add_mod_noop (x : int , y : int , m : int) requires 0 < m , ensures ((x % m) + (y % m)) % m == (x + y) % m ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/arithmetic/div_mod.rs\"}]\n\nPlan up to 3 distinct whole-file proof approaches.\nPrioritize invariants, quantified facts, state-machine preservation, witnesses,\nand applicable library lemmas. Return exactly:\n{\"actions\":[{\"instruction\":\"one concrete proof step or approach\",\"prior\":0.5}]}\nEach prior must be finite and in (0,1]. These are scheduling priors, not proof credit.",
+  "response": {
+    "content": "{\"actions\":[{\"instruction\":\"Modify `log_entry_alive_wrap_around_helper` to split the range into two parts when wrapping around the buffer size, ensuring all relevant log entries are checked against `alive_bits`.\",\"prior\":0.8}]}",
+    "reasoning_content": "\nOkay, so I'm trying to help fix the verification error in the Rust code using Verus. The error is that the postcondition in the `log_entry_alive_wrap_around_helper` function isn't satisfied. Let me break down what I understand and how to approach this.\n\nFirst, looking at the code, the function is supposed to ensure that when the log entries wrap around, the `log_entry_is_alive` predicate holds correctly. The issue seems to be that when `low + buffer_size` exceeds the buffer size, the postcondition isn't met. This likely happens because the function doesn't account for wrapping around correctly.\n\nI remember that the `log_entry_idx` function uses modulo operation to handle wrapping. So, when `low + buffer_size` goes beyond the buffer size, it should wrap around to a lower index. The `log_entry_alive_wrap_around_helper` function needs to handle this wrapping correctly to ensure that the `alive_bits` map is consistent.\n\nMaybe I need to adjust the `low` and `high` parameters to account for the wrap-around. Perhaps, after calculating `high` as `low + buffer_size`, if `low` is near the end of the buffer, `high` would wrap around. So, I should split the range into two parts: one from `low` to the end of the buffer and another from the beginning to `high % buffer_size`.\n\nBy splitting the range, I can apply the `log_entry_is_alive` check separately for these two segments. This way, the function ensures that all entries in both segments are correctly marked as alive or not, covering the wrap-around scenario.\n\nI'll modify the function to split the range and then apply the existing conditions to each part. This should make sure that the postcondition is satisfied by covering all necessary cases, including the wrap-around.\n\nLet me outline the steps:\n1. Calculate the",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 437,
+      "prompt_tokens": 1495,
+      "total_tokens": 1932,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"actions\":[{\"instruction\":\"Modify `log_entry_alive_wrap_around_helper` to split the range into two parts when wrapping around the buffer size, ensuring all relevant log entries are checked against `alive_bits`.\",\"prior\":0.8}]}",
+            "reasoning_content": "\nOkay, so I'm trying to help fix the verification error in the Rust code using Verus. The error is that the postcondition in the `log_entry_alive_wrap_around_helper` function isn't satisfied. Let me break down what I understand and how to approach this.\n\nFirst, looking at the code, the function is supposed to ensure that when the log entries wrap around, the `log_entry_is_alive` predicate holds correctly. The issue seems to be that when `low + buffer_size` exceeds the buffer size, the postcondition isn't met. This likely happens because the function doesn't account for wrapping around correctly.\n\nI remember that the `log_entry_idx` function uses modulo operation to handle wrapping. So, when `low + buffer_size` goes beyond the buffer size, it should wrap around to a lower index. The `log_entry_alive_wrap_around_helper` function needs to handle this wrapping correctly to ensure that the `alive_bits` map is consistent.\n\nMaybe I need to adjust the `low` and `high` parameters to account for the wrap-around. Perhaps, after calculating `high` as `low + buffer_size`, if `low` is near the end of the buffer, `high` would wrap around. So, I should split the range into two parts: one from `low` to the end of the buffer and another from the beginning to `high % buffer_size`.\n\nBy splitting the range, I can apply the `log_entry_is_alive` check separately for these two segments. This way, the function ensures that all entries in both segments are correctly marked as alive or not, covering the wrap-around scenario.\n\nI'll modify the function to split the range and then apply the existing conditions to each part. This should make sure that the postcondition is satisfied by covering all necessary cases, including the wrap-around.\n\nLet me outline the steps:\n1. Calculate the"
+          }
+        }
+      ],
+      "created": 1796309955,
+      "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 437,
+        "prompt_tokens": 1495,
+        "total_tokens": 1932,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-nE13vAbqCuxWCiVqti7zJ3FSwHWYC6RR",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1495,
+        "prompt_ms": 4018.739,
+        "prompt_per_token_ms": 2.6881197324414714,
+        "prompt_per_second": 372.0072390866886,
+        "predicted_n": 437,
+        "predicted_ms": 15408.301,
+        "predicted_per_token_ms": 35.34013990825688,
+        "predicted_per_second": 28.29643579782093
+      }
+    }
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "actions"
+    ],
+    "properties": {
+      "actions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "instruction",
+            "prior"
+          ],
+          "properties": {
+            "instruction": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prior": {
+              "type": "number",
+              "enum": [
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

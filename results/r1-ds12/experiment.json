@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-03",
+  "authorization": {
+    "total_hours": 2,
+    "new_download_limit_gib": 8,
+    "selected_distributed_system_tasks": 12
+  },
+  "hardware": {
+    "chip": "Apple M3 Pro",
+    "unified_memory_bytes": 38654705664,
+    "physical_cpu_cores": 12,
+    "logical_cpu_cores": 12
+  },
+  "model_download": {
+    "repository": "bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF",
+    "revision": "361004151d4f4f6b446dc5e6d46fbf4422a80d5f",
+    "file": "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
+    "bytes": 4683073504,
+    "sha256": "731ece8d06dc7eda6f6572997feb9ee1258db0784827e642909d9b565641937b"
+  },
+  "inference_server": {
+    "binary": "llama.cpp/build/bin/llama-server",
+    "commit": "ee4671584cbb7da8a281e7ee846c61083fb63f58",
+    "arguments": [
+      "-m", "/Users/jrule/git/godel/models/DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
+      "--alias", "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "--host", "127.0.0.1",
+      "--port", "8080",
+      "--ctx-size", "16384",
+      "--parallel", "1",
+      "--no-context-shift",
+      "--jinja",
+      "-ngl", "99",
+      "--reasoning-format", "deepseek",
+      "--reasoning-budget", "384"
+    ]
+  },
+  "protocol_smoke": {
+    "description": "Two synthetic JSON echo calls before benchmarking; no benchmark tasks used.",
+    "first_output_cap": 256,
+    "first_status": "length",
+    "second_output_cap": 768,
+    "second_status": "stop",
+    "second_completion_tokens": 468,
+    "second_final_json_parsed": true
+  },
+  "notes": [
+    "One model fills planner and coder roles. Qwen3-Coder was not downloaded or used.",
+    "Seed, selected tasks, source, prompts, and per-method limits were frozen before execution.",
+    "The 384-token thinking budget and 1536-token output cap are deliberate resource constraints, not model capability claims.",
+    "Historical results, old fine-tuning datasets, checkpoints, and legacy model files were deleted before this experiment."
+  ]
+}

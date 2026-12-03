@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "1417480b93242bd493142f39421adf08b297834b6c93d451f88c888bbfefda74",
+  "parent_sha256": "cfb683c3a571cc674d5832a8e37cb666cb91c9234073c38b3eb66f2b44bbbe09",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "warning: `#[is_variant]` is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/r1-ds12/typed-library/cd183f7fa684dd6b/candidate-5.rs:328:1\n    |\n328 | / #[is_variant]\n329 | | pub enum BuiltinControllersStep {\n330 | |     RunGarbageCollector,\n331 | | }\n    | |_^\n\nerror: precondition not satisfied\n    --> results/r1-ds12/typed-library/cd183f7fa684dd6b/candidate-5.rs:4321:5\n     |\n4321 |     vstd::arithmetic::div_mod::lemma_div_by_multiple_is_strongly_ordered(controller_id, controller_id, controller_id, controller_id);\n     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n     |\n    ::: /Users/jrule/git/godel/.tools/verus-systems/source/target-verus/release/vstd/arithmetic/div_mod.rs:806:9\n     |\n806  |         x < y,\n     |         ----- failed precondition\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

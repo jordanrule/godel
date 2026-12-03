@@ -1,0 +1,92 @@
+{
+  "role": "planner",
+  "prompt": "Work in Rust/Verus. Preserve executable code, all original signatures,\ncontracts, spec definitions, imports, and trusted boundaries. Only add real proof\nsteps, loop invariants, or new proved helper functions. Never assume/admit goals,\nadd axioms/external bodies, or bypass verification. A final full-file Verus pass\nis mandatory. Retrieved text is pinned vstd contracts, not benchmark answers.\nUse fully qualified available library calls; impl-scoped entries are methods.\nReturn your final answer as one JSON object. Reason separately if necessary.\nCURRENT source:\nuse vstd::bytes::*;\nuse vstd::prelude::*;\nfn main() {}\nverus! {\n\n#[verifier::external_body]\npub proof fn lemma_seq_fold_left_sum_right<A>(s: Seq<A>, low: int, f: spec_fn(A) -> int)\n    requires\n        s.len() > 0,\n    ensures\n        s.subrange(0, s.len() - 1).fold_left(low, |b: int, a: A| b + f(a)) + f(s[s.len() - 1])\n            == s.fold_left(low, |b: int, a: A| b + f(a)),\n{\n    unimplemented!()\n}\n\n#[verifier::external_body]\npub proof fn lemma_seq_fold_left_append_len_int<A, B>(\n    s: Seq<A>,\n    prefix: Seq<B>,\n    f: spec_fn(A) -> Seq<B>,\n)\n    ensures\n        s.fold_left(prefix, |sb: Seq<B>, a: A| sb + f(a)).len() as int == s.fold_left(\n            prefix.len() as int,\n            |i: int, a: A| i + f(a).len() as int,\n        ),\n    decreases s.len(),\n{\n    unimplemented!()\n}\n\n#[verifier::external_body]\npub proof fn lemma_seq_fold_left_append_len_int_le<A, B>(\n    s: Seq<A>,\n    i: int,\n    low: int,\n    f: spec_fn(A) -> Seq<B>,\n)\n    requires\n        0 <= i <= s.len() as int,\n        0 <= low,\n    ensures\n        s.fold_left(low, |acc: int, x: A| acc + f(x).len()) >= 0,\n        s.subrange(0, i).fold_left(low, |acc: int, x: A| acc + f(x).len()) <= s.fold_left(\n            low,\n            |acc: int, x: A| acc + f(x).len(),\n        ),\n    decreases (2 * s.len() - i),\n{\n    unimplemented!()\n}\n\npub trait Marshalable: Sized {\n    spec fn is_marshalable(&self) -> bool;\n\n    #[verifier::external_body]\n    spec fn ghost_serialize(&self) -> Seq<u8>\n        recommends\n            self.is_marshalable(),\n    {\n        unimplemented!()\n    }\n\n    #[verifier::external_body]\n    exec fn serialized_size(&self) -> (res: usize)\n        requires\n            self.is_marshalable(),\n        ensures\n            res as int == self.ghost_serialize().len(),\n    {\n        unimplemented!()\n    }\n}\n\nimpl Marshalable for u64 {\n    open spec fn is_marshalable(&self) -> bool {\n        true\n    }\n\n    open spec fn ghost_serialize(&self) -> Seq<u8> {\n        spec_u64_to_le_bytes(*self)\n    }\n\n    #[verifier::external_body]\n    exec fn serialized_size(&self) -> (res: usize) {\n        unimplemented!()\n    }\n}\n\nimpl Marshalable for usize {\n    open spec fn is_marshalable(&self) -> bool {\n        &&& *self as int <= u64::MAX\n    }\n\n    open spec fn ghost_serialize(&self) -> Seq<u8> {\n        (*self as u64).ghost_serialize()\n    }\n\n    #[verifier::external_body]\n    exec fn serialized_size(&self) -> (res: usize) {\n        unimplemented!()\n    }\n}\n\nimpl Marshalable for Vec<u8> {\n    open spec fn is_marshalable(&self) -> bool {\n        self@.len() <= usize::MAX && (self@.len() as usize).ghost_serialize().len()\n            + self@.len() as int <= usize::MAX\n    }\n\n    open spec fn ghost_serialize(&self) -> Seq<u8> {\n        (self@.len() as usize).ghost_serialize() + self@\n    }\n\n    #[verifier::external_body]\n    exec fn serialized_size(&self) -> (res: usize) {\n        unimplemented!()\n    }\n}\n\nimpl<T: Marshalable> Marshalable for Vec<T> {\n    open spec fn is_marshalable(&self) -> bool {\n        &&& self@.len() <= usize::MAX\n        &&& (forall|x: T| self@.contains(x) ==> #[trigger] x.is_marshalable())\n        &&& (self@.len() as usize).ghost_serialize().len() + self@.fold_left(\n            0,\n            |acc: int, x: T| acc + x.ghost_serialize().len(),\n        ) <= usize::MAX\n    }\n\n    open spec fn ghost_serialize(&self) -> Seq<u8> {\n        (self@.len() as usize).ghost_serialize() + self@.fold_left(\n            Seq::<u8>::empty(),\n            |acc: Seq<u8>, x: T| acc + x.ghost_serialize(),\n        )\n    }\n\n    exec fn serialized_size(&self) -> (res: usize) {\n        let mut res = self.len().serialized_size();\n        let mut i = 0;\n        while i < self.len() {\n            res = res + self[i].serialized_size();\n            i = i + 1;\n        }\n        res\n    }\n}\n\n} // verus!\n\nVerifier feedback:\nerror: loop must have a decreases clause\n   --> results/r1-ds12-constrained/bestfs/546ea6a2d5e78545/candidate-0.rs:142:9\n    |\n142 |         while i < self.len() {\n    |         ^^^^^^^^^^^^^^^^^^^^\n    |\n    = help: to disable this check, use #[verifier::exec_allows_no_decreases_clause] on the function\n\nerror: aborting due to 1 previous error\n\n\nAvailable pinned library contracts:\n[{\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::seq_lib\", \"scope\": \"\", \"name\": \"lemma_seq_empty_contains_nothing\", \"signature\": \"proof fn lemma_seq_empty_contains_nothing < A > (x : A) ensures ! (# [trigger] Seq :: < A > :: empty () . contains (x)) ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::seq_lib\", \"scope\": \"::impl<< A >>  for Seq < A >\", \"name\": \"lemma_fold_left_split\", \"signature\": \"proof fn lemma_fold_left_split < B > (self , b : B , f : spec_fn (B , A) -> B , k : int) requires 0 <= k <= self . len () , ensures self . subrange (k , self . len () as int) . fold_left ((# [trigger] self . subrange (0 , k) . fold_left (b , f)) , f ,) == self . fold_left (b , f) , decreases self . len () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::seq_lib\", \"scope\": \"::impl<< A >>  for Seq < A >\", \"name\": \"lemma_fold_right_split\", \"signature\": \"proof fn lemma_fold_right_split < B > (self , f : spec_fn (A , B) -> B , b : B , k : int) requires 0 <= k <= self . len () , ensures self . subrange (0 , k) . fold_right (f , (# [trigger] self . subrange (k , self . len () as int) . fold_right (f , b)) ,) == self . fold_right (f , b) , decreases self . len () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::seq_lib\", \"scope\": \"::impl<< A >>  for Seq < A >\", \"name\": \"fold_left\", \"signature\": \"open spec fn fold_left < B > (self , b : B , f : spec_fn (B , A) -> B) -> (res : B) decreases self . len () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::seq_lib\", \"scope\": \"::impl<< A >>  for Seq < A >\", \"name\": \"lemma_reverse_fold_right\", \"signature\": \"proof fn lemma_reverse_fold_right < B > (self , v : B , f : spec_fn (A , B) -> B) ensures self . reverse () . fold_right (f , v) == self . fold_left (v , | b : B , a : A | f (a , b)) , decreases self . len () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq_lib.rs\"}]\n\nPlan up to 3 distinct small proof steps, not whole rewrites.\nPrioritize invariants, quantified facts, state-machine preservation, witnesses,\nand applicable library lemmas. Return exactly:\n{\"actions\":[{\"instruction\":\"one concrete proof step or approach\",\"prior\":0.5}]}\nEach prior must be finite and in (0,1]. These are scheduling priors, not proof credit.",
+  "response": {
+    "content": "{\"actions\":[{\"instruction\":\"Replace the `while` loop with a `for` loop and add a loop invariant to track the accumulated length\",\"prior\":0.8}]}",
+    "reasoning_content": "\nAlright, let's tackle this problem. I'm looking at the code provided and the Verus feedback. The main issues are loop invariants and the `while` loop needing a `decreases` clause. \n\nFirst, I see that in the `lemma_seq_fold_left_append_len_int_le` function, there's a `while` loop that iterates over the sequence. Verus is complaining because `while` loops require a `decreases` clause to ensure progress. So, I need to replace the `while` loop with a `for` loop instead. \n\nIn the current code, the `while` loop is using an index `i` that starts at 0 and increments by 1 until it reaches `s.len()`. By changing this to a `for` loop, I can easily provide a `decreases` clause since `i` will definitely increase each iteration, ensuring termination.\n\nNext, I need to add a loop invariant to maintain the correctness of the loop. The invariant should state that for each step `i`, the condition `s.subrange(0, i).fold_left(low, |acc: int, x: A| acc + f(x).len()) >= 0` holds. This ensures that as we iterate through the sequence, the accumulated length remains non-negative, which is crucial for the proof's validity.\n\nBy making these changes, the `while` loop becomes a `for` loop with a clear `decreases` clause, and the addition of the invariant ensures that each step maintains the necessary properties. This should resolve the Verus feedback about the loop.\n\nFinally, I'll update the code accordingly, replacing the `while` loop with a `for` loop and adding the loop invariant. This should make the proof step valid and satisfy Verus's requirements.\n",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 411,
+      "prompt_tokens": 2154,
+      "total_tokens": 2565,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"actions\":[{\"instruction\":\"Replace the `while` loop with a `for` loop and add a loop invariant to track the accumulated length\",\"prior\":0.8}]}",
+            "reasoning_content": "\nAlright, let's tackle this problem. I'm looking at the code provided and the Verus feedback. The main issues are loop invariants and the `while` loop needing a `decreases` clause. \n\nFirst, I see that in the `lemma_seq_fold_left_append_len_int_le` function, there's a `while` loop that iterates over the sequence. Verus is complaining because `while` loops require a `decreases` clause to ensure progress. So, I need to replace the `while` loop with a `for` loop instead. \n\nIn the current code, the `while` loop is using an index `i` that starts at 0 and increments by 1 until it reaches `s.len()`. By changing this to a `for` loop, I can easily provide a `decreases` clause since `i` will definitely increase each iteration, ensuring termination.\n\nNext, I need to add a loop invariant to maintain the correctness of the loop. The invariant should state that for each step `i`, the condition `s.subrange(0, i).fold_left(low, |acc: int, x: A| acc + f(x).len()) >= 0` holds. This ensures that as we iterate through the sequence, the accumulated length remains non-negative, which is crucial for the proof's validity.\n\nBy making these changes, the `while` loop becomes a `for` loop with a clear `decreases` clause, and the addition of the invariant ensures that each step maintains the necessary properties. This should resolve the Verus feedback about the loop.\n\nFinally, I'll update the code accordingly, replacing the `while` loop with a `for` loop and adding the loop invariant. This should make the proof step valid and satisfy Verus's requirements.\n"
+          }
+        }
+      ],
+      "created": 1796309908,
+      "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 411,
+        "prompt_tokens": 2154,
+        "total_tokens": 2565,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-fLytVyPvn54yaybFh4cp52nOxvLxayxZ",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2154,
+        "prompt_ms": 5875.295,
+        "prompt_per_token_ms": 2.727620705663881,
+        "prompt_per_second": 366.61988887366505,
+        "predicted_n": 411,
+        "predicted_ms": 14879.817,
+        "predicted_per_token_ms": 36.29223658536585,
+        "predicted_per_second": 27.55410231187655
+      }
+    }
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "actions"
+    ],
+    "properties": {
+      "actions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "instruction",
+            "prior"
+          ],
+          "properties": {
+            "instruction": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prior": {
+              "type": "number",
+              "enum": [
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

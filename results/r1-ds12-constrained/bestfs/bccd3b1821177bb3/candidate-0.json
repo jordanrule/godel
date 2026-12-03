@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 0,
+  "source_sha256": "4584b8fe5d26375c3b4a831d9a66142eac98c7c069bc5c49c76a0f8240f8fac5",
+  "parent_sha256": null,
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 0,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 3 verified, 1 errors\n",
+    "stderr": "error: postcondition not satisfied\n   --> results/r1-ds12-constrained/bestfs/bccd3b1821177bb3/candidate-0.rs:401:13\n    |\n390 | /     pub proof fn un_acked_messages_extend(\n391 | |         &self,\n392 | |         src: AbstractEndPoint,\n393 | |         dst: AbstractEndPoint,\n394 | |         i: nat,\n395 | |     )\n    | |_____- at the end of the function body\n...\n401 | /             self@.un_acked_messages_for_dest_up_to(src, dst, i + 1)\n402 | |                 == self@.un_acked_messages_for_dest_up_to(src, dst, i).insert(\n403 | |                 Packet { src, dst, msg: self@.send_state[dst].un_acked[i as int] },\n404 | |             ),\n    | |_____________^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 3,
+    "errors": 1,
+    "status": "failed"
+  }
+}

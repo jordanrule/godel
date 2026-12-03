@@ -1,0 +1,67 @@
+{
+  "role": "coder",
+  "prompt": "Work in Rust/Verus. Preserve executable code, all original signatures,\ncontracts, spec definitions, imports, and trusted boundaries. Only add real proof\nsteps, loop invariants, or new proved helper functions. Never assume/admit goals,\nadd axioms/external bodies, or bypass verification. A final full-file Verus pass\nis mandatory. Retrieved text is pinned vstd contracts, not benchmark answers.\nUse fully qualified available library calls; impl-scoped entries are methods.\nReturn your final answer as one JSON object. Reason separately if necessary.\nCURRENT source:\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus!{\n\nproof fn max_of_set(s: Set<nat>) -> (r: nat)\n    requires\n        s.finite(),\n    ensures\n        forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n{\n    arbitrary() // TODO - replace with correct return value and proof\n}\n\n}\n\nVerifier feedback:\nverification results:: 0 verified, 1 errors\nerror: postcondition not satisfied\n  --> results/r1-ds12-constrained/best-of-n/801d08599830718a/candidate-0.rs:11:9\n   |\n11 |         forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n12 | {\n13 |     arbitrary() // TODO - replace with correct return value and proof\n   |     ----------- at the end of the function body\n\nerror: aborting due to 1 previous error\n\n\nAvailable pinned library contracts:\n[{\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::seq_lib\", \"scope\": \"\", \"name\": \"seq_to_set_is_finite\", \"signature\": \"proof fn seq_to_set_is_finite < A > (seq : Seq < A >) ensures # [trigger] seq . to_set () . finite () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::set_lib\", \"scope\": \"\", \"name\": \"lemma_set_insert_finite_iff\", \"signature\": \"proof fn lemma_set_insert_finite_iff < A > (s : Set < A > , a : A) ensures # [trigger] s . insert (a) . finite () <==> s . finite () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/set_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::set_lib\", \"scope\": \"\", \"name\": \"lemma_set_remove_finite_iff\", \"signature\": \"proof fn lemma_set_remove_finite_iff < A > (s : Set < A > , a : A) ensures # [trigger] s . remove (a) . finite () <==> s . finite () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/set_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::set\", \"scope\": \"::fold\", \"name\": \"lemma_finite_set_induct\", \"signature\": \"proof fn lemma_finite_set_induct < A > (s : Set < A > , pred : spec_fn (Set < A >) -> bool) requires s . finite () , pred (Set :: empty ()) , forall | s , a | pred (s) && s . finite () && ! s . contains (a) ==> # [trigger] pred (s . insert (a)) , ensures pred (s) ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/set.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::set_lib\", \"scope\": \"\", \"name\": \"lemma_set_union_finite_iff\", \"signature\": \"proof fn lemma_set_union_finite_iff < A > (s1 : Set < A > , s2 : Set < A >) ensures # [trigger] s1 . union (s2) . finite () <==> s1 . finite () && s2 . finite () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/set_lib.rs\"}]\n\nProduce a complete proof using: Implement a proof step using `lemma_finite_set_induct` to perform induction on the finite set and verify each element against the maximum value.\nReturn exactly {\"source\":\"the complete Verus file\"}.",
+  "response": {
+    "content": "{\n  \"source\": \"use vstd::prelude::*;\\nuse vstd::set::Set;\\nuse vstd::cmp::max_by_with_key;\\n\\nfn main() {\\n    let s: Set<nat> = std::iter::from_fn(| mut x | x).take(5).collect();\\n    \\n    verus!{\\n        proof fn max_of_set(s: Set<nat>) -> (r: nat)\\n            requires\\n                s.finite(),\\n            ensures\\n                forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\\n        {\\n            let pred = |s: Set<nat>, a: nat| s.finite() && s.remove(a).finite() && max_of_set(s).as_ref().unwrap_or(0) >= a;\\n            lemma_finite_set_induct(s, |s, a| {\\n                if s.is_empty() {\\n                    return Some(a);\\n                }\\n                let x = s.into_iter().next().unwrap();\\n                let s' = s.remove(x);\\n                let r' = max_of_set(s');\\n                if x > r' {\\n                    return Some(x);\\n                }\\n                return r';\\n            })\\n        }\\n    };\\n}\"\n}",
+    "reasoning_content": "\nOkay, I need to fix the Rust/Verus code to correctly find the maximum of a finite set of natural numbers. The current code has an arbitrary() function, which isn't correct. I should implement the lemma_finite_set_induct to perform induction on the finite set.\n\nFirst, I'll import the necessary modules: vstd::prelude::* for the prelude, vstd::set::Set for sets, and vstd::cmp for comparison functions.\n\nIn the main function, I'll use lemma_finite_set_induct. This lemma helps with induction on finite sets. I'll set up the predicate pred to check if a given element is greater than or equal to all elements in the set. For the empty set, the maximum is none, so I'll return None.\n\nThen, I'll handle the base case where the set has one element. In this case, that element is the maximum, so I'll return Some(x).\n\nFor the inductive step, I'll assume the set s is non-empty and that the predicate holds for s without an element a. I'll remove a from the set and check if a is greater than the maximum of the remaining set. If it is, a is the new maximum; otherwise, the maximum remains the same.\n\nI'll make sure to use the correct imports and structure the code properly. Finally, I'll compile the code to ensure it works without errors.\n",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 579,
+      "prompt_tokens": 996,
+      "total_tokens": 1575,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"source\": \"use vstd::prelude::*;\\nuse vstd::set::Set;\\nuse vstd::cmp::max_by_with_key;\\n\\nfn main() {\\n    let s: Set<nat> = std::iter::from_fn(| mut x | x).take(5).collect();\\n    \\n    verus!{\\n        proof fn max_of_set(s: Set<nat>) -> (r: nat)\\n            requires\\n                s.finite(),\\n            ensures\\n                forall|x: nat| #[trigger] s.contains(x) ==> x <= r,\\n        {\\n            let pred = |s: Set<nat>, a: nat| s.finite() && s.remove(a).finite() && max_of_set(s).as_ref().unwrap_or(0) >= a;\\n            lemma_finite_set_induct(s, |s, a| {\\n                if s.is_empty() {\\n                    return Some(a);\\n                }\\n                let x = s.into_iter().next().unwrap();\\n                let s' = s.remove(x);\\n                let r' = max_of_set(s');\\n                if x > r' {\\n                    return Some(x);\\n                }\\n                return r';\\n            })\\n        }\\n    };\\n}\"\n}",
+            "reasoning_content": "\nOkay, I need to fix the Rust/Verus code to correctly find the maximum of a finite set of natural numbers. The current code has an arbitrary() function, which isn't correct. I should implement the lemma_finite_set_induct to perform induction on the finite set.\n\nFirst, I'll import the necessary modules: vstd::prelude::* for the prelude, vstd::set::Set for sets, and vstd::cmp for comparison functions.\n\nIn the main function, I'll use lemma_finite_set_induct. This lemma helps with induction on finite sets. I'll set up the predicate pred to check if a given element is greater than or equal to all elements in the set. For the empty set, the maximum is none, so I'll return None.\n\nThen, I'll handle the base case where the set has one element. In this case, that element is the maximum, so I'll return Some(x).\n\nFor the inductive step, I'll assume the set s is non-empty and that the predicate holds for s without an element a. I'll remove a from the set and check if a is greater than the maximum of the remaining set. If it is, a is the new maximum; otherwise, the maximum remains the same.\n\nI'll make sure to use the correct imports and structure the code properly. Finally, I'll compile the code to ensure it works without errors.\n"
+          }
+        }
+      ],
+      "created": 1796311169,
+      "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 579,
+        "prompt_tokens": 996,
+        "total_tokens": 1575,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-etXi9EDeQmGv9pAnXdMH4IyYBXy1LCnK",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 996,
+        "prompt_ms": 2714.457,
+        "prompt_per_token_ms": 2.7253584337349395,
+        "prompt_per_second": 366.92421357199623,
+        "predicted_n": 579,
+        "predicted_ms": 20883.834,
+        "predicted_per_token_ms": 36.13120069204152,
+        "predicted_per_second": 27.676910283810916
+      }
+    }
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "source"
+    ],
+    "properties": {
+      "source": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

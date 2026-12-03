@@ -1,0 +1,27 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "4122bd98de712eeeda926c2a9cf2f69300337b84712d34e32937ee722084fdb3",
+  "parent_sha256": "999df12ae9665d7a760014b98ad29d10753ccc5531f6d2b2a74a08923757586c",
+  "status": "unsafe_edit",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "Disallowed changes found in the body of function: fn main ()\n",
+        "stderr": "Disallowed proof/program changes\n",
+        "status": "rejected"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 1,
+    "stdout": "Disallowed changes found in the body of function: fn main ()\n",
+    "stderr": "Disallowed proof/program changes\n",
+    "status": "rejected"
+  },
+  "verification": null
+}

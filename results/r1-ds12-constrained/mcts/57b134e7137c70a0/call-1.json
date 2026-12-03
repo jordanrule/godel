@@ -1,0 +1,92 @@
+{
+  "role": "planner",
+  "prompt": "Work in Rust/Verus. Preserve executable code, all original signatures,\ncontracts, spec definitions, imports, and trusted boundaries. Only add real proof\nsteps, loop invariants, or new proved helper functions. Never assume/admit goals,\nadd axioms/external bodies, or bypass verification. A final full-file Verus pass\nis mandatory. Retrieved text is pinned vstd contracts, not benchmark answers.\nUse fully qualified available library calls; impl-scoped entries are methods.\nReturn your final answer as one JSON object. Reason separately if necessary.\nCURRENT source:\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus!{\n\npub type StatePred<T> = spec_fn(T) -> bool;\n\npub type ActionPred<T> = spec_fn(T, T) -> bool;\n\n\n// File: defs.rs\npub struct Execution<T> {\n    pub nat_to_state: spec_fn(nat) -> T,\n}\n\nimpl<T> Execution<T> {\n\n    pub open spec fn head(self) -> T {\n        (self.nat_to_state)(0)\n    }\n\n    pub open spec fn head_next(self) -> T {\n        (self.nat_to_state)(1)\n    }\n\n    pub open spec fn suffix(self, pos: nat) -> Self {\n        Execution {\n            nat_to_state: |i: nat| (self.nat_to_state)(i + pos),\n        }\n    }\n\n}\n\n\n#[verifier(reject_recursive_types(T))]\npub struct TempPred<T> {\n    pub pred: spec_fn(Execution<T>) -> bool,\n}\n\nimpl<T> TempPred<T> {\n\n    pub open spec fn new(pred: spec_fn(Execution<T>) -> bool) -> Self {\n        TempPred {\n            pred: pred,\n        }\n    }\n\n    pub open spec fn satisfied_by(self, execution: Execution<T>) -> bool {\n        (self.pred)(execution)\n    }\n\n    pub open spec fn implies(self, other: Self) -> Self {\n        TempPred::new(|ex: Execution<T>| self.satisfied_by(ex) ==> other.satisfied_by(ex))\n    }\n\n    pub open spec fn entails(self, other: Self) -> bool {\n        valid(self.implies(other))\n    }\n\n}\n\n\npub open spec fn lift_state<T>(state_pred: StatePred<T>) -> TempPred<T> {\n    TempPred::new(|ex: Execution<T>| state_pred(ex.head()))\n}\n\npub open spec fn lift_action<T>(action_pred: ActionPred<T>) -> TempPred<T> {\n    TempPred::new(|ex: Execution<T>| action_pred(ex.head(), ex.head_next()))\n}\n\npub open spec fn always<T>(temp_pred: TempPred<T>) -> TempPred<T> {\n    TempPred::new(|ex: Execution<T>| forall |i: nat| #[trigger] temp_pred.satisfied_by(ex.suffix(i)))\n}\n\npub open spec fn valid<T>(temp_pred: TempPred<T>) -> bool {\n    forall |ex: Execution<T>| temp_pred.satisfied_by(ex)\n}\n\n\n// File: rules.rs\n\t#[verifier::external_body]\nproof fn always_unfold<T>(ex: Execution<T>, p: TempPred<T>)\n    requires always(p).satisfied_by(ex),\n    ensures forall |i: nat| p.satisfied_by(#[trigger] ex.suffix(i)),\n\t{\n\t\tunimplemented!()\n\t}\n\n\t#[verifier::external_body]\nproof fn implies_apply<T>(ex: Execution<T>, p: TempPred<T>, q: TempPred<T>)\n    requires\n        p.implies(q).satisfied_by(ex),\n        p.satisfied_by(ex),\n    ensures q.satisfied_by(ex),\n\t{\n\t\tunimplemented!()\n\t}\n\n\t#[verifier::external_body]\nproof fn init_invariant_rec<T>(ex: Execution<T>, init: StatePred<T>, next: ActionPred<T>, inv: StatePred<T>, i: nat)\n    requires\n        init(ex.head()),\n        forall |idx: nat| next(#[trigger] ex.suffix(idx).head(), ex.suffix(idx).head_next()),\n        forall |idx: nat| init(#[trigger] ex.suffix(idx).head()) ==> inv(ex.suffix(idx).head()),\n        forall |idx: nat| inv(#[trigger] ex.suffix(idx).head()) && next(ex.suffix(idx).head(), ex.suffix(idx).head_next()) ==> inv(ex.suffix(idx).head_next()),\n    ensures inv(ex.suffix(i).head()),\n\t{\n\t\tunimplemented!()\n\t}\n\npub proof fn init_invariant<T>(spec: TempPred<T>, init: StatePred<T>, next: ActionPred<T>, inv: StatePred<T>)\n    requires\n        forall |s: T| #[trigger] init(s) ==> inv(s),\n        forall |s, s_prime: T| inv(s) && #[trigger] next(s, s_prime) ==> inv(s_prime),\n        spec.entails(lift_state(init)),\n        spec.entails(always(lift_action(next))),\n    ensures spec.entails(always(lift_state(inv))),\n{\n}\n\n\n}\n\nVerifier feedback:\nverification results:: 0 verified, 1 errors\nerror: postcondition not satisfied\n   --> results/r1-ds12-constrained/mcts/57b134e7137c70a0/candidate-0.rs:118:13\n    |\n112 | pub proof fn init_invariant<T>(spec: TempPred<T>, init: StatePred<T>, next: ActionPred<T>, inv: StatePred<T>)\n    | ------------------------------------------------------------------------------------------------------------- at the end of the function body\n...\n118 |     ensures spec.entails(always(lift_state(inv))),\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n\nAvailable pinned library contracts:\n[{\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::map_lib\", \"scope\": \"\", \"name\": \"lemma_map_new_values\", \"signature\": \"proof fn lemma_map_new_values < K , V > (fk : spec_fn (K) -> bool , fv : spec_fn (K) -> V) ensures # [trigger] Map :: < K , V > :: new (fk , fv) . values () == Set :: < V > :: new (| v : V | (exists | k : K | # [trigger] fk (k) && # [trigger] fv (k) == v) ,) ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/map_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::arithmetic::div_mod\", \"scope\": \"\", \"name\": \"lemma_div_is_div_recursive\", \"signature\": \"proof fn lemma_div_is_div_recursive (x : int , d : int) requires 0 < d , ensures div_recursive (x , d) == # [trigger] (x / d) ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/arithmetic/div_mod.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::arithmetic::div_mod\", \"scope\": \"\", \"name\": \"lemma_div_pos_is_pos\", \"signature\": \"proof fn lemma_div_pos_is_pos (x : int , d : int) requires 0 <= x , 0 < d , ensures 0 <= # [trigger] (x / d) ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/arithmetic/div_mod.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::arithmetic::mul\", \"scope\": \"\", \"name\": \"lemma_mul_is_mul_recursive\", \"signature\": \"proof fn lemma_mul_is_mul_recursive (x : int , y : int) ensures # [trigger] (x * y) == mul_recursive (x , y) ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/arithmetic/mul.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::arithmetic::power2\", \"scope\": \"\", \"name\": \"lemma_pow2_pos\", \"signature\": \"proof fn lemma_pow2_pos (e : nat) ensures # [trigger] pow2 (e) > 0 ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/arithmetic/power2.rs\"}]\n\nPlan up to 3 distinct small proof steps, not whole rewrites.\nPrioritize invariants, quantified facts, state-machine preservation, witnesses,\nand applicable library lemmas. Return exactly:\n{\"actions\":[{\"instruction\":\"one concrete proof step or approach\",\"prior\":0.5}]}\nEach prior must be finite and in (0,1]. These are scheduling priors, not proof credit.",
+  "response": {
+    "content": "{\"actions\":[{\"instruction\":\"Prove the inductive invariant using `init_invariant_rec` to maintain the invariant through each step, ensuring the postcondition holds for all executions.\",\"prior\":0.8},{\"instruction\":\"Implement the inductive step by defining a recursive invariant that ensures the invariant holds for the next state given it holds for the current state, addressing the missing induction in the current proof steps.\",\"prior\":0.6}]}",
+    "reasoning_content": "\nAlright, I'm trying to figure out how to help the user fix their Verus code. They mentioned that the verification is failing because the postcondition isn't satisfied. The error message points to the `init_invariant` function, specifically the ensures clause where `spec(entails(always(lift_state(inv))))` is supposed to hold, but it's failing.\n\nLooking at the code, the `init_invariant` function is supposed to ensure that if the specification `spec` is satisfied, then the invariant `inv` is always maintained. The function's requirements include that `spec` entails `always(lift_action(next))` and that `spec` entails `lift_state(init)`. \n\nHmm, maybe the issue is with how the `always` operator is being used. The `always` function is supposed to represent the invariant that holds at every step, so `always(lift_action(next))` should ensure that the action predicate holds for all suffixes of the execution. But perhaps there's a problem with how `always` is being applied here.\n\nI recall that in Verus, using the `always` operator directly in the requirements might not be the correct approach because it's meant for expressing properties that must hold for all states, not for all transitions. Instead, the invariant should be maintained through each step, which can be handled using induction or a similar proof technique.\n\nMaybe the `init_invariant_rec` function is missing, which would handle the induction step. The current `init_invariant` function only checks the base case but doesn't ensure that if the invariant holds at step `i`, it also holds at step `i+1`. Without this, the invariant isn't being preserved through all states, leading to the verification failure.\n\nSo, the solution might involve defining an inductive invariant that uses `init_invariant_rec` to handle the induction step. This way, the",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 476,
+      "prompt_tokens": 1862,
+      "total_tokens": 2338,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"actions\":[{\"instruction\":\"Prove the inductive invariant using `init_invariant_rec` to maintain the invariant through each step, ensuring the postcondition holds for all executions.\",\"prior\":0.8},{\"instruction\":\"Implement the inductive step by defining a recursive invariant that ensures the invariant holds for the next state given it holds for the current state, addressing the missing induction in the current proof steps.\",\"prior\":0.6}]}",
+            "reasoning_content": "\nAlright, I'm trying to figure out how to help the user fix their Verus code. They mentioned that the verification is failing because the postcondition isn't satisfied. The error message points to the `init_invariant` function, specifically the ensures clause where `spec(entails(always(lift_state(inv))))` is supposed to hold, but it's failing.\n\nLooking at the code, the `init_invariant` function is supposed to ensure that if the specification `spec` is satisfied, then the invariant `inv` is always maintained. The function's requirements include that `spec` entails `always(lift_action(next))` and that `spec` entails `lift_state(init)`. \n\nHmm, maybe the issue is with how the `always` operator is being used. The `always` function is supposed to represent the invariant that holds at every step, so `always(lift_action(next))` should ensure that the action predicate holds for all suffixes of the execution. But perhaps there's a problem with how `always` is being applied here.\n\nI recall that in Verus, using the `always` operator directly in the requirements might not be the correct approach because it's meant for expressing properties that must hold for all states, not for all transitions. Instead, the invariant should be maintained through each step, which can be handled using induction or a similar proof technique.\n\nMaybe the `init_invariant_rec` function is missing, which would handle the induction step. The current `init_invariant` function only checks the base case but doesn't ensure that if the invariant holds at step `i`, it also holds at step `i+1`. Without this, the invariant isn't being preserved through all states, leading to the verification failure.\n\nSo, the solution might involve defining an inductive invariant that uses `init_invariant_rec` to handle the induction step. This way, the"
+          }
+        }
+      ],
+      "created": 1796310369,
+      "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 476,
+        "prompt_tokens": 1862,
+        "total_tokens": 2338,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-fIxzyrouMUgR39OOo4ojnyqb6x9UF6Z9",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1862,
+        "prompt_ms": 5076.911,
+        "prompt_per_token_ms": 2.7265902255639096,
+        "prompt_per_second": 366.75844819812676,
+        "predicted_n": 476,
+        "predicted_ms": 17001.183,
+        "predicted_per_token_ms": 35.79196421052632,
+        "predicted_per_second": 27.939232228721966
+      }
+    }
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "actions"
+    ],
+    "properties": {
+      "actions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "instruction",
+            "prior"
+          ],
+          "properties": {
+            "instruction": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prior": {
+              "type": "number",
+              "enum": [
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

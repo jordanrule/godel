@@ -6,6 +6,7 @@ import math
 import re
 
 from .engine import InvalidModelOutput, SAFETY
+from .schemas import hierarchy_schema
 
 
 def bestfs(session, root):
@@ -15,6 +16,7 @@ def bestfs(session, root):
         _, _, node = heapq.heappop(queue)
         if not node.expandable or node.depth >= session.limits.depth:
             continue
+        session.iteration("frontier", frontier_size=len(queue) + 1, depth=node.depth)
         for action in session.plan(node):
             child = session.propose(node, action["instruction"])
             child.prior = node.prior * action["prior"]
@@ -28,11 +30,13 @@ def bestfs(session, root):
 
 def best_of_n(session, root):
     for action in session.plan(root, whole=True):
+        session.iteration("restart", depth=0)
         state = session.propose(root, "Produce a complete proof using: " + action["instruction"],
                                 whole=True)
         for _ in range(session.limits.repairs):
             if session.solved or not state.expandable:
                 break
+            session.phase = "repair"
             state = session.propose(state, "Repair this whole-file proof using the diagnostics.",
                                     whole=True)
         if session.solved:
@@ -59,6 +63,7 @@ def mcts(session, root):
     session.reuse_cached = True
     while available(root, session.limits.depth) and not session.solved:
         session.check()
+        session.iteration("tree")
         node = root
         while True:
             if node.actions is None:
@@ -81,11 +86,14 @@ def mcts(session, root):
             if (session.solved or not rollout.expandable
                     or rollout.depth >= session.limits.depth):
                 break
+            session.phase = "rollout"
             actions = session.plan(rollout)
             if not actions:
                 break
             rollout = session.propose(rollout, actions[0]["instruction"])
         reward = 1.0 if session.solved else rollout.quality
+        session.phase = "backpropagation"
+        session.event({"kind": "backpropagation", "reward": reward, "depth": node.depth})
         while node is not None:
             node.visits += 1
             node.value += reward
@@ -133,13 +141,15 @@ then integrate them. New helpers must be root-level proof functions inside verus
 Return exactly {{"helpers":[{{"name":"godel_subgoal_0","depends_on":[],
 "statement":"precise typed parameters, requires/ensures and purpose"}}],
 "integration":"how to use the verified helpers in the original proof"}}.
-Dependencies must form a DAG. No assumptions or unproved subgoals.""")
+Dependencies must form a DAG. No assumptions or unproved subgoals.""",
+                           schema=hierarchy_schema(session.limits.branches))
         helpers = order_helpers(plan, session.limits.branches, root.source)
     except InvalidModelOutput as error:
         session.event({"kind": "invalid_hierarchy", "error": str(error)})
         return
     base = root
     for helper in helpers:
+        session.iteration("helper", helper=helper["name"], depends_on=helper["depends_on"])
         extension_base = session.directory / "extension-base.rs"
         extension_base.write_text(base.source)
         state = base
@@ -151,6 +161,7 @@ Dependencies must form a DAG. No assumptions or unproved subgoals.""")
             "Do not add other functions. If repairing, repair only this new helper."
         )
         for _ in range(session.limits.repairs + 1):
+            session.iteration("integration")
             state = session.propose(state, instruction, helper=helper["name"],
                                     extension_base=extension_base)
             if state.status == "helper_verified" or not state.expandable:
@@ -175,6 +186,7 @@ def typed_library(session, root):
     attempted = False
     for source, entry, call in candidates(root.source, session.task["suite"], session.library):
         attempted = True
+        session.iteration("library")
         session.event({"kind": "library_application", "entry": entry, "call": call})
         session.evaluate(source, root)
         if session.solved:

@@ -18,6 +18,7 @@ def compatibility(meta):
         )
     }
     settings["timeouts"] = {key: meta["config"][key] for key in ("request_timeout", "verify_timeout")}
+    settings["constrained_output"] = meta["config"].get("constrained_output", False)
     return settings
 
 
@@ -92,6 +93,11 @@ def report(directories, out):
                 } for f in sorted({r["family"] for r in group})},
             }
             row["solved_percent"] = 100 * row["solved"] / row["selected"]
+            for key in ("iterations", "proposals", "expanded_states", "sibling_proposals",
+                        "rollout_proposals"):
+                row[key] = sum(r.get("search", {}).get(key, 0) for r in group)
+            row["max_depth"] = max((r.get("search", {}).get("max_depth", 0) for r in group), default=0)
+            row["max_fanout"] = max((r.get("search", {}).get("max_fanout", 0) for r in group), default=0)
             for role in ("planner", "coder"):
                 for key, value in row["roles"][role].items():
                     row[f"{role}_{key}"] = value
@@ -100,7 +106,9 @@ def report(directories, out):
     out.mkdir(parents=True)
     save_json(out / "comparison.json", {"runs": metadata, "summary": summaries, "per_task": per_task})
     columns = ["run", "method", "selected", "solved", "solved_percent", "calls",
-               "output_tokens", "verifier_calls", "seconds"] + [
+               "output_tokens", "verifier_calls", "seconds", "iterations", "proposals",
+               "expanded_states", "sibling_proposals", "rollout_proposals", "max_depth",
+               "max_fanout"] + [
                    f"{role}_{key}" for role in ("planner", "coder")
                    for key in ("calls", "prompt_tokens", "completion_tokens", "reserved_tokens")]
     with (out / "comparison.csv").open("w") as stream:
@@ -163,5 +171,21 @@ def report(directories, out):
         lines.append(f"- {family}: {count}/{manifest['available'][family]} selected.")
     lines += ["", "## Plots", ""]
     lines += [f"![{name}]({name}.svg)" for name in
-              ("solved_percent", "calls", "output_tokens", "verifier_calls", "seconds")]
+              ("solved_percent", "solve-calls", "search-work", "calls", "output_tokens",
+               "verifier_calls", "seconds")]
+    lines += ["", "## Search behavior", "",
+              "Policy iterations have different units: BestFS frontier expansions, MCTS "
+              "selection/expansion/rollout cycles, best-of-N restarts, hierarchical "
+              "helper/integration attempts, or typed-library candidates. Compare model and "
+              "verifier calls for a common cost axis. Branch work counts extra proposal attempts "
+              "from a previously proposed source, including duplicates/invalid outputs; it is "
+              "not the number of unique verified children.",
+              "", "[Per-task search trajectory diagrams](traces.md)", "",
+              "| Method | Iterations | Proposals | Extra sibling attempts | Max depth | Max fan-out |",
+              "|---|---:|---:|---:|---:|---:|"]
+    lines += [f"| {r['method']} | {r['iterations']} | {r['proposals']} "
+              f"| {r['sibling_proposals']} | {r['max_depth']} | {r['max_fanout']} |"
+              for r in summaries]
+    from .trajectories import trajectories
+    trajectories(directories, per_task, out)
     (out / "report.md").write_text("\n".join(lines) + "\n")

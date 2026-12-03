@@ -19,6 +19,17 @@ class GraphSession:
         self.planned, self.proposed, self.solved = [], [], None
         self.reuse_cached = False
         self.steps = 0
+        self.iterations = 0
+        self.phase = "preflight"
+        self.events = []
+
+    def iteration(self, phase, **details):
+        self.iterations += 1
+        self.phase = phase
+        self.event({"kind": "iteration", **details})
+
+    def event(self, value):
+        self.events.append(value)
 
     def check(self):
         self.steps += 1
@@ -137,7 +148,7 @@ class QueueModel:
         self.values = iter(values)
         self.calls = []
 
-    def generate(self, prompt, max_tokens, seed, timeout, temperature):
+    def generate(self, prompt, max_tokens, seed, timeout, temperature, schema=None):
         self.calls.append((prompt, max_tokens, seed, timeout))
         value = next(self.values)
         if isinstance(value, Exception):
@@ -175,6 +186,13 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(session.output_tokens, 14)
         self.assertEqual(session.role_usage["planner"]["completion_tokens"], 7)
         self.assertTrue((session.directory / "proof.rs").exists())
+        summary = session.summary("bestfs", "solved")["search"]
+        self.assertEqual(summary["proposals"], 1)
+        self.assertEqual(summary["max_depth"], 1)
+        self.assertEqual(summary["max_fanout"], 1)
+        self.assertEqual(summary["first_solve"]["calls"], 2)
+        self.assertEqual(summary["first_solve"]["verifier_calls"], 1)
+        self.assertTrue(all("elapsed" in e and "iteration" in e for e in session.events))
         with self.assertRaises(Exhausted):
             session.ask("coder", "over budget")
 
@@ -298,6 +316,27 @@ class SessionTests(unittest.TestCase):
         self.assertIsNone(session.solved)
         self.assertEqual(len(self.coder.calls), 1)
         self.assertEqual(session.events[-1]["kind"], "unproved_subgoal")
+
+    def test_iteration_phase_and_sibling_attempts_are_measured_not_inferred(self):
+        self.coder = QueueModel([
+            {"edits": [{"old": "ROOT", "new": "A"}]},
+            {"edits": [{"old": "ROOT", "new": "B"}]},
+        ])
+        session = self.session()
+        root = State("ROOT", "proof_failed", "")
+        with patch("verus_search.engine.guard", return_value={"status": "accepted"}), \
+             patch("verus_search.engine.verify", return_value={
+                 "status": "failed", "stdout": "", "stderr": "", "errors": 1}):
+            session.iteration("tree")
+            session.propose(root, "first")
+            session.phase = "rollout"
+            session.propose(root, "second")
+        observed = session.summary("mcts", "unsolved")["search"]
+        self.assertEqual(observed["iterations"], 1)
+        self.assertEqual(observed["proposals"], 2)
+        self.assertEqual(observed["sibling_proposals"], 1)
+        self.assertEqual(observed["rollout_proposals"], 1)
+        self.assertIsNone(observed["first_solve"])
 
     def test_invalid_prior_is_rejected_not_silently_defaulted(self):
         self.planner = QueueModel([{"actions": [action("A", float("nan"))]}])

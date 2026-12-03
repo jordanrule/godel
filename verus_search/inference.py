@@ -68,7 +68,7 @@ class LocalModel:
             raise ValueError("Server context differs from model configuration")
         self.meta = {"profile": profile, "server_properties": props}
 
-    def generate(self, prompt, max_tokens, seed, timeout, temperature):
+    def generate(self, prompt, max_tokens, seed, timeout, temperature, schema=None):
         started = time.monotonic()
         messages = [{"role": "user", "content": prompt}]
         # Render/count with the actual server template, including R1/Qwen special tokens.
@@ -84,12 +84,18 @@ class LocalModel:
         remaining = timeout - (time.monotonic() - started)
         if remaining <= 0:
             raise TimeoutError("Inference deadline during token counting")
-        response = request_json(self.endpoint + "/v1/chat/completions", {
+        payload = {
             "model": self.profile["id"], "messages": messages, "max_tokens": max_tokens,
             "seed": seed, "temperature": temperature, "stream": False,
             "cache_prompt": False, "top_p": 0.95, "top_k": 40, "min_p": 0.0,
             "repeat_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0,
-        }, remaining)
+        }
+        if schema is not None:
+            payload["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": "proof_search", "strict": True, "schema": schema},
+            }
+        response = request_json(self.endpoint + "/v1/chat/completions", payload, remaining)
         choice = response["choices"][0]
         usage = response["usage"]
         if type(usage["completion_tokens"]) is not int or usage["completion_tokens"] < 0:

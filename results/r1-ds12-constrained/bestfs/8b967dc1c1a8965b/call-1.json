@@ -1,0 +1,92 @@
+{
+  "role": "planner",
+  "prompt": "Work in Rust/Verus. Preserve executable code, all original signatures,\ncontracts, spec definitions, imports, and trusted boundaries. Only add real proof\nsteps, loop invariants, or new proved helper functions. Never assume/admit goals,\nadd axioms/external bodies, or bypass verification. A final full-file Verus pass\nis mandatory. Retrieved text is pinned vstd contracts, not benchmark answers.\nUse fully qualified available library calls; impl-scoped entries are methods.\nReturn your final answer as one JSON object. Reason separately if necessary.\nCURRENT source:\nuse std::collections;\nuse vstd::prelude::*;\nfn main() {}\nverus! {\n\n#[allow(inconsistent_fields)]\npub enum CMessage {\n    GetRequest { k: CKey },\n    SetRequest { k: CKey, v: Option::<Vec<u8>> },\n    Reply { k: CKey, v: Option::<Vec::<u8>> },\n    Redirect { k: CKey, id: EndPoint },\n    Shard { kr: KeyRange::<CKey>, recipient: EndPoint },\n    Delegate { range: KeyRange::<CKey>, h: CKeyHashMap },\n}\n\npub struct CPacket {\n    pub dst: EndPoint,\n    pub src: EndPoint,\n    pub msg: CSingleMessage,\n}\n\n#[verifier::reject_recursive_types(K)]\npub struct DelegationMap<K: KeyTrait + VerusClone> {\n    lows: StrictlyOrderedMap<K>,\n    m: Ghost<Map<K, AbstractEndPoint>>,\n}\n\npub struct Constants {\n    pub root_identity: EndPoint,\n    pub host_ids: Vec<EndPoint>,\n    pub params: Parameters,\n    pub me: EndPoint,\n}\n\npub struct Parameters {\n    pub max_seqno: u64,\n    pub max_delegations: u64,\n}\n\npub struct HostState {\n    next_action_index: u64,\n    resend_count: u64,\n    constants: Constants,\n    delegation_map: DelegationMap<CKey>,\n    h: CKeyHashMap,\n    sd: CSingleDelivery,\n    received_packet: Option<CPacket>,\n    num_delegations: u64,\n    received_requests: Ghost<Seq<AppRequest>>,\n}\n\n#[verifier::ext_equal]\npub struct CAckState {\n    pub num_packets_acked: u64,\n    pub un_acked: Vec<CSingleMessage>,\n}\n\npub struct CTombstoneTable {\n    pub epmap: HashMap<u64>,\n}\n\npub struct CSendState {\n    pub epmap: HashMap<CAckState>,\n}\n\npub struct CSingleDelivery {\n    pub receive_state: CTombstoneTable,\n    pub send_state: CSendState,\n}\n\npub struct AbstractEndPoint {\n    pub id: Seq<u8>,\n}\n\nimpl AbstractEndPoint {\n    pub open spec fn valid_physical_address(self) -> bool {\n        self.id.len() < 0x100000\n    }\n}\n\npub enum AppRequest {\n    AppGetRequest { seqno: nat, key: AbstractKey },\n    AppSetRequest { seqno: nat, key: AbstractKey, ov: Option<AbstractValue> },\n}\n\n#[verifier::accept_recursive_types(V)]\n#[verifier(external_body)]\npub struct HashMap<V> {\n    m: collections::HashMap<EndPoint, V>,\n}\n\n#[verifier(external_body)]\npub struct CKeyHashMap {\n    m: collections::HashMap<CKey, Vec<u8>>,\n}\n\n#[derive(PartialEq, Eq, Hash)]\npub struct EndPoint {\n    pub id: Vec<u8>,\n}\n\nimpl EndPoint {\n    pub open spec fn view(self) -> AbstractEndPoint {\n        AbstractEndPoint { id: self.id@ }\n    }\n\n    #[verifier::external_body]\n    pub fn valid_physical_address(&self) -> (out: bool)\n        ensures\n            out == self@.valid_physical_address(),\n    {\n        unimplemented!()\n    }\n}\n\npub open spec fn abstractify_end_points(end_points: Vec<EndPoint>) -> Seq<AbstractEndPoint> {\n    end_points@.map(|i, end_point: EndPoint| end_point@)\n}\n\npub struct KeyIterator<K: KeyTrait + VerusClone> {\n    pub k: Option<K>,\n}\n\npub struct KeyRange<K: KeyTrait + VerusClone> {\n    pub lo: KeyIterator<K>,\n    pub hi: KeyIterator<K>,\n}\n\n#[derive(Eq, PartialEq, Hash)]\npub struct SHTKey {\n    pub ukey: u64,\n}\n\npub open spec fn abstractify_args(args: Args) -> AbstractArgs {\n    args@.map(|i, arg: Arg| arg@)\n}\n\npub open spec fn parse_arg_as_end_point(arg: AbstractArg) -> AbstractEndPoint {\n    AbstractEndPoint { id: arg }\n}\n\npub open spec fn unchecked_parse_args(args: AbstractArgs) -> Seq<AbstractEndPoint> {\n    args.map(|idx, arg: AbstractArg| parse_arg_as_end_point(arg))\n}\n\npub open spec(checked) fn parse_args(args: AbstractArgs) -> Option<Seq<AbstractEndPoint>> {\n    let end_points = unchecked_parse_args(args);\n    if forall|i| #![auto] 0 <= i < end_points.len() ==> end_points[i].valid_physical_address() {\n        Some(end_points)\n    } else {\n        None\n    }\n}\n\npub trait KeyTrait {\n\n}\n\npub trait VerusClone {\n\n}\n\nimpl VerusClone for SHTKey {\n\n}\n\nimpl KeyTrait for SHTKey {\n\n}\n\npub type AbstractKey = SHTKey;\n\npub type CKey = SHTKey;\n\npub type Hashtable = Map<AbstractKey, AbstractValue>;\n\npub type AbstractValue = Seq<u8>;\n\ntype ID = EndPoint;\n\n#[verifier::reject_recursive_types(K)]\nstruct StrictlyOrderedMap<K: KeyTrait + VerusClone> {\n    keys: StrictlyOrderedVec<K>,\n    vals: Vec<ID>,\n    m: Ghost<Map<K, ID>>,\n}\n\nstruct StrictlyOrderedVec<K: KeyTrait> {\n    v: Vec<K>,\n}\n\npub type Arg = Vec<u8>;\n\npub type Args = Vec<Arg>;\n\npub type AbstractArg = Seq<u8>;\n\npub type AbstractArgs = Seq<AbstractArg>;\n\npub enum CSingleMessage {\n    Message { seqno: u64, dst: EndPoint, m: CMessage },\n    Ack { ack_seqno: u64 },\n    InvalidMessage,\n}\n\nimpl HostState {\n    #[verifier::external_body]\n    fn parse_end_point(arg: &Arg) -> (out: EndPoint)\n        ensures\n            out@ == parse_arg_as_end_point(arg@),\n    {\n        unimplemented!()\n    }\n\n    fn parse_end_points(args: &Args) -> (out: Option<Vec<EndPoint>>)\n        ensures\n            match out {\n                None => parse_args(abstractify_args(*args)) is None,\n                Some(vec) => {\n                    &&& parse_args(abstractify_args(*args)) is Some\n                    &&& abstractify_end_points(vec) == parse_args(abstractify_args(*args)).unwrap()\n                },\n            },\n    {\n        let mut end_points: Vec<EndPoint> = Vec::new();\n        let mut i: usize = 0;\n        while i < args.len() {\n            let end_point = Self::parse_end_point(&(*args)[i]);\n            if !end_point.valid_physical_address() {\n                return None;\n            }\n            end_points.push(end_point);\n            i = i + 1;\n        }\n        let ret = Some(end_points);\n        ret\n    }\n}\n\n} // verus!\n\nVerifier feedback:\nerror: loop must have a decreases clause\n   --> results/r1-ds12-constrained/bestfs/8b967dc1c1a8965b/candidate-0.rs:227:9\n    |\n227 |         while i < args.len() {\n    |         ^^^^^^^^^^^^^^^^^^^^\n    |\n    = help: to disable this check, use #[verifier::exec_allows_no_decreases_clause] on the function\n\nerror: aborting due to 1 previous error\n\n\nAvailable pinned library contracts:\n[{\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::seq_lib\", \"scope\": \"::impl<< A >>  for Seq < A >\", \"name\": \"unique_seq_to_set\", \"signature\": \"proof fn unique_seq_to_set (self) requires self . no_duplicates () , ensures self . len () == self . to_set () . len () , decreases self . len () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::seq_lib\", \"scope\": \"::impl<< A >>  for Seq < A >\", \"name\": \"lemma_flat_map_push\", \"signature\": \"proof fn lemma_flat_map_push < B > (self , f : spec_fn (A) -> Seq < B > , elem : A) ensures self . push (elem) . flat_map (f) =~= self . flat_map (f) + f (elem) , decreases self . len () ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::map\", \"scope\": \"::impl<< K , V >>  for Map < K , V >\", \"name\": \"tracked_map_keys_in_place\", \"signature\": \"proof fn tracked_map_keys_in_place (# [verifier :: proof] & mut self , key_map : Map < K , K > ,) requires forall | j | # ! [auto] key_map . dom () . contains (j) ==> old (self) . dom () . contains (key_map . index (j)) , forall | j1 , j2 | # ! [auto] j1 != j2 && key_map . dom () . contains (j1) && key_map . dom () . contains (j2) ==> key_map . index (j1) != key_map . index (j2) , ensures forall | j | # [trigger] self . dom () . contains (j) == key_map . dom () . contains (j) , forall | j | key_map . dom () . contains (j) ==> self . dom () . contains (j) && # [trigger] self . index (j) == old (self) . index (key_map . index (j)) ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/map.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::seq_lib\", \"scope\": \"::impl<< A >>  for Seq < A >\", \"name\": \"lemma_filter_len_push\", \"signature\": \"proof fn lemma_filter_len_push (self , p : spec_fn (A) -> bool , elem : A) ensures # [trigger] self . push (elem) . filter (p) . len () == self . filter (p) . len () + (if p (elem) { 1int } else { 0int }) ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq_lib.rs\"}, {\"suite\": \"VeruSAGE-Bench\", \"module\": \"vstd::seq_lib\", \"scope\": \"::impl<< A >>  for Seq < A >\", \"name\": \"lemma_prefix_index_eq\", \"signature\": \"proof fn lemma_prefix_index_eq (self , prefix : Seq < A >) requires # [trigger] prefix . is_prefix_of (self) , ensures forall | i : int | 0 <= i < prefix . len () ==> prefix [i] == self [i] ,\", \"file\": \"/Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq_lib.rs\"}]\n\nPlan up to 3 distinct small proof steps, not whole rewrites.\nPrioritize invariants, quantified facts, state-machine preservation, witnesses,\nand applicable library lemmas. Return exactly:\n{\"actions\":[{\"instruction\":\"one concrete proof step or approach\",\"prior\":0.5}]}\nEach prior must be finite and in (0,1]. These are scheduling priors, not proof credit.",
+  "response": {
+    "content": "{\n    \"actions\": [\n        {\n            \"instruction\": \"Introduce a ghost variable to track the loop measure\",\n            \"prior\": 0.8\n        },\n        {\n            \"instruction\": \"Add an invariant to ensure the ghost variable decreases\",\n            \"prior\": 0.6\n        },\n        {\n            \"instruction\": \"Modify the while loop to use the ghost variable as measure\",\n            \"prior\": 0.6\n        }\n    ]\n}",
+    "reasoning_content": "\nOkay, I need to figure out how to add a while loop without assuming or admitting goals. The current code has a while loop that doesn't have a decreases clause, which is causing a verifier error. I remember that in Rust with Verus, loops need to have a measure that decreases each iteration to ensure termination. \n\nHmm, maybe I can introduce a ghost variable that keeps track of the loop's progress. Let's say I create a ghost variable, like a counter, that starts at the length of the arguments and decreases each time. That way, the loop will terminate because the counter will eventually reach zero.\n\nI should also add an invariant to maintain the relationship between the ghost variable and the actual loop condition. This invariant will ensure that the ghost variable accurately reflects the remaining iterations. \n\nI'll need to implement this in the parse_end_points function. I'll add the ghost variable before the loop and update it in each iteration. Then, I'll create an invariant that ties the ghost variable to the loop condition. This should satisfy the verifier's requirement for a decreasing measure without using an explicit decreases clause.\n\nLet me sketch this out. First, declare the ghost variable before the while loop. Then, in each iteration, decrement the ghost variable. Add an invariant that says the ghost variable equals the length of the arguments minus the current index. Finally, when the loop exits, ensure that the ghost variable is zero or matches the expected condition.\n\nI think this approach should fix the verifier error by providing a valid measure through the ghost variable and maintaining the necessary invariants. I'll also make sure to update the code accordingly and test it to ensure everything works as expected.\n",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 440,
+      "prompt_tokens": 2579,
+      "total_tokens": 3019,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n    \"actions\": [\n        {\n            \"instruction\": \"Introduce a ghost variable to track the loop measure\",\n            \"prior\": 0.8\n        },\n        {\n            \"instruction\": \"Add an invariant to ensure the ghost variable decreases\",\n            \"prior\": 0.6\n        },\n        {\n            \"instruction\": \"Modify the while loop to use the ghost variable as measure\",\n            \"prior\": 0.6\n        }\n    ]\n}",
+            "reasoning_content": "\nOkay, I need to figure out how to add a while loop without assuming or admitting goals. The current code has a while loop that doesn't have a decreases clause, which is causing a verifier error. I remember that in Rust with Verus, loops need to have a measure that decreases each iteration to ensure termination. \n\nHmm, maybe I can introduce a ghost variable that keeps track of the loop's progress. Let's say I create a ghost variable, like a counter, that starts at the length of the arguments and decreases each time. That way, the loop will terminate because the counter will eventually reach zero.\n\nI should also add an invariant to maintain the relationship between the ghost variable and the actual loop condition. This invariant will ensure that the ghost variable accurately reflects the remaining iterations. \n\nI'll need to implement this in the parse_end_points function. I'll add the ghost variable before the loop and update it in each iteration. Then, I'll create an invariant that ties the ghost variable to the loop condition. This should satisfy the verifier's requirement for a decreasing measure without using an explicit decreases clause.\n\nLet me sketch this out. First, declare the ghost variable before the while loop. Then, in each iteration, decrement the ghost variable. Add an invariant that says the ghost variable equals the length of the arguments minus the current index. Finally, when the loop exits, ensure that the ghost variable is zero or matches the expected condition.\n\nI think this approach should fix the verifier error by providing a valid measure through the ghost variable and maintaining the necessary invariants. I'll also make sure to update the code accordingly and test it to ensure everything works as expected.\n"
+          }
+        }
+      ],
+      "created": 1796309487,
+      "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 440,
+        "prompt_tokens": 2579,
+        "total_tokens": 3019,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-47tnqnDNU3zMSMSJst4mjsiBmYbnkvEG",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2579,
+        "prompt_ms": 7080.55,
+        "prompt_per_token_ms": 2.7454633578906553,
+        "prompt_per_second": 364.2372414572314,
+        "predicted_n": 440,
+        "predicted_ms": 16102.094,
+        "predicted_per_token_ms": 36.67902961275626,
+        "predicted_per_second": 27.263534792431347
+      }
+    }
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "actions"
+    ],
+    "properties": {
+      "actions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "instruction",
+            "prior"
+          ],
+          "properties": {
+            "instruction": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prior": {
+              "type": "number",
+              "enum": [
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

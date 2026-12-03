@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "c059aa3c2eaf7cc3cc994311d709d16495d4a958acaf98db49325f518eff2dc9",
+  "parent_sha256": "cfb683c3a571cc674d5832a8e37cb666cb91c9234073c38b3eb66f2b44bbbe09",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "warning: `#[is_variant]` is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/r1-ds12/typed-library/cd183f7fa684dd6b/candidate-1.rs:328:1\n    |\n328 | / #[is_variant]\n329 | | pub enum BuiltinControllersStep {\n330 | |     RunGarbageCollector,\n331 | | }\n    | |_^\n\nerror: postcondition not satisfied\n    --> results/r1-ds12/typed-library/cd183f7fa684dd6b/candidate-1.rs:4319:9\n     |\n4306 | proof fn eventually_stable_reconciliation_holds(spec: TempPred<ClusterState>, cluster: Cluster, controller_id: int)\n     |       ------------------------------------------------------------------------------------------------------------- at the end of the function body\n...\n4319 |         spec.entails(vrs_eventually_stable_reconciliation()),\n     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}
