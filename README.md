@@ -1,453 +1,466 @@
-# Godel: local DeepSeek to verified Verus proof IR
+# Local proof search for distributed systems in Verus
 
-This project fine-tunes **DeepSeek-Coder-1.3B-Instruct locally**, exports the merged
-LoRA model to GGUF, and evaluates it with **llama.cpp + Verus + Z3**. It targets
-both suites in `microsoft/verus-proof-synthesis`: Verus-Bench (150 tasks),
-VeruSAGE-Bench (849 tasks), and the additional no-lemma variant (460 tasks,
-overlapping the systems suite).
+**Can inference-time proof search make local DeepSeek-R1 distills useful for
+distributed-systems verification?** This repository compares four search methods
+over Verus proofs, with Z3 as the verifier backend. DeepSeek-R1 distills plan;
+optionally, Qwen3-Coder implements proof steps and repairs compiler/verifier
+failures. A single R1 distill can fill both roles.
 
-**This is a bounded local pilot, not a claim to reproduce published full-suite
-scores.** The portable measured results are in
-[`results/pilot/report.md`](results/pilot/report.md), with machine-readable
-`comparison.csv`, `comparison.json`, and `per-task.jsonl`. Large checkpoints and
-complete execution logs stay locally in `models/` and `runs/`.
+There is **no fine-tuning, optimizer, adapter, training dataset, or model export
+pipeline**. llama.cpp remains only as the local GGUF inference server. The
+Python harness has no third-party dependencies.
 
-**Measured outcome:** neither checkpoint solved a held-out test task under the
-locked protocol. All selected tasks were evaluated, with no setup or context
-exclusions. This experiment demonstrates local training and verified generation
-on learned examples, **not improved held-out benchmark performance**.
+**Current evidence:** the four-method R1/Qwen harness is implemented, but **no
+R1-distill or Qwen3-Coder benchmark results have been measured here yet**. This
+redesign was authorized for implementation and local fixture validation only:
+no new model downloads or benchmark runs. Historical experiments are not
+results for these models.
 
-| Held-out test suite | Full records | Evaluated per model | Base solved | Fine-tuned solved |
-|---|---:|---:|---:|---:|
-| Verus-Bench | 150 | 4 | 0 | 0 |
-| VeruSAGE-Bench | 849 | 4 | 0 | 0 |
-| No-lemma variant | 460, overlapping systems | 4 | 0 | 0 |
+## What we compare
 
-The actual MPS LoRA run trained on **64 verified examples for 256 steps / four
-epochs in 9.9 minutes**. Mean supervised completion loss fell from 0.2128 in
-epoch one to 0.0429 in epoch four, but this did not translate into held-out solves.
-The separate [validation comparison](results/validation/report.md) also yielded
-0/12 for each model. Three base and one trained validation repair attempts
-exceeded context; no validation task was excluded outright.
+| Method / CLI name | Search unit | Implementation and trade-off |
+|---|---|---|
+| Best-First / `bestfs` | Local proof edit | R1 proposes alternative steps; a global priority queue favors the cumulative planner prior, shallower paths, and coarse verifier feedback. Simple, but heuristic ranking can over-exploit a bad direction. |
+| UCT MCTS / `mcts` | Local proof edit | Selection, one-child expansion, bounded simulated continuations, and reward backpropagation. Balances exploration and exploitation but spends extra calls on rollouts. |
+| Best-of-N + repair / `best-of-n` | Complete file | Up to N distinct planned approaches; generate a full file, repair it a bounded number of times, then restart from the original for the next approach. Easy to reason about; interdependent invariants remain difficult. |
+| Subgoal / lemma extraction / `hierarchical` | Helper DAG, then original proof | Plan typed helper statements/dependencies, topologically prove each helper, freeze established helper bodies, then integrate them and verify the original full file. Extra orchestration can pay off for reusable facts. |
+| Typed library baseline / `typed-library` | One library lemma application | Deterministic, type-compatible applications of exported pinned-vstd lemmas; no model calls. Narrow surface, useful attribution control. |
 
-A strictly **training-set** generation sanity check regenerated **3/4 learned
-proofs**, all on the first attempt, accepted by the AST guard and Verus/Z3.
-See [its separate report](results/train-sanity/report.md). Those four inputs
-were already in SFT; these successes are not held-out benchmark reproduction.
+These are **source-state searches**, not a Lean/Rocq tactic-state interface.
+A step is a localized Verus edit (assertion, lemma call, witness, invariant,
+etc.), followed by the AST guard and verifier. A planner instruction is not an
+enforced single-tactic AST: the coder may emit multiple proof statements.
 
-The 24 final test attempts per model failed as follows:
+MCTS **does not require a trained value model**. This implementation uses UCT
+with configurable exploration (`sqrt(2)` by default), uniform first visits in
+planner order, and verifier-derived rollout rewards: full success 1.0, a parsed
+but failing proof 0.2, compiler failure 0.05, otherwise 0. The optional helper
+status has scheduling quality 0.25, but helper-only checks never score as a
+solved task. These are deliberately weak scheduling heuristics, **not partial
+proof credit**. Error counts are not used as a distance-to-proof metric.
 
-| Test attempt outcome | Base | Fine-tuned |
-|---|---:|---:|
-| Verus/compiler rejection | 10 | 7 |
-| Edit/AST-parse guard rejection | 12 | 16 |
-| Invalid response format | 2 | 1 |
+BestFS priority is
+`-product(action_priors) + 0.05 * depth - 0.1 * verifier_quality`.
+Actions are normalized within each expansion. MCTS backs up the final rollout
+reward along the retained tree path; simulated states consume normal budgets
+but are not automatically retained as tree children. Cached verifier results
+can be reused when expansion later reaches a simulated state.
 
-Eight trained and two base guard rejections came from the conservative
-attribute/macro filter, which can reject legitimate edits such as another use
-of an existing `seq!` macro. Rejected candidates were not verified, so these
-counts do not establish that every rejected proof was mathematically invalid.
-Other failures included changed signatures, malformed syntax, nonexistent
-helper functions, missing invariants, and unsatisfied assertions/postconditions.
-Neither the model nor the scoring rules were changed after opening final test
-outcomes.
+## Distributed-systems scope
 
-## Design and evaluation contract
+The primary benchmark is the **distributed-systems slice of VeruSAGE-Bench**,
+from the pinned [verus-proof-synthesis repository](https://github.com/microsoft/verus-proof-synthesis):
 
-The intermediate representation is **complete, proof-annotated Verus source**:
-executable Rust plus its immutable contracts, spec functions, and synthesized
-invariants/lemmas. There is no separate LLVM-style IR or natural-language-to-spec
-translator. Benchmark input already defines the program and desired properties.
-The generated `.rs` is the inspectable proof IR; Verus translates its verification
-conditions to Z3. A model's assertion that a proof is correct is never a reward.
+| Project family | Categories | Original tasks |
+|---|---|---:|
+| Anvil | AL + AC, kept together | 167 |
+| IronKV | IR | 118 |
+| Node Replication | NO | 29 |
+| **Total** | | **314** |
 
-llama.cpp performs inference, **not LoRA training**. This checkout's supported
-path is PyTorch/PEFT completion-only supervised fine-tuning on Apple MPS (or CUDA,
-or CPU), merging into the original model, then llama.cpp's HF-to-GGUF converter.
-Training a full DeepSeek V3/R1 model is not realistic on this 36 GiB Mac. The 1.3B
-coder is a pilot choice, not an expectation of frontier proof performance.
+This focuses on state-machine invariants, temporal reasoning, sequences/maps,
+replication, and preservation lemmas rather than generic algorithm puzzles.
+It is a benchmark slice, not end-to-end verification of an entire deployed
+distributed system. Some extracted tasks are small library-style lemmas.
 
-The loop is:
+Selection reads only the pinned `tasks/*.rs` **unverified inputs**. It does not
+load benchmark answers or index source-project proof bodies. Overlapping
+`tasks-no-lemma` variants are excluded from the primary denominator; algorithm,
+storage, kernel, allocator, and parser tasks are out of scope.
 
-1. Inventory all suites, freeze leakage-aware train/validation/test groups.
-2. Curate train references: reject already-verified inputs, oversized examples,
-   specification-changing answers, and answers that fail real Verus verification.
-3. Train LoRA with loss on assistant completion tokens only; never truncate proofs.
-4. Merge and quantize base and trained checkpoints identically to Q8_0.
-5. Evaluate validation: generate a candidate, check allowed edits, verify, then
-   provide diagnostics for a bounded repair attempt. Freeze any model/budget choices.
-6. Evaluate the final held-out test inputs once per fixed model; save paired results.
-7. For another training round, harvest only verified **train-split** candidates.
-   Retrain under a new run name; use validation, not test, to select improvements.
+AL and AC are **one Anvil family**, not independent train/test projects. There
+is no train split. All current selections are conservatively labeled
+**exposed development data**: this repository has already used parts of these
+benchmarks. Changing a seed does not create a fresh held-out evaluation.
+Pretraining contamination in downloaded models is also unknown.
 
-The guard wraps the benchmark's **Lynette AST `additions` checker**, not merely a
-regex or a successful verifier exit. The local Rust `proof-guard` also compares
-complete, scope-qualified AST signatures: Lynette alone erases proof signatures
-and can miss proof-parameter/type/generic changes. The wrapper also freezes
-non-function declarations/imports and allows only new **proof** functions,
-preventing appended aliases or spec functions from shadowing names in contracts.
-Together they preserve signatures, contracts, spec
-definitions, executable behavior, and existing non-target items. A conservative
-additional guard rejects newly introduced trust/bypass constructs and additional
-attributes/macros. This can reject legitimate proofs (for example new trigger
-attributes); rejected edits never count as solved. This is a defensive benchmark
-filter, not a sandbox for adversarial arbitrary programs.
+For generalization claims, use genuinely new project-family-held-out tasks in a
+separately reviewed protocol; the current CLI intentionally does not relabel
+these public, previously explored tasks as held-out.
 
-The reference preflight checks verifier compatibility independently of the LLM.
-No-lemma inputs have no supplied answers, so their preflight is weaker. A pass
-requires exit code zero **and** a nonempty verification summary with zero errors.
-Already-verified inputs are excluded from synthesis credit. A zero-error message
-with zero verified obligations is not a pass.
+## Layout
 
-## What the pilot measures
-
-The final configuration fixes a 64-example, 256-step, four-epoch LoRA budget; rank 8,
-alpha 16, `q_proj`/`v_proj`, learning rate 0.0002, batch size 1, gradient clipping
-1.0, and gradient checkpointing. The training context is 2,048 tokens.
-Both evaluation stages use 16,384 context tokens, two sequential attempts,
-temperature 0.2, seed 20261202, a 60-second verifier timeout, and a 240-second
-inference timeout. Validation allows 8,192 new tokens per attempt
-(`experiment.json`); final test allows 1,024 (`experiment-test.json`). The test
-cap was fixed before generating any test outcomes to stay within the approved
-two-hour pilot: its selected input programs contain only 79-342 tokens.
-Both models receive the same budget within each stage; validation and test
-scores have different output budgets and should not be pooled.
-Four examples per suite are selected for
-validation and test, round-robin by category, shortest-first within each category.
-The admitted curriculum contains 32 algorithm and 32 systems examples. Diffy is
-the largest training category (21 examples); MBPP, Storage, and Vest yielded no
-admitted examples in this bounded curation. This is not uniform training coverage.
-
-Algorithm tasks are split by a seeded 70/15/15 hash after normalized input/answer
-duplicate grouping. Systems tasks are split **by benchmark project category** (6 train,
-1 validation, 2 test), including their no-lemma variants: a reference file may
-contain completed lemmas for other tasks from that project. The fixed manifest
-contains 110/20/20 algorithm train/validation/test tasks, 639/63/147 systems tasks,
-and 367/58/35 no-lemma tasks. No held-out reference answer is sent to the model.
-Preflight reads answers only to validate the environment, separately from inference.
-These are benchmark `project` IDs, not a transitive repository/dependency-family
-split. AL and AC are related Anvil components and may share library proofs;
-validation uses AC while AL is in training. The final test projects, IR and NO,
-are absent from training. Shared libraries and semantic near-duplicates remain
-limitations; do not claim fully repository-family-independent generalization.
-
-Report **solve-within-two-attempts**, first-attempt solves, evaluated coverage,
-setup errors, unsafe edits, invalid output, and exclusions. This is **not**
-independent-sampling pass@2: attempt two sees feedback from attempt one.
-Skipped selected tasks remain in the selected denominator; evaluated-only rates
-are separately labeled. Do not extrapolate a shortest-first pilot to all tasks.
-Exact normalized dedup does not remove all semantic near-duplicates; DeepSeek's
-pretraining exposure to public benchmarks is unknown.
-
-The two suites' upstream papers use different verifier commits. The pilot builds
-both exact pins; using a recent single Verus release instead caused reference
-failures because mutable-reference semantics changed. That preliminary setup and
-warm-up adapter were discarded for the final grouped experiment; final SFT starts
-from the original base weights. Training loss alone is not evidence of improved
-proof synthesis.
-
-An AST regression caught that proof-parameter preservation gap before final test
-evaluation. The final training references were re-curated and the adapter was
-retrained from base with the stricter wrapper. Preliminary adapters are not used
-in the reported paired test.
-Structural checks additionally forbid new imports, types, or spec helpers that
-could change contract name resolution. The 24-example warm-up was expanded to
-64 verified examples to use more of the approved local pilot budget.
-
-An initial validation run also exposed overly strict response parsing: base
-DeepSeek often wraps a single program in prose and a Rust fence. The final
-protocol extracts exactly one unambiguous code block, but rejects multiple
-programs, and still checks the AST and Verus. This adjustment was made on
-validation before final test evaluation; the strict-format run is retained
-separately in `runs/base-validation/`.
-
-The first 4,096-context/1,024-output validation protocol excluded every selected
-systems task. The final validation protocol uses the model's native 16,384-token context and
-an 8,192-token output cap, allowing a complete systems file to be generated.
-Selections and all settings were frozen again before final test evaluation.
-Repairs can still exceed the context because they include the previous candidate;
-the client provides its compact diff instead of duplicating the whole file.
-Remaining exclusions are recorded, not silently truncated into apparently valid proofs.
-
-## Reproduce from a clean checkout
-
-Prerequisites: Apple Silicon macOS, Python 3.11, Rustup, a C++ compiler/Xcode command
-line tools, Git, curl, and `uv`. CUDA/CPU use the same Python code but require
-platform-appropriate PyTorch and Verus/Z3 installations; the download commands
-below are specifically for this Mac. Allow roughly 20–30 GiB of **working disk**
-for weights, Rust toolchains/builds, and exports. Downloaded data is smaller.
-Do not remove or replace preexisting dependency directories.
-
-### 1. Pin dependencies and install Python packages
-
-```bash
-git clone https://github.com/ggml-org/llama.cpp.git llama.cpp
-git -C llama.cpp checkout ee4671584cbb7da8a281e7ee846c61083fb63f58
-git clone https://github.com/verus-lang/verus.git verus
-git -C verus checkout b067ab7991d470cf7decffcc73d447d62d50729a
-git clone https://github.com/microsoft/verus-proof-synthesis.git verus-proof-synthesis
-git -C verus-proof-synthesis checkout cbf9c0c6337b224fd8e5b7cb4e01ae65c0f98bc1
-uv venv --python 3.11 .venv
-uv pip install --python .venv/bin/python -r requirements.lock
+```text
+verus_search/
+  __main__.py       select / lock-model / index / run / report CLI
+  tasks.py          reference-free, frozen project-family selection
+  inference.py      loopback llama.cpp chat, template, context, model identity
+  engine.py         model roles, guarded states, budgets, cache, durable events
+  strategies.py     four search policies and model-free control
+  library.py        exported pinned-vstd contracts and lexical retrieval
+  library_search.py typed lemma application baseline
+  core.py           verifier, integrity guard, hashes and artifact helpers
+  runner.py         matched runs, schedule, provenance
+  reporting.py      JSON / CSV / Markdown and SVG comparisons
+configs/            one-model and optional paired-role configurations
+proof-guard/        Rust/Verus AST integrity checks
+tests/              synthetic search graphs, local HTTP, real Verus fixtures
+results/historical/ preserved evidence from the earlier architecture
 ```
 
-`requirements.txt` documents direct dependencies; `requirements.lock` records the
-exact installed versions, including transitive packages. Never install an
-unbounded latest training stack when attempting a reproduction.
+`models/`, `data/`, `runs/`, dependency checkouts, and `.tools/` are local/ignored.
+Removing the old training entrypoints does not delete your existing weights,
+Python environment, or large dependency directories. They are not used by the
+new harness unless explicitly configured.
 
-### 2. Build llama.cpp, Lynette, and the two Verus versions
+## Local setup
 
-```bash
-.venv/bin/cmake -S llama.cpp -B llama.cpp/build \
-  -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF \
-  -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_UI=OFF
-.venv/bin/cmake --build llama.cpp/build \
-  --target llama-server llama-quantize -j 6
-rustup toolchain install 1.100.0 --profile minimal
-cargo +1.100.0 build --release --locked --manifest-path proof-guard/Cargo.toml
-
-mkdir -p .tools
-git -C verus worktree add --detach ../.tools/verus-algo \
-  33269ac6a0ea33a08109eefe5016c1fdd0ce9fbd
-git -C verus worktree add --detach ../.tools/verus-systems \
-  ddc66116aa7a844a9e19cc50922fe85c84b8b4a5
-curl -fL --retry 2 \
-  https://github.com/Z3Prover/z3/releases/download/z3-4.12.5/z3-4.12.5-arm64-osx-11.0.zip \
-  -o .tools/z3.zip
-unzip .tools/z3.zip -d .tools
-cp .tools/z3-4.12.5-arm64-osx-11.0/bin/z3 .tools/verus-algo/source/z3
-cp .tools/z3-4.12.5-arm64-osx-11.0/bin/z3 .tools/verus-systems/source/z3
-(
-  cd .tools/verus-algo/source
-  rustup toolchain install
-  source ../tools/activate
-  CARGO_BUILD_JOBS=4 vargo build --release
-)
-(
-  cd .tools/verus-systems/source
-  rustup toolchain install
-  source ../tools/activate
-  CARGO_BUILD_JOBS=4 vargo build --release
-)
-git clone https://github.com/microsoft/verified-storage.git .tools/verified-storage
-git -C .tools/verified-storage checkout f49f053ab6b28b54b9443503621abd476a58839a
-(
-  cd .tools/verified-storage/deps_hack
-  cargo +1.88.0 build
-)
-```
-
-Rustup installs the toolchain and compiler-development components specified by
-each checkout (Rust 1.76.0 and 1.88.0). `vargo` does not accept the usual `-j` flag:
-use `CARGO_BUILD_JOBS`. Storage's dependency crate is built explicitly with Rust
-1.88.0; no source-project patch is necessary to build this crate alone on macOS.
-`experiment.json` supplies its `-L dependency` and `--extern deps_hack` flags.
-Neither benchmark nor its specifications are rewritten for a modern verifier.
-The standalone guard uses Rust 1.100.0 and a separately committed `Cargo.lock`
-pinning the compatible Verus parser; do not regenerate that lock against an
-unbounded current Verus branch.
-
-### 3. Download the pinned model and prepare data
+Run commands from this repository root with **Python 3.11+**. A new environment
+needs no pip packages:
 
 ```bash
-HF_HUB_DISABLE_XET=1 .venv/bin/python - <<'PY'
-from huggingface_hub import snapshot_download
-snapshot_download(
-    "deepseek-ai/deepseek-coder-1.3b-instruct",
-    revision="e063262dac8366fc1f28a4da0ff3c50ea66259ca",
-    local_dir="models/base",
-    allow_patterns=["*.json", "model.safetensors", "LICENSE"],
-)
-PY
-.venv/bin/python godel.py prepare
-.venv/bin/python godel.py curate
-.venv/bin/python godel.py select --split validation --out runs/validation-wide
-.venv/bin/python godel.py select --split test --out runs/test-wide
+python3.11 -m venv .venv
+.venv/bin/python -m verus_search --help
 ```
 
-Outputs are immutable by name: rerunning preparation/curation/selection into an
-existing directory raises an error rather than replacing prior evidence. Use
-new `--data`/`--out` paths for a new experiment.
+The existing local tool installations can be reused. For a fresh machine,
+obtain/build these dependency versions using their upstream instructions:
 
-Inspect `runs/curation-audited/audit.jsonl` and the selection `preflight.jsonl` before
-interpreting scores. Oracle compatibility failures are setup errors, not failed
-LLM proofs. The manifest inventories all 1,459 records, including skipped tasks.
-
-### 4. Train and export both models
-
-```bash
-.venv/bin/python train.py
-.venv/bin/python llama.cpp/convert_hf_to_gguf.py models/base \
-  --outfile models/base-f16.gguf --outtype f16
-llama.cpp/build/bin/llama-quantize models/base-f16.gguf models/base-q8.gguf Q8_0
-.venv/bin/python llama.cpp/convert_hf_to_gguf.py models/lora-audited/merged \
-  --outfile models/audited-trained-f16.gguf --outtype f16
-llama.cpp/build/bin/llama-quantize models/audited-trained-f16.gguf models/audited-trained-q8.gguf Q8_0
-```
-
-`models/lora-audited/` retains the adapter, tokenizer, `loss.jsonl`, training settings,
-example IDs, dataset hash, and the merged HF model. Non-finite loss/gradients fail
-explicitly. An epoch-complete adapter is saved durably; an interrupted run without
-`training.json` status `completed` is not a completed experiment.
-
-### 5. Run validation, then the locked paired test
-
-In one terminal, start the base server:
-
-```bash
-llama.cpp/build/bin/llama-server -m models/base-q8.gguf \
-  --host 127.0.0.1 --port 8080 -c 16384 -ngl 99 --parallel 1 --no-webui
-```
-
-In a second terminal:
-
-```bash
-curl -f http://127.0.0.1:8080/health
-.venv/bin/python godel.py evaluate --tasks runs/validation-wide/tasks.jsonl \
-  --out runs/base-validation-audited --label base-validation --model-file models/base-q8.gguf
-```
-
-Stop that server with Ctrl-C. Start it again with
-`-m models/audited-trained-q8.gguf` and the **same** other flags. Run:
-
-```bash
-.venv/bin/python godel.py evaluate --tasks runs/validation-wide/tasks.jsonl \
-  --out runs/trained-validation --label trained-validation --model-file models/audited-trained-q8.gguf
-.venv/bin/python godel.py compare --base runs/base-validation-audited \
-  --trained runs/trained-validation --training models/lora-audited/training.json \
-  --out results/validation
-```
-
-Freeze the experiment now. If validation motivates another training round, do it
-before opening final test outcomes, under new run/checkpoint names. Restart each
-server in turn and evaluate the **same** final test file:
-
-```bash
-# With the base server running:
-.venv/bin/python godel.py --config experiment-test.json evaluate --tasks runs/test-wide/tasks.jsonl \
-  --out runs/base-test --label base-test --model-file models/base-q8.gguf
-# With the trained server running:
-.venv/bin/python godel.py --config experiment-test.json evaluate --tasks runs/test-wide/tasks.jsonl \
-  --out runs/trained-test --label trained-test --model-file models/audited-trained-q8.gguf
-.venv/bin/python godel.py --config experiment-test.json compare --base runs/base-test \
-  --trained runs/trained-test --training models/lora-audited/training.json \
-  --out results/pilot
-```
-
-Stop the final server with Ctrl-C after the paired report is written.
-
-The client checks `/props` against the requested GGUF path and records its SHA256,
-server defaults, input selection hash, application/guard hashes, suite verifier/Z3 hashes and versions, and
-source revisions. It uses the original HF tokenizer's chat template for both
-models via llama.cpp's `/completion` endpoint, avoiding chat-template discrepancies.
-Candidate source, complete responses, and verifier/guard diagnostics are saved
-per task under each run. Inference accepts only loopback URLs.
-Measure with one model server at a time and no concurrent training. A preliminary
-concurrent run was stopped and retained separately, rather than allowing GPU
-contention to bias the base model's timeout-limited score.
-
-`compare` refuses mismatched tasks, verifier provenance, splits, or settings.
-Hardware/backend floating-point differences mean the seed does not guarantee
-bit-for-bit identical MPS/CUDA/CPU results. Reproduction means the pinned protocol
-and auditable measured outcomes, not a promised numerical score.
-
-### 6. Reproduce the separate training-set sanity check
-
-This is a diagnostic, not a tuning round or a held-out score. Select the first
-four admitted examples, reusing their verified curation preflight and removing
-their answers from the inference input:
-
-```bash
-.venv/bin/python - <<'PY'
-from collections import Counter
-from pathlib import Path
-from godel import read_jsonl, write_jsonl
-target = Path("runs/train-sanity-tasks.jsonl")
-if target.exists():
-    raise FileExistsError(target)
-rows = read_jsonl("runs/curation-audited/train.jsonl")[:4]
-audit = {r["id"]: r for r in read_jsonl("runs/curation-audited/audit.jsonl")}
-totals = Counter(r["suite"] for r in read_jsonl("data/local/inventory.jsonl"))
-for r in rows:
-    assert r["split"] == "train" and audit[r["id"]]["status"] == "accepted"
-    assert audit[r["id"]]["input_verification"].get("errors", 0) > 0
-    assert audit[r["id"]]["verification"]["status"] == "verified"
-write_jsonl(target, [
-    {**{k: v for k, v in r.items() if k != "output"},
-     "suite_total": totals[r["suite"]], "preflight": "ready"}
-    for r in rows
-])
-PY
-# Start the trained server with the same flags as above, then:
-.venv/bin/python godel.py --config experiment-test.json evaluate \
-  --tasks runs/train-sanity-tasks.jsonl --out runs/trained-train-sanity \
-  --label trained-train-sanity --model-file models/audited-trained-q8.gguf
-```
-
-Stop the server afterwards. The portable `results/train-sanity/` contains the
-recorded summary, per-task verifier diagnostics, and provenance; the generated
-proof source remains in `runs/trained-train-sanity/`.
-
-## Extending beyond the pilot
-
-Increase training examples/steps, context, and attempt budgets in a **new** config;
-pass it before the subcommand: `godel.py --config larger.json select ...`.
-Larger DeepSeek-Coder models can improve capability, but need new model revision,
-tokenizer, RAM estimates, exports, and a fair baseline. Keep the test partition
-frozen when tuning. Use `select --full --split test` to select **all held-out**
-tasks rather than the shortest-first pilot; context/setup exclusions remain
-visible. This is not all 999 official tasks: training-overlap tasks are withheld
-from honest held-out evaluation. Evaluating `--split train` is allowed only as a
-clearly labeled training diagnostic.
-
-For verifier-guided rejection-sampling SFT, evaluate `select --full --split train`
-with the current checkpoint, then:
-
-```bash
-.venv/bin/python godel.py harvest --tasks runs/train-search/tasks.jsonl \
-  --run runs/train-search-eval --out data/verified-rollout-train.jsonl
-.venv/bin/python train.py --train data/verified-rollout-train.jsonl \
-  --out models/round-two
-```
-
-Create `runs/train-search` using `select` and `runs/train-search-eval` using
-`evaluate` first. `harvest` rejects **any** held-out row, including unsuccessful
-ones. It admits only candidates already accepted by both the guard and Verus;
-failed proofs are not positive training targets. This optional additional loop
-is implemented, but should not be reported as executed unless its artifacts exist.
-The script restarts from the pinned base for each SFT round; combine curated and
-harvested **train-only** examples explicitly if retaining the original curriculum.
-
-To pursue full published-score reproduction, use an external training corpus with
-no benchmark/project overlap and evaluate every official task with the paper's
-protocol, dependencies, verifier pins, context, and budget. The provided pipeline
-is a simple generate/repair baseline, **not** a reimplementation of AutoVerus's
-multi-stage search or VeruSAGE's repository-level agents. Do not compare its two
-attempts to their larger search budgets as equivalent experiments.
-
-## Files and custom instructions
-
-| File | Purpose |
+| Component | Pin |
 |---|---|
-| `experiment.json` | Fixed local pilot parameters and suite-specific verifier flags |
-| `experiment-test.json` | Locked paired test protocol; only the output cap differs from validation |
-| `godel.py` | Dataset splits, verified curation, selection, repair evaluation, harvesting, reports |
-| `train.py` | Completion-only local LoRA training and merged export |
-| `proof-guard/` | Signature-preserving Rust AST wrapper and locked parser dependencies |
-| `AGENTS.md` | Custom instructions for reproducible, leakage-aware future runs |
-| `requirements.lock` | Exact Python environment used locally |
-| `results/pilot/` | Portable measured test results |
-| `results/validation/` | Separately labeled validation comparison |
-| `results/train-sanity/` | Training-set generation diagnostic, never held-out credit |
-| `data/local/manifest.json` | Complete inventory counts, hashes, and split policy |
-| `runs/` / `models/` | Ignored, persistent raw experiment evidence and checkpoints |
+| Benchmark checkout at `verus-proof-synthesis/` | `cbf9c0c6337b224fd8e5b7cb4e01ae65c0f98bc1` |
+| llama.cpp at `llama.cpp/` | `ee4671584cbb7da8a281e7ee846c61083fb63f58` |
+| Systems Verus at `.tools/verus-systems/` | `ddc66116aa7a844a9e19cc50922fe85c84b8b4a5` |
+| Systems Rust toolchain | `1.88.0` |
+| Z3 beside the Verus binary | `4.12.5` |
+| Guard parser | Git revision in `proof-guard/Cargo.lock`; do not update opportunistically |
 
-Run pipeline regressions with:
+Example dependency checkout and runtime build (network/storage required; not
+performed automatically by this harness):
+
+```bash
+git clone https://github.com/microsoft/verus-proof-synthesis.git
+git -C verus-proof-synthesis checkout cbf9c0c6337b224fd8e5b7cb4e01ae65c0f98bc1
+git clone https://github.com/ggml-org/llama.cpp.git
+git -C llama.cpp checkout ee4671584cbb7da8a281e7ee846c61083fb63f58
+cmake -S llama.cpp -B llama.cpp/build -DCMAKE_BUILD_TYPE=Release
+cmake --build llama.cpp/build --config Release --target llama-server -j 4
+```
+
+For Verus, follow the
+[pinned build guide](https://github.com/verus-lang/verus/blob/ddc66116aa7a844a9e19cc50922fe85c84b8b4a5/BUILD.md),
+cloning to `.tools/verus-systems`, checking out the commit above, installing its
+required Rust toolchain/Z3, and building a release verifier with `vargo`.
+The expected binary is
+`.tools/verus-systems/source/target-verus/release/verus`; adjust the config
+if your layout differs. The harness checks the reported Verus revision and Z3
+version and records both binary hashes.
+
+Build the guard after the benchmark checkout (its Lynette dependency is a local
+path into that checkout):
+
+```bash
+cargo +1.100.0 build --release --locked --manifest-path proof-guard/Cargo.toml
+.tools/verus-systems/source/target-verus/release/verus --version
+.tools/verus-systems/source/target-verus/release/z3 --version
+```
+
+Use the committed lockfile. Rust 1.100 is the known-working guard build
+toolchain; it is separate from the verifier's Rust 1.88 toolchain.
+
+### Choose and identify your models
+
+Start with a **DeepSeek-R1-Distill-Qwen-7B** GGUF, or a smaller R1 distill if
+memory requires it. This is a feasibility starting point, not a measured model
+recommendation. Obtain a compatible GGUF from a source you trust, respecting
+its license. **No model is downloaded by any repository command.**
+
+Record the upstream model revision, GGUF publisher/revision, quantization and
+license with your experiment. `lock-model` pins the exact local file bytes
+(SHA256); the model ID is a user-supplied label, not a cryptographic attestation
+of its upstream ancestry.
+
+Replace the example path below with your actual file:
+
+```bash
+.venv/bin/python -m verus_search lock-model \
+  --file /absolute/path/to/your-r1-distill.gguf \
+  --id deepseek-ai/DeepSeek-R1-Distill-Qwen-7B \
+  --endpoint http://127.0.0.1:8080 --context 16384 \
+  --out models/r1.profile.json
+```
+
+In another terminal, serve that **same file** using its embedded chat template:
+
+```bash
+llama.cpp/build/bin/llama-server \
+  -m /absolute/path/to/your-r1-distill.gguf \
+  --alias deepseek-ai/DeepSeek-R1-Distill-Qwen-7B \
+  --host 127.0.0.1 --port 8080 \
+  --ctx-size 16384 --parallel 1 --no-context-shift --jinja -ngl 99
+```
+
+Server startup and model loading are manual. The client checks `/props`,
+the pinned server build, the actual GGUF path/hash, alias, single-slot setup,
+and per-slot context before a run. It uses `/apply-template` and `/tokenize`
+with that server's template, then
+`/v1/chat/completions`. It does not reuse the old DeepSeek-Coder tokenizer.
+R1 receives a user message rather than an imposed system-role template.
+Raw responses, separate `reasoning_content`, and usage are preserved.
+Reasoning is never treated as proof code. Truncated/nonfinal responses are
+rejected; there is no JSON-only grammar imposed on the reasoning phase.
+Prompts that exceed context fail explicitly rather than being silently cut.
+
+**Single-model mode:** `configs/local.json` sets `coder: null`, so the same
+R1 server plans, implements and repairs. No second resident model is required.
+
+**Optional pairing:** lock a real Qwen3-Coder GGUF as `models/coder.profile.json`,
+serve it on a second loopback endpoint (e.g. port 8081), and use
+`configs/paired.json`:
+
+```bash
+.venv/bin/python -m verus_search lock-model \
+  --file /absolute/path/to/your-qwen3-coder.gguf \
+  --id Qwen/Qwen3-Coder-30B-A3B-Instruct \
+  --endpoint http://127.0.0.1:8081 --context 16384 \
+  --out models/coder.profile.json
+
+llama.cpp/build/bin/llama-server \
+  -m /absolute/path/to/your-qwen3-coder.gguf \
+  --alias Qwen/Qwen3-Coder-30B-A3B-Instruct \
+  --host 127.0.0.1 --port 8081 \
+  --ctx-size 16384 --parallel 1 --no-context-shift --jinja -ngl 99
+```
+
+Qwen3-Coder's active-parameter count is **not its resident weight size**.
+On the original 36 GiB Apple Silicon machine, two models plus KV caches,
+Verus/Z3, and the OS may not fit comfortably. A large MoE coder is not
+automatically a fast repair model locally. Start with one model; enable
+pairing only after checking memory and throughput. There is no automatic
+model swapping or hidden fallback to the old 1.3B checkpoint.
+
+Requests stay on loopback, ignore environment HTTP proxies, and reject
+redirects. No code is sent to hosted services.
+
+## Reproducible search loop
+
+### 1. Freeze a development selection
+
+For a small, reproducible pilot, sample four tasks per **family** (not four
+each from AL and AC):
+
+```bash
+.venv/bin/python -m verus_search select \
+  --per-family 4 --seed 20261202 --out data/ds-dev-12
+```
+
+Omit `--per-family` for the complete 314-task original DS pool:
+
+```bash
+.venv/bin/python -m verus_search select --seed 20261202 --out data/ds-dev-all
+```
+
+These commands only read input files and write a frozen reference-free task
+manifest. They do not perform inference or benchmark verification. The
+manifest records the benchmark revision, input-pool hash, sampling seed,
+family coverage, source hashes and exposure label. Existing outputs cannot be
+overwritten. Freeze the selection before comparing search policies; don't
+cherry-pick tasks from one method's successful runs.
+
+### 2. Build the version-matched library index
+
+```bash
+.venv/bin/python -m verus_search index \
+  --config configs/local.json --out data/library
+```
+
+The Rust parser exports public signatures/contracts from an allowlist of the
+pinned `vstd` sequence, set, map, multiset and arithmetic modules. No proof
+bodies or benchmark solutions are retrieved. Parser, library source and
+verifier hashes must match at run time. Rebuild under a new directory and
+update `library` in a copied config when changing pins.
+
+### 3. Run all four methods and the model-free control
+
+**The following commands start benchmark experiments** and can consume
+substantial local inference time. They are reproduction instructions, not a
+claim that these runs have already happened.
+
+```bash
+.venv/bin/python -m verus_search run \
+  --config configs/local.json --selection data/ds-dev-12 \
+  --out runs/r1-dev12-seed20261202
+```
+
+Default methods: `bestfs mcts best-of-n hierarchical typed-library`.
+For a specific comparison:
+
+```bash
+.venv/bin/python -m verus_search run \
+  --config configs/paired.json --selection data/ds-dev-12 \
+  --methods bestfs mcts best-of-n hierarchical typed-library \
+  --out runs/r1-qwen-dev12-seed20261202
+```
+
+The deterministic control can also run **without any model profiles/server**:
+
+```bash
+.venv/bin/python -m verus_search run \
+  --config configs/local.json --selection data/ds-dev-12 \
+  --methods typed-library --out runs/library-dev12
+```
+
+Each method starts from the original task. There is **no shared library
+pre-solve that would silently inflate every neural method's score**. Neural
+policies may retrieve the same available contracts, but the control is a
+separate arm. Verifier caches are per task/method, not shared across arms.
+The task/method execution schedule is seeded and shuffled, then recorded.
+Tasks execute sequentially; no benchmark parallelism or continuous batching
+is assumed.
+
+### Budgets and fairness
+
+Both configs use these **per selected task, per method** ceilings:
+
+| Resource / control | Default |
+|---|---:|
+| Planner + coder call attempts combined | 24 |
+| Generated tokens combined, including R1 reasoning | 49,152 |
+| Maximum output per call | 4,096 |
+| Verus invocations, including original-input and helper checks | 48 |
+| Search wall time, including guard, inference, retrieval and verification | 600 s |
+| Request timeout | 180 s |
+| Individual verifier/guard timeout | 30 s |
+| Planned alternatives / N / maximum helpers | 3 |
+| BestFS/MCTS maximum edit depth | 6 |
+| Whole-file/helper/integration repairs after first attempt | 2 |
+| MCTS simulated continuation depth | 2 |
+| Temperature | 0.6 |
+
+Sampling also explicitly sets top-p 0.95, top-k 40, min-p 0, repetition
+penalty 1, and presence/frequency penalties 0; server properties preserve the
+remaining runtime defaults. Keep server launch options fixed within a study.
+
+Whichever budget runs out first stops the task. Unused budget is not forced
+to be spent: equal ceilings do not mean equal actual cost. Context checks
+are local HTTP work; a failed generation request is charged its output-token
+reservation if actual server usage is unknown, with reserved versus observed
+tokens recorded separately. A locally detected context overflow is known to
+precede generation and is charged zero output tokens (but a call attempt).
+Guard rejections do not consume a Verus call,
+but do consume wall time. Every novel source candidate and checker result is
+saved, including rejected candidates.
+
+Model loading, initial GGUF hashing, and library provenance validation happen
+before task timing and are not represented as per-task inference cost.
+Wall time also includes artifact writes; it is not pure model throughput.
+An HTTP timeout cannot guarantee that a server immediately cancels GPU work;
+stop/restart a busy server before another controlled experiment if needed.
+
+For a clean role ablation, compare R1-only against R1-planner/Qwen-coder using
+the same task manifest, code, verifier/library, seed, quantization of the
+shared planner, context and resource ceilings. Record both GGUF hashes;
+different coder models are an explicit change, not an isolated search-policy
+effect. Compare several **predeclared** seeds rather than selecting the best
+one. Tune MCTS exploration/rollout depth or prompts only on development data.
+
+### 4. Inspect and compare results
+
+Each run automatically writes `report/`:
+
+```bash
+.venv/bin/python -m verus_search report \
+  --runs runs/r1-dev12-seed20261202 runs/r1-qwen-dev12-seed20261202 \
+  --out results/ds-dev12-role-comparison
+```
+
+The report rejects incomplete runs or mismatches in task selection, seed,
+implementation, guard, verifier, library, or budgets. Model-role changes are
+allowed as an explicitly labeled run comparison.
+
+Artifacts:
+
+- `report.md`: selected-task success, per-family coverage, failures and plots.
+- `comparison.json` / `comparison.csv`: machine-readable method costs/results.
+- SVG plots: solved percentage, model calls, generated tokens, verifier calls,
+  and wall time.
+- Per task: original/candidate `.rs`, raw planner/coder prompts/responses and
+  reasoning, guard results, verifier stdout/stderr, durable `events.jsonl`,
+  summary, and `proof.rs` only for full-file success.
+- Run `provenance.json`: configs, exact models/server properties/templates,
+  source/checker/library hashes, schedule, seed, limits, and completion state.
+
+The selected denominator **never shrinks** for unsupported inputs, parse
+errors, context limits, inference failures, already-verified inputs, or
+timeouts. An already-verified input is separately labeled and not a newly
+synthesized proof. Helper-only verification is not a solve. Search/repair
+success is not independent-sampling pass@k. Coverage of the 314-task pool is
+reported separately from selected-task success.
+
+## What constitutes a valid proof
+
+A successful candidate must:
+
+1. Pass a conservative AST guard against the **immutable original input**:
+   preserve executable behavior, all original signatures/contracts, spec
+   definitions, declarations, imports, file attributes and trusted boundaries.
+   Added functions must be proof functions.
+2. Introduce no unreviewed trust bypass, attribute or macro. Reviewed proof
+   macros (`seq!`, `set!`, `map!`, `multiset!`, qualified `vstd` forms) and
+   `#[trigger]` do not waive the AST checks.
+3. Pass the configured pinned **full-file Verus invocation** with exit code 0,
+   at least one verified obligation, and zero reported errors.
+
+Hierarchical search temporarily uses
+`--verify-root --verify-function godel_subgoal_N` to establish each helper.
+During that step all existing function ASTs must remain unchanged, and
+exactly the named root-level proof helper may be added. Previously established
+helper bodies/signatures are frozen for subsequent steps. Only after a
+separate unrestricted full-file pass is the original task solved. Failed
+helper statements are not assumed and do not become successful results.
+
+The guard is a **benchmark-integrity filter, not an adversarial sandbox**.
+Verifier binaries, library axioms, existing task assumptions and the local
+OS remain trusted. Source/diagnostic JSON text is supplied to local models
+as data; malformed output is logged/rejected, not quietly repaired into a
+success-shaped fallback.
+
+## Local validation without a model or benchmark run
 
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-The AST integration checks require the built `proof-guard` binary. Respect the
-upstream repositories' licenses and DeepSeek's model license. No hosted inference
-API, paid API key, or third-party source upload is required.
+Tests exercise actual queue traversal, UCT exploration/backpropagation,
+simulation accounting, independent restart/repair trajectories, helper DAG
+ordering/cycle rejection, role routing, token/call/verifier/time limits,
+deduplication, exact edits, R1 reasoning extraction, HTTP/template/context
+protocols, immutable task manifests and comparison rejection.
+
+Real-tool fixture tests use small **handwritten synthetic Verus goals**, not
+benchmark tasks. They check a failing original, a valid nonlinear proof,
+contract/trust/exec mutation rejection, helper immutability, and full
+hierarchical assembly. They are explicitly skipped if the guard or pinned
+verifier is missing; build those tools to run them. No test downloads models
+or performs model inference.
+
+## Historical evidence: why search, not fine-tuning?
+
+The previous architecture used an unrelated **DeepSeek-Coder-1.3B** checkpoint
+and local fine-tuning. Its reports and proof files are retained unchanged
+under [`results/historical/`](results/historical/); they are **not R1/Qwen
+results and not a new held-out score**.
+
+| Historical observation | Result | Interpretation |
+|---|---:|---|
+| Initial small held-out pilot, base / fine-tuned | 0/12 / 0/12 | No demonstrated generalization benefit |
+| Follow-up direct edits, base / fine-tuned | 0/12 / 0/12 | Neither model solved the exposed development sample |
+| Typed library-only search | 7/12 | All seven came from library reuse; 6/8 DS and 1/4 algorithm tasks |
+| Hybrid library pre-search + either model | 7/12 | No additional neural solves; not evidence of model improvement |
+
+The useful signal was **verified search with the right library facts**, not
+weight updates. The seven library proofs and their re-verification evidence
+remain in
+[`hybrid-final/`](results/historical/hybrid-final/), with older attempt plots in
+[`pilot-analysis/`](results/historical/pilot-analysis/). That sample mixed
+distributed and algorithm tasks and overlapped previously exposed tasks:
+do not compare its percentage directly to a new DS-only selection.
+
+The old base/trained experiment names survive only inside historical artifacts.
+Training scripts, their configs/tests, tokenizer dependence and the
+PyTorch/PEFT dependency stack have been removed from the active repository.
+The original pilot source is recoverable from Git commit `6b43c10`; historical
+reports describe their own old commands, not commands supported by the new
+CLI. Previously created local model directories are left untouched.
+
+See [`AGENTS.md`](AGENTS.md) for experiment-integrity and reproduction rules.

@@ -1,36 +1,54 @@
-# Reproducing and extending the local experiment
+# Inference-only Verus proof-search experiments
 
-Read `README.md`, `experiment.json`, `experiment-test.json`, and
-`results/pilot/report.md` before changing
-an experiment. Run from the repository root with `.venv/bin/python`.
+Read `README.md`, `configs/local.json`, and the modules under `verus_search/`.
+Run from the repository root with Python 3.11+. There is no fine-tuning pipeline.
 
-- Keep model inference on loopback; never send repository source to a hosted API.
-- Use llama.cpp for GGUF inference, PyTorch/PEFT for LoRA optimization, and the
-  suite-specific pinned Verus binaries with Z3 4.12.5 for verification.
-- Never alter benchmark executable code, specifications, reference answers, or
-  trusted boundaries to improve a score. Require the AST guard and verification.
-- Freeze dataset groups and seed before training. Benchmark project categories and their
-  no-lemma variants must stay in one split. Never train on validation/test
-  answers, candidate outputs, verifier feedback, or few-shot exemplars.
-- Curate nontrivial, verified train-only examples. Do not truncate a proof to fit
-  a training context. Keep curation audit logs and checkpoint/dataset hashes.
-- Tune only on validation. Keep the final test set untouched until choices are
-  fixed. Compare base and trained models with identical selected tasks, prompts,
-  quantization, context size, seeds, and attempt/token/time budgets.
-- Use `experiment.json` for training/validation and `experiment-test.json` for
-  the paired test. Their output caps differ; never pool their success rates.
-- Preserve raw candidate code, server responses, guard results, and verifier
-  stdout/stderr. Distinguish setup errors, timeouts, unsafe edits, invalid output,
-  already-verified inputs, and context exclusions.
-- Report selected and whole-suite counts, training overlap, and evaluated
-  coverage. Sequential repair success is not independent-sampling pass@k.
-- Keep training-set sanity checks separate from held-out results. Regenerating
-  learned proofs is not benchmark generalization or reproduction.
-- Do not present a small pilot or training-set diagnostic as a published
-  benchmark reproduction. Pretraining contamination is unknown.
-- Never overwrite a run, dataset, or checkpoint. Use a new named output
-  directory and regenerate the paired JSON/CSV/Markdown report.
+- Use DeepSeek-R1 distills as planners; use the same model or an explicitly
+  configured Qwen3-Coder endpoint for proposals/repair. Never silently substitute
+  the old DeepSeek-Coder checkpoint. Keep llama.cpp as inference runtime only.
+- Do not download models, start benchmark evaluations, or enlarge experimental
+  budgets without authorization. Local unit/synthetic Verus fixtures are not
+  benchmark experiments. Use existing tools and model files when authorized.
+- Keep inference loopback-only; ignore proxies and disallow redirects. Never
+  send repository source, diagnostics or model outputs to a hosted API.
+- Honor the server's model-specific chat template and context. Preserve raw
+  reasoning/final responses, count generated reasoning tokens, reject
+  truncation, and never silently truncate a task to fit context.
+- Compare genuine distinct algorithms, not four labels for a repair loop.
+  BestFS uses a global frontier; MCTS performs selection, expansion, simulation
+  and backpropagation; best-of-N restarts; hierarchy proves and freezes helpers.
+- MCTS need not use a trained value model. Document heuristic rewards and UCT
+  parameters. Verifier error counts are not proof-distance or partial credit.
+- Preserve executable code, original signatures/contracts, specs, declarations,
+  imports, attributes and trusted boundaries. Guard every candidate against the
+  immutable original. Count only nonzero-obligation, zero-error full-file Verus
+  successes with exit status 0. Never count helper-only passes as task solves.
+- Hierarchical helpers require an acyclic dependency plan and actual scoped
+  verification. Existing functions are frozen during helper addition.
+  Established helper bodies remain frozen through final full-file assembly.
+- Select only the distributed-system inputs: AL+AC (one Anvil family), IR, NO.
+  Do not pool overlapping no-lemma variants or unrelated algorithm tasks into
+  the primary denominator. Group whole project families for future holdouts.
+- Current benchmark selections are exposed development data. Never present a
+  new seed as a fresh held-out result. Unknown model pretraining contamination
+  must be acknowledged. No train split or benchmark-answer harvesting.
+- Read only unverified benchmark inputs. Index exported pinned `vstd`
+  signatures/contracts, not benchmark answers or source-project proof bodies.
+- Freeze manifests/seeds before comparing methods. Match task selection,
+  verifier/library, code, context and per-task budgets; report model-role
+  changes separately. Count planner/coder calls together and report per-role
+  tokens/calls, verifier work and wall time. No hidden model-free pre-solve.
+- Preserve every selected task in the denominator, including unsupported
+  surfaces, setup/context errors, already-verified inputs and timeouts.
+  Sequential search success is not independent-sampling pass@k.
+- Keep immutable named selection/index/run/report directories and durable raw
+  artifacts. Fail on mismatched provenance or incomplete comparative reports.
+  Preserve historical reports without relabeling them as new model evidence.
+- The guard is a conservative integrity filter, not a malicious-code sandbox.
+  Do not weaken trust checks to increase benchmark scores.
 
-Use `.venv/bin/python -m unittest discover -s tests -v` after pipeline edits.
-Build `proof-guard` and run relevant real Verus checks when changing guard behavior. Do not
-modify the checked-out dependency repositories for application-level changes.
+Use `python3 -m unittest discover -s tests -v` after pipeline edits. Build with
+`cargo +1.100.0 build --release --locked --manifest-path proof-guard/Cargo.toml`.
+Format Rust with `cargo +1.88.0 fmt --manifest-path proof-guard/Cargo.toml`.
+Real synthetic fixture tests require the built guard and pinned systems Verus.
+Do not modify dependency repositories for application-level changes.
