@@ -1,0 +1,189 @@
+{
+  "config": {
+    "seed": 20261202,
+    "benchmark_root": "verus-proof-synthesis/benchmarks",
+    "model_id": "deepseek-ai/deepseek-coder-1.3b-instruct",
+    "model_revision": "e063262dac8366fc1f28a4da0ff3c50ea66259ca",
+    "base_model": "models/base",
+    "lynette": "proof-guard/target/release/proof-guard",
+    "verifiers": {
+      "Verus-Bench": {
+        "binary": ".tools/verus-algo/source/target-verus/release/verus",
+        "args": [],
+        "expected_commit": "33269ac6a0ea33a08109eefe5016c1fdd0ce9fbd"
+      },
+      "VeruSAGE-Bench": {
+        "binary": ".tools/verus-systems/source/target-verus/release/verus",
+        "args": [],
+        "expected_commit": "ddc66116aa7a844a9e19cc50922fe85c84b8b4a5"
+      }
+    },
+    "storage_args": [
+      "-L",
+      "dependency=.tools/verified-storage/deps_hack/target/debug/deps",
+      "--extern",
+      "deps_hack=.tools/verified-storage/deps_hack/target/debug/libdeps_hack.rlib"
+    ],
+    "verify_timeout": 60,
+    "request_timeout": 240,
+    "context_tokens": 16384,
+    "max_new_tokens": 1024,
+    "attempts": 2,
+    "temperature": 0.2,
+    "train_examples": 64,
+    "validation_examples": 4,
+    "test_examples_per_suite": 4,
+    "train_max_tokens": 2048,
+    "epochs": 4,
+    "max_steps": 256,
+    "learning_rate": 0.0002,
+    "lora_rank": 8,
+    "lora_alpha": 16
+  },
+  "repositories": {
+    "llama.cpp": "ee4671584cbb7da8a281e7ee846c61083fb63f58",
+    "verus": "b067ab7991d470cf7decffcc73d447d62d50729a",
+    "verus-proof-synthesis": "cbf9c0c6337b224fd8e5b7cb4e01ae65c0f98bc1"
+  },
+  "verifiers": {
+    "Verus-Bench": {
+      "version": "Verus\n  Version: 0.2024.08.13.33269ac\n  Profile: release\n  Platform: macos_aarch64\n  Toolchain: 1.76.0-aarch64-apple-darwin",
+      "expected_commit": "33269ac6a0ea33a08109eefe5016c1fdd0ce9fbd",
+      "matches_paper_pin": true,
+      "binary_sha256": "b6b5d842276259bf12a8e1b3b836f32262addc5b09762e836d1ce66e55f2049d",
+      "z3_version": "Z3 version 4.12.5 - 64 bit",
+      "z3_sha256": "bbb24b8fed27552f7fb7cfdf0ed9101e6e24fd0cc0b9cfb945233b3f2ed333c5"
+    },
+    "VeruSAGE-Bench": {
+      "version": "Verus\n  Version: 0.2025.09.11.ddc6611\n  Profile: release\n  Platform: macos_aarch64\n  Toolchain: 1.88.0-aarch64-apple-darwin",
+      "expected_commit": "ddc66116aa7a844a9e19cc50922fe85c84b8b4a5",
+      "matches_paper_pin": true,
+      "binary_sha256": "b6fa0a38cdae7d8a1b35da9028e87b498879fc2e74a361b7e0e4e590080f157e",
+      "z3_version": "Z3 version 4.12.5 - 64 bit",
+      "z3_sha256": "bbb24b8fed27552f7fb7cfdf0ed9101e6e24fd0cc0b9cfb945233b3f2ed333c5"
+    }
+  },
+  "proof_guard_sha256": "b53c24b8594d9ea23a7f261f4f1ba8456514f0064339d0ca3bebf7252110526e",
+  "application_sha256": {
+    "godel.py": "5406c8051acb0445f01aea05b266e8d27de4336aa9bf761f018f3b79d2842788",
+    "train.py": "cace77b40607310f44fcfa666c677b570e1fcd508c007672a010beea178b51f0",
+    "proof-guard/src/main.rs": "db4ada5d254c47e29ce24a1ee9319ccf3b3ae1382f02658af77b0c3225d923c9",
+    "proof-guard/Cargo.lock": "eb374d892972212d695f80dc1df3da524a72fec3b056ffd746ee9c07c68849ed",
+    "requirements.lock": "9b3eb3dae312dc8f700b31df60606fe957487788c23419161754d1b0a3d9da34"
+  },
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "python": "3.11.0",
+  "label": "trained-train-sanity",
+  "tasks_sha256": "f1a4510726d326f7d1079b4ce247b6f75c861d3d9eaaf506cbab345942b9297c",
+  "model_file": "models/audited-trained-q8.gguf",
+  "model_sha256": "b8a6746f861d00f623c525543931884ff6d569e4942d2f7259630a718ad9aa41",
+  "endpoint": "http://127.0.0.1:8080",
+  "server_properties": {
+    "default_generation_settings": {
+      "params": {
+        "seed": 4294967295,
+        "temperature": 0.800000011920929,
+        "dynatemp_range": 0.0,
+        "dynatemp_exponent": 1.0,
+        "top_k": 40,
+        "top_p": 0.949999988079071,
+        "min_p": 0.05000000074505806,
+        "top_n_sigma": -1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.10000000149011612,
+        "typical_p": 1.0,
+        "repeat_last_n": 64,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0,
+        "frequency_penalty": 0.0,
+        "dry_multiplier": 0.0,
+        "dry_base": 1.75,
+        "dry_allowed_length": 2,
+        "dry_penalty_last_n": 64,
+        "mirostat": 0,
+        "mirostat_tau": 5.0,
+        "mirostat_eta": 0.10000000149011612,
+        "adaptive_target": -1.0,
+        "adaptive_decay": 0.8999999761581421,
+        "max_tokens": -1,
+        "n_predict": -1,
+        "n_keep": 0,
+        "n_discard": 0,
+        "ignore_eos": false,
+        "stream": false,
+        "n_probs": 0,
+        "min_keep": 0,
+        "chat_format": "Content-only",
+        "reasoning_format": "none",
+        "reasoning_in_content": false,
+        "generation_prompt": "",
+        "samplers": [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ],
+        "speculative.types": "none",
+        "timings_per_token": false,
+        "post_sampling_probs": false,
+        "backend_sampling": false,
+        "lora": []
+      },
+      "n_ctx": 16384
+    },
+    "total_slots": 1,
+    "model_alias": "models/audited-trained-q8.gguf",
+    "model_ftype": "Q8_0",
+    "model_path": "models/audited-trained-q8.gguf",
+    "modalities": {
+      "vision": false,
+      "video": false,
+      "audio": false
+    },
+    "media_marker": "<__media_s7Qzj5ajxRaobmWIe3GOdJkMldfi8nX9__>",
+    "endpoint_slots": true,
+    "endpoint_props": false,
+    "endpoint_metrics": false,
+    "ui": false,
+    "ui_settings": {},
+    "chat_template": "{% if not add_generation_prompt is defined %}\n{% set add_generation_prompt = false %}\n{% endif %}\n{%- set ns = namespace(found=false) -%}\n{%- for message in messages -%}\n    {%- if message['role'] == 'system' -%}\n        {%- set ns.found = true -%}\n    {%- endif -%}\n{%- endfor -%}\n{{bos_token}}{%- if not ns.found -%}\n{{'You are an AI programming assistant, utilizing the Deepseek Coder model, developed by Deepseek Company, and you only answer questions related to computer science. For politically sensitive questions, security and privacy issues, and other non-computer science questions, you will refuse to answer\\n'}}\n{%- endif %}\n{%- for message in messages %}\n    {%- if message['role'] == 'system' %}\n{{ message['content'] }}\n    {%- else %}\n        {%- if message['role'] == 'user' %}\n{{'### Instruction:\\n' + message['content'] + '\\n'}}\n        {%- else %}\n{{'### Response:\\n' + message['content'] + '\\n<|EOT|>\\n'}}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{% if add_generation_prompt %}\n{{'### Response:'}}\n{% endif %}",
+    "chat_template_caps": {
+      "supports_object_arguments": false,
+      "supports_parallel_tool_calls": false,
+      "supports_preserve_reasoning": false,
+      "supports_reasoning_effort": false,
+      "supports_string_content": true,
+      "supports_system_role": true,
+      "supports_tool_calls": false,
+      "supports_tools": false,
+      "supports_typed_content": false,
+      "reasoning_effort_levels": [],
+      "reasoning_effort_rejected": []
+    },
+    "bos_token": "<\uff5cbegin\u2581of\u2581sentence\uff5c>",
+    "eos_token": "<|EOT|>",
+    "build_info": "b12949-ee4671584",
+    "is_sleeping": false,
+    "cors_proxy_enabled": false,
+    "ui_agent": false
+  },
+  "suite_totals": {
+    "VeruSAGE-Bench": 849,
+    "Verus-Bench": 150
+  },
+  "splits": [
+    "train"
+  ],
+  "task_ids": [
+    "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero",
+    "VeruSAGE-Bench/NR__spec_t__mmu__pt_mem__lemma_fold_left_push",
+    "VeruSAGE-Bench/OS__util__page_ptr_util_u__page_index2page_ptr",
+    "Verus-Bench/cloverbench_array_copy_strong"
+  ],
+  "status": "completed"
+}

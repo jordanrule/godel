@@ -1,0 +1,41 @@
+{
+  "seed": 20261202,
+  "benchmark_root": "verus-proof-synthesis/benchmarks",
+  "model_id": "deepseek-ai/deepseek-coder-1.3b-instruct",
+  "model_revision": "e063262dac8366fc1f28a4da0ff3c50ea66259ca",
+  "base_model": "models/base",
+  "lynette": "proof-guard/target/release/proof-guard",
+  "verifiers": {
+    "Verus-Bench": {
+      "binary": ".tools/verus-algo/source/target-verus/release/verus",
+      "args": [],
+      "expected_commit": "33269ac6a0ea33a08109eefe5016c1fdd0ce9fbd"
+    },
+    "VeruSAGE-Bench": {
+      "binary": ".tools/verus-systems/source/target-verus/release/verus",
+      "args": [],
+      "expected_commit": "ddc66116aa7a844a9e19cc50922fe85c84b8b4a5"
+    }
+  },
+  "storage_args": [
+    "-L",
+    "dependency=.tools/verified-storage/deps_hack/target/debug/deps",
+    "--extern",
+    "deps_hack=.tools/verified-storage/deps_hack/target/debug/libdeps_hack.rlib"
+  ],
+  "verify_timeout": 60,
+  "request_timeout": 240,
+  "context_tokens": 16384,
+  "max_new_tokens": 8192,
+  "attempts": 2,
+  "temperature": 0.2,
+  "train_examples": 64,
+  "validation_examples": 4,
+  "test_examples_per_suite": 4,
+  "train_max_tokens": 2048,
+  "epochs": 4,
+  "max_steps": 256,
+  "learning_rate": 0.0002,
+  "lora_rank": 8,
+  "lora_alpha": 16
+}

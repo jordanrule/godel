@@ -1,0 +1,162 @@
+use quote::ToTokens;
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::PathBuf;
+use syn_verus::{Item, Signature};
+
+#[derive(Default)]
+struct Inventory {
+    signatures: BTreeMap<String, Vec<String>>,
+    proof_keys: BTreeSet<String>,
+    structure: Vec<String>,
+}
+
+fn add_signature(inventory: &mut Inventory, scope: &str, signature: &Signature) {
+    let key = format!("{scope}::{}", signature.ident);
+    if matches!(signature.mode, syn_verus::FnMode::Proof(_)) {
+        inventory.proof_keys.insert(key.clone());
+    }
+    inventory
+        .signatures
+        .entry(key)
+        .or_default()
+        .push(signature.to_token_stream().to_string());
+}
+
+fn record<T: ToTokens>(inventory: &mut Inventory, scope: &str, item: &T) {
+    inventory
+        .structure
+        .push(format!("{scope}:{}", item.to_token_stream()));
+}
+
+fn collect_file(
+    file: &syn_verus::File,
+    scope: &str,
+    inventory: &mut Inventory,
+) -> Result<(), String> {
+    inventory
+        .structure
+        .push(format!("{scope}:shebang:{:?}", file.shebang));
+    for attr in &file.attrs {
+        record(inventory, scope, attr);
+    }
+    collect(&file.items, scope, inventory)
+}
+
+fn collect(items: &[Item], scope: &str, inventory: &mut Inventory) -> Result<(), String> {
+    for item in items {
+        match item {
+            Item::Fn(function) => add_signature(inventory, scope, &function.sig),
+            Item::Impl(block) => {
+                let mut header = block.clone();
+                header.items.clear();
+                record(inventory, scope, &header);
+                let path = format!(
+                    "{scope}::impl<{}> {} for {}",
+                    block.generics.to_token_stream(),
+                    block
+                        .trait_
+                        .as_ref()
+                        .map(|(_, path, _)| path.to_token_stream().to_string())
+                        .unwrap_or_default(),
+                    block.self_ty.to_token_stream()
+                );
+                for item in &block.items {
+                    if let syn_verus::ImplItem::Fn(function) = item {
+                        add_signature(inventory, &path, &function.sig);
+                    } else {
+                        record(inventory, &path, item);
+                    }
+                }
+            }
+            Item::Trait(block) => {
+                let mut header = block.clone();
+                header.items.clear();
+                record(inventory, scope, &header);
+                let path = format!("{scope}::trait {}", block.ident);
+                for item in &block.items {
+                    if let syn_verus::TraitItem::Fn(function) = item {
+                        add_signature(inventory, &path, &function.sig);
+                    } else {
+                        record(inventory, &path, item);
+                    }
+                }
+            }
+            Item::Mod(module) => {
+                let mut header = module.clone();
+                if let Some((_, items)) = &mut header.content {
+                    items.clear();
+                }
+                record(inventory, scope, &header);
+                if let Some((_, items)) = &module.content {
+                    collect(items, &format!("{scope}::{}", module.ident), inventory)?;
+                }
+            }
+            Item::Macro(item) if item.mac.path.is_ident("verus") => {
+                let mut header = item.clone();
+                header.mac.tokens = Default::default();
+                record(inventory, scope, &header);
+                let file: syn_verus::File = syn_verus::parse2(item.mac.tokens.clone())
+                    .map_err(|error| error.to_string())?;
+                collect_file(&file, scope, inventory)?;
+            }
+            _ => record(inventory, scope, item),
+        }
+    }
+    Ok(())
+}
+
+fn inventory(path: &PathBuf) -> Result<Inventory, String> {
+    let text = std::fs::read_to_string(path).map_err(|error| error.to_string())?;
+    let file = syn_verus::parse_file(&text).map_err(|error| error.to_string())?;
+    let mut inventory = Inventory::default();
+    collect_file(&file, "", &mut inventory)?;
+    for values in inventory.signatures.values_mut() {
+        values.sort();
+    }
+    Ok(inventory)
+}
+
+fn run() -> Result<(), String> {
+    let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.len() != 3 || args[0] != "additions" {
+        return Err("Usage: proof-guard additions ORIGINAL.rs CANDIDATE.rs".into());
+    }
+    let original = PathBuf::from(&args[1]);
+    let candidate = PathBuf::from(&args[2]);
+    let before = inventory(&original)?;
+    let after = inventory(&candidate)?;
+    // Freeze declarations/imports so newly appended aliases or spec definitions
+    // cannot change the meaning of an otherwise text-identical specification.
+    if before.structure != after.structure {
+        return Err(
+            "Changed or added non-proof declarations, imports, macros, or attributes".into(),
+        );
+    }
+    // Lynette's proof-function comparison erases proof signatures. Preserve
+    // complete signatures separately, including parameter types and generics.
+    for (key, signatures) in &before.signatures {
+        if after.signatures.get(key) != Some(signatures) {
+            return Err(format!(
+                "Changed or removed original function signature: {key}"
+            ));
+        }
+    }
+    for key in after.signatures.keys() {
+        if !before.signatures.contains_key(key) && !after.proof_keys.contains(key) {
+            return Err(format!("Only new proof functions are permitted: {key}"));
+        }
+    }
+    let allowed = lynette::check_allowed_additions_only(original, candidate)
+        .map_err(|error| error.to_string())?;
+    if !allowed {
+        return Err("Disallowed proof/program changes".into());
+    }
+    Ok(())
+}
+
+fn main() {
+    if let Err(error) = run() {
+        eprintln!("{error}");
+        std::process::exit(1);
+    }
+}
