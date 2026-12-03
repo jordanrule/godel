@@ -1,4 +1,4 @@
-# Gödel: Proof search for verified systems programming
+# Gödel: Proof search for verified systems engineering
 
 This experiment aims to rank proof-search methods for verifiable systems
 engineering using local **DeepSeek-R1 distills**. Models propose intermediate
