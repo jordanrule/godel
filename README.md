@@ -1,11 +1,58 @@
 # Gödel: Proof search for verified systems engineering
 
 This experiment aims to rank proof-search methods for verifiable systems
-engineering using local **DeepSeek-R1 distills**. Models propose intermediate
+engineering using local **DeepSeek-R1 distills and Qwen3-Coder**. Models propose intermediate
 Verus proof code, which is checked by Verus/Z3 on distributed-systems tasks
 from the benchmarks tracked by the
 [Verus Proof Synthesis leaderboard](https://microsoft.github.io/verus-proof-synthesis/).
 The focus is Anvil, IronKV, and Node Replication.
+
+## Preliminary results
+
+**Local proofs now succeed, but there is no reliable search-method ranking yet.**
+These exploratory runs use **Qwen3-Coder-30B-A3B-Instruct, Q4_K_M**, for both
+planning and coding on an Apple M3 Pro (36 GB). The frozen, exposed development
+set contains **24 VeruSAGE-Bench tasks**: eight per project, randomly selected
+after filtering inputs to at most 12,000 characters. These are not full-benchmark
+or held-out results; each reported solve passed the edit guard and full-file Verus/Z3.
+
+| Method (with retrieval) | 8-call ceiling | 24-call ceiling |
+|---|---:|---:|
+| Best-of-N + repair | 2/24 (8.3%) | 3/24 (12.5%) |
+| Best-First Search | 2/24 (8.3%) | 2/24 (8.3%) |
+| MCTS | 2/24 (8.3%) | 3/24 (12.5%) |
+| Hierarchical lemma extraction | 0/24 | 0/24 |
+
+Two additional baselines: **one proof attempt with a preceding planner call**
+solved **1/24 (4.2%)**; **8-call Best-of-N without retrieval** solved
+**2/24 (8.3%)**. The first is not an unassisted, vanilla Qwen baseline.
+
+![Preliminary Qwen3-Coder solve rates on 24 development tasks](results/qwen-preliminary.svg)
+
+**What we learned:**
+- **More search has limited gains here.** All three 8-call searches solved the
+  same two IronKV tasks. At the larger budget, Best-of-N and MCTS also solved
+  Node Replication's `seq_to_set_equal_rec`; no run solved an Anvil task.
+- **Retrieval has no demonstrated aggregate benefit yet.** Removing the cheat
+  sheet, lemma contracts, and proof examples changed which tasks Best-of-N
+  solved, but not its total. Example retrieval excludes matching function names
+  and normalized postconditions; this is not a guarantee against semantic
+  overlap between vstd and benchmark proofs.
+- **Decomposition is currently a bottleneck, not a win.** The 8-call hierarchical
+  run stopped on 21 unproved subgoals and three invalid decompositions.
+- **Runtime failures limit the larger-budget comparison.** BestFS and MCTS
+  recorded inference errors on 11 and 10 tasks respectively, counted as
+  unsolved. Their scores do not isolate search quality from serving reliability.
+
+**Comparison limits:** one run per setting and only 24 development tasks cannot
+establish statistical superiority. The larger setting changes branches,
+repairs, output lengths, and wall-time ceilings as well as calls. Serving also
+changed from one worker/slot to four during this experiment, so these runs are
+not a controlled speedup measurement. Inspect the
+[8-call run artifacts](results/qwen/),
+[larger-budget artifacts](results/qwen-big/), and
+[single-attempt artifacts](results/qwen-oneshot/); each includes provenance,
+per-task results, and reports with search-work and trajectory graphs.
 
 ## Search methods
 
@@ -22,7 +69,7 @@ experimental arms; some augment existing search methods rather than replace them
 | **Best-of-N + repair** | Tries multiple whole-file proof candidates, repairing each with compiler and verifier diagnostics. | A direct baseline for localized obligations such as arithmetic safety, buffer bounds, or preservation of a function's state invariant. | Simple and parallelizable in principle, but repeated local repairs can stall when several invariants must change together. |
 | **Hierarchical subgoal/lemma extraction** | Decomposes a proof into helper lemmas, checks them separately, then integrates them into a full-file proof. | Matches compositional systems reasoning: prove facts about ownership, state transitions, or data structures before using them in a larger protocol argument. | A poor decomposition creates unprovable or irrelevant lemmas; helpers must still discharge the original end-to-end obligation. |
 | **Typed-library search (model-free control)** | Searches compatible existing lemma contracts without LLM generation. | Measures how often obligations reduce to known sequence, set, map, or arithmetic facts rather than new systems reasoning. | Cheap and reproducible, but cannot invent missing invariants or domain-specific abstractions. |
-| **Retrieval-augmented search (proposed)** | Supplies relevant lemma contracts and verified usage examples to guide a search policy. | Reuses recurring ownership, collection, and protocol patterns. | Compare retrieval on/off under the same policy; exclude benchmark reference proofs and disclose corpus overlap. |
+| **Retrieval-augmented search** | Supplies relevant lemma contracts and verified usage examples to guide a search policy. | Reuses recurring ownership, collection, and protocol patterns. | Compare retrieval on/off under the same policy; exclude benchmark reference proofs and disclose corpus overlap. |
 | **Counterexample-guided invariant synthesis (proposed)** | Uses available failed-obligation models to refine candidate loop or transition invariants. | Targets missing state relationships instead of relying on blind repair. | Requires usable verifier model feedback; an SMT countermodel may describe an underspecified proof state rather than a reachable program bug. |
 | **Invariant templates and bounded enumeration (proposed)** | Instantiates structured invariant patterns, then checks them with Verus. | Provides a non-neural baseline for bounds, conservation, disjointness, and monotonicity obligations. | Template coverage limits generality, and combinations can grow rapidly. |
 
@@ -46,8 +93,7 @@ source files checked by an SMT-backed verifier.
 
 ## Status
 
-**Work in progress: no comparative research results reported yet.**
-Preliminary pipeline diagnostics are retained in [results/](results/README.md);
-they do not establish a ranking of proof-search methods or a leaderboard result.
+**Work in progress.** The preliminary results above demonstrate local proof
+synthesis, not a leaderboard result or an established ranking of search methods.
 
 [Setup and reproduction instructions](REPRODUCE.md).
