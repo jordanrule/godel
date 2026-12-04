@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "0c3885e3645589e27c37c28a7974c71f134a7ea28f131bb400b8b4f73f924032",
+  "parent_sha256": "f8c06c64a837157c682e9a60faaf99fc49bdb83960fa44c2c4943bd382fc6dfb",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_eventually_self` in this scope\n  --> results/qwen-big/mcts/mcts/4678acb6298eb86e/candidate-2.rs:89:13\n   |\n89 |             lemma_eventually_self(p, ex, i);\n   |             ^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

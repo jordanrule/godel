@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "5c1175015fc87dde459baf6205fd2d7de0bb5aecee88fa6d396d0e7ff8135897",
+  "parent_sha256": "30a2a64b0bf1bde3856dd51b6af5bbea380523da527bcb95b615557b3db31ddb",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n  --> results/qwen-big/mcts/mcts/827a57f3260d5b97/candidate-2.rs:96:93\n   |\n96 | ..._q(a))).satisfied_by(ex) <==> forall|a: A| #[trigger] p.satisfied_by(ex) ==> a_to_q(a).satisfied_by(ex));\n   |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

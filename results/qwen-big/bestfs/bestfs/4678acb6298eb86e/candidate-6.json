@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "46e05346f1f2bc94123f3ee407e4f97d4bed142c3128ad99ba9bc144a028589d",
+  "parent_sha256": "955ddaeccdcacb5a6667f7e4d1dee54e65f16cbb8df17fc93830c614d724aaa5",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/qwen-big/bestfs/bestfs/4678acb6298eb86e/candidate-6.rs:81:1\n   |\n81 | pub proof fn leads_to_self_temp<T>(p: TempPred<T>)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen-big/bestfs/bestfs/4678acb6298eb86e/candidate-6.rs:92:42\n   |\n92 |         assert forall|i: nat| #[trigger] p.satisfied_by(ex.suffix(i)) by {\n   |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/qwen-big/bestfs/bestfs/4678acb6298eb86e/candidate-6.rs:96:20\n   |\n96 |             assert(p.satisfied_by(ex.suffix(0)));\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

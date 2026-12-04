@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "2abfc2c41416dab6921aeee16296e8905467ae85e5ea8bbd113ffd833a05369e",
+  "parent_sha256": "aa7a998d14580424f6ca10c28ab7463bdde18cf921280a8f8edf5f9615567ae2",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0282]: type annotations needed\n   --> results/qwen-big/bestfs/bestfs/2e89c6813c173e4b/candidate-9.rs:105:32\n    |\n105 |         assert(ret.m@.dom() == Set::empty());\n    |                                ^^^^^^^^^^ cannot infer type of the type parameter `A` declared on the struct `Set`\n    |\nhelp: consider specifying the generic argument\n    |\n105 |         assert(ret.m@.dom() == Set::<A>::empty());\n    |                                   +++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

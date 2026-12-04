@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "f72432630fc37c730a65d313311b31a3a420411219c204519bb782a3a03499ba",
+  "parent_sha256": "87779e3654427ff6606342b7f9c40be98febddf4c23c492d1c1378cd2b4e2314",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: recommendation not met\n   --> results/qwen/mcts/mcts/58ebbdd37f1ef414/candidate-2.rs:118:16\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n118 |         assert(self.ghost_serialize() != other.ghost_serialize().subrange(0, self.ghost_serialize().len() as int));\n    |                ^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/qwen/mcts/mcts/58ebbdd37f1ef414/candidate-2.rs:118:16\n    |\n118 |         assert(self.ghost_serialize() != other.ghost_serialize().subrange(0, self.ghost_serialize().len() as int));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/qwen/mcts/mcts/58ebbdd37f1ef414/candidate-2.rs:118:42\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n118 |         assert(self.ghost_serialize() != other.ghost_serialize().subrange(0, self.ghost_serialize().len() as int));\n    |                                          ^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/qwen/mcts/mcts/58ebbdd37f1ef414/candidate-2.rs:118:78\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n118 |         assert(self.ghost_serialize() != other.ghost_serialize().subrange(0, self.ghost_serialize().len() as int));\n    |                                                                              ^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

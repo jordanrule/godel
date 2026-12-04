@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "0f9646a10f95cd92a5c5730f99b18f0349e410e646a912ccafbaff91beec37ef",
+  "parent_sha256": "e37b83ca5a06c6890946a69cdfb832530dfbdc90a9f77f28626457b6cdf1ef35",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_map_properties` in this scope\n   --> results/qwen-big/mcts/mcts/adba5fac7d438e77/candidate-2.rs:214:9\n    |\n214 |         lemma_map_properties::<K, ID>();\n    |         ^^^^^^^^^^^^^^^^^^^^ not found in this scope\n    |\nhelp: consider importing this function\n    |\n1   + use vstd::map_lib::lemma_map_properties;\n    |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

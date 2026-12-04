@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 0,
+  "source_sha256": "3933e74cb48ab4cd07a00b03d020c260043a184a264a674e7aa69749ba35b727",
+  "parent_sha256": null,
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 0,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: postcondition not satisfied\n  --> results/qwen/best-of-n-norag/best-of-n/733f34304e1c0721/candidate-0.rs:21:9\n   |\n19 |   pub proof fn filtered_size_is_one_means_only_one_such_value<V>(m: Multiset<V>, f: spec_fn(V) -> bool)\n   |   ----------------------------------------------------------------------------------------------------- at the end of the function body\n20 |       ensures\n21 | /         (m.filter(f).len() == 1) == {\n22 | |             &&& exists |v| #[trigger] m.contains(v) && f(v)\n23 | |             &&& forall |v| #[trigger] m.contains(v) && f(v) ==> {\n24 | |                 &&& m.count(v) == 1\n...  |\n27 | |         }\n   | |_________^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "6c22a97a7197c77f6a154a1e1599c25deb40a8ea80e7dce16ac84edd43d7d70a",
+  "parent_sha256": "abf29276031cb109a2f897468f606d04ca012b625dcabc7f6dec101b7eea0b74",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/qwen-big/bestfs/bestfs/d4fac20d24396c78/candidate-5.rs:137:16\n    |\n137 |         assert(choose|n| !reqs.contains(n) && combiner_request_id_fresh(combiner, n) == rid);\n    |         ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `nat`\n    |         |\n    |         arguments to this function are incorrect\n    |\nnote: function defined here\n   --> /Users/jrule/git/godel/.tools/verus-systems/source/builtin/src/lib.rs:319:8\n    |\n319 | pub fn assert_(_: bool) {\n    |        ^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/qwen-big/bestfs/bestfs/d4fac20d24396c78/candidate-5.rs:142:16\n    |\n142 |         assert(choose|n| !reqs.contains(n) && combiner_request_id_fresh(combiner, n) == rid);\n    |         ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `nat`\n    |         |\n    |         arguments to this function are incorrect\n    |\nnote: function defined here\n   --> /Users/jrule/git/godel/.tools/verus-systems/source/builtin/src/lib.rs:319:8\n    |\n319 | pub fn assert_(_: bool) {\n    |        ^^^^^^^\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

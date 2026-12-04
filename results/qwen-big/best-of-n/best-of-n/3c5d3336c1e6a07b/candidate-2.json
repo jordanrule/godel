@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "9d5a99a10ce06a53c4ede3c8f6c66c507e65f9aa2595acee038a6f812919593b",
+  "parent_sha256": "c803ac3fb8d494ea02be78facf7e04779db8808738b1bcb7b4a275106d7a0af5",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n  --> results/qwen-big/best-of-n/best-of-n/3c5d3336c1e6a07b/candidate-2.rs:95:63\n   |\n95 |         let (new_state_a, _) = DT::dispatch_mut_spec(state_a, op_a);\n   |                                ---------------------          ^^^^ expected associated type, found `LogEntry<DT>`\n   |                                |\n   |                                arguments to this function are incorrect\n   |\n   = note: expected associated type `<DT as Dispatch>::WriteOperation`\n                       found struct `LogEntry<DT>`\nnote: associated function defined here\n  --> results/qwen-big/best-of-n/best-of-n/3c5d3336c1e6a07b/candidate-2.rs:27:13\n   |\n27 |     spec fn dispatch_mut_spec(ds: Self::View, op: Self::WriteOperation) -> (\n   |             ^^^^^^^^^^^^^^^^^                 --\nhelp: consider constraining the associated type `<DT as Dispatch>::WriteOperation` to `LogEntry<DT>`\n   |\n63 | pub proof fn compute_nrstate_at_version_preserves<DT: Dispatch<WriteOperation = LogEntry<DT>>>(\n   |                                                               +++++++++++++++++++++++++++++++\n\nerror[E0308]: mismatched types\n  --> results/qwen-big/best-of-n/best-of-n/3c5d3336c1e6a07b/candidate-2.rs:96:63\n   |\n96 |         let (new_state_b, _) = DT::dispatch_mut_spec(state_b, op_b);\n   |                                ---------------------          ^^^^ expected associated type, found `LogEntry<DT>`\n   |                                |\n   |                                arguments to this function are incorrect\n   |\n   = note: expected associated type `<DT as Dispatch>::WriteOperation`\n                       found struct `LogEntry<DT>`\nnote: associated function defined here\n  --> results/qwen-big/best-of-n/best-of-n/3c5d3336c1e6a07b/candidate-2.rs:27:13\n   |\n27 |     spec fn dispatch_mut_spec(ds: Self::View, op: Self::WriteOperation) -> (\n   |             ^^^^^^^^^^^^^^^^^                 --\nhelp: consider constraining the associated type `<DT as Dispatch>::WriteOperation` to `LogEntry<DT>`\n   |\n63 | pub proof fn compute_nrstate_at_version_preserves<DT: Dispatch<WriteOperation = LogEntry<DT>>>(\n   |                                                               +++++++++++++++++++++++++++++++\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

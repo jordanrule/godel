@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "b14b683f7266035a6bcfeea5f9f88ebebd109ddc532c01345c415343643d8d2c",
+  "parent_sha256": "46acac0bc488dac8336f9eb4457fd5e3d5cbe245418cbf2e48462f414c9f2406",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: trigger must be a function call, a field access, or arithmetic operator\n  --> results/qwen/mcts/mcts/827a57f3260d5b97/candidate-3.rs:94:37\n   |\n94 | ...   assert(forall|a: A| #[trigger] (p.satisfied_by(ex) ==> a_to_q(a).satisfied_by(ex)) <==> forall|a: A| #[trigger] a_to_q(a).satisfied...\n   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nFILE (context may be abridged):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\npub type ReqId=nat;\npub type NodeId=nat;\npub type LogIdx=nat;\n\nverus!{\n\n// File: lib.rs\npub trait Dispatch: Sized {\n    /// Type of a read-only operation. Operations of this type do not mutate the data structure.\n    type ReadOperation: Sized;\n\n    /// Type of a write operation. Operations of this type may mutate the data structure.\n    /// Write operations are sent between replicas.\n    type WriteOperation: Sized + Send;\n\n    /// Type of the response of either a read or write operation.\n    type Response: Sized;\n\n    /// Type of the view of the data structure for specs and proofs.\n    type View;\n\n    spec fn init_spec() -> Self::View;\n\n    spec fn dispatch_mut_spec(ds: Self::View, op: Self::WriteOperation) -> (\n        Self::View,\n        Self::Response,\n    );\n\n\n}\n// File: spec/types.rs\n/// This represents an entry in the abstract log\npub tracked struct LogEntry<DT: Dispatch> {\n    pub op: DT::WriteOperation,\n    pub node_id: NodeId,\n}\n\n\n// File: spec/unbounded_log.rs\n/// constructs the state of the data structure at a specific version given the log\n///\n/// This function recursively applies the update operations to the initial state of the\n/// data structure and returns the state of the data structure at the given version.\npub open spec fn compute_nrstate_at_version<DT: Dispatch>(\n    log: Map<LogIdx, LogEntry<DT>>,\n    version: LogIdx,\n) -> DT::View\n    recommends\n        forall|i| 0 <= i < version ==> log.contains_key(i),\n    decreases version,\n{\n    if version == 0 {\n        DT::init_spec()\n    } else {\n        let ver = (version - 1) as nat;\n        DT::dispatch_mut_spec(compute_nrstate_at_version(log, ver), log[ver].op).0\n    }\n}\n\npub proof fn compute_nrstate_at_version_preserves<DT: Dispatch>(\n    a: Map<LogIdx, LogEntry<DT>>,\n    b: Map<LogIdx, LogEntry<DT>>,\n    version: LogIdx,\n)\n    requires\n        forall|i| 0 <= i < version ==> a.contains_key(i),\n        forall|i| 0 <= i < version ==> a[i] == b[i],\n    ensures\n        compute_nrstate_at_version(a, version) == compute_nrstate_at_version(b, version),\n{\n}\n}\n\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn compute_nrstate_at_version_preserves<DT: Dispatch>(\n    a: Map<LogIdx, LogEntry<DT>>,\n    b: Map<LogIdx, LogEntry<DT>>,\n    version: LogIdx,\n)\n    requires\n        forall|i| 0 <= i < version ==> a.contains_key(i),\n        forall|i| 0 <= i < version ==> a[i] == b[i],\n    ensures\n        compute_nrstate_at_version(a, version) == compute_nrstate_at_version(b, version),\n{\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 1 verified, 1 errors\nnote: recommendation not met\n  --> results/qwen/best-of-n-norag/best-of-n/3c5d3336c1e6a07b/candidate-0.rs:70:48\n   |\n70 |         forall|i| 0 <= i < version ==> a[i] == b[i],\n   |                                                ^^^^\n   |\n  ::: /Users/jrule/git/godel/.tools/verus-systems/source/target-verus/release/vstd/map.rs:72:13\n   |\n72 |             self.dom().contains(key),\n   |             ------------------------ recommendation not met\n\nerror: postcondition not satisfied\n  --> results/qwen/best-of-n-norag/best-of-n/3c5d3336c1e6a07b/candidate-0.rs:72:9\n   |\n63 | / pub proof fn compute_nrstate_at_version_preserves<DT: Dispatch>(\n64 | |     a: Map<LogIdx, LogEntry<DT>>,\n65 | |     b: Map<LogIdx, LogEntry<DT>>,\n66 | |     version: LogIdx,\n67 | | )\n   | |_- at the end of the function body\n...\n72 |           compute_nrstate_at_version(a, version) == compute_nrstate_at_version(b, version),\n   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nnote: recommendation not met\n  --> results/qwen/best-of-n-norag/best-of-n/3c5d3336c1e6a07b/candidate-0.rs:72:51\n   |\n52 |         forall|i| 0 <= i < version ==> log.contains_key(i),\n   |         -------------------------------------------------- recommendation not met\n...\n72 |         compute_nrstate_at_version(a, version) == compute_nrstate_at_version(b, version),\n   |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n\n\nINSTRUCTION: Produce a complete proof using: Prove the base case (`version == 0`) separately and then use induction on `version` to handle the recursive case, leveraging the `forall|i| 0 <= i < version ==> a[i] == b[i]` hypothesis to show equality of recursive calls.\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Use only functions that appear above or in vstd. No prose.",
+  "response": {
+    "content": "```rust\npub proof fn compute_nrstate_at_version_preserves<DT: Dispatch>(\n    a: Map<LogIdx, LogEntry<DT>>,\n    b: Map<LogIdx, LogEntry<DT>>,\n    version: LogIdx,\n)\n    requires\n        forall|i| 0 <= i < version ==> a.contains_key(i),\n        forall|i| 0 <= i < version ==> a[i] == b[i],\n    ensures\n        compute_nrstate_at_version(a, version) == compute_nrstate_at_version(b, version),\n{\n    if version == 0 {\n        // Base case: when version is 0, both computations return DT::init_spec()\n        assert(compute_nrstate_at_version(a, 0) == DT::init_spec());\n        assert(compute_nrstate_at_version(b, 0) == DT::init_spec());\n        assert(compute_nrstate_at_version(a, 0) == compute_nrstate_at_version(b, 0));\n    } else {\n        // Inductive step: version > 0\n        // By the inductive hypothesis, we know that for all i < version,\n        // a[i] == b[i]. This implies that the recursive calls will produce\n        // equal results.\n        let prev_version = (version - 1) as nat;\n        assert(a.contains_key(prev_version));\n        assert(b.contains_key(prev_version));\n        assert(a[prev_version] == b[prev_version]);\n        compute_nrstate_at_version_preserves(a, b, prev_version);\n        let state_a = compute_nrstate_at_version(a, prev_version);\n        let state_b = compute_nrstate_at_version(b, prev_version);\n        let res_a = DT::dispatch_mut_spec(state_a, a[prev_version].op);\n        let res_b = DT::dispatch_mut_spec(state_b, b[prev_version].op);\n        assert(res_a.0 == res_b.0);\n        assert(compute_nrstate_at_version(a, version) == res_a.0);\n        assert(compute_nrstate_at_version(b, version) == res_b.0);\n        assert(compute_nrstate_at_version(a, version) == compute_nrstate_at_version(b, version));\n    }\n}\n```",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 458,
+      "prompt_tokens": 1367,
+      "total_tokens": 1825,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```rust\npub proof fn compute_nrstate_at_version_preserves<DT: Dispatch>(\n    a: Map<LogIdx, LogEntry<DT>>,\n    b: Map<LogIdx, LogEntry<DT>>,\n    version: LogIdx,\n)\n    requires\n        forall|i| 0 <= i < version ==> a.contains_key(i),\n        forall|i| 0 <= i < version ==> a[i] == b[i],\n    ensures\n        compute_nrstate_at_version(a, version) == compute_nrstate_at_version(b, version),\n{\n    if version == 0 {\n        // Base case: when version is 0, both computations return DT::init_spec()\n        assert(compute_nrstate_at_version(a, 0) == DT::init_spec());\n        assert(compute_nrstate_at_version(b, 0) == DT::init_spec());\n        assert(compute_nrstate_at_version(a, 0) == compute_nrstate_at_version(b, 0));\n    } else {\n        // Inductive step: version > 0\n        // By the inductive hypothesis, we know that for all i < version,\n        // a[i] == b[i]. This implies that the recursive calls will produce\n        // equal results.\n        let prev_version = (version - 1) as nat;\n        assert(a.contains_key(prev_version));\n        assert(b.contains_key(prev_version));\n        assert(a[prev_version] == b[prev_version]);\n        compute_nrstate_at_version_preserves(a, b, prev_version);\n        let state_a = compute_nrstate_at_version(a, prev_version);\n        let state_b = compute_nrstate_at_version(b, prev_version);\n        let res_a = DT::dispatch_mut_spec(state_a, a[prev_version].op);\n        let res_b = DT::dispatch_mut_spec(state_b, b[prev_version].op);\n        assert(res_a.0 == res_b.0);\n        assert(compute_nrstate_at_version(a, version) == res_a.0);\n        assert(compute_nrstate_at_version(b, version) == res_b.0);\n        assert(compute_nrstate_at_version(a, version) == compute_nrstate_at_version(b, version));\n    }\n}\n```"
+          }
+        }
+      ],
+      "created": 1796358505,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 458,
+        "prompt_tokens": 1367,
+        "total_tokens": 1825,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-J70U4f43ujoRZiyfLFBnuvPrDFxGEj7s",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1367,
+        "prompt_ms": 2283.156,
+        "prompt_per_token_ms": 1.670194586686174,
+        "prompt_per_second": 598.7326314978039,
+        "predicted_n": 458,
+        "predicted_ms": 27114.095,
+        "predicted_per_token_ms": 59.33062363238512,
+        "predicted_per_second": 16.854702323643846
+      }
+    }
+  }
+}

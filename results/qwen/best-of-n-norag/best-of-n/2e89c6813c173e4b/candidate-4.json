@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "082e8f185dbe101d9779c1bbd7fb77dbd56d22df8f5cf55518260ffe123f8ef7",
+  "parent_sha256": "04a23fc5912d335d0744c4d5ab8edea8d4ab28faece9e8401cbe5231f2187b82",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n  --> results/qwen/best-of-n-norag/best-of-n/2e89c6813c173e4b/candidate-4.rs:99:20\n   |\n99 |             assert(ret.map_valid());\n   |                    ^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

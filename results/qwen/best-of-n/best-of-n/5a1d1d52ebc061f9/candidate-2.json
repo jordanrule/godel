@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "1c852eacbb4b895211ec7d46de3dd842368ea1564ce2feb58c960e6e5c812d42",
+  "parent_sha256": "275857f3e82168a0f58adaaf928a71130e7bf59e8a1bb3c8b7a2b820d8b0c302",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: while loop: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> /tmp/g/q2/best-of-n/5a1d1d52ebc061f9/candidate-2.rs:18:5\n   |\n18 |     while deleted < end - start\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: invariant not satisfied at end of loop body\n  --> /tmp/g/q2/best-of-n/5a1d1d52ebc061f9/candidate-2.rs:21:13\n   |\n21 | /             v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n22 | |                 (start + deleted) as int,\n23 | |                 old(v)@.len() as int,\n24 | |             ),\n   | |_____________^\n\nnote: recommendation not met\n   --> /tmp/g/q2/best-of-n/5a1d1d52ebc061f9/candidate-2.rs:21:19\n    |\n21  |             v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    |\n   ::: /Users/jrule/git/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:116:13\n    |\n116 |             0 <= start_inclusive <= end_exclusive <= self.len(),\n    |             --------------------------------------------------- recommendation not met\n\nnote: recommendation not met\n   --> /tmp/g/q2/best-of-n/5a1d1d52ebc061f9/candidate-2.rs:21:55\n    |\n21  |               v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n    |  _______________________________________________________^\n22  | |                 (start + deleted) as int,\n23  | |                 old(v)@.len() as int,\n24  | |             ),\n    | |_____________^\n    |\n   ::: /Users/jrule/git/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:116:13\n    |\n116 |               0 <= start_inclusive <= end_exclusive <= self.len(),\n    |               --------------------------------------------------- recommendation not met\n\nerror: precondition not satisfied\n   --> /tmp/g/q2/best-of-n/5a1d1d52ebc061f9/candidate-2.rs:27:9\n    |\n27  |         v.remove(start);\n    |         ^^^^^^^^^^^^^^^\n    |\n   ::: /Users/jrule/git/godel/.tools/verus-systems/source/target-verus/release/vstd/std_specs/vec.rs:171:9\n    |\n171 |         i < old(vec).len(),\n    |         ------------------ failed precondition\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  }
+}

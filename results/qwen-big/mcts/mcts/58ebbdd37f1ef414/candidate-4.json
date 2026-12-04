@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "37b34f3a65efabac4dcb9779c7998aa448dd188407016bfb257d2b483a3d74fe",
+  "parent_sha256": "87779e3654427ff6606342b7f9c40be98febddf4c23c492d1c1378cd2b4e2314",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/qwen-big/mcts/mcts/58ebbdd37f1ef414/candidate-4.rs:117:22\n    |\n117 |         reveal(Vec::<u8>::is_marshalable);\n    |                      ^^\n\nerror: `is_marshalable` not found\n   --> results/qwen-big/mcts/mcts/58ebbdd37f1ef414/candidate-4.rs:117:9\n    |\n117 |         reveal(Vec::<u8>::is_marshalable);\n    |         ^^^^^^\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

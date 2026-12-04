@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "1e5139a2b8d21f39857088bd741f5001c5e7959f2f6d9dfc8693dff6e8446d61",
+  "parent_sha256": "39249b9ef84066572841d9cd77c85438c444b90a510c95dbb525aff376de1046",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: recommendation not met\n   --> results/qwen/mcts/mcts/f9c3d9c0ac17ea62/candidate-2.rs:118:16\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n118 |         assert(self.ghost_serialize() != other.ghost_serialize());\n    |                ^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/qwen/mcts/mcts/f9c3d9c0ac17ea62/candidate-2.rs:118:16\n    |\n118 |         assert(self.ghost_serialize() != other.ghost_serialize());\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/qwen/mcts/mcts/f9c3d9c0ac17ea62/candidate-2.rs:118:42\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n118 |         assert(self.ghost_serialize() != other.ghost_serialize());\n    |                                          ^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "7ce6c3894819c1060001ec083ef2fd720b6a396375ab20846a745b5249c5471b",
+  "parent_sha256": "c0678bc74b42bbf8ac612c0e59b224689f64c5eb1a6ccb782ebdab0e599e8d34",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 2 errors\n",
+    "stderr": "note: while loop: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/qwen-big/mcts/mcts/5a1d1d52ebc061f9/candidate-1.rs:18:5\n   |\n18 |     while deleted < end - start\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/qwen-big/mcts/mcts/5a1d1d52ebc061f9/candidate-1.rs:7:1\n  |\n7 | pub fn vec_erase<A>(v: &mut Vec<A>, start: usize, end: usize)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n  --> results/qwen-big/mcts/mcts/5a1d1d52ebc061f9/candidate-1.rs:12:9\n   |\n12 | /         v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n13 | |             end as int,\n14 | |             old(v)@.len() as int,\n15 | |         ),\n   | |_________^ failed this postcondition\n...\n18 |       while deleted < end - start\n   |       --------------------------- at the end of the function body\n\nerror: invariant not satisfied at end of loop body\n  --> results/qwen-big/mcts/mcts/5a1d1d52ebc061f9/candidate-1.rs:21:13\n   |\n21 | /             v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n22 | |                 end as int,\n23 | |                 old(v)@.len() as int,\n24 | |             ) + (old(v)@.subrange(start as int, (start + deleted) as int)),\n   | |__________________________________________________________________________^\n\nerror: invariant not satisfied before loop\n  --> results/qwen-big/mcts/mcts/5a1d1d52ebc061f9/candidate-1.rs:21:13\n   |\n21 | /             v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n22 | |                 end as int,\n23 | |                 old(v)@.len() as int,\n24 | |             ) + (old(v)@.subrange(start as int, (start + deleted) as int)),\n   | |__________________________________________________________________________^\n\nnote: recommendation not met\n   --> results/qwen-big/mcts/mcts/5a1d1d52ebc061f9/candidate-1.rs:21:19\n    |\n21  |             v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    |\n   ::: /Users/jrule/git/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:116:13\n    |\n116 |             0 <= start_inclusive <= end_exclusive <= self.len(),\n    |             --------------------------------------------------- recommendation not met\n\nnote: recommendation not met\n   --> results/qwen-big/mcts/mcts/5a1d1d52ebc061f9/candidate-1.rs:21:55\n    |\n21  |               v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n    |  _______________________________________________________^\n22  | |                 end as int,\n23  | |                 old(v)@.len() as int,\n24  | |             ) + (old(v)@.subrange(start as int, (start + deleted) as int)),\n    | |_____________^\n    |\n   ::: /Users/jrule/git/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:116:13\n    |\n116 |               0 <= start_inclusive <= end_exclusive <= self.len(),\n    |               --------------------------------------------------- recommendation not met\n\nnote: recommendation not met\n   --> results/qwen-big/mcts/mcts/5a1d1d52ebc061f9/candidate-1.rs:24:17\n    |\n24  |             ) + (old(v)@.subrange(start as int, (start + deleted) as int)),\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    |\n   ::: /Users/jrule/git/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:116:13\n    |\n116 |             0 <= start_inclusive <= end_exclusive <= self.len(),\n    |             --------------------------------------------------- recommendation not met\n\nerror: precondition not satisfied\n   --> results/qwen-big/mcts/mcts/5a1d1d52ebc061f9/candidate-1.rs:27:9\n    |\n27  |         v.remove(start);\n    |         ^^^^^^^^^^^^^^^\n    |\n   ::: /Users/jrule/git/godel/.tools/verus-systems/source/target-verus/release/vstd/std_specs/vec.rs:171:9\n    |\n171 |         i < old(vec).len(),\n    |         ------------------ failed precondition\n\nerror: aborting due to 4 previous errors\n\n",
+    "verified": 0,
+    "errors": 2,
+    "status": "failed"
+  }
+}

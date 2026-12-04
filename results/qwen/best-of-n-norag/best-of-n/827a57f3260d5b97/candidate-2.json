@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "f60941f31c4a014849fade6e48221bbcc4aa29260c6c51960e494efee466013f",
+  "parent_sha256": "4cb2e7fb39640cef82667db0d37b1110027187091e9547e62d4a2fc542e97239",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: precondition not satisfied\n  --> results/qwen/best-of-n-norag/best-of-n/827a57f3260d5b97/candidate-2.rs:86:5\n   |\n61 |           p.entails(q),\n   |           ------------ failed precondition\n...\n86 | /     temp_pred_equality(\n87 | |         tla_forall(|a: A| p.implies(a_to_q(a))),\n88 | |         p.implies(tla_forall(a_to_q)),\n89 | |     );\n   | |_____^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

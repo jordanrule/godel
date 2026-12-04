@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "cf2e4577bdf277b8e414411d674dba324982be39759e58015f5f07f2f96f6ae0",
+  "parent_sha256": "c20a6d19e7ed335944dc225fd32b0ccf131df291b1500ed588369886a7102b68",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `spec_fn` in this scope\n   --> results/qwen-big/bestfs/bestfs/8c11431e0e0459a8/candidate-1.rs:126:12\n    |\n126 |     reveal(spec_fn);\n    |            ^^^^^^^ help: a function with a similar name exists: `spec_eq`\n    |\n   ::: /Users/jrule/git/godel/.tools/verus-systems/source/builtin/src/lib.rs:984:1\n    |\n984 | pub fn spec_eq<Lhs, Rhs>(_lhs: Lhs, _rhs: Rhs) -> bool {\n    | ------------------------------------------------------ similarly named function `spec_eq` defined here\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

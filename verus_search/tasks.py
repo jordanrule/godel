@@ -30,7 +30,7 @@ def validate_tasks(rows):
     return rows
 
 
-def select(benchmark_root, out, seed=20261202, per_family=None):
+def select(benchmark_root, out, seed=20261202, per_family=None, max_chars=None):
     out = Path(out)
     if out.exists():
         raise FileExistsError(out)
@@ -55,6 +55,11 @@ def select(benchmark_root, out, seed=20261202, per_family=None):
                      "category": category, "input": source, "group": FAMILIES[category]})
     if not pool:
         raise ValueError("No distributed-systems tasks in inventory")
+    available = dict(Counter(FAMILIES[r["category"]] for r in pool))
+    if max_chars is not None:
+        pool = [r for r in pool if len(r["input"]) <= max_chars]
+        if not pool:
+            raise ValueError("No tasks fit max-chars")
     selected, rng = [], random.Random(seed)
     for family in sorted(set(FAMILIES.values())):
         members = sorted([r for r in pool if FAMILIES[r["category"]] == family], key=lambda r: r["id"])
@@ -72,7 +77,8 @@ def select(benchmark_root, out, seed=20261202, per_family=None):
         "schema": 1, "benchmark_commit": BENCHMARK_COMMIT,
         "input_files_sha256": digest(json.dumps(input_hashes, sort_keys=True)), "seed": seed,
         "tasks_sha256": file_digest(out / "tasks.jsonl"), "per_family": per_family,
-        "available": dict(Counter(FAMILIES[r["category"]] for r in pool)),
+        "available": available, "max_chars": max_chars,
+        "eligible": dict(Counter(FAMILIES[r["category"]] for r in pool)),
         "selected": dict(Counter(r["family"] for r in selected)),
         "excluded": "Other domains and overlapping no-lemma variants",
         "exposure": "All selections are development: this repository has used this benchmark before. "

@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "f9a804c067241a86ba2836bcc65bd98dcdb95cf6b7ddbd4daa9b8fcc5765f4ff",
+  "parent_sha256": "d64d9d55eacac2931cd796249f82f5274623d4376c4f690d707c56c1bfc4fb16",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: recursive function must have a decreases clause\n  --> /tmp/g/q2/best-of-n/da82d94185d67e8a/candidate-2.rs:39:7\n   |\n39 | proof fn seq_to_set_equal_rec<A>(seq: Seq<A>)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

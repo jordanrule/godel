@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "28714ffa1cfa9bd2fc1fe5b57824cdd4246b28bd770cac3308a472713c222304",
+  "parent_sha256": "ba96fa3051278390cce0092f667339b0234a586513724045a6dd6697f8499177",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n   --> results/qwen-big/mcts/mcts/1e2bca83b2967a11/candidate-7.rs:102:17\n    |\n102 |         let i = choose|i: nat| #[trigger] spec.satisfied_by(ex);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

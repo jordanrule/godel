@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "aa9f82f1147556196b46a4260881604b273faf93aafede44d934f756e8f4735c",
+  "parent_sha256": "cd814f38c631e39925eb1aa5cc21f02fc4d323c48f04cd4ae0a5ef1856d0e1e7",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n  --> results/qwen/best-of-n-norag/best-of-n/da82d94185d67e8a/candidate-2.rs:43:12\n   |\n43 |     assert(forall|a| #[trigger] seq.contains(a) <==> seq_to_set_rec(seq).contains(a));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  }
+}

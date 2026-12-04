@@ -1,0 +1,27 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "9eeaf3f5e4d8d1307509f50e7bcbae92c0491089f14c2b17f008040b6576aef1",
+  "parent_sha256": "1dc0620d81332fb9580745a0ab144800c6a80a2ff89257aada5e85cfc87f2530",
+  "status": "unsafe_edit",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "Disallowed addition to the program: exec fn serialized_size (& self) -> (res : usize)\n\nDisallowed changes made to impl block: Vec < T >\nDisallowed changes made to Verus macros in the original files.\n",
+        "stderr": "Disallowed proof/program changes\n",
+        "status": "rejected"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 1,
+    "stdout": "Disallowed addition to the program: exec fn serialized_size (& self) -> (res : usize)\n\nDisallowed changes made to impl block: Vec < T >\nDisallowed changes made to Verus macros in the original files.\n",
+    "stderr": "Disallowed proof/program changes\n",
+    "status": "rejected"
+  },
+  "verification": null
+}

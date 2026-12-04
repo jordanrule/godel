@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "059c96485a15b69d3ded0405f1302e96a8ac1d64647fbea46a88b91bee90aa52",
+  "parent_sha256": "4923aa3b28ff036219fa00ad8dad6a96288f604d04bb16e4554b226b45d0afee",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/qwen-big/bestfs/bestfs/f2ca83b9d00cd421/candidate-4.rs:155:35\n    |\n107 | proof fn LogRangeMatchesQueue_append<DT: Dispatch>(\n    |                                      -- type parameter from outer item\n...\n155 |     reveal(LogRangeMatchesQueue::<DT>);\n    |           -                       ^^ use of generic parameter from outer item\n    |           |\n    |           help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0425]: cannot find value `logEntry` in this scope\n   --> results/qwen-big/bestfs/bestfs/f2ca83b9d00cd421/candidate-4.rs:183:16\n    |\n183 |         assert(logEntry.node_id == node_id);\n    |                ^^^^^^^^ help: a local variable with a similar name exists: `log_entry`\n\nerror: aborting due to 2 previous errors\n\nSome errors have detailed explanations: E0401, E0425.\nFor more information about an error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

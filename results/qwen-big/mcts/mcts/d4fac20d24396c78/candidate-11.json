@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "752df19e0cd912fcf81ad80b7c3aaa179fd4eacca7c09c78a83aa03a7130c53f",
+  "parent_sha256": "28b8f6942342dab21ad7279b26056705584d83917018093dbbb721120ebfea73",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_choose_unique` in this scope\n   --> results/qwen-big/mcts/mcts/d4fac20d24396c78/candidate-11.rs:136:9\n    |\n136 |         lemma_choose_unique(reqs, combiner);\n    |         ^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_choose_unique` in this scope\n   --> results/qwen-big/mcts/mcts/d4fac20d24396c78/candidate-11.rs:140:9\n    |\n140 |         lemma_choose_unique(reqs, combiner);\n    |         ^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

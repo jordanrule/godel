@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "682703045f5c7f58330098b36374b8fa64b924527adb79bdace65ca13d427cac",
+  "parent_sha256": "0043cf2d508c26fd9151bbb158e51332269ac8725bc7b8c55cf4f334b17a1b5a",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n  --> results/qwen-big/bestfs/bestfs/2e89c6813c173e4b/candidate-6.rs:96:23\n   |\n96 |         assert(sorted(ret@));\n   |                ------ ^^^^ expected `Seq<_>`, found `Map<K, EndPoint>`\n   |                |\n   |                arguments to this function are incorrect\n   |\n   = note: expected struct `vstd::seq::Seq<_>`\n              found struct `vstd::map::Map<K, EndPoint>`\nnote: function defined here\n  --> results/qwen-big/bestfs/bestfs/2e89c6813c173e4b/candidate-6.rs:31:9\n   |\n31 | spec fn sorted<K: KeyTrait>(s: Seq<K>) -> bool {\n   |         ^^^^^^              ---------\n\nerror[E0599]: no method named `no_duplicates` found for struct `vstd::map::Map` in the current scope\n  --> results/qwen-big/bestfs/bestfs/2e89c6813c173e4b/candidate-6.rs:97:21\n   |\n97 |         assert(ret@.no_duplicates());\n   |                     ^^^^^^^^^^^^^ method not found in `Map<K, EndPoint>`\n\nerror: aborting due to 2 previous errors\n\nSome errors have detailed explanations: E0308, E0599.\nFor more information about an error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

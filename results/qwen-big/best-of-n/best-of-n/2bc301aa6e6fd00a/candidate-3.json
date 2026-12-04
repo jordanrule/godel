@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "2cd1d300a7043401cfd5fb2bd787ff4f405804012333451f4c6117e5168be26f",
+  "parent_sha256": "bb8ffed431a2d7a84aa51fab30d37e208c1e5dcba4dcdeee49c1ad9519bbb089",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/qwen-big/best-of-n/best-of-n/2bc301aa6e6fd00a/candidate-3.rs:22:1\n   |\n22 | pub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/qwen-big/best-of-n/best-of-n/2bc301aa6e6fd00a/candidate-3.rs:26:9\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen-big/best-of-n/best-of-n/2bc301aa6e6fd00a/candidate-3.rs:35:12\n   |\n35 |     assert(quotient2 == quotient1 + 1);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/qwen-big/best-of-n/best-of-n/2bc301aa6e6fd00a/candidate-3.rs:36:12\n   |\n36 |     assert(remainder2 == remainder1);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/qwen-big/best-of-n/best-of-n/2bc301aa6e6fd00a/candidate-3.rs:40:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n40 |     assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i_plus_buffer, buffer_size));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/qwen-big/best-of-n/best-of-n/2bc301aa6e6fd00a/candidate-3.rs:40:53\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n40 |     assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i_plus_buffer, buffer_size));\n   |                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  }
+}

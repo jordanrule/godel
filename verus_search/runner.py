@@ -1,13 +1,15 @@
-"""Reproducible, sequential comparisons with immutable run directories."""
+"""Reproducible comparisons with immutable run directories; tasks may run concurrently."""
 
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 import json
 from pathlib import Path
 import random
 
-from .core import digest, provenance, save_json, write_jsonl
+from .core import digest, file_digest, provenance, save_json, write_jsonl
 from .engine import Exhausted, Limits, Session
 from .inference import ContextLimit, InferenceError, LocalModel, RUNTIME_COMMIT
+from .knowledge import Examples, idioms, vstd_proofs
 from .library import Library
 from .strategies import METHODS
 from .tasks import load_selection
@@ -19,9 +21,8 @@ def load_models(config):
         path = config["models"][role] or config["models"]["planner"]
         if path not in by_profile:
             profile = json.loads(Path(path).read_text())
-            expected = "deepseek-ai/DeepSeek-R1-Distill-" if role == "planner" else "Qwen/Qwen3-Coder-"
-            if not profile["id"].startswith(expected):
-                raise ValueError(f"{role} profile is not a supported {expected} model")
+            if not profile["id"].startswith(("deepseek-ai/DeepSeek-R1-Distill-", "Qwen/Qwen3-Coder-")):
+                raise ValueError(f"{role} profile is not a supported DeepSeek-R1 distill or Qwen3-Coder model")
             by_profile[path] = LocalModel(profile, config["request_timeout"])
         models[role] = by_profile[path]
         meta[role] = models[role].meta
@@ -45,13 +46,18 @@ def run(config, selection, out, methods):
         raise FileExistsError(out)
     environment = provenance(config)
     library = Library(config["library"], config)
+    examples, knowledge = None, {"rag": config.get("rag", {})}
+    if config.get("knowledge"):
+        examples = Examples(idioms(config["knowledge"]["idioms"]) + vstd_proofs(list(library.meta["files"])))
+        knowledge["idioms_sha256"] = file_digest(config["knowledge"]["idioms"])
+        knowledge["example_count"] = len(examples.entries)
     models, model_meta = ({}, {}) if methods == ["typed-library"] else load_models(config)
     schedule = [(method, task) for task in tasks for method in methods]
     random.Random(config["seed"]).shuffle(schedule)
     meta = {
         **environment, "schema": 1, "status": "running", "selection": manifest,
         "models": model_meta, "library": library.meta, "limits": asdict(limits),
-        "methods": methods, "seed": config["seed"],
+        "methods": methods, "seed": config["seed"], "knowledge": knowledge,
         "schedule": [{"method": m, "id": t["id"]} for m, t in schedule],
         "runtime": {
             "role": "llama.cpp HTTP inference only; template and properties recorded per server",
@@ -61,38 +67,50 @@ def run(config, selection, out, methods):
     out.mkdir(parents=True)
     write_jsonl(out / "tasks.jsonl", tasks)
     save_json(out / "provenance.json", meta)
+    workers = config.get("workers", 1)
+    if type(workers) is not int or workers < 1:
+        raise ValueError("workers must be a positive integer")
+    meta["workers"] = workers
+    save_json(out / "provenance.json", meta)
+
+    def attempt(method, task):
+        task_seed = (config["seed"] + int(digest(task["id"])[:8], 16)) % (2 ** 32)
+        session = Session(config, task, models, library,
+                          out / method / digest(task["id"])[:16], limits, task_seed, examples)
+        try:
+            root = session.evaluate(task["input"])
+            if session.solved:
+                session.solved = None
+                (session.directory / "proof.rs").unlink()
+                status = "already_verified_input"
+            elif not root.expandable or root.status == "syntax_failed":
+                status = "invalid_input"
+            else:
+                METHODS[method](session, root)
+                status = "solved" if session.solved else "unsolved"
+                if status == "unsolved" and session.events:
+                    reason = session.events[-1]["kind"]
+                    if reason in ("unsupported_library_surface", "unproved_subgoal",
+                                  "invalid_hierarchy", "invalid_plan", "invalid_candidate"):
+                        status = reason
+        except Exhausted as error:
+            status = str(error)
+        except InferenceError as error:
+            status = "context_limit" if isinstance(error, ContextLimit) else "inference_error"
+            session.event({"kind": "task_error", "error": str(error)})
+        row = session.summary(method, status)
+        save_json(session.directory / "summary.json", row)
+        return task, row
+
     results = []
     try:
-        for method, task in schedule:
-            task_seed = (config["seed"] + int(digest(task["id"])[:8], 16)) % (2 ** 32)
-            session = Session(config, task, models, library,
-                              out / method / digest(task["id"])[:16], limits, task_seed)
-            try:
-                root = session.evaluate(task["input"])
-                if session.solved:
-                    session.solved = None
-                    (session.directory / "proof.rs").unlink()
-                    status = "already_verified_input"
-                elif not root.expandable or root.status == "syntax_failed":
-                    status = "invalid_input"
-                else:
-                    METHODS[method](session, root)
-                    status = "solved" if session.solved else "unsolved"
-                    if status == "unsolved" and session.events:
-                        reason = session.events[-1]["kind"]
-                        if reason in ("unsupported_library_surface", "unproved_subgoal",
-                                      "invalid_hierarchy", "invalid_plan", "invalid_candidate"):
-                            status = reason
-            except Exhausted as error:
-                status = str(error)
-            except InferenceError as error:
-                status = "context_limit" if isinstance(error, ContextLimit) else "inference_error"
-                session.event({"kind": "task_error", "error": str(error)})
-            row = session.summary(method, status)
-            results.append(row)
-            save_json(session.directory / "summary.json", row)
-            write_jsonl(out / "results.jsonl", results)
-            print(f"{method}: {task['id']}: {status}", flush=True)
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(attempt, method, task) for method, task in schedule]
+            for future in futures:
+                task, row = future.result()
+                results.append(row)
+                write_jsonl(out / "results.jsonl", results)
+                print(f"{row['method']}: {task['id']}: {row['status']}", flush=True)
         meta["status"] = "completed"
     except KeyboardInterrupt:
         meta["status"] = "interrupted"

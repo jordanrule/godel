@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "b6f8212452c8168fb6a67a97ea5800a63432a134726488781825cf4d3a42d9d9",
+  "parent_sha256": "8e0b8ef9b07355ed2a68d920533575f43285ab34d8c8a942c2017b1eaed73959",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n   --> results/qwen-big/bestfs/bestfs/2e89c6813c173e4b/candidate-8.rs:102:16\n    |\n102 |         assert(ret.map_valid());\n    |                ^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

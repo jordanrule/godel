@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "0f472e71b72f369ff1488256379c91f426e3a54027033e97b81b59ff352bff29",
+  "parent_sha256": "b2ea76743cdd657d793abd34dc4f9c7567296e07eea70e6c42586032b096e6bb",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/qwen-big/mcts/mcts/c6cf4b8e50046acd/candidate-9.rs:7:1\n  |\n7 | pub proof fn true_pred_on_all_element_equal_to_pred_on_all_index<A>(s: Seq<A>, pred: spec_fn(A) -> bool)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen-big/mcts/mcts/c6cf4b8e50046acd/candidate-9.rs:14:20\n   |\n14 |             assert(pred(s[i]));\n   |                    ^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/qwen-big/mcts/mcts/c6cf4b8e50046acd/candidate-9.rs:23:20\n   |\n23 |             assert(pred(obj));\n   |                    ^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

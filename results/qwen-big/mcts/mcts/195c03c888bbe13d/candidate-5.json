@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "5b63cec123625ddf481cc6239a311aed501c26adec7990add481d3bec106c628",
+  "parent_sha256": "ad3f6b3721df5653581a7ef08daa5253a685314be2a53921245bf4a36476ecf6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: recursive function must have a decreases clause\n  --> results/qwen-big/mcts/mcts/195c03c888bbe13d/candidate-5.rs:28:7\n   |\n28 | proof fn seq_to_set_rec_is_finite<A>(seq: Seq<A>)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

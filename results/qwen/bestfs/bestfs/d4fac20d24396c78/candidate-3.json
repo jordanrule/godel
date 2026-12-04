@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "485468fdecc3312a5c9996781783ce420ceaad940d71aa49cb8b96389f7684e4",
+  "parent_sha256": "d98dd0c3a1f816448b77eee859caabdc8ee809756d4f01bdd8a8e99603c4cdc9",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/qwen/bestfs/bestfs/d4fac20d24396c78/candidate-3.rs:125:1\n    |\n125 | pub proof fn get_fresh_nat_not_in(reqs: Set<ReqId>, combiner: Map<NodeId, CombinerState>)\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/qwen/bestfs/bestfs/d4fac20d24396c78/candidate-3.rs:138:16\n    |\n138 |         assert(!reqs.contains(rid));\n    |                ^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/qwen/bestfs/bestfs/d4fac20d24396c78/candidate-3.rs:142:16\n    |\n142 |         assert(forall|n| #[trigger] combiner.contains_key(n) ==> !combiner[n].queued_ops().contains(rid));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  }
+}

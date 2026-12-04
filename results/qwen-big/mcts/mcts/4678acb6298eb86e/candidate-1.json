@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "f8c06c64a837157c682e9a60faaf99fc49bdb83960fa44c2c4943bd382fc6dfb",
+  "parent_sha256": "39e77f7a0701e5ae6d1f973750993bfc7514842f24ecc4942776e6f8acf465ef",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n  --> results/qwen-big/mcts/mcts/4678acb6298eb86e/candidate-1.rs:89:20\n   |\n89 |             assert(p.satisfied_by(ex.suffix(i)) ==> eventually(p).satisfied_by(ex.suffix(i)));\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

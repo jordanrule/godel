@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "c97e80733b7dee18d86972338932eb30b01c13b5da9b5adcaa4ba49c02b82d94",
+  "parent_sha256": "d27cedb20d9aeb7e647dfddd8fd00fb46525db74434ddf90d0cf08f1df736274",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_filter_push` in this scope\n  --> results/qwen/mcts/mcts/7055131dad30621b/candidate-2.rs:16:9\n   |\n16 |         lemma_filter_push(s, e, pred);\n   |         ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

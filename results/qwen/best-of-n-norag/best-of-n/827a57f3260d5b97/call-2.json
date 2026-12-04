@@ -1,0 +1,53 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nFILE (context may be abridged):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus!{\n\n// File: defs.rs\npub struct Execution<T> {\n    pub nat_to_state: spec_fn(nat) -> T,\n}\n\n#[verifier(reject_recursive_types(T))]\npub struct TempPred<T> {\n    pub pred: spec_fn(Execution<T>) -> bool,\n}\n\nimpl<T> TempPred<T> {\n\n    pub open spec fn new(pred: spec_fn(Execution<T>) -> bool) -> Self {\n        TempPred {\n            pred: pred,\n        }\n    }\n\n    pub open spec fn satisfied_by(self, execution: Execution<T>) -> bool {\n        (self.pred)(execution)\n    }\n\n    pub open spec fn or(self, other: Self) -> Self {\n        TempPred::new(|ex: Execution<T>| self.satisfied_by(ex) || other.satisfied_by(ex))\n    }\n\n    pub open spec fn implies(self, other: Self) -> Self {\n        TempPred::new(|ex: Execution<T>| self.satisfied_by(ex) ==> other.satisfied_by(ex))\n    }\n\n    pub open spec fn entails(self, other: Self) -> bool {\n        valid(self.implies(other))\n    }\n\n}\n\n\npub open spec fn not<T>(temp_pred: TempPred<T>) -> TempPred<T> {\n    TempPred::new(|ex: Execution<T>| !temp_pred.satisfied_by(ex))\n}\n\npub open spec fn tla_forall<T, A>(a_to_temp_pred: spec_fn(A) -> TempPred<T>) -> TempPred<T> {\n    TempPred::new(|ex: Execution<T>| forall |a: A| #[trigger] a_to_temp_pred(a).satisfied_by(ex))\n}\n\npub open spec fn valid<T>(temp_pred: TempPred<T>) -> bool {\n    forall |ex: Execution<T>| temp_pred.satisfied_by(ex)\n}\n\n\n// File: rules.rs\n\t#[verifier::external_body]\npub proof fn temp_pred_equality<T>(p: TempPred<T>, q: TempPred<T>)\n    requires\n        p.entails(q),\n        q.entails(p),\n    ensures p == q,\n\t{\n\t\tunimplemented!()\n\t}\n\n\t#[verifier::external_body]\nproof fn a_to_temp_pred_equality<T, A>(p: spec_fn(A) -> TempPred<T>, q: spec_fn(A) -> TempPred<T>)\n    requires forall |a: A| #[trigger] p(a).entails(q(a)) && q(a).entails(p(a)),\n    ensures p == q,\n\t{\n\t\tunimplemented!()\n\t}\n\n\t#[verifier::external_body]\nproof fn tla_forall_or_equality<T, A>(a_to_p: spec_fn(A) -> TempPred<T>, q: TempPred<T>)\n    ensures tla_forall(|a: A| a_to_p(a).or(q)) == tla_forall(a_to_p).or(q),\n\t{\n\t\tunimplemented!()\n\t}\n\nproof fn tla_forall_implies_equality2<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>)\n    ensures tla_forall(|a: A| p.implies(a_to_q(a))) == p.implies(tla_forall(a_to_q)),\n{\n}\n\n\n}\n\n```\n\nTARGET to prove (currently):\n```rust\nproof fn tla_forall_implies_equality2<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>)\n    ensures tla_forall(|a: A| p.implies(a_to_q(a))) == p.implies(tla_forall(a_to_q)),\n{\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 0 verified, 1 errors\nerror: postcondition not satisfied\n  --> results/qwen/best-of-n-norag/best-of-n/827a57f3260d5b97/candidate-0.rs:84:13\n   |\n83 | proof fn tla_forall_implies_equality2<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>)\n   |       ---------------------------------------------------------------------------------------- at the end of the function body\n84 |     ensures tla_forall(|a: A| p.implies(a_to_q(a))) == p.implies(tla_forall(a_to_q)),\n   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n\n\nINSTRUCTION: Produce a complete proof using: Prove the equality of two TempPred structs by showing their underlying spec functions are equal using `temp_pred_equality` and the fact that `valid` implies equality of predicates.\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Use only functions that appear above or in vstd. No prose.",
+  "response": {
+    "content": "```rust\nproof fn tla_forall_implies_equality2<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>)\n    ensures tla_forall(|a: A| p.implies(a_to_q(a))) == p.implies(tla_forall(a_to_q)),\n{\n    temp_pred_equality(\n        tla_forall(|a: A| p.implies(a_to_q(a))),\n        p.implies(tla_forall(a_to_q)),\n        proof {\n            assert forall |ex: Execution<T>| #[trigger] tla_forall(|a: A| p.implies(a_to_q(a))).satisfied_by(ex) implies #[trigger] p.implies(tla_forall(a_to_q)).satisfied_by(ex) by {\n                assert forall |a: A| #[trigger] (p.implies(a_to_q(a))).satisfied_by(ex) by {\n                    assert(p.satisfied_by(ex) ==> a_to_q(a).satisfied_by(ex));\n                }\n                assert(p.satisfied_by(ex) ==> forall |a: A| #[trigger] a_to_q(a).satisfied_by(ex));\n                assert(p.satisfied_by(ex) ==> tla_forall(a_to_q).satisfied_by(ex));\n            }\n            assert forall |ex: Execution<T>| #[trigger] p.implies(tla_forall(a_to_q)).satisfied_by(ex) implies #[trigger] tla_forall(|a: A| p.implies(a_to_q(a))).satisfied_by(ex) by {\n                assert forall |a: A| #[trigger] (p.implies(a_to_q(a))).satisfied_by(ex) by {\n                    assert(p.satisfied_by(ex) ==> tla_forall(a_to_q).satisfied_by(ex));\n                    assert(a_to_q(a).satisfied_by(ex) || !p.satisfied_by(ex));\n                }\n            }\n        }\n    );\n}\n```",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 400,
+      "prompt_tokens": 1180,
+      "total_tokens": 1580,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```rust\nproof fn tla_forall_implies_equality2<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>)\n    ensures tla_forall(|a: A| p.implies(a_to_q(a))) == p.implies(tla_forall(a_to_q)),\n{\n    temp_pred_equality(\n        tla_forall(|a: A| p.implies(a_to_q(a))),\n        p.implies(tla_forall(a_to_q)),\n        proof {\n            assert forall |ex: Execution<T>| #[trigger] tla_forall(|a: A| p.implies(a_to_q(a))).satisfied_by(ex) implies #[trigger] p.implies(tla_forall(a_to_q)).satisfied_by(ex) by {\n                assert forall |a: A| #[trigger] (p.implies(a_to_q(a))).satisfied_by(ex) by {\n                    assert(p.satisfied_by(ex) ==> a_to_q(a).satisfied_by(ex));\n                }\n                assert(p.satisfied_by(ex) ==> forall |a: A| #[trigger] a_to_q(a).satisfied_by(ex));\n                assert(p.satisfied_by(ex) ==> tla_forall(a_to_q).satisfied_by(ex));\n            }\n            assert forall |ex: Execution<T>| #[trigger] p.implies(tla_forall(a_to_q)).satisfied_by(ex) implies #[trigger] tla_forall(|a: A| p.implies(a_to_q(a))).satisfied_by(ex) by {\n                assert forall |a: A| #[trigger] (p.implies(a_to_q(a))).satisfied_by(ex) by {\n                    assert(p.satisfied_by(ex) ==> tla_forall(a_to_q).satisfied_by(ex));\n                    assert(a_to_q(a).satisfied_by(ex) || !p.satisfied_by(ex));\n                }\n            }\n        }\n    );\n}\n```"
+          }
+        }
+      ],
+      "created": 1796358406,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 400,
+        "prompt_tokens": 1180,
+        "total_tokens": 1580,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-2fBMLw87Oy1iJHYZyJ1git2hU3PW8huI",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1180,
+        "prompt_ms": 4771.099,
+        "prompt_per_token_ms": 4.043304237288136,
+        "prompt_per_second": 247.32247224381638,
+        "predicted_n": 400,
+        "predicted_ms": 25616.86,
+        "predicted_per_token_ms": 64.20265664160401,
+        "predicted_per_second": 15.575679454859024
+      }
+    }
+  }
+}

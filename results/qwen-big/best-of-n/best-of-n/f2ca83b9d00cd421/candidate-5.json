@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "21bae35389e03f36737ec1eb05fc9be169ac657b8c23e320d943610e3f551577",
+  "parent_sha256": "0b0c7235f3931b39adbeb452a47514717c58d46023420cc6e46147ec363e0d71",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/qwen-big/best-of-n/best-of-n/f2ca83b9d00cd421/candidate-5.rs:154:35\n    |\n107 | proof fn LogRangeMatchesQueue_append<DT: Dispatch>(\n    |                                      -- type parameter from outer item\n...\n154 |     reveal(LogRangeMatchesQueue::<DT>);\n    |           -                       ^^ use of generic parameter from outer item\n    |           |\n    |           help: try introducing a local generic parameter here: `<DT>`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

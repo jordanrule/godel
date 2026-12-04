@@ -1,0 +1,43 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "91f49a868ff5880f0334c8d525ccb57011de413338351314a4e9a55632dcbcbd",
+  "parent_sha256": "62f2e1464fadb46a7e34cd154d5911831fbd4245f8b598c2d194c9c755adc5a6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 7,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n  --> results/qwen-big/hierarchical/hierarchical/c6cf4b8e50046acd/candidate-7.rs:93:9\n   |\n93 |         assert forall|s: Seq<A>, pred: spec_fn(A) -> bool| forward(s, pred) implies backward(s, pred) by {\n   |         ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

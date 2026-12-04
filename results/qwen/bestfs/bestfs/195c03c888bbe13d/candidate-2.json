@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "e76e37b95ee4406c8633cd93e3c475b776eab285e4ba7ef173a917065765176b",
+  "parent_sha256": "6b3cca5364429581350ab564f22617afebfc768e6fe0054633f73b90ba37f84b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n  --> results/qwen/bestfs/bestfs/195c03c888bbe13d/candidate-2.rs:32:29\n   |\n28 | proof fn seq_to_set_rec_is_finite<A>(seq: Seq<A>)\n   |                                   - type parameter from outer item\n...\n32 |     reveal(seq_to_set_rec::<A>);\n   |           -                 ^ use of generic parameter from outer item\n   |           |\n   |           help: try introducing a local generic parameter here: `<A>`\n\nerror[E0425]: cannot find function `seq_to_set_is_finite` in this scope\n  --> results/qwen/bestfs/bestfs/195c03c888bbe13d/candidate-2.rs:34:5\n   |\n34 |     seq_to_set_is_finite(seq);\n   |     ^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::seq_lib::seq_to_set_is_finite;\n   |\n\nerror: aborting due to 2 previous errors\n\nSome errors have detailed explanations: E0401, E0425.\nFor more information about an error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

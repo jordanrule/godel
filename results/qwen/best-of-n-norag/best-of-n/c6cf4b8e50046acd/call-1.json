@@ -1,0 +1,53 @@
+{
+  "role": "planner",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nFILE (context may be abridged):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus!{\n\npub proof fn true_pred_on_all_element_equal_to_pred_on_all_index<A>(s: Seq<A>, pred: spec_fn(A) -> bool)\n    ensures\n        (forall |obj: A| #[trigger] s.contains(obj) ==> pred(obj)) <==> (forall |i: int| 0 <= i < s.len() ==> pred(s[i]))\n{\n}\n\n}\n\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn true_pred_on_all_element_equal_to_pred_on_all_index<A>(s: Seq<A>, pred: spec_fn(A) -> bool)\n    ensures\n        (forall |obj: A| #[trigger] s.contains(obj) ==> pred(obj)) <==> (forall |i: int| 0 <= i < s.len() ==> pred(s[i]))\n{\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 0 verified, 1 errors\nerror: postcondition not satisfied\n --> results/qwen/best-of-n-norag/best-of-n/c6cf4b8e50046acd/candidate-0.rs:9:9\n  |\n7 | pub proof fn true_pred_on_all_element_equal_to_pred_on_all_index<A>(s: Seq<A>, pred: spec_fn(A) -> bool)\n  | -------------------------------------------------------------------------------------------------------- at the end of the function body\n8 |     ensures\n9 |         (forall |obj: A| #[trigger] s.contains(obj) ==> pred(obj)) <==> (forall |i: int| 0 <= i < s.len() ==> pred(s[i]))\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n\n\nPlan 2 distinct whole-proof approaches.\nThink about invariants, induction, quantified facts, witnesses and applicable lemmas.\nAnswer with exactly one line per approach, most promising first, in the form\n`0.6 | one concrete instruction` where the number in (0,1] is your confidence. No other text.",
+  "response": {
+    "content": "0.9 | Add a proof that `forall |obj: A| s.contains(obj) ==> pred(obj)` implies `forall |i: int| 0 <= i < s.len() ==> pred(s[i])` by using the fact that every element in the sequence is contained in the sequence and applying the trigger to get the index-based quantification.\n0.8 | Add a proof that `forall |i: int| 0 <= i < s.len() ==> pred(s[i])` implies `forall |obj: A| s.contains(obj) ==> pred(obj)` by using the fact that any element in the sequence must be at some index and thus satisfy the predicate, leveraging the sequence's definition and the `contains` predicate.",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 151,
+      "prompt_tokens": 581,
+      "total_tokens": 732,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "0.9 | Add a proof that `forall |obj: A| s.contains(obj) ==> pred(obj)` implies `forall |i: int| 0 <= i < s.len() ==> pred(s[i])` by using the fact that every element in the sequence is contained in the sequence and applying the trigger to get the index-based quantification.\n0.8 | Add a proof that `forall |i: int| 0 <= i < s.len() ==> pred(s[i])` implies `forall |obj: A| s.contains(obj) ==> pred(obj)` by using the fact that any element in the sequence must be at some index and thus satisfy the predicate, leveraging the sequence's definition and the `contains` predicate."
+          }
+        }
+      ],
+      "created": 1796358617,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 151,
+        "prompt_tokens": 581,
+        "total_tokens": 732,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-RGFeDX6hOarzPjNymDqp4HOd2RVblDiF",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 581,
+        "prompt_ms": 1023.166,
+        "prompt_per_token_ms": 1.7610430292598969,
+        "prompt_per_second": 567.8452958757425,
+        "predicted_n": 151,
+        "predicted_ms": 11056.3,
+        "predicted_per_token_ms": 73.70866666666666,
+        "predicted_per_second": 13.566925644202852
+      }
+    }
+  }
+}

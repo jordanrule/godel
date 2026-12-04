@@ -1,0 +1,62 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__utils__seq_to_set_rec_is_finite",
+  "family": "NodeReplication",
+  "method": "hierarchical",
+  "solved": false,
+  "status": "unproved_subgoal",
+  "calls": 3,
+  "output_tokens": 392,
+  "verifier_calls": 2,
+  "seconds": 54.00916841701837,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 2143,
+      "completion_tokens": 224,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 2,
+      "prompt_tokens": 4025,
+      "completion_tokens": 168,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 40,
+    "seconds": 900,
+    "branches": 4,
+    "depth": 5,
+    "repairs": 3,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "helper_verified": 1
+  },
+  "event_counts": {
+    "candidate": 2,
+    "model_call": 3,
+    "iteration": 4,
+    "proposal": 2,
+    "proved_subgoal": 1,
+    "invalid_candidate": 1,
+    "unproved_subgoal": 1
+  },
+  "search": {
+    "iterations": 4,
+    "proposals": 2,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 1,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

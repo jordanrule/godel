@@ -1,0 +1,53 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nFILE (context may be abridged):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus! {\n\npub fn vec_erase<A>(v: &mut Vec<A>, start: usize, end: usize)\n    requires\n        start <= end <= old(v).len(),\n    ensures\n        true,\n        v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n            end as int,\n            old(v)@.len() as int,\n        ),\n{\n    let mut deleted = 0;\n    while deleted < end - start {\n        v.remove(start);\n        deleted = deleted + 1;\n    }\n}\n\n} // verus!\n\n```\n\nTARGET to prove (currently):\n```rust\npub fn vec_erase<A>(v: &mut Vec<A>, start: usize, end: usize)\n    requires\n        start <= end <= old(v).len(),\n    ensures\n        true,\n        v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n            end as int,\n            old(v)@.len() as int,\n        ),\n{\n    let mut deleted = 0;\n    while deleted < end - start {\n        v.remove(start);\n        deleted = deleted + 1;\n    }\n}\n```\n\nVerifier feedback on the current file:\nerror: loop must have a decreases clause\n  --> results/qwen/best-of-n-norag/best-of-n/5a1d1d52ebc061f9/candidate-0.rs:18:5\n   |\n18 |     while deleted < end - start {\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: to disable this check, use #[verifier::exec_allows_no_decreases_clause] on the function\n\nerror: aborting due to 1 previous error\n\n\n\nINSTRUCTION: Produce a complete proof using: Add a `decreases` clause to the while loop: `decreases (end - start - deleted)\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Use only functions that appear above or in vstd. No prose.",
+  "response": {
+    "content": "```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus! {\n\npub fn vec_erase<A>(v: &mut Vec<A>, start: usize, end: usize)\n    requires\n        start <= end <= old(v).len(),\n    ensures\n        true,\n        v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n            end as int,\n            old(v)@.len() as int,\n        ),\n{\n    let mut deleted = 0;\n    while deleted < end - start {\n        decreases (end - start - deleted);\n        v.remove(start);\n        deleted = deleted + 1;\n    }\n}\n\n} // verus!\n```",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 152,
+      "prompt_tokens": 605,
+      "total_tokens": 757,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus! {\n\npub fn vec_erase<A>(v: &mut Vec<A>, start: usize, end: usize)\n    requires\n        start <= end <= old(v).len(),\n    ensures\n        true,\n        v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n            end as int,\n            old(v)@.len() as int,\n        ),\n{\n    let mut deleted = 0;\n    while deleted < end - start {\n        decreases (end - start - deleted);\n        v.remove(start);\n        deleted = deleted + 1;\n    }\n}\n\n} // verus!\n```"
+          }
+        }
+      ],
+      "created": 1796358244,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 152,
+        "prompt_tokens": 605,
+        "total_tokens": 757,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-FCwZEBCy7OtzaYBteoBYN3Gr2qva1DGF",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 605,
+        "prompt_ms": 1057.26,
+        "prompt_per_token_ms": 1.7475371900826446,
+        "prompt_per_second": 572.2338875962394,
+        "predicted_n": 152,
+        "predicted_ms": 6968.606,
+        "predicted_per_token_ms": 46.14970860927152,
+        "predicted_per_second": 21.6686091881217
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "3bd3d66d65ca16dec2b4da0ca31b8363836f71581dce203e661e6999d445e627",
+  "parent_sha256": "d56b92dc832fc0174a7c082267ef881aecbded01d91ce548795823f5cb90d26e",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: precondition not satisfied\n  --> results/qwen-big/bestfs/bestfs/827a57f3260d5b97/candidate-5.rs:86:5\n   |\n61 |           p.entails(q),\n   |           ------------ failed precondition\n...\n86 | /     temp_pred_equality(\n87 | |         tla_forall(|a: A| p.implies(a_to_q(a))),\n88 | |         p.implies(tla_forall(a_to_q))\n89 | |     );\n   | |_____^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "809c20cb5cb5eed8ca0d3c2261f31db033cf578a2b5be5019900e58d59bf7e53",
+  "parent_sha256": "5290a74dda7619c09a2a54f56175421cacbe80fe29113fb6a9ee29c2d67bdc83",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `tracked_remove` found for mutable reference `&mut std::vec::Vec<A>` in the current scope\n  --> results/qwen/hierarchical/hierarchical/5a1d1d52ebc061f9/candidate-2.rs:28:29\n   |\n28 |     let tracked removed = v.tracked_remove(start as int);\n   |                             ^^^^^^^^^^^^^^ method not found in `&mut Vec<A>`\n\nerror[E0308]: mismatched types\n  --> results/qwen/hierarchical/hierarchical/5a1d1d52ebc061f9/candidate-2.rs:37:36\n   |\n37 |     godel_subgoal_0(v, start, end, new_deleted);\n   |     ---------------                ^^^^^^^^^^^ expected `usize`, found `int`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> results/qwen/hierarchical/hierarchical/5a1d1d52ebc061f9/candidate-2.rs:7:10\n   |\n7  | proof fn godel_subgoal_0<A>(v: &mut Vec<A>, start: usize, end: usize, deleted: usize)\n   |          ^^^^^^^^^^^^^^^                                              --------------\n\nerror: aborting due to 2 previous errors\n\nSome errors have detailed explanations: E0308, E0599.\nFor more information about an error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

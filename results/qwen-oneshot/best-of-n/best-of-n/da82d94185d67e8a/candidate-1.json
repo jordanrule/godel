@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "360cde47a95beccef41b7e62bbb66d25d210ef85b64994871d020ee05318dd46",
+  "parent_sha256": "cd814f38c631e39925eb1aa5cc21f02fc4d323c48f04cd4ae0a5ef1856d0e1e7",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0282]: type annotations needed\n  --> results/qwen-oneshot/best-of-n/best-of-n/da82d94185d67e8a/candidate-1.rs:44:35\n   |\n44 |         assert(seq_to_set(seq) == Set::empty());\n   |                                   ^^^^^^^^^^ cannot infer type of the type parameter `A` declared on the struct `Set`\n   |\nhelp: consider specifying the generic argument\n   |\n44 |         assert(seq_to_set(seq) == Set::<A>::empty());\n   |                                      +++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "VeruSAGE-Bench/AL__leads_to_self_temp",
+  "family": "Anvil",
+  "method": "hierarchical",
+  "solved": false,
+  "status": "unproved_subgoal",
+  "calls": 4,
+  "output_tokens": 1540,
+  "verifier_calls": 1,
+  "seconds": 151.26202041696524,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 2338,
+      "completion_tokens": 311,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 3,
+      "prompt_tokens": 9643,
+      "completion_tokens": 1229,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 40,
+    "seconds": 900,
+    "branches": 4,
+    "depth": 5,
+    "repairs": 3,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "syntax_failed": 2
+  },
+  "event_counts": {
+    "candidate": 3,
+    "model_call": 4,
+    "iteration": 4,
+    "proposal": 3,
+    "duplicate": 1,
+    "unproved_subgoal": 1
+  },
+  "search": {
+    "iterations": 4,
+    "proposals": 3,
+    "expanded_states": 0,
+    "max_depth": 3,
+    "max_fanout": 1,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

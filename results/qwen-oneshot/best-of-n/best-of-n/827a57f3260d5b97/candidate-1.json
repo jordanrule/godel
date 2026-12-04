@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "755db0dc1910b274feb075e3b424c32f93d76c55ad5df5813e9d05b86a69fbe5",
+  "parent_sha256": "46acac0bc488dac8336f9eb4457fd5e3d5cbe245418cbf2e48462f414c9f2406",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0061]: this function takes 2 arguments but 3 arguments were supplied\n   --> results/qwen-oneshot/best-of-n/best-of-n/827a57f3260d5b97/candidate-1.rs:86:5\n    |\n86  |       temp_pred_equality(\n    |       ^^^^^^^^^^^^^^^^^^\n...\n89  | /         |ex: Execution<T>| {\n90  | |             assert(\n91  | |                 (tla_forall(|a: A| p.implies(a_to_q(a)))).satisfied_by(ex)\n92  | |                 <==> (p.implies(tla_forall(a_to_q))).satisfied_by(ex)\n...   |\n109 | |             );\n110 | |         }\n    | |_________- unexpected argument #3 of type `vstd::prelude::FnSpec<(Execution<T>,), ()>`\n    |\nnote: function defined here\n   --> results/qwen-oneshot/best-of-n/best-of-n/827a57f3260d5b97/candidate-1.rs:59:14\n    |\n59  | pub proof fn temp_pred_equality<T>(p: TempPred<T>, q: TempPred<T>)\n    |              ^^^^^^^^^^^^^^^^^^\nhelp: remove the extra argument\n    |\n88  -         p.implies(tla_forall(a_to_q)),\n89  -         |ex: Execution<T>| {\n90  -             assert(\n91  -                 (tla_forall(|a: A| p.implies(a_to_q(a)))).satisfied_by(ex)\n92  -                 <==> (p.implies(tla_forall(a_to_q))).satisfied_by(ex)\n93  -             );\n94  -             assert(\n95  -                 (tla_forall(|a: A| p.implies(a_to_q(a)))).satisfied_by(ex)\n96  -                 <==> forall |a: A| #[trigger] (p.implies(a_to_q(a))).satisfied_by(ex)\n97  -             );\n98  -             assert(\n99  -                 forall |a: A| #[trigger] (p.implies(a_to_q(a))).satisfied_by(ex)\n100 -                 <==> forall |a: A| #[trigger] p.satisfied_by(ex) ==> a_to_q(a).satisfied_by(ex)\n101 -             );\n102 -             assert(\n103 -                 forall |a: A| #[trigger] p.satisfied_by(ex) ==> a_to_q(a).satisfied_by(ex)\n104 -                 <==> p.satisfied_by(ex) ==> forall |a: A| #[trigger] a_to_q(a).satisfied_by(ex)\n105 -             );\n106 -             assert(\n107 -                 p.satisfied_by(ex) ==> forall |a: A| #[trigger] a_to_q(a).satisfied_by(ex)\n108 -                 <==> (p.implies(tla_forall(a_to_q))).satisfied_by(ex)\n109 -             );\n110 -         }\n88  +         p.implies(tla_forall(a_to_q))\n    |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0061`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

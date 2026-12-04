@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "ca49f456d6cbf6d8f40b0364cd120583d6319c1b0c5d341b5ab710f1db155cde",
+  "parent_sha256": "87779e3654427ff6606342b7f9c40be98febddf4c23c492d1c1378cd2b4e2314",
+  "status": "unsafe_edit",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Expected exactly one new root-level proof helper\n",
+        "status": "rejected"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Expected exactly one new root-level proof helper\n",
+    "status": "rejected"
+  },
+  "verification": null
+}

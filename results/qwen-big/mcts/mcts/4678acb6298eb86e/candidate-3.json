@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "57b103b228aecc370291c2159002bcff85ee2af6dcb840d2e4f242a59881e0ad",
+  "parent_sha256": "0c3885e3645589e27c37c28a7974c71f134a7ea28f131bb400b8b4f73f924032",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "[rust_verify/src/rust_to_vir_expr.rs:3158:17] stmt = Stmt {\n    hir_id: HirId(DefId(0:38 ~ candidate_3[67ab]::leads_to_self_temp).21),\n    kind: Item(\n        ItemId {\n            owner_id: DefId(0:40 ~ candidate_3[67ab]::leads_to_self_temp::lemma_eventually_self),\n        },\n    ),\n    span: results/qwen-big/mcts/mcts/4678acb6298eb86e/candidate-3.rs:84:1: 89:2 (#0),\n}\nerror: The verifier does not yet support the following Rust feature: internal item statements\n  --> results/qwen-big/mcts/mcts/4678acb6298eb86e/candidate-3.rs:84:1\n   |\n84 | / pub proof fn lemma_eventually_self<T>(p: TempPred<T>, ex: Execution<T>, i: nat)\n85 | |     requires p.satisfied_by(ex.suffix(i)),\n86 | |     ensures eventually(p).satisfied_by(ex.suffix(i)),\n...  |\n89 | | }\n   | |_^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

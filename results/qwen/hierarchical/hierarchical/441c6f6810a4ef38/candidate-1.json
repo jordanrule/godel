@@ -1,0 +1,43 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "95d7261ec3e6aa5042d9054b5ab73d0d9cfbc895464a0170e490e6b6a58fa26a",
+  "parent_sha256": "4cc28fc0c8a65c47c81f11f4a51336ffd305371b85958705b2ab94ec708be588",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/qwen/hierarchical/hierarchical/441c6f6810a4ef38/candidate-1.rs:13:1\n   |\n13 | pub proof fn godel_subgoal_0<A>(s: Seq<A>, t: Seq<A>)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen/hierarchical/hierarchical/441c6f6810a4ef38/candidate-1.rs:21:24\n   |\n21 |                 assert(s.to_set().contains(a) ==> (s + t).to_set().contains(a));\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/qwen/hierarchical/hierarchical/441c6f6810a4ef38/candidate-1.rs:22:24\n   |\n22 |                 assert(t.to_set().contains(a) ==> (s + t).to_set().contains(a));\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

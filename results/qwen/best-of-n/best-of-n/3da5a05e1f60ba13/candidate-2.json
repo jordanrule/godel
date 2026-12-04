@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "e2bb08ffe213120bea7913a0ae400c2c5e5810431df3de10ca8f40265901c14c",
+  "parent_sha256": "117a90205346ec7b39d877f180a7af5031f583f1d84ecfcc3c5f47b1ad0a9bbd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: mismatched types; types must be compatible to use == or !=\n   --> /tmp/g/q2/best-of-n/3da5a05e1f60ba13/candidate-2.rs:262:20\n    |\n262 |             assert(v1@ == self@);\n    |                    ---^^^^-----\n    |                    |      |\n    |                    |      this is `vstd::map::Map<candidate_2::SHTKey, vstd::seq::Seq<u8>>`\n    |                    this is `vstd::seq::Seq<candidate_2::CKeyKV>`\n    |\n    = help: decorations (like &,&mut,Ghost,Tracked,Box,Rc,...) are transparent for == or != in spec code\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

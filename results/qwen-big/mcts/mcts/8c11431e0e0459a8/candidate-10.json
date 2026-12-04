@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "994ee5df6561cce1e02268b0351328c0fcde2008f8678e7ee103dc41557a1e87",
+  "parent_sha256": "71937fdef5d87071d7f966eb990dff44b1ed9211f87431c8859c6db816bcd010",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/qwen-big/mcts/mcts/8c11431e0e0459a8/candidate-10.rs:102:1\n    |\n102 | pub proof fn leads_to_exists_intro<T, A>(spec: TempPred<T>, a_to_p: spec_fn(A) -> TempPred<T>, q: TempPred<T>)\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met: cannot prove that there exists values that satisfy the condition of the choose expression\n   --> results/qwen-big/mcts/mcts/8c11431e0e0459a8/candidate-10.rs:107:41\n    |\n107 |         let a = choose|a: A| #[trigger] spec.entails(a_to_p(a).leads_to(q));\n    |                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/qwen-big/mcts/mcts/8c11431e0e0459a8/candidate-10.rs:109:16\n    |\n109 |         assert(tla_exists(a_to_p).satisfied_by(ex) ==> a_to_p(a).satisfied_by(ex));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/qwen-big/mcts/mcts/8c11431e0e0459a8/candidate-10.rs:110:16\n    |\n110 |         assert(tla_exists(a_to_p).leads_to(q).satisfied_by(ex));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

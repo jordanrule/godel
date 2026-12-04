@@ -147,36 +147,18 @@ def provenance(config):
     }
 
 
-def apply_edits(source, patch):
-    if not isinstance(patch, dict) or set(patch) != {"edits"}:
-        raise ValueError('Expected exactly {"edits": [...]}')
-    if not isinstance(patch["edits"], list) or not 1 <= len(patch["edits"]) <= 16:
-        raise ValueError("Provide 1-16 exact replacements")
-    for edit in patch["edits"]:
-        if not isinstance(edit, dict) or set(edit) != {"old", "new"}:
-            raise ValueError("Each edit requires exactly old and new")
-        old, new = edit["old"], edit["new"]
-        if not isinstance(old, str) or not old or not isinstance(new, str):
-            raise ValueError("Invalid replacement strings")
-        if source.count(old) != 1 or old == new:
-            raise ValueError("Anchor must be unique, exact, and changed")
-        source = source.replace(old, new, 1)
-    return source
-
-
-def final_json(text):
-    """Reasoning text is evidence, never executable proof code."""
+def answer_text(text):
+    """Final answer after any reasoning; unfinished reasoning is evidence, never code."""
     text = text.strip()
     if "</think>" in text:
         text = text.rsplit("</think>", 1)[1].strip()
     elif "<think>" in text:
         raise ValueError("Unfinished reasoning block; no final answer")
-    if text.startswith("```"):
-        match = re.fullmatch(r"```(?:json)?\s*\n(.*?)\n```", text, re.S)
-        if not match:
-            raise ValueError("Expected one JSON block")
-        text = match[1]
-    value = json.loads(text)
-    if not isinstance(value, dict):
-        raise ValueError("Expected a JSON object")
-    return value
+    return text
+
+
+def code_block(text):
+    blocks = re.findall(r"```(?:rust|verus)?[ \t]*\n(.*?)```", text, re.S)
+    if not blocks:
+        raise ValueError("No fenced code block in the reply")
+    return blocks[-1].strip("\n")

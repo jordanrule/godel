@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "866709298e3aa69e550d3046498a48310e4dd0026743550fd2b800f2f26906c7",
+  "parent_sha256": "12dc7b103fe9f9040f73ed00fa22d9acf0641250c08dd6048d6b4d35ecaf6645",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/qwen-big/mcts/mcts/de2183f87081db27/candidate-6.rs:105:13\n    |\n105 |             assert forall|i: nat| #[trigger] p2.satisfied_by(ex.suffix(i)) ==> #[trigger] p1.satisfied_by(ex.suffix(i)) by {\n    |             ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/qwen-big/mcts/mcts/de2183f87081db27/candidate-6.rs:116:13\n    |\n116 |             assert forall|i: nat| #[trigger] q1.satisfied_by(ex.suffix(i)) ==> #[trigger] q2.satisfied_by(ex.suffix(i)) by {\n    |             ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/qwen-big/mcts/mcts/de2183f87081db27/candidate-6.rs:87:1\n   |\n87 | pub proof fn leads_to_weaken<T>(spec: TempPred<T>, p1: TempPred<T>, q1: TempPred<T>, p2: TempPred<T>, q2: TempPred<T>)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen-big/mcts/mcts/de2183f87081db27/candidate-6.rs:97:103\n   |\n97 |                 assert forall|ex2: Execution<T>| #[trigger] spec.satisfied_by(ex2) implies #[trigger] p1.leads_to(q1).satisfied_by(ex2) by {\n   |                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/qwen-big/mcts/mcts/de2183f87081db27/candidate-6.rs:102:20\n    |\n102 |             assert(spec.satisfied_by(ex));\n    |                    ^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met: cannot prove that there exists values that satisfy the condition of the choose expression\n   --> results/qwen-big/mcts/mcts/de2183f87081db27/candidate-6.rs:127:47\n    |\n127 |             let j = choose|j: nat| #[trigger] p1.satisfied_by(ex.suffix(i + j));\n    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors; 2 warnings emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

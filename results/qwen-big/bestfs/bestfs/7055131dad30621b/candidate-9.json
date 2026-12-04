@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "813549114282d8ff9c811947a9274d34bc1fb218d4f47f4ff19075265202a3bb",
+  "parent_sha256": "2c9803cd253be848c4c5c38e741f1596039a790408e85e4c829e7b111f877eee",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0432]: unresolved import `vstd::seq_lib::lemma_filter_push`\n  --> results/qwen-big/bestfs/bestfs/7055131dad30621b/candidate-9.rs:14:9\n   |\n14 |     use vstd::seq_lib::lemma_filter_push;\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `lemma_filter_push` in `seq_lib`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0432`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

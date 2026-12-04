@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "5e158a0dfadf080af676ee5a7620a8b2a447c2539691c4a805460a72b2845374",
+  "parent_sha256": "c20a6d19e7ed335944dc225fd32b0ccf131df291b1500ed588369886a7102b68",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/qwen/best-of-n-norag/best-of-n/8c11431e0e0459a8/candidate-1.rs:102:1\n    |\n102 | pub proof fn leads_to_exists_intro<T, A>(spec: TempPred<T>, a_to_p: spec_fn(A) -> TempPred<T>, q: TempPred<T>)\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n   --> results/qwen/best-of-n-norag/best-of-n/8c11431e0e0459a8/candidate-1.rs:104:13\n    |\n102 | pub proof fn leads_to_exists_intro<T, A>(spec: TempPred<T>, a_to_p: spec_fn(A) -> TempPred<T>, q: TempPred<T>)\n    | -------------------------------------------------------------------------------------------------------------- at the end of the function body\n103 |     requires forall |a: A| #[trigger] spec.entails(a_to_p(a).leads_to(q)),\n104 |     ensures spec.entails(tla_exists(a_to_p).leads_to(q)),\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: precondition not satisfied\n   --> results/qwen/best-of-n-norag/best-of-n/8c11431e0e0459a8/candidate-1.rs:108:5\n    |\n96  |     requires forall |a: A| spec.entails(#[trigger] a_to_p(a)),\n    |              ------------------------------------------------ failed precondition\n...\n108 |     spec_entails_tla_forall(spec, a_to_p);\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

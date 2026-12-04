@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "c56a7c0306d443917ead3fd45d3fcb7a6f243b440cf681211941485080866a72",
+  "parent_sha256": "2aa7325bd1136614f4234a80b898af77bfcd5fd044264749035825b5e235135b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_filter_pred` in module `vstd::seq_lib`\n  --> results/qwen/bestfs/bestfs/7055131dad30621b/candidate-5.rs:18:28\n   |\n18 |             vstd::seq_lib::lemma_filter_pred(s, pred, i);\n   |                            ^^^^^^^^^^^^^^^^^ not found in `vstd::seq_lib`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

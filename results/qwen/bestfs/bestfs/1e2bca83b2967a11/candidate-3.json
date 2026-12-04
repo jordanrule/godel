@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "8786dcab8d6c80a4d090d1544928afc280e02fcd81b2737c607b196ff971a604",
+  "parent_sha256": "dfd303ebe7720602c647a3d1dba64ed3006f0f1bdddc833983213fe86724ba2e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: unknown prover name for assert-by (supported provers: 'compute_only', 'compute', 'bit_vector', and 'nonlinear_arith')\n   --> results/qwen/bestfs/bestfs/1e2bca83b2967a11/candidate-3.rs:116:13\n    |\n116 |             assert(p.satisfied_by(ex)) by (implies_apply);\n    |             ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

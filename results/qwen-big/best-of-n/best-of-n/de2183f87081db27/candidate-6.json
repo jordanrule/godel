@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "e1813f1a94cf34d6618c4f9ae63e25e33543dd7ca244a9432d7d35fd7abfe3bc",
+  "parent_sha256": "507d2278ce9f89ea9a88cb5b7189ffabc4ad258044ca4f2484a16596b1da795c",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `satisfies` found for struct `Execution` in the current scope\n   --> results/qwen-big/best-of-n/best-of-n/de2183f87081db27/candidate-6.rs:105:37\n    |\n8   | pub struct Execution<T> {\n    | ----------------------- method `satisfies` not found for this struct\n...\n105 |                 assert(ex.suffix(i).satisfies(p1) ==> exists|k: nat| #[trigger] q1.satisfied_by(ex.suffix(i + k)));\n    |                                     ^^^^^^^^^ method not found in `Execution<T>`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

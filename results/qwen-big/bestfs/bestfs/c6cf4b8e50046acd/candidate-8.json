@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "3cad6d341a830646437848011500194e0509f0c9da95a5d6e7508c857c885f9b",
+  "parent_sha256": "4d8f54f00703a6b0c791bec93c7d236c9235b3134b569891170d5346ebb3e429",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_index_contains` in this scope\n  --> results/qwen-big/bestfs/bestfs/c6cf4b8e50046acd/candidate-8.rs:18:9\n   |\n18 |         lemma_index_contains(s, i);\n   |         ^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

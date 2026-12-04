@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 16,
+  "source_sha256": "a5c6cc0295c890a29e5c2006b232ca048c7192e7861d0cd9657bcf4f323f03dc",
+  "parent_sha256": "fe06ac8f8082786391143ff0d70503174ea4c6500657acd78a006424160668c2",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n  --> results/qwen-big/bestfs/bestfs/5a1d1d52ebc061f9/candidate-16.rs:27:22\n   |\n7  | pub fn vec_erase<A>(v: &mut Vec<A>, start: usize, end: usize)\n   |                  - type parameter from outer item\n...\n27 |         reveal(Seq::<A>::subrange);\n   |               -      ^ use of generic parameter from outer item\n   |               |\n   |               help: try introducing a local generic parameter here: `<A>`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

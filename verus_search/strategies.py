@@ -1,12 +1,12 @@
 """Four distinct bounded searches over guarded Verus source states."""
 
+from dataclasses import replace
 import heapq
 import itertools
 import math
 import re
 
 from .engine import InvalidModelOutput, SAFETY
-from .schemas import hierarchy_schema
 
 
 def bestfs(session, root):
@@ -100,63 +100,41 @@ def mcts(session, root):
             node = node.parent
 
 
-def order_helpers(value, limit, source):
-    if not isinstance(value, dict) or set(value) != {"helpers", "integration"}:
-        raise InvalidModelOutput("Expected helpers and integration")
-    helpers = value["helpers"]
-    if (not isinstance(helpers, list) or not 1 <= len(helpers) <= limit
-            or not isinstance(value["integration"], str) or not value["integration"].strip()):
-        raise InvalidModelOutput("Empty/oversized helper plan")
-    by_name = {}
-    for helper in helpers:
-        if (not isinstance(helper, dict) or set(helper) != {"name", "depends_on", "statement"}
-                or not isinstance(helper["name"], str)
-                or not re.fullmatch(r"godel_subgoal_\d+", helper["name"])
-                or helper["name"] in by_name
-                or re.search(r"\b" + helper["name"] + r"\b", source)
-                or not isinstance(helper["depends_on"], list)
-                or not all(isinstance(d, str) for d in helper["depends_on"])
-                or len(helper["depends_on"]) != len(set(helper["depends_on"]))
-                or not isinstance(helper["statement"], str) or not helper["statement"].strip()):
-            raise InvalidModelOutput("Invalid helper name, dependency list, or statement")
-        by_name[helper["name"]] = helper
-    if any(d not in by_name for h in helpers for d in h["depends_on"]):
-        raise InvalidModelOutput("Unknown helper dependency")
-    ordered, completed = [], set()
-    while len(ordered) < len(helpers):
-        ready = [h for h in helpers if h["name"] not in completed
-                 and set(h["depends_on"]) <= completed]
-        if not ready:
-            raise InvalidModelOutput("Cyclic helper dependencies")
-        ordered.extend(ready)
-        completed.update(h["name"] for h in ready)
-    return ordered
+def parse_helpers(text, limit, source):
+    helpers = []
+    for match in re.finditer(r"(?m)^\W*(godel_subgoal_\d+)\W*[:|-]\s*(.+)$", text):
+        name = match[1]
+        if (name not in [h["name"] for h in helpers] and len(helpers) < limit
+                and not re.search(r"\b" + name + r"\b", source)):
+            helpers.append({"name": name, "statement": match[2].strip()[:700]})
+    if not helpers:
+        raise InvalidModelOutput("No helper lemmas found")
+    integration = re.search(r"(?mi)^\W*integration\W*[:|-]\s*(.+)$", text)
+    return helpers, integration[1].strip()[:700] if integration else "Use the helper lemmas."
 
 
 def hierarchical(session, root):
     try:
-        plan = session.ask("planner", SAFETY + session.context(root) + f"""
-Extract 1-{session.limits.branches} useful helper lemmas to prove independently,
-then integrate them. New helpers must be root-level proof functions inside verus!.
-Return exactly {{"helpers":[{{"name":"godel_subgoal_0","depends_on":[],
-"statement":"precise typed parameters, requires/ensures and purpose"}}],
-"integration":"how to use the verified helpers in the original proof"}}.
-Dependencies must form a DAG. No assumptions or unproved subgoals.""",
-                           schema=hierarchy_schema(session.limits.branches))
-        helpers = order_helpers(plan, session.limits.branches, root.source)
+        text = session.ask("planner", SAFETY + "\n\n" + session.context(root) + f"""
+Decompose the proof: name 1-{session.limits.branches} helper lemmas that, once proved, make the
+TARGET easy. A helper is a root-level `proof fn` with typed parameters and requires/ensures;
+it may only use earlier helpers. Answer with exactly these lines and nothing else:
+godel_subgoal_0: precise typed statement (requires/ensures) and purpose
+godel_subgoal_1: ...
+INTEGRATION: how the target's proof should use the helpers""")
+        helpers, integration = parse_helpers(text, session.limits.branches, root.source)
     except InvalidModelOutput as error:
         session.event({"kind": "invalid_hierarchy", "error": str(error)})
         return
     base = root
     for helper in helpers:
-        session.iteration("helper", helper=helper["name"], depends_on=helper["depends_on"])
+        session.iteration("helper", helper=helper["name"])
         extension_base = session.directory / "extension-base.rs"
         extension_base.write_text(base.source)
-        state = base
+        state = replace(base, chunk=None)
         instruction = (
             f"Add and completely prove exactly one new root-level proof fn {helper['name']}. "
             f"Statement: {helper['statement']}\n"
-            f"Use only established helpers {helper['depends_on']}. "
             "Leave every existing function, including its body, unchanged. "
             "Do not add other functions. If repairing, repair only this new helper."
         )
@@ -173,10 +151,11 @@ Dependencies must form a DAG. No assumptions or unproved subgoals.""",
         base = state
         session.freeze_helpers(base)
         session.event({"kind": "proved_subgoal", "name": helper["name"]})
+    base = replace(base, chunk=None)
     for _ in range(session.limits.repairs + 1):
         base = session.propose(base, "Use the verified helpers to prove the ORIGINAL goals. "
                                "Keep all godel_subgoal_ function signatures and bodies unchanged. "
-                               + plan["integration"])
+                               + integration)
         if session.solved or not base.expandable:
             return
 

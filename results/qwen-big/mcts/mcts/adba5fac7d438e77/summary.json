@@ -1,0 +1,66 @@
+{
+  "id": "VeruSAGE-Bench/IR__delegation_map_v__impl4__all_keys_agree",
+  "family": "IronKV",
+  "method": "mcts",
+  "solved": false,
+  "status": "inference_error",
+  "calls": 13,
+  "output_tokens": 8882,
+  "verifier_calls": 5,
+  "seconds": 900.0064088749932,
+  "roles": {
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 25599,
+      "completion_tokens": 813,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 8,
+      "prompt_tokens": 33771,
+      "completion_tokens": 6069,
+      "reserved_tokens": 2000
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 40,
+    "seconds": 900,
+    "branches": 4,
+    "depth": 5,
+    "repairs": 3,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 4,
+    "unsafe_edit": 1
+  },
+  "event_counts": {
+    "candidate": 6,
+    "iteration": 4,
+    "model_call": 12,
+    "expansion": 5,
+    "proposal": 8,
+    "duplicate": 1,
+    "backpropagation": 3,
+    "invalid_candidate": 1,
+    "inference_error": 1,
+    "task_error": 1
+  },
+  "search": {
+    "iterations": 4,
+    "proposals": 8,
+    "expanded_states": 5,
+    "max_depth": 3,
+    "max_fanout": 4,
+    "sibling_proposals": 3,
+    "rollout_proposals": 4,
+    "first_solve": null
+  }
+}

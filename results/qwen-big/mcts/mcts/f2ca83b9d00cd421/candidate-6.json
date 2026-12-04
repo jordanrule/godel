@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "d80c14149f0a2cd87e36c627d7670f26c869ddec467573eadd54ec3a1995b084",
+  "parent_sha256": "40a5cce9672d6479f7d1db403c001038d8419c85c39eb29e58360ef6adbd283b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_map_insert_domain` in module `vstd::map`\n   --> results/qwen-big/mcts/mcts/f2ca83b9d00cd421/candidate-6.rs:155:16\n    |\n155 |     vstd::map::lemma_map_insert_domain(log, logIndexUpper, log_entry);\n    |                ^^^^^^^^^^^^^^^^^^^^^^^ help: a function with a similar name exists: `axiom_map_insert_domain`\n    |\n   ::: /Users/jrule/git/godel/.tools/verus-systems/source/vstd/map.rs:212:1\n    |\n212 | pub broadcast proof fn axiom_map_insert_domain<K, V>(m: Map<K, V>, key: K, value: V)\n    | ------------------------------------------------------------------------------------ similarly named function `axiom_map_insert_domain` defined here\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

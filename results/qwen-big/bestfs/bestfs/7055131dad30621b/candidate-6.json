@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "f96b622c3bb83789d5d84b5ed8097797febc1d9136cec8927c5a63840ca136c2",
+  "parent_sha256": "671e8eaed4cd3946c5fea7def040d02432e6f7518eec9da2cd66e3b502a436dd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0284]: type annotations needed\n  --> results/qwen-big/bestfs/bestfs/7055131dad30621b/candidate-6.rs:20:70\n   |\n20 |     assert(push_e_filtered.len() == filtered_s.len() + (if pred(e) { 1 } else { 0 }));\n   |                                                                      ^ cannot infer type of the type parameter `hint_please_add_suffix_on_literal_like_100u32_or_100int_or_100nat` declared on the function `spec_literal_integer`\n   |\n   = note: cannot satisfy `<vstd::prelude::nat as vstd::prelude::SpecAdd<_>>::Output == _`\nhelp: consider specifying the generic argument\n   |\n20 |     assert(push_e_filtered.len() == filtered_s.len() + (if pred(e) { 1::<hint_please_add_suffix_on_literal_like_100u32_or_100int_or_100nat> } else { 0 }));\n   |                                                                       +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0284`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "VeruSAGE-Bench/AL__true_pred_on_all_element_equal_to_pred_on_all_index",
+  "family": "Anvil",
+  "method": "mcts",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 4863,
+  "verifier_calls": 10,
+  "seconds": 806.5873033750104,
+  "roles": {
+    "planner": {
+      "calls": 11,
+      "prompt_tokens": 30422,
+      "completion_tokens": 1603,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 13,
+      "prompt_tokens": 34003,
+      "completion_tokens": 3260,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 40,
+    "seconds": 900,
+    "branches": 4,
+    "depth": 5,
+    "repairs": 3,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 8,
+    "syntax_failed": 1,
+    "compiler_failed": 2
+  },
+  "event_counts": {
+    "candidate": 11,
+    "iteration": 5,
+    "model_call": 24,
+    "expansion": 11,
+    "proposal": 14,
+    "duplicate": 3,
+    "backpropagation": 4
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 14,
+    "expanded_states": 11,
+    "max_depth": 4,
+    "max_fanout": 4,
+    "sibling_proposals": 4,
+    "rollout_proposals": 9,
+    "first_solve": null
+  }
+}

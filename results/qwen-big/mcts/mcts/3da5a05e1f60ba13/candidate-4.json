@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "1383769c885e396f2ab5b3e70d75ce7aead4314d962f5cc5dbc5dd3e135cfc0f",
+  "parent_sha256": "de94d6bb08f7978bc46a7a318a06026ccf71731bcac70822450f6c1c8ada690b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_vec_equal_serialize_equal` in this scope\n   --> results/qwen-big/mcts/mcts/3da5a05e1f60ba13/candidate-4.rs:266:17\n    |\n266 |                 lemma_vec_equal_serialize_equal(v1, v2);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

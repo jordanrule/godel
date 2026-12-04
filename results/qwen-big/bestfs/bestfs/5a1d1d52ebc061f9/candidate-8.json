@@ -1,0 +1,27 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "7bb544e26f672b03aedf5796a056c100e841180c6300fd5c95696e2d30f6b97b",
+  "parent_sha256": "71fc875a2a220c12f2ce4f7bbb6865b04a3b35892801c396ff25db496de0438b",
+  "status": "unsafe_edit",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "Disallowed changes found in the body of function: fn vec_erase < A > (v : & mut Vec < A > , start : usize , end : usize)\nDisallowed changes made to Verus macros in the original files.\n",
+        "stderr": "Disallowed proof/program changes\n",
+        "status": "rejected"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 1,
+    "stdout": "Disallowed changes found in the body of function: fn vec_erase < A > (v : & mut Vec < A > , start : usize , end : usize)\nDisallowed changes made to Verus macros in the original files.\n",
+    "stderr": "Disallowed proof/program changes\n",
+    "status": "rejected"
+  },
+  "verification": null
+}

@@ -12,12 +12,12 @@ from verus_search.inference import InferenceError
 from verus_search.reporting import report
 from verus_search.runner import run
 from verus_search.tasks import BENCHMARK_COMMIT, load_selection, select, validate_tasks
-from test_strategies import FakeLibrary, QueueModel, action
+from test_strategies import FakeLibrary, QueueModel
 
 
 def task(index, category="AL"):
     family = {"AL": "Anvil", "AC": "Anvil", "IR": "IronKV", "NO": "NodeReplication"}[category]
-    source = f"synthetic {category} task {index}"
+    source = f"verus! {{\nproof fn tgt()\n    ensures true,\n{{\n}}\n}} // {category} {index}"
     return {"id": f"VeruSAGE-Bench/{category}__{index}", "suite": "VeruSAGE-Bench",
             "category": category, "family": family, "group": family, "input": source,
             "input_sha256": digest(source), "split": "development", "exposed": True}
@@ -158,8 +158,8 @@ class RunnerTests(unittest.TestCase):
             root = Path(tmp)
             tasks = [task(0)]
             selection(root / "selection", tasks)
-            planner = QueueModel([{"actions": [action("prove")]}])
-            coder = QueueModel([{"source": "synthetic proof"}])
+            planner = QueueModel(["1.0 | prove"])
+            coder = QueueModel(["```rust\nverus! { proof fn tgt() { assert(true); } }\n```"])
             library = FakeLibrary()
             library.meta = {"fixture": True}
             config = {"limits": asdict(Limits()), "seed": 42, "request_timeout": 10,

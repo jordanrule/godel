@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "4a74eb79ebb34156971120d8aa01e169b1062a5eb3d60c9470856a5063df4693",
+  "parent_sha256": "d56b92dc832fc0174a7c082267ef881aecbded01d91ce548795823f5cb90d26e",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/qwen-big/bestfs/bestfs/827a57f3260d5b97/candidate-7.rs:83:7\n   |\n83 | proof fn tla_forall_implies_equality2<T, A>(p: TempPred<T>, a_to_q: spec_fn(A) -> TempPred<T>)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen-big/bestfs/bestfs/827a57f3260d5b97/candidate-7.rs:92:20\n   |\n92 | ...sert(tla_forall(|a: A| p.implies(a_to_q(a))).satisfied_by(ex) == forall|a: A| #[trigger] (p.implies(a_to_q(a))).satisfied_by(ex));\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/qwen-big/bestfs/bestfs/827a57f3260d5b97/candidate-7.rs:94:24\n   |\n94 |                 assert(p.satisfied_by(ex) ==> a_to_q(a).satisfied_by(ex));\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

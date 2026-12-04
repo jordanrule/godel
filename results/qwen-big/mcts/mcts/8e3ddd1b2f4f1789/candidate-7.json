@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "dcc1a765bb94a19a03be47f96d93f38d59f023f81f1838a088ec769291d33b26",
+  "parent_sha256": "142a54ba7244d6914d68b8bf5f2a0eee007c726a8ce6df8db190595f2ef6741f",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `group_map_properties` in this scope\n  --> results/qwen-big/mcts/mcts/8e3ddd1b2f4f1789/candidate-7.rs:62:19\n   |\n62 |     broadcast use group_map_properties;\n   |                   ^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::map_lib::group_map_properties;\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

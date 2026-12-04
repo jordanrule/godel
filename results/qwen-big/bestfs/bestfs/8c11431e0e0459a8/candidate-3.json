@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "cf92585f5fb010cde9f7fb75ede55393026d4db309b031cb90ab1deb777faa51",
+  "parent_sha256": "c20a6d19e7ed335944dc225fd32b0ccf131df291b1500ed588369886a7102b68",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: reveal/fuel statements require a spec-mode function, got proof-mode function\n   --> results/qwen-big/bestfs/bestfs/8c11431e0e0459a8/candidate-3.rs:110:9\n    |\n110 |         reveal(tla_forall_leads_to_equality1);\n    |         ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

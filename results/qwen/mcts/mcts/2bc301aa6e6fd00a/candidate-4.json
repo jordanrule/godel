@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "68386cdb9e3061d694d36cc6fe14289c85673bc1c3dc71e1aef70e2197cd33fa",
+  "parent_sha256": "60041a10130a67e80887d0ab9c84fd1cf70030b5169df05a7082db876c902c52",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_div_nonincreasing` in this scope\n  --> results/qwen/mcts/mcts/2bc301aa6e6fd00a/candidate-4.rs:37:9\n   |\n37 |         lemma_div_nonincreasing(i + buffer_size as int, buffer_size as int);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_div_nonincreasing;\n   |\n\nerror[E0425]: cannot find function `lemma_div_by_self` in this scope\n  --> results/qwen/mcts/mcts/2bc301aa6e6fd00a/candidate-4.rs:38:9\n   |\n38 |         lemma_div_by_self(buffer_size as int);\n   |         ^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_div_by_self;\n   |\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

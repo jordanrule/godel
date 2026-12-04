@@ -1,0 +1,53 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nVerified Verus proofs for reference (other lemmas):\n\n// vec-loop: relate a Vec to its Seq view with invariants over indices.\nfn all_positive(v: &Vec<u32>) -> (b: bool)\n    ensures b == (forall|i: int| 0 <= i < v@.len() ==> v@[i] > 0),\n{\n    let mut i: usize = 0;\n    while i < v.len()\n        invariant\n            i <= v.len(),\n            forall|j: int| 0 <= j < i ==> v@[j] > 0,\n        decreases v.len() - i,\n    {\n        if v[i] == 0 {\n            return false;\n        }\n        i = i + 1;\n    }\n    true\n}\n\n// loop-invariant: exec loops need invariants for every fact the proof relies on and decreases.\nfn double_count(n: u32) -> (r: u64)\n    requires n <= 1000,\n    ensures r == 2 * (n as u64),\n{\n    let mut i: u32 = 0;\n    let mut acc: u64 = 0;\n    while i < n\n        invariant\n            i <= n,\n            n <= 1000,\n            acc == 2 * (i as u64),\n        decreases n - i,\n    {\n        i = i + 1;\n        acc = acc + 2;\n    }\n    acc\n}\n\n    #[verifier(external_body)]\n    pub proof fn tracked_remove(tracked &mut self, i: int) -> (tracked ret: A)\n        requires\n            0 <= i < old(self).len(),\n        ensures\n            ret === old(self)[i],\n            self.len() == old(self).len() - 1,\n            self == old(self).remove(i),\n    {\n        unimplemented!()\n    }\n\n    #[verifier(external_body)]\n    pub proof fn tracked_insert(tracked &mut self, i: int, tracked v: A)\n        requires\n            0 <= i <= old(self).len(),\n        ensures\n            self.len() == old(self).len() + 1,\n            self == old(self).insert(i, v),\n    {\n        unimplemented!()\n    }\n\n    pub proof fn tracked_pop(tracked &mut self) -> (tracked ret: A)\n        requires\n            old(self).len() > 0,\n        ensures\n            ret === old(self).last(),\n            self.len() == old(self).len() - 1,\n            *self == old(self).take(old(self).len() - 1),\n    {\n        broadcast use group_seq_axioms;\n\n        assert(self.remove(self.len() - 1) =~= self.take(self.len() - 1));\n        self.tracked_remove(self.len() - 1)\n    }\n\n\nAvailable vstd library contracts:\nvstd::seq: proof fn tracked_remove (tracked & mut self , i : int) -> (tracked ret : A) requires 0 <= i < old (self) . len () , ensures ret === old (self) [i] , self . len () == old (self) . len () - 1 , self == old (self) . remove (i) ,\nvstd::seq: uninterp spec fn subrange (self , start_inclusive : int , end_exclusive : int) -> Seq < A > recommends 0 <= start_inclusive <= end_exclusive <= self . len () ,\nvstd::seq_lib: proof fn lemma_no_dup_set_cardinality (self) requires self . to_set () . len () == self . len () , ensures self . no_duplicates () , decreases self . len () ,\nvstd::seq_lib: proof fn lemma_update_is_remove_insert < A > (s : Seq < A > , i : int , a : A) requires 0 <= i < s . len () , ensures # [trigger] s . update (i , a) =~= s . remove (i) . insert (i , a) , decreases s . len () ,\nvstd::seq_lib: proof fn lemma_multiset_has_no_duplicates (self) requires self . no_duplicates () , ensures forall | x : A | self . to_multiset () . contains (x) ==> self . to_multiset () . count (x) == 1 , decreases self . len () ,\n\nFILE (context may be abridged):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus! {\n\npub fn vec_erase<A>(v: &mut Vec<A>, start: usize, end: usize)\n    requires\n        start <= end <= old(v).len(),\n    ensures\n        true,\n        v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n            end as int,\n            old(v)@.len() as int,\n        ),\n{\n    let mut deleted = 0;\n    while deleted < end - start {\n        v.remove(start);\n        deleted = deleted + 1;\n    }\n}\n\n} // verus!\n\n```\n\nTARGET to prove (currently):\n```rust\npub fn vec_erase<A>(v: &mut Vec<A>, start: usize, end: usize)\n    requires\n        start <= end <= old(v).len(),\n    ensures\n        true,\n        v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n            end as int,\n            old(v)@.len() as int,\n        ),\n{\n    let mut deleted = 0;\n    while deleted < end - start {\n        v.remove(start);\n        deleted = deleted + 1;\n    }\n}\n```\n\nVerifier feedback on the current file:\nerror: loop must have a decreases clause\n  --> results/qwen-big/mcts/mcts/5a1d1d52ebc061f9/candidate-0.rs:18:5\n   |\n18 |     while deleted < end - start {\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: to disable this check, use #[verifier::exec_allows_no_decreases_clause] on the function\n\nerror: aborting due to 1 previous error\n\n\n\nINSTRUCTION: Add a `decreases (end - start) - deleted` clause to the while loop to prove termination\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Use only functions that appear above or in vstd. No prose.",
+  "response": {
+    "content": "```rust\npub fn vec_erase<A>(v: &mut Vec<A>, start: usize, end: usize)\n    requires\n        start <= end <= old(v).len(),\n    ensures\n        true,\n        v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n            end as int,\n            old(v)@.len() as int,\n        ),\n{\n    let mut deleted = 0;\n    while deleted < end - start\n        invariant\n            deleted <= end - start,\n            v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n                end as int,\n                old(v)@.len() as int,\n            ) + (old(v)@.subrange(start as int, (start + deleted) as int)),\n        decreases (end - start) - deleted,\n    {\n        v.remove(start);\n        deleted = deleted + 1;\n    }\n}\n```",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 211,
+      "prompt_tokens": 2005,
+      "total_tokens": 2216,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```rust\npub fn vec_erase<A>(v: &mut Vec<A>, start: usize, end: usize)\n    requires\n        start <= end <= old(v).len(),\n    ensures\n        true,\n        v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n            end as int,\n            old(v)@.len() as int,\n        ),\n{\n    let mut deleted = 0;\n    while deleted < end - start\n        invariant\n            deleted <= end - start,\n            v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n                end as int,\n                old(v)@.len() as int,\n            ) + (old(v)@.subrange(start as int, (start + deleted) as int)),\n        decreases (end - start) - deleted,\n    {\n        v.remove(start);\n        deleted = deleted + 1;\n    }\n}\n```"
+          }
+        }
+      ],
+      "created": 1796366831,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 211,
+        "prompt_tokens": 2005,
+        "total_tokens": 2216,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-EMAmUQAcVkkEdLV68L34xrES4wm4rw99",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2005,
+        "prompt_ms": 3316.674,
+        "prompt_per_token_ms": 1.6542014962593516,
+        "prompt_per_second": 604.5212764353687,
+        "predicted_n": 211,
+        "predicted_ms": 27766.708,
+        "predicted_per_token_ms": 132.22241904761904,
+        "predicted_per_second": 7.563013951815966
+      }
+    }
+  }
+}

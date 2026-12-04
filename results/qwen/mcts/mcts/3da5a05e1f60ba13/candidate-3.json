@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "39232e229c54ce408e32abfc742c0cfbc92d4886e2f63c9dc19a77610ba4ab41",
+  "parent_sha256": "4891f859e3f9a4ffd6b3bfbb7bf0de32de42f962ce8a76fab0e9155c1e87778f",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: `is_marshalable` not found\n   --> results/qwen/mcts/mcts/3da5a05e1f60ba13/candidate-3.rs:255:9\n    |\n255 |         reveal(CKeyHashMap::is_marshalable);\n    |         ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

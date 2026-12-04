@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "ab077250237aae31aee8e88f4a4b37ece666f4052c55c59a1b6e1dbab8e80dce",
+  "parent_sha256": "7a036397c14acb01c3beea783c9de9d02406ad017a0dfe500050ea3b5f94c856",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0107]: associated function takes 0 generic arguments but 1 generic argument was supplied\n  --> results/qwen-big/best-of-n/best-of-n/195c03c888bbe13d/candidate-5.rs:32:45\n   |\n32 |         assert(seq_to_set_rec(seq) =~= Set::empty::<A>());\n   |                                             ^^^^^----- help: remove the unnecessary generics\n   |                                             |\n   |                                             expected 0 generic arguments\n   |\nnote: associated function defined here, with 0 generic parameters\n  --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/set.rs:53:24\n   |\n53 |     pub closed spec fn empty() -> Set<A> {\n   |                        ^^^^^\n\nerror[E0107]: associated function takes 0 generic arguments but 1 generic argument was supplied\n  --> results/qwen-big/best-of-n/best-of-n/195c03c888bbe13d/candidate-5.rs:33:21\n   |\n33 |         assert(Set::empty::<A>().finite());\n   |                     ^^^^^----- help: remove the unnecessary generics\n   |                     |\n   |                     expected 0 generic arguments\n   |\nnote: associated function defined here, with 0 generic parameters\n  --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/set.rs:53:24\n   |\n53 |     pub closed spec fn empty() -> Set<A> {\n   |                        ^^^^^\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0107`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

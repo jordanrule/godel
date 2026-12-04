@@ -1,0 +1,51 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_append",
+  "family": "NodeReplication",
+  "method": "hierarchical",
+  "solved": false,
+  "status": "invalid_hierarchy",
+  "calls": 1,
+  "output_tokens": 600,
+  "verifier_calls": 1,
+  "seconds": 60.75662137498148,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 4244,
+      "completion_tokens": 600,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 40,
+    "seconds": 900,
+    "branches": 4,
+    "depth": 5,
+    "repairs": 3,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1
+  },
+  "event_counts": {
+    "candidate": 1,
+    "model_call": 1,
+    "invalid_hierarchy": 1
+  },
+  "search": {
+    "iterations": 0,
+    "proposals": 0,
+    "expanded_states": 0,
+    "max_depth": 0,
+    "max_fanout": 0,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

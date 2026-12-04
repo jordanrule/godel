@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "a4ffe54ef7f44ed6e48c1a60bce8e4aa2e3bed5d8741ac71e364f3d6fa2c75e1",
+  "parent_sha256": "6d88fb6c24b72ab58215aa4bc50523bf6255e785301ab231c04c7a23acf49c7d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: recursive function must have a decreases clause\n  --> results/qwen-big/best-of-n/best-of-n/195c03c888bbe13d/candidate-9.rs:28:7\n   |\n28 | proof fn seq_to_set_rec_contains<A>(seq: Seq<A>)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

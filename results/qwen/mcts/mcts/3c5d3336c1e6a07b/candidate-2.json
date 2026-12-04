@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "028ada02f613c649fa522385173595132377cc0310625e31868c7cd07aac2ce3",
+  "parent_sha256": "c803ac3fb8d494ea02be78facf7e04779db8808738b1bcb7b4a275106d7a0af5",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `group_map_axioms` in this scope\n  --> results/qwen/mcts/mcts/3c5d3336c1e6a07b/candidate-2.rs:74:19\n   |\n74 |     broadcast use group_map_axioms;\n   |                   ^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::map::group_map_axioms;\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

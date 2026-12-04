@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "0ad47e7228437172cc0de42e165117d0a5af881efb1b4c127adf1b71a99bfded",
+  "parent_sha256": "5c3b47279d27ab65a19f39027ce5e92b38ff2fc640fb56b893b1d8199569d445",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `compute_nrstate_at_version_preserves_helper` in this scope\n  --> results/qwen-big/bestfs/bestfs/3c5d3336c1e6a07b/candidate-5.rs:74:5\n   |\n74 |     compute_nrstate_at_version_preserves_helper(a, b, version);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

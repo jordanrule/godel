@@ -31,6 +31,9 @@ HELPER = ("proof fn godel_subgoal_0(x: int, y: int)\n"
           "{ assert(" + GOAL + ") by (nonlinear_arith); }\n")
 WITH_HELPER = HEADER + "{}\n" + HELPER + "}\n"
 FINAL = HEADER + "{ godel_subgoal_0(x, y); }\n" + HELPER + "}\n"
+SIGNATURE = HEADER.split("verus! {\n", 1)[1]
+PROOF_FN = SIGNATURE + "{ assert(" + GOAL + ") by (nonlinear_arith); }"
+FINAL_FN = SIGNATURE + "{ godel_subgoal_0(x, y); }"
 
 
 class VerifierSummaryTests(unittest.TestCase):
@@ -100,8 +103,8 @@ class RealVerusTests(unittest.TestCase):
 
     def test_syntax_error_is_repairable_without_verifying_unguarded_code(self):
         broken = HEADER + "{ let broken = ; }\n}\n"
-        coder = QueueModel([{"edits": [{"old": broken, "new": PROOF}]}])
-        task = {"input": ORIGINAL, "id": "synthetic-syntax", "suite": "VeruSAGE-Bench",
+        coder = QueueModel(["```rust\n" + PROOF_FN + "\n```"])
+        task = {"input": ORIGINAL, "id": "synthetic__target", "suite": "VeruSAGE-Bench",
                 "family": "synthetic"}
         session = Session(CONFIG, task, {"coder": coder}, FakeLibrary(),
                           self.directory / "syntax", Limits(), 42)
@@ -132,15 +135,9 @@ class RealVerusTests(unittest.TestCase):
                                 0)
 
     def test_real_hierarchical_search_verifies_helper_then_original_file(self):
-        planner = QueueModel([{
-            "helpers": [{"name": "godel_subgoal_0", "depends_on": [], "statement": GOAL}],
-            "integration": "call helper",
-        }])
-        coder = QueueModel([
-            {"edits": [{"old": ORIGINAL, "new": WITH_HELPER}]},
-            {"edits": [{"old": WITH_HELPER, "new": FINAL}]},
-        ])
-        task = {"input": ORIGINAL, "id": "synthetic-polynomial", "suite": "VeruSAGE-Bench",
+        planner = QueueModel(["godel_subgoal_0: " + GOAL + "\nINTEGRATION: call helper"])
+        coder = QueueModel(["```rust\n" + HELPER + "```", "```rust\n" + FINAL_FN + "\n```"])
+        task = {"input": ORIGINAL, "id": "synthetic__target", "suite": "VeruSAGE-Bench",
                 "family": "synthetic"}
         session = Session(CONFIG, task, {"planner": planner, "coder": coder}, FakeLibrary(),
                           self.directory / "hierarchy", Limits(repairs=0), 42)

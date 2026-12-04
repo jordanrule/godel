@@ -61,14 +61,14 @@ class LocalModel:
             raise ValueError("llama.cpp server build does not match the pinned commit")
         if Path(props["model_path"]).resolve() != Path(profile["file"]).resolve():
             raise ValueError("Server is serving the wrong GGUF")
-        if props["model_alias"] != profile["id"] or props["total_slots"] != 1:
-            raise ValueError("Server must use the profile's --alias and --parallel 1")
+        if props["model_alias"] != profile["id"] or props["total_slots"] != profile.get("slots", 1):
+            raise ValueError("Server must use the profile's --alias and --parallel <slots>")
         context = props["default_generation_settings"]["n_ctx"]
         if context != profile["context_tokens"]:
             raise ValueError("Server context differs from model configuration")
         self.meta = {"profile": profile, "server_properties": props}
 
-    def generate(self, prompt, max_tokens, seed, timeout, temperature, schema=None):
+    def generate(self, prompt, max_tokens, seed, timeout, temperature):
         started = time.monotonic()
         messages = [{"role": "user", "content": prompt}]
         # Render/count with the actual server template, including R1/Qwen special tokens.
@@ -90,11 +90,6 @@ class LocalModel:
             "cache_prompt": False, "top_p": 0.95, "top_k": 40, "min_p": 0.0,
             "repeat_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0,
         }
-        if schema is not None:
-            payload["response_format"] = {
-                "type": "json_schema",
-                "json_schema": {"name": "proof_search", "strict": True, "schema": schema},
-            }
         response = request_json(self.endpoint + "/v1/chat/completions", payload, remaining)
         choice = response["choices"][0]
         usage = response["usage"]

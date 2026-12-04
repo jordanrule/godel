@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "c05c38d99aae2d6e116ff42019480cbb57dc7018585f2a9a5a0583b3adfdaab3",
+  "parent_sha256": "6b3cca5364429581350ab564f22617afebfc768e6fe0054633f73b90ba37f84b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n  --> results/qwen/mcts/mcts/195c03c888bbe13d/candidate-3.rs:32:29\n   |\n28 | proof fn seq_to_set_rec_is_finite<A>(seq: Seq<A>)\n   |                                   - type parameter from outer item\n...\n32 |     reveal(seq_to_set_rec::<A>);\n   |           -                 ^ use of generic parameter from outer item\n   |           |\n   |           help: try introducing a local generic parameter here: `<A>`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

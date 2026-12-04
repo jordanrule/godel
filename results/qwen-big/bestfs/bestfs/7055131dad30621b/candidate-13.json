@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 13,
+  "source_sha256": "ae27051c34f037faeb3b14d058b2ebf9b37d28a9ec304c9df8181d467984ab66",
+  "parent_sha256": "c0a5f5a7a1afaf8332fdf1ef90ab95af49a5d25cfbcbdcce43ee547a8e123b51",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/qwen-big/bestfs/bestfs/7055131dad30621b/candidate-13.rs:9:1\n  |\n9 | pub proof fn push_filter_and_filter_push<A>(s: Seq<A>, pred: spec_fn(A) -> bool, e: A)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen-big/bestfs/bestfs/7055131dad30621b/candidate-13.rs:25:20\n   |\n25 |             assert(s.push(e).filter(pred) =~= filtered_s_push_e);\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/qwen-big/bestfs/bestfs/7055131dad30621b/candidate-13.rs:36:20\n   |\n36 |             assert(s.push(e).filter(pred) =~= filtered_s);\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

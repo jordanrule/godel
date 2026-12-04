@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "ccdc8125ee62f4de2a37811b7bde555493960055b5be8fa10254a4992bbde274",
+  "parent_sha256": "538eb970433d60c0761670d7bf310b6f0437a8d07530dd8a0ec791a2a230bd0a",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0434]: can't capture dynamic environment in a fn item\n   --> results/qwen-big/bestfs/bestfs/f2ca83b9d00cd421/candidate-8.rs:155:12\n    |\n155 |     reveal(lemma);\n    |            ^^^^^\n    |\n    = help: use the `|| { ... }` closure form instead\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0434`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

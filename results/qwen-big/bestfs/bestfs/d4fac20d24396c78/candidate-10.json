@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "6c45e7e362d7de6556086d3dd9a0d1a9d17ec20c4f7357f0da4517fd3489d302",
+  "parent_sha256": "53c41bd3de63d547c2334775cd3c952ff70b3131c38c63d08131ef9bae64c759",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/qwen-big/bestfs/bestfs/d4fac20d24396c78/candidate-10.rs:125:1\n    |\n125 | pub proof fn get_fresh_nat_not_in(reqs: Set<ReqId>, combiner: Map<NodeId, CombinerState>)\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/qwen-big/bestfs/bestfs/d4fac20d24396c78/candidate-10.rs:138:16\n    |\n138 |         assert(forall|n: NodeId| #[trigger] combiner.contains_key(n) ==> choose_condition(n));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/qwen-big/bestfs/bestfs/d4fac20d24396c78/candidate-10.rs:143:16\n    |\n143 |         assert(forall|n: NodeId| #[trigger] combiner.contains_key(n) ==> !combiner[n].queued_ops().contains(rid));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  }
+}

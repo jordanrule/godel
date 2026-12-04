@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "164c56cb7112535ad8af7473a1365b44bd18c244051d48cb735a961e51aae87f",
+  "parent_sha256": "fc70689c4b4512a644df7f10590f0816dc711cde19f995c82b1b650762e5511a",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `spec_entails_tla_forall_helper` in this scope\n   --> results/qwen-big/mcts/mcts/8c11431e0e0459a8/candidate-7.rs:106:5\n    |\n95  | / pub proof fn spec_entails_tla_forall<T, A>(spec: TempPred<T>, a_to_p: spec_fn(A) -> TempPred<T>)\n96  | |     requires forall |a: A| spec.entails(#[trigger] a_to_p(a)),\n97  | |     ensures spec.entails(tla_forall(a_to_p)),\n...   |\n100 | |     }\n    | |_____- similarly named function `spec_entails_tla_forall` defined here\n...\n106 |       spec_entails_tla_forall_helper(spec, a_to_p);\n    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: a function with a similar name exists: `spec_entails_tla_forall`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

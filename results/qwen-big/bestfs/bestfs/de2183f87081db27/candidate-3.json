@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "65b47abb64f1c5b1d0593da522350667fbe47e943a8ae6da0d65585a71d84fc9",
+  "parent_sha256": "7471956b4f22c627aeec412945c8d4fc7bae68adc0ba4895924450ac91d869f0",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/qwen-big/bestfs/bestfs/de2183f87081db27/candidate-3.rs:87:1\n   |\n87 | pub proof fn leads_to_weaken<T>(spec: TempPred<T>, p1: TempPred<T>, q1: TempPred<T>, p2: TempPred<T>, q2: TempPred<T>)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen-big/bestfs/bestfs/de2183f87081db27/candidate-3.rs:95:16\n   |\n95 |         assert(p1.leads_to(q1).satisfied_by(ex));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/qwen-big/bestfs/bestfs/de2183f87081db27/candidate-3.rs:96:16\n   |\n96 |         assert(always(p2.implies(p1)).satisfied_by(ex));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met: cannot prove that there exists values that satisfy the condition of the choose expression\n  --> results/qwen-big/bestfs/bestfs/de2183f87081db27/candidate-3.rs:99:47\n   |\n99 |             let i = choose|i: nat| #[trigger] q1.satisfied_by(ex.suffix(i));\n   |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

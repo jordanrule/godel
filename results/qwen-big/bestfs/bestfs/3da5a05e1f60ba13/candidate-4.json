@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "8df8e5cb2e2fbf428e84bb4e36dfd754be45fb78b5d526454e3916a57fe0a66e",
+  "parent_sha256": "29f50a857e9dc7d3615baf726f336f0aea62f6f8142602d5fce77236575fcc1e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0407]: method `lemma_to_vec_is_marshalable` is not a member of trait `Marshalable`\n   --> results/qwen-big/bestfs/bestfs/3da5a05e1f60ba13/candidate-4.rs:254:7\n    |\n254 |   proof fn lemma_to_vec_is_marshalable(self)\n    |  _______^\n255 | |         requires\n256 | |             self.is_marshalable(),\n257 | |         ensures\n...   |\n265 | |         assert(self.to_vec().is_marshalable());\n266 | |     }\n    | |_____^ not a member of trait `Marshalable`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0407`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

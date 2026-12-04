@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "6e9aa3b0f9a0289584d2d2a10386ac787c87348fa36b17521cda27cdf4d4075f",
+  "parent_sha256": "200385015ae9feed6b0d9b1ac73f959aa175ca1a0e5c0150980bba3633b7a517",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0107]: associated function takes 0 generic arguments but 1 generic argument was supplied\n  --> results/qwen-big/bestfs/bestfs/195c03c888bbe13d/candidate-8.rs:33:45\n   |\n33 |         assert(seq_to_set_rec(seq) === Set::empty::<A>());\n   |                                             ^^^^^----- help: remove the unnecessary generics\n   |                                             |\n   |                                             expected 0 generic arguments\n   |\nnote: associated function defined here, with 0 generic parameters\n  --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/set.rs:53:24\n   |\n53 |     pub closed spec fn empty() -> Set<A> {\n   |                        ^^^^^\n\nerror[E0107]: associated function takes 0 generic arguments but 1 generic argument was supplied\n  --> results/qwen-big/bestfs/bestfs/195c03c888bbe13d/candidate-8.rs:34:21\n   |\n34 |         assert(Set::empty::<A>().finite());\n   |                     ^^^^^----- help: remove the unnecessary generics\n   |                     |\n   |                     expected 0 generic arguments\n   |\nnote: associated function defined here, with 0 generic parameters\n  --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/set.rs:53:24\n   |\n53 |     pub closed spec fn empty() -> Set<A> {\n   |                        ^^^^^\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0107`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

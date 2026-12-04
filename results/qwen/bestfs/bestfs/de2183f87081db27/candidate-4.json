@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "4800f003e641a360dfc678f57a4c62d806f441bf0476df7d7ca40d783d4bde73",
+  "parent_sha256": "1471a5215da90fe66108c9593c652661dad233e2db188bdbe07519dfe08e634d",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/qwen/bestfs/bestfs/de2183f87081db27/candidate-4.rs:87:1\n   |\n87 | pub proof fn leads_to_weaken<T>(spec: TempPred<T>, p1: TempPred<T>, q1: TempPred<T>, p2: TempPred<T>, q2: TempPred<T>)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen/bestfs/bestfs/de2183f87081db27/candidate-4.rs:98:20\n   |\n98 |             assert(p2.satisfied_by(ex.suffix(i)) ==> p1.satisfied_by(ex.suffix(i)));\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/qwen/bestfs/bestfs/de2183f87081db27/candidate-4.rs:102:20\n    |\n102 |             assert(q1.satisfied_by(ex.suffix(i)) ==> q2.satisfied_by(ex.suffix(i)));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met: cannot prove that there exists values that satisfy the condition of the choose expression\n   --> results/qwen/bestfs/bestfs/de2183f87081db27/candidate-4.rs:114:47\n    |\n114 |             let j = choose|j: nat| #[trigger] p1.satisfied_by(ex.suffix(i + j));\n    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

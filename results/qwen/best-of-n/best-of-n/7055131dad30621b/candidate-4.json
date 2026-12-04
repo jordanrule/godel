@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "aaedf2a22a7b31d8842991dca1d0f75fd0a200f5c0480e3ca5b5a4651eb7b01d",
+  "parent_sha256": "814e9d0a22a9c00ad6b7efe23260ebd3f10834df3e2202f6d6b6f6c47bb84656",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_filter_push` in this scope\n  --> /tmp/g/q2/best-of-n/7055131dad30621b/candidate-4.rs:20:13\n   |\n20 |             lemma_filter_push(s, e, pred);\n   |             ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_filter_push` in this scope\n  --> /tmp/g/q2/best-of-n/7055131dad30621b/candidate-4.rs:28:13\n   |\n28 |             lemma_filter_push(s, e, pred);\n   |             ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

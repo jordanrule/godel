@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "4f2f175326b838926f572cd811d0ee9ec05754fd825f5a9f4baf4ffbcb51afb8",
+  "parent_sha256": "07d387283b4f4b687a57d1126930eb8dee43aa43bdc16c4e448c1c8629bafed4",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: recommendation not met\n  --> results/qwen-big/mcts/mcts/2bc301aa6e6fd00a/candidate-7.rs:31:16\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n31 |         assert(log_entry_alive_value(j, buffer_size) == (((j / buffer_size as int) % 2) == 0));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/qwen-big/mcts/mcts/2bc301aa6e6fd00a/candidate-7.rs:32:16\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n32 |         assert(log_entry_alive_value(j + (buffer_size as int), buffer_size) == (((j / buffer_size as int + 1) % 2) == 0));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen-big/mcts/mcts/2bc301aa6e6fd00a/candidate-7.rs:32:16\n   |\n32 |         assert(log_entry_alive_value(j + (buffer_size as int), buffer_size) == (((j / buffer_size as int + 1) % 2) == 0));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  }
+}

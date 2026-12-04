@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "e1aa3a4faf9e32bdf99f6ff59f70a150f82300580db97ca2c50db8fbe1cc25b1",
+  "parent_sha256": "0060a02c45f0df2ea567a23e91afc15f6e4d13f98b93dbc72a752757efd4c4a4",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: recommendation not met\n  --> results/qwen/bestfs/bestfs/3c5d3336c1e6a07b/candidate-3.rs:70:48\n   |\n70 |         forall|i| 0 <= i < version ==> a[i] == b[i],\n   |                                                ^^^^\n   |\n  ::: /Users/jrule/git/godel/.tools/verus-systems/source/target-verus/release/vstd/map.rs:72:13\n   |\n72 |             self.dom().contains(key),\n   |             ------------------------ recommendation not met\n\nnote: recommendation not met\n  --> results/qwen/bestfs/bestfs/3c5d3336c1e6a07b/candidate-3.rs:79:59\n   |\n79 |         assert forall|i| 0 <= i < version implies a[i] == b[i] by {\n   |                                                           ^^^^\n   |\n  ::: /Users/jrule/git/godel/.tools/verus-systems/source/target-verus/release/vstd/map.rs:72:13\n   |\n72 |             self.dom().contains(key),\n   |             ------------------------ recommendation not met\n\nnote: recommendation not met\n  --> results/qwen/bestfs/bestfs/3c5d3336c1e6a07b/candidate-3.rs:80:28\n   |\n80 |             assert(a[i] == b[i]);\n   |                            ^^^^\n   |\n  ::: /Users/jrule/git/godel/.tools/verus-systems/source/target-verus/release/vstd/map.rs:72:13\n   |\n72 |             self.dom().contains(key),\n   |             ------------------------ recommendation not met\n\nerror: assertion failed\n  --> results/qwen/bestfs/bestfs/3c5d3336c1e6a07b/candidate-3.rs:85:16\n   |\n85 |         assert(compute_nrstate_at_version(a, ver) == compute_nrstate_at_version(b, ver));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  }
+}

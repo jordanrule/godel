@@ -1,0 +1,43 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "929b5fbf72879c95c2579687a8374daafbe807a74738e5edb5900bc052ea088c",
+  "parent_sha256": "e988ffb18afd5c2066dbc605b43188d4306f640834c0e872780765240cf76160",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0434]: can't capture dynamic environment in a fn item\n  --> results/qwen-big/hierarchical/hierarchical/c6cf4b8e50046acd/candidate-1.rs:16:20\n   |\n16 |             reveal(s);\n   |                    ^\n   |\n   = help: use the `|| { ... }` closure form instead\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0434`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

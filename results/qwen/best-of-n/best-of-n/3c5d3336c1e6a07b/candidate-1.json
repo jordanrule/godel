@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "98fe2f6ec6a226c77a560f8379504bb32116d6c118d5b8fe7d508f00478746ce",
+  "parent_sha256": "c803ac3fb8d494ea02be78facf7e04779db8808738b1bcb7b4a275106d7a0af5",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: recursive function must have a decreases clause\n  --> /tmp/g/q2/best-of-n/3c5d3336c1e6a07b/candidate-1.rs:63:1\n   |\n63 | / pub proof fn compute_nrstate_at_version_preserves<DT: Dispatch>(\n64 | |     a: Map<LogIdx, LogEntry<DT>>,\n65 | |     b: Map<LogIdx, LogEntry<DT>>,\n66 | |     version: LogIdx,\n67 | | )\n   | |_^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

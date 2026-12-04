@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "3894064794c894a1651dc4b149f668ff72cce56fa8d677557179fd56e4359649",
+  "parent_sha256": "ae814dcf55fb6706c9292734dfaf824b15bb9cb0737310f3047971027164a537",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_filter_push` in module `vstd::seq_lib`\n  --> results/qwen-big/best-of-n/best-of-n/7055131dad30621b/candidate-10.rs:19:32\n   |\n19 |                 vstd::seq_lib::lemma_filter_push(s, e, pred);\n   |                                ^^^^^^^^^^^^^^^^^ not found in `vstd::seq_lib`\n\nerror[E0425]: cannot find function `lemma_filter_push` in module `vstd::seq_lib`\n  --> results/qwen-big/best-of-n/best-of-n/7055131dad30621b/candidate-10.rs:26:32\n   |\n26 |                 vstd::seq_lib::lemma_filter_push(s, e, pred);\n   |                                ^^^^^^^^^^^^^^^^^ not found in `vstd::seq_lib`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

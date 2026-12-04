@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "f8b215a048eb224486b496c2f06b59f60e508607df9cf3a9bf6df5b8229ccd3a",
+  "parent_sha256": "7471956b4f22c627aeec412945c8d4fc7bae68adc0ba4895924450ac91d869f0",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/qwen/bestfs/bestfs/de2183f87081db27/candidate-2.rs:94:5\n   |\n94 |     assert forall|ex: Execution<T>| p2.satisfied_by(ex) ==> exists|i: nat| #[trigger] q2.satisfied_by(ex.suffix(i)) by {\n   |     ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/qwen/bestfs/bestfs/de2183f87081db27/candidate-2.rs:87:1\n   |\n87 | pub proof fn leads_to_weaken<T>(spec: TempPred<T>, p1: TempPred<T>, q1: TempPred<T>, p2: TempPred<T>, q2: TempPred<T>)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met: cannot prove that there exists values that satisfy the condition of the choose expression\n  --> results/qwen/bestfs/bestfs/de2183f87081db27/candidate-2.rs:95:43\n   |\n95 |         let i = choose|i: nat| #[trigger] p1.satisfied_by(ex.suffix(i));\n   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen/bestfs/bestfs/de2183f87081db27/candidate-2.rs:96:16\n   |\n96 |         assert(p1.satisfied_by(ex.suffix(i)));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/qwen/bestfs/bestfs/de2183f87081db27/candidate-2.rs:97:16\n   |\n97 |         assert(p2.satisfied_by(ex));\n   |                ^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 18,
+  "source_sha256": "a197de482805eed4f9c58ec181fbcfbd41af6d23528e4ac43e62fae3a5322c75",
+  "parent_sha256": "e8c3946171fd879a9d9ee9ee5b0b4555bdc0ed54bfa64dd790705dd7d133511a",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `execution_equality_suffix` in this scope\n   --> results/qwen-big/bestfs/bestfs/1e2bca83b2967a11/candidate-18.rs:109:13\n    |\n88  | / pub proof fn execution_equality<T>(ex1: Execution<T>, ex2: Execution<T>)\n89  | |     requires forall |i: nat| #[trigger] (ex1.nat_to_state)(i) == (ex2.nat_to_state)(i),\n90  | |     ensures ex1 == ex2,\n...   |\n93  | |     }\n    | |_____- similarly named function `execution_equality` defined here\n...\n109 |               execution_equality_suffix(ex, i);\n    |               ^^^^^^^^^^^^^^^^^^^^^^^^^ help: a function with a similar name exists: `execution_equality`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

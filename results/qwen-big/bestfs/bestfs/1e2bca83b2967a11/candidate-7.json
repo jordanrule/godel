@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "07d8b3a8e97f22b6f4fbe71807c915a5dba164c6a73ce3d59b9a3f89e6f25abb",
+  "parent_sha256": "cfd52e4b2ce35107aee876d9294e00a70a56c7782d5f8c3efd9da18ba303fa18",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_spec_implies_p` in this scope\n   --> results/qwen-big/bestfs/bestfs/1e2bca83b2967a11/candidate-7.rs:102:9\n    |\n102 |         lemma_spec_implies_p(spec, p, ex);\n    |         ^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

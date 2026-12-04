@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "5b4c1c54cbe4a8c40ac10f300d454f5f0f05ab08e0cc131b8e42dd0377491b54",
+  "parent_sha256": "5178b6ff6d456cd723e61c2e522d8b1b9af2fa4cbbe6e12f0f6ef7001bca016e",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> /tmp/g/q2/best-of-n/d4fac20d24396c78/candidate-1.rs:125:1\n    |\n125 | pub proof fn get_fresh_nat_not_in(reqs: Set<ReqId>, combiner: Map<NodeId, CombinerState>)\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> /tmp/g/q2/best-of-n/d4fac20d24396c78/candidate-1.rs:134:12\n    |\n134 |     assert(!reqs.contains(rid));\n    |            ^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> /tmp/g/q2/best-of-n/d4fac20d24396c78/candidate-1.rs:135:12\n    |\n135 |     assert(combiner_request_id_fresh(combiner, rid));\n    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  }
+}

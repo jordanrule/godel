@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "c4ea60f5a985077f0f8c4194acaee76ffd723493f2cabf1063ac9e594b558dec",
+  "parent_sha256": "39e77f7a0701e5ae6d1f973750993bfc7514842f24ecc4942776e6f8acf465ef",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/qwen/best-of-n-norag/best-of-n/4678acb6298eb86e/candidate-1.rs:81:1\n   |\n81 | pub proof fn leads_to_self_temp<T>(p: TempPred<T>)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen/best-of-n-norag/best-of-n/4678acb6298eb86e/candidate-1.rs:89:24\n   |\n89 |                 assert(p.satisfied_by(ex_suffix) ==> eventually(p).satisfied_by(ex_suffix));\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: precondition not satisfied\n  --> results/qwen/best-of-n-norag/best-of-n/4678acb6298eb86e/candidate-1.rs:91:21\n   |\n67 |     requires p.satisfied_by(ex.suffix(witness_idx)),\n   |              -------------------------------------- failed precondition\n...\n91 |                     eventually_proved_by_witness(ex_suffix, p, 0nat);\n   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

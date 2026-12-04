@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "469eefea303ced67df54dd856409c7a154b002b01a00f6400d79cd5989c6a445",
+  "parent_sha256": "4923aa3b28ff036219fa00ad8dad6a96288f604d04bb16e4554b226b45d0afee",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `slice` found for struct `vstd::seq::Seq` in the current scope\n   --> results/qwen/best-of-n-norag/best-of-n/f2ca83b9d00cd421/candidate-1.rs:203:15\n    |\n203 |         queue.slice(0, queueIndex).push(new_rid),\n    |               ^^^^^ method not found in `Seq<nat>`\n\nerror[E0599]: no method named `slice` found for struct `vstd::seq::Seq` in the current scope\n   --> results/qwen/best-of-n-norag/best-of-n/f2ca83b9d00cd421/candidate-1.rs:214:18\n    |\n214 |     assert(queue.slice(0, queueIndex).push(new_rid).len() == queueIndex + 1);\n    |                  ^^^^^ method not found in `Seq<nat>`\n\nerror[E0599]: no method named `slice` found for struct `vstd::seq::Seq` in the current scope\n   --> results/qwen/best-of-n-norag/best-of-n/f2ca83b9d00cd421/candidate-1.rs:215:18\n    |\n215 |     assert(queue.slice(0, queueIndex).push(new_rid) == queue.push(new_rid).slice(0, queueIndex + 1));\n    |                  ^^^^^ method not found in `Seq<nat>`\n\nerror[E0599]: no method named `slice` found for struct `vstd::seq::Seq` in the current scope\n   --> results/qwen/best-of-n-norag/best-of-n/f2ca83b9d00cd421/candidate-1.rs:215:76\n    |\n215 |     assert(queue.slice(0, queueIndex).push(new_rid) == queue.push(new_rid).slice(0, queueIndex + 1));\n    |                                                                            ^^^^^ method not found in `Seq<nat>`\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

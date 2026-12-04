@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "6fe2df28a60fd0cbfb9c4f0bb2864a429a0527de89335fcec56c2bfbbae5f939",
+  "parent_sha256": "f35af2d7b171bebcdd06079d0b3ca66ec8e475d631ffb8c088fd13fb4adc700b",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/qwen-big/mcts/mcts/de2183f87081db27/candidate-2.rs:87:1\n   |\n87 | pub proof fn leads_to_weaken<T>(spec: TempPred<T>, p1: TempPred<T>, q1: TempPred<T>, p2: TempPred<T>, q2: TempPred<T>)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/qwen-big/mcts/mcts/de2183f87081db27/candidate-2.rs:100:24\n    |\n100 |                 assert(forall|k: nat| #[trigger] p2.satisfied_by(ex.suffix(k)) ==> #[trigger] p1.satisfied_by(ex.suffix(k)));\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/qwen-big/mcts/mcts/de2183f87081db27/candidate-2.rs:107:24\n    |\n107 |                 assert(forall|k: nat| #[trigger] q1.satisfied_by(ex.suffix(k)) ==> #[trigger] q2.satisfied_by(ex.suffix(k)));\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met: cannot prove that there exists values that satisfy the condition of the choose expression\n   --> results/qwen-big/mcts/mcts/de2183f87081db27/candidate-2.rs:112:47\n    |\n112 |             let j = choose|j: nat| #[trigger] q1.satisfied_by(ex.suffix(j));\n    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "080186f0cfd2cadca5b938725a38e868f5f4aaff97021f23a9addb8fff230cc7",
+  "parent_sha256": "71fc875a2a220c12f2ce4f7bbb6865b04a3b35892801c396ff25db496de0438b",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: while loop: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/qwen-big/bestfs/bestfs/5a1d1d52ebc061f9/candidate-7.rs:18:5\n   |\n18 |     while deleted < end - start\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/qwen-big/bestfs/bestfs/5a1d1d52ebc061f9/candidate-7.rs:21:19\n    |\n21  |             v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    |\n   ::: /Users/jrule/git/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:116:13\n    |\n116 |             0 <= start_inclusive <= end_exclusive <= self.len(),\n    |             --------------------------------------------------- recommendation not met\n\nnote: recommendation not met\n   --> results/qwen-big/bestfs/bestfs/5a1d1d52ebc061f9/candidate-7.rs:21:55\n    |\n21  |               v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n    |  _______________________________________________________^\n22  | |                 (start + deleted) as int,\n23  | |                 old(v)@.len() as int,\n24  | |             ),\n    | |_____________^\n    |\n   ::: /Users/jrule/git/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:116:13\n    |\n116 |               0 <= start_inclusive <= end_exclusive <= self.len(),\n    |               --------------------------------------------------- recommendation not met\n\nerror: assertion failed\n  --> results/qwen-big/bestfs/bestfs/5a1d1d52ebc061f9/candidate-7.rs:28:16\n   |\n28 |         assert(start < old(v).len());\n   |                ^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: precondition not satisfied\n   --> results/qwen-big/bestfs/bestfs/5a1d1d52ebc061f9/candidate-7.rs:29:9\n    |\n29  |         v.remove(start);\n    |         ^^^^^^^^^^^^^^^\n    |\n   ::: /Users/jrule/git/godel/.tools/verus-systems/source/target-verus/release/vstd/std_specs/vec.rs:171:9\n    |\n171 |         i < old(vec).len(),\n    |         ------------------ failed precondition\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "0bfeb93869101002830d811db577855224cc2b7d8cf225ff87990b67e334fa9e",
+  "parent_sha256": "e0cbc345de06ae58a5405623206eb4dd17640b2bd924180295ae6225dca0cf92",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/qwen-big/best-of-n/best-of-n/d4fac20d24396c78/candidate-5.rs:125:1\n    |\n125 | pub proof fn get_fresh_nat_not_in(reqs: Set<ReqId>, combiner: Map<NodeId, CombinerState>)\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/qwen-big/best-of-n/best-of-n/d4fac20d24396c78/candidate-5.rs:136:16\n    |\n136 |         assert(forall|n: nat| #[trigger] combiner_request_id_fresh(combiner, n) ==> n == rid);\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/qwen-big/best-of-n/best-of-n/d4fac20d24396c78/candidate-5.rs:141:16\n    |\n141 |         assert(forall|n: nat| #[trigger] combiner_request_id_fresh(combiner, n) ==> n == rid);\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/qwen-big/best-of-n/best-of-n/d4fac20d24396c78/candidate-5.rs:142:16\n    |\n142 |         assert(combiner_request_id_fresh(combiner, rid));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  }
+}

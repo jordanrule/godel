@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "93dfe581a678e636eb3fa720e104c3e580ea56c8e00d31191eea09843353b592",
+  "parent_sha256": "f5647887315c7a67f06c62e27f6dd10625c1c67c7ab6de1b2c73e022b63dd90a",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: reveal/fuel statement is not allowed here because the function `candidate_2::CKeyHashMap::spec_to_vec` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)\n   --> results/qwen-big/best-of-n/best-of-n/3da5a05e1f60ba13/candidate-2.rs:257:9\n    |\n257 |         reveal(CKeyHashMap::spec_to_vec);\n    |         ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "9baffcd331c10fe85f6116468df0c71286fc7c593bd20933535d4ca7c569ebb8",
+  "parent_sha256": "faa35e2975c0892e4d7e6f80ad7331e1f59711768b275f8d4be5f8a893f80d22",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/qwen-big/best-of-n/best-of-n/58ebbdd37f1ef414/candidate-3.rs:117:22\n    |\n117 |         reveal(Vec::<u8>::is_marshalable);\n    |                      ^^\n\nwarning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/qwen-big/best-of-n/best-of-n/58ebbdd37f1ef414/candidate-3.rs:118:22\n    |\n118 |         reveal(Vec::<u8>::ghost_serialize);\n    |                      ^^\n\nerror: `is_marshalable` not found\n   --> results/qwen-big/best-of-n/best-of-n/58ebbdd37f1ef414/candidate-3.rs:117:9\n    |\n117 |         reveal(Vec::<u8>::is_marshalable);\n    |         ^^^^^^\n\nerror: aborting due to 1 previous error; 2 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

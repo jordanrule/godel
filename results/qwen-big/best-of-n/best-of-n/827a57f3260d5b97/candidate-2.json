@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "9fd89ad12da5d1283955affd30ab1623a6c0301e3130f84e5c2572b04afccf73",
+  "parent_sha256": "ab091af1a5554a749bd8566cbcc5b6102bde191b766ba36c863de2d9c3a468e2",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n  --> results/qwen-big/best-of-n/best-of-n/827a57f3260d5b97/candidate-2.rs:90:16\n   |\n90 |         assert(left.satisfied_by(ex) <==> forall |a: A| #[trigger] p.satisfied_by(ex) ==> #[trigger] a_to_q(a).satisfied_by(ex));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

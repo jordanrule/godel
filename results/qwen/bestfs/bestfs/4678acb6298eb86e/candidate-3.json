@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "4cc0844238c833b9265f3b73e9d1eb0cb4ccb70df77346aa1787ce05b96174c8",
+  "parent_sha256": "864233c125640812e8d2ebd475209b3b1dc0eb28b1417683e64faefbdd3d80e7",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0283]: type annotations needed\n   --> results/qwen/bestfs/bestfs/4678acb6298eb86e/candidate-3.rs:93:25\n    |\n93  |                     let j = 0;\n    |                         ^   - type must be known at this point\n    |\n    = note: cannot satisfy `_: vstd::prelude::Integer`\nnote: required by a bound in `vstd::prelude::spec_literal_integer`\n   --> /Users/jrule/git/godel/.tools/verus-systems/source/builtin/src/lib.rs:925:72\n    |\n924 | pub const fn spec_literal_integer<\n    |              -------------------- required by a bound in this function\n925 |     hint_please_add_suffix_on_literal_like_100u32_or_100int_or_100nat: Integer,\n    |                                                                        ^^^^^^^ required by this bound in `spec_literal_integer`\nhelp: consider giving `j` an explicit type\n    |\n93  |                     let j: /* Type */ = 0;\n    |                          ++++++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0283`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

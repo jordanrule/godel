@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "5231309b97ab487151a20911dd232900d08830bda2b57ab3f8ffbbd90092885e",
+  "parent_sha256": "469eefea303ced67df54dd856409c7a154b002b01a00f6400d79cd5989c6a445",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `subseq` found for struct `vstd::seq::Seq` in the current scope\n   --> results/qwen/best-of-n-norag/best-of-n/f2ca83b9d00cd421/candidate-2.rs:203:24\n    |\n203 |     let prefix = queue.subseq(0, queueIndex as int);\n    |                        ^^^^^^ method not found in `Seq<nat>`\n\nerror[E0599]: no method named `slice` found for struct `vstd::seq::Seq` in the current scope\n   --> results/qwen/best-of-n-norag/best-of-n/f2ca83b9d00cd421/candidate-2.rs:218:40\n    |\n218 |     assert(updated_prefix == new_queue.slice(0, queueIndex + 1));\n    |                                        ^^^^^ method not found in `Seq<nat>`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

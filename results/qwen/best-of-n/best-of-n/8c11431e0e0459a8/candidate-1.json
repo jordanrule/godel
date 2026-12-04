@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "88ceacd7f7a0eb682173cc2928c6840d22a0bee88f667273412f1d69d4ed34e7",
+  "parent_sha256": "c20a6d19e7ed335944dc225fd32b0ccf131df291b1500ed588369886a7102b68",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> /tmp/g/q2/best-of-n/8c11431e0e0459a8/candidate-1.rs:106:5\n    |\n106 |     assert forall|ex: Execution<T>| #[trigger] spec.satisfied_by(ex) ==> tla_exists(a_to_p).leads_to(q).satisfied_by(ex) by {\n    |     ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nerror: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n   --> /tmp/g/q2/best-of-n/8c11431e0e0459a8/candidate-1.rs:108:21\n    |\n108 |             let a = choose|a: A| spec.entails(a_to_p(a).leads_to(q)) && a_to_p(a).satisfied_by(ex.suffix(i));\n    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

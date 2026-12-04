@@ -18,6 +18,8 @@ def main():
                            default="verus-proof-synthesis/benchmarks/VeruSAGE-Bench")
     selection.add_argument("--out", required=True)
     selection.add_argument("--per-family", type=int)
+    selection.add_argument("--max-chars", type=int,
+                           help="Only tasks whose input fits the local model context")
     selection.add_argument("--seed", type=int, default=20261202)
     lock = sub.add_parser("lock-model", help="Hash a user-supplied local GGUF; never download")
     lock.add_argument("--file", required=True)
@@ -39,7 +41,7 @@ def main():
     comparison.add_argument("--out", required=True)
     args = parser.parse_args()
     if args.command == "select":
-        select(args.benchmark_root, args.out, args.seed, args.per_family)
+        select(args.benchmark_root, args.out, args.seed, args.per_family, args.max_chars)
     elif args.command == "lock-model":
         lock_model(args.file, args.id, args.endpoint, args.context, args.out)
     elif args.command == "index":

@@ -1,0 +1,53 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nFILE (context may be abridged):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus!{\n\npub proof fn true_pred_on_all_element_equal_to_pred_on_all_index<A>(s: Seq<A>, pred: spec_fn(A) -> bool)\n    ensures\n        (forall |obj: A| #[trigger] s.contains(obj) ==> pred(obj)) <==> (forall |i: int| 0 <= i < s.len() ==> pred(s[i]))\n{\n}\n\n}\n\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn true_pred_on_all_element_equal_to_pred_on_all_index<A>(s: Seq<A>, pred: spec_fn(A) -> bool)\n    ensures\n        (forall |obj: A| #[trigger] s.contains(obj) ==> pred(obj)) <==> (forall |i: int| 0 <= i < s.len() ==> pred(s[i]))\n{\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 0 verified, 1 errors\nerror: postcondition not satisfied\n --> results/qwen/best-of-n-norag/best-of-n/c6cf4b8e50046acd/candidate-0.rs:9:9\n  |\n7 | pub proof fn true_pred_on_all_element_equal_to_pred_on_all_index<A>(s: Seq<A>, pred: spec_fn(A) -> bool)\n  | -------------------------------------------------------------------------------------------------------- at the end of the function body\n8 |     ensures\n9 |         (forall |obj: A| #[trigger] s.contains(obj) ==> pred(obj)) <==> (forall |i: int| 0 <= i < s.len() ==> pred(s[i]))\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n\n\nINSTRUCTION: Produce a complete proof using: Add a proof that `forall |i: int| 0 <= i < s.len() ==> pred(s[i])` implies `forall |obj: A| s.contains(obj) ==> pred(obj)` by using the fact that any element in the sequence must be at some index and thus satisfy the predicate, leveraging the sequence's definition and the `contains` predicate.\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Use only functions that appear above or in vstd. No prose.",
+  "response": {
+    "content": "```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus!{\n\npub proof fn true_pred_on_all_element_equal_to_pred_on_all_index<A>(s: Seq<A>, pred: spec_fn(A) -> bool)\n    ensures\n        (forall |obj: A| #[trigger] s.contains(obj) ==> pred(obj)) <==> (forall |i: int| 0 <= i < s.len() ==> pred(s[i]))\n{\n    // Forward direction: assume forall i, 0 <= i < s.len() ==> pred(s[i])\n    // and prove forall obj, s.contains(obj) ==> pred(obj)\n    assert forall |obj: A| s.contains(obj) implies pred(obj) by {\n        // If obj is in s, then there exists some index i such that s[i] == obj\n        // and since we assumed pred holds for all elements at indices,\n        // we have pred(obj).\n        let i = s.index_of(obj);\n        assert(s[i] == obj);\n        assert(pred(s[i]));\n        assert(pred(obj));\n    }\n\n    // Backward direction: assume forall obj, s.contains(obj) ==> pred(obj)\n    // and prove forall i, 0 <= i < s.len() ==> pred(s[i])\n    assert forall |i: int| 0 <= i < s.len() implies pred(s[i]) by {\n        // For any index i in range, s[i] is an element of s,\n        // so the universal quantification on elements applies.\n        assert(s.contains(s[i]));\n        assert(pred(s[i]));\n    }\n}\n\n}\n```",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 330,
+      "prompt_tokens": 648,
+      "total_tokens": 978,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus!{\n\npub proof fn true_pred_on_all_element_equal_to_pred_on_all_index<A>(s: Seq<A>, pred: spec_fn(A) -> bool)\n    ensures\n        (forall |obj: A| #[trigger] s.contains(obj) ==> pred(obj)) <==> (forall |i: int| 0 <= i < s.len() ==> pred(s[i]))\n{\n    // Forward direction: assume forall i, 0 <= i < s.len() ==> pred(s[i])\n    // and prove forall obj, s.contains(obj) ==> pred(obj)\n    assert forall |obj: A| s.contains(obj) implies pred(obj) by {\n        // If obj is in s, then there exists some index i such that s[i] == obj\n        // and since we assumed pred holds for all elements at indices,\n        // we have pred(obj).\n        let i = s.index_of(obj);\n        assert(s[i] == obj);\n        assert(pred(s[i]));\n        assert(pred(obj));\n    }\n\n    // Backward direction: assume forall obj, s.contains(obj) ==> pred(obj)\n    // and prove forall i, 0 <= i < s.len() ==> pred(s[i])\n    assert forall |i: int| 0 <= i < s.len() implies pred(s[i]) by {\n        // For any index i in range, s[i] is an element of s,\n        // so the universal quantification on elements applies.\n        assert(s.contains(s[i]));\n        assert(pred(s[i]));\n    }\n}\n\n}\n```"
+          }
+        }
+      ],
+      "created": 1796358665,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 330,
+        "prompt_tokens": 648,
+        "total_tokens": 978,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-gsG3XmiBzFXsNM2957JPPBrHmpLMoAz0",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 648,
+        "prompt_ms": 1103.308,
+        "prompt_per_token_ms": 1.7026358024691357,
+        "prompt_per_second": 587.3246636478663,
+        "predicted_n": 330,
+        "predicted_ms": 24724.918,
+        "predicted_per_token_ms": 75.15172644376901,
+        "predicted_per_second": 13.306414201252355
+      }
+    }
+  }
+}

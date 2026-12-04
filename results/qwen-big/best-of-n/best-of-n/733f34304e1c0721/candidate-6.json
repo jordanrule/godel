@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "d0f652b404385a893bc2cb6baf2b3e7ada1bc7be7d4371aab228a8c560edeec3",
+  "parent_sha256": "49b725a9a29764cb90f754c5cb753f1a1b23a9f007ed59ed5c91abe068ed88d5",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/qwen-big/best-of-n/best-of-n/733f34304e1c0721/candidate-6.rs:19:1\n   |\n19 | pub proof fn filtered_size_is_one_means_only_one_such_value<V>(m: Multiset<V>, f: spec_fn(V) -> bool)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen-big/best-of-n/best-of-n/733f34304e1c0721/candidate-6.rs:32:12\n   |\n32 |     assert(filtered.len() == 1 ==> exists |v| #[trigger] m.contains(v) && f(v)) by {\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met: cannot prove that there exists values that satisfy the condition of the choose expression\n  --> results/qwen-big/best-of-n/best-of-n/733f34304e1c0721/candidate-6.rs:41:32\n   |\n41 |             let v = choose |v| #[trigger] m.contains(v) && f(v);\n   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen-big/best-of-n/best-of-n/733f34304e1c0721/candidate-6.rs:47:12\n   |\n47 |     assert(exists |v| #[trigger] m.contains(v) && f(v) ==> filtered.len() == 1) by {\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/qwen-big/best-of-n/best-of-n/733f34304e1c0721/candidate-6.rs:93:16\n   |\n93 |         assert(!(exists |v| #[trigger] m.contains(v) && f(v)));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

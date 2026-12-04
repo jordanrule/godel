@@ -1,0 +1,42 @@
+{
+  "seed": 20261203,
+  "guard": "proof-guard/target/release/proof-guard",
+  "library": "data/library",
+  "knowledge": {
+    "idioms": "data/knowledge/idioms.rs"
+  },
+  "rag": {
+    "cheatsheet": false,
+    "examples": false,
+    "contracts": false,
+    "slice_chars": 24000
+  },
+  "z3_version": "4.12.5",
+  "verifiers": {
+    "VeruSAGE-Bench": {
+      "binary": ".tools/verus-systems/source/target-verus/release/verus",
+      "args": [],
+      "expected_commit": "ddc66116aa7a844a9e19cc50922fe85c84b8b4a5"
+    }
+  },
+  "request_timeout": 300,
+  "verify_timeout": 30,
+  "models": {
+    "planner": "models/qwen3-coder.profile.json",
+    "coder": null
+  },
+  "limits": {
+    "calls": 8,
+    "output_tokens": 16000,
+    "tokens_per_call": 1500,
+    "planner_tokens": 600,
+    "verifier_calls": 16,
+    "seconds": 300,
+    "branches": 2,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  }
+}

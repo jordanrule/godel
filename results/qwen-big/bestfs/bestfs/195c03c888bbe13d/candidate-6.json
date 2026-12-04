@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "129ba2561a8f6b549866b726f26f92e680ab5f22f582c0ef67af341c57475f0c",
+  "parent_sha256": "200385015ae9feed6b0d9b1ac73f959aa175ca1a0e5c0150980bba3633b7a517",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `_seq` in this scope\n  --> results/qwen-big/bestfs/bestfs/195c03c888bbe13d/candidate-6.rs:32:8\n   |\n32 |     if _seq.len() == 0 {\n   |        ^^^^ help: a local variable with a similar name exists: `seq`\n\nerror[E0425]: cannot find value `_seq` in this scope\n  --> results/qwen-big/bestfs/bestfs/195c03c888bbe13d/candidate-6.rs:33:31\n   |\n33 |         assert(seq_to_set_rec(_seq) === Set::empty());\n   |                               ^^^^ help: a local variable with a similar name exists: `seq`\n\nerror[E0425]: cannot find value `_seq` in this scope\n  --> results/qwen-big/bestfs/bestfs/195c03c888bbe13d/candidate-6.rs:36:34\n   |\n36 |         seq_to_set_rec_is_finite(_seq.drop_last());\n   |                                  ^^^^ help: a local variable with a similar name exists: `seq`\n\nerror[E0425]: cannot find value `_seq` in this scope\n  --> results/qwen-big/bestfs/bestfs/195c03c888bbe13d/candidate-6.rs:37:31\n   |\n37 |         assert(seq_to_set_rec(_seq) === seq_to_set_rec(_seq.drop_last()).insert(_seq.last()));\n   |                               ^^^^ help: a local variable with a similar name exists: `seq`\n\nerror[E0425]: cannot find value `_seq` in this scope\n  --> results/qwen-big/bestfs/bestfs/195c03c888bbe13d/candidate-6.rs:37:56\n   |\n37 |         assert(seq_to_set_rec(_seq) === seq_to_set_rec(_seq.drop_last()).insert(_seq.last()));\n   |                                                        ^^^^ help: a local variable with a similar name exists: `seq`\n\nerror[E0425]: cannot find value `_seq` in this scope\n  --> results/qwen-big/bestfs/bestfs/195c03c888bbe13d/candidate-6.rs:37:81\n   |\n37 |         assert(seq_to_set_rec(_seq) === seq_to_set_rec(_seq.drop_last()).insert(_seq.last()));\n   |                                                                                 ^^^^ help: a local variable with a similar name exists: `seq`\n\nerror[E0425]: cannot find value `_seq` in this scope\n  --> results/qwen-big/bestfs/bestfs/195c03c888bbe13d/candidate-6.rs:38:31\n   |\n38 |         assert(seq_to_set_rec(_seq.drop_last()).insert(_seq.last()).finite()) by {\n   |                               ^^^^ help: a local variable with a similar name exists: `seq`\n\nerror[E0425]: cannot find value `_seq` in this scope\n  --> results/qwen-big/bestfs/bestfs/195c03c888bbe13d/candidate-6.rs:38:56\n   |\n38 |         assert(seq_to_set_rec(_seq.drop_last()).insert(_seq.last()).finite()) by {\n   |                                                        ^^^^ help: a local variable with a similar name exists: `seq`\n\nerror[E0425]: cannot find value `_seq` in this scope\n  --> results/qwen-big/bestfs/bestfs/195c03c888bbe13d/candidate-6.rs:39:71\n   |\n39 |             vstd::set_lib::lemma_set_insert_finite_iff(seq_to_set_rec(_seq.drop_last()), _seq.last());\n   |                                                                       ^^^^ help: a local variable with a similar name exists: `seq`\n\nerror[E0425]: cannot find value `_seq` in this scope\n  --> results/qwen-big/bestfs/bestfs/195c03c888bbe13d/candidate-6.rs:39:90\n   |\n39 |             vstd::set_lib::lemma_set_insert_finite_iff(seq_to_set_rec(_seq.drop_last()), _seq.last());\n   |                                                                                          ^^^^ help: a local variable with a similar name exists: `seq`\n\nerror: aborting due to 10 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

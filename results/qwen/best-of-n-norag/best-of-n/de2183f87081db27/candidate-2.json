@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "d296bce4d4e42f9fcf5e939ba31ed3ed4257ed0676a0492547656173ae1076fb",
+  "parent_sha256": "e3780795844575a3f295c0c0759cb9d793495573c30753ce257257718a8fb6be",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/qwen/best-of-n-norag/best-of-n/de2183f87081db27/candidate-2.rs:87:1\n   |\n87 | pub proof fn leads_to_weaken<T>(spec: TempPred<T>, p1: TempPred<T>, q1: TempPred<T>, p2: TempPred<T>, q2: TempPred<T>)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/qwen/best-of-n-norag/best-of-n/de2183f87081db27/candidate-2.rs:102:16\n    |\n102 |         assert(p1_leads_to_q1.satisfied_by(ex));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met: cannot prove that there exists values that satisfy the condition of the choose expression\n   --> results/qwen/best-of-n-norag/best-of-n/de2183f87081db27/candidate-2.rs:103:44\n    |\n103 |         let i = choose |i: nat| #[trigger] q1.satisfied_by(ex.suffix(i));\n    |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/qwen/best-of-n-norag/best-of-n/de2183f87081db27/candidate-2.rs:104:16\n    |\n104 |         assert(q1.satisfied_by(ex.suffix(i)));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

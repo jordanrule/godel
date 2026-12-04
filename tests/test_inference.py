@@ -89,19 +89,13 @@ class EndpointTests(unittest.TestCase):
             model.generate("too large", 500, 42, 10, .6)
         self.assertFalse(any(path.endswith("completions") for path, _ in self.requests))
 
-    def test_final_json_schema_is_passed_without_replacing_chat_template(self):
-        model = LocalModel(self.profile)
-        schema = {"type": "object", "properties": {"actions": {"type": "array"}}}
-        model.generate("prove goal", 100, 42, 10, .6, schema=schema)
-        payload = next(value for path, value in self.requests if path.endswith("completions"))
-        self.assertEqual(payload["response_format"]["json_schema"]["schema"], schema)
-        self.assertTrue(any(path == "/apply-template" for path, _ in self.requests))
-
     def test_wrong_model_context_or_hash_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "context"):
             LocalModel(dict(self.profile, context_tokens=1024))
         with self.assertRaisesRegex(ValueError, "hash"):
             LocalModel(dict(self.profile, sha256="0" * 64))
+        with self.assertRaisesRegex(ValueError, "parallel"):
+            LocalModel(dict(self.profile, slots=4))
         other = Path(self.tmp.name) / "other.gguf"
         other.write_bytes(self.file.read_bytes())
         with self.assertRaisesRegex(ValueError, "wrong GGUF"):

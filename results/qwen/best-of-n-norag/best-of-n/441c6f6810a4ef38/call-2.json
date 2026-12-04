@@ -1,0 +1,53 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nFILE (context may be abridged):\n```rust\nuse vstd::prelude::*;\nfn main() {}\nverus! {\n\n#[verifier::external_body]\npub proof fn lemma_to_set_distributes_over_addition<A>(s: Seq<A>, t: Seq<A>)\n    ensures\n        (s + t).to_set() == s.to_set() + t.to_set(),\n{\n    unimplemented!()\n}\n\npub proof fn lemma_to_set_union_auto<A>()\n    ensures\n        forall|s: Seq<A>, t: Seq<A>| #[trigger] (s + t).to_set() == s.to_set() + t.to_set(),\n{\n}\n\n} // verus!\n\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn lemma_to_set_union_auto<A>()\n    ensures\n        forall|s: Seq<A>, t: Seq<A>| #[trigger] (s + t).to_set() == s.to_set() + t.to_set(),\n{\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 0 verified, 1 errors\nerror: postcondition not satisfied\n  --> results/qwen/best-of-n-norag/best-of-n/441c6f6810a4ef38/candidate-0.rs:15:9\n   |\n13 | pub proof fn lemma_to_set_union_auto<A>()\n   | ----------------------------------------- at the end of the function body\n14 |     ensures\n15 |         forall|s: Seq<A>, t: Seq<A>| #[trigger] (s + t).to_set() == s.to_set() + t.to_set(),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n\n\nINSTRUCTION: Produce a complete proof using: Use the existing `lemma_to_set_distributes_over_addition` as a trusted lemma to prove the forall statement by instantiating it with arbitrary sequences `s` and `t`.\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Use only functions that appear above or in vstd. No prose.",
+  "response": {
+    "content": "```rust\npub proof fn lemma_to_set_union_auto<A>()\n    ensures\n        forall|s: Seq<A>, t: Seq<A>| #[trigger] (s + t).to_set() == s.to_set() + t.to_set(),\n{\n    assert forall|s: Seq<A>, t: Seq<A>| #[trigger] (s + t).to_set() == s.to_set() + t.to_set() by {\n        lemma_to_set_distributes_over_addition(s, t);\n    }\n}\n```",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 107,
+      "prompt_tokens": 595,
+      "total_tokens": 702,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```rust\npub proof fn lemma_to_set_union_auto<A>()\n    ensures\n        forall|s: Seq<A>, t: Seq<A>| #[trigger] (s + t).to_set() == s.to_set() + t.to_set(),\n{\n    assert forall|s: Seq<A>, t: Seq<A>| #[trigger] (s + t).to_set() == s.to_set() + t.to_set() by {\n        lemma_to_set_distributes_over_addition(s, t);\n    }\n}\n```"
+          }
+        }
+      ],
+      "created": 1796358292,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 595,
+        "total_tokens": 702,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-iBUeo1TmdpanOSsoPaR0NfnaTOOADFt4",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 595,
+        "prompt_ms": 1037.972,
+        "prompt_per_token_ms": 1.744490756302521,
+        "prompt_per_second": 573.2331893345871,
+        "predicted_n": 107,
+        "predicted_ms": 7819.236,
+        "predicted_per_token_ms": 73.76637735849056,
+        "predicted_per_second": 13.5563116396538
+      }
+    }
+  }
+}

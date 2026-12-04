@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "07d387283b4f4b687a57d1126930eb8dee43aa43bdc16c4e448c1c8629bafed4",
+  "parent_sha256": "b9dee42f7029069f7c0888da66d61924275cc88e9c342982da3bb0f3f3238f7e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0277]: the trait bound `bool: vstd::prelude::Integer` is not satisfied\n    --> results/qwen-big/mcts/mcts/2bc301aa6e6fd00a/candidate-5.rs:31:16\n     |\n31   |         assert(log_entry_alive_value(j, buffer_size) == ((k) % 2) == 0);\n     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `vstd::prelude::Integer` is not implemented for `bool`\n     |\nnote: required by a bound in `vstd::prelude::spec_chained_value`\n    --> /Users/jrule/git/godel/.tools/verus-systems/source/builtin/src/lib.rs:1117:40\n     |\n1117 | pub fn spec_chained_value<IntegerType: Integer>(_a: IntegerType) -> SpecChain {\n     |                                        ^^^^^^^ required by this bound in `spec_chained_value`\n\nerror[E0277]: the trait bound `bool: vstd::prelude::Integer` is not satisfied\n    --> results/qwen-big/mcts/mcts/2bc301aa6e6fd00a/candidate-5.rs:32:16\n     |\n32   |         assert(log_entry_alive_value(j + (buffer_size as int), buffer_size) == ((k + 1) % 2) == 0);\n     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `vstd::prelude::Integer` is not implemented for `bool`\n     |\nnote: required by a bound in `vstd::prelude::spec_chained_value`\n    --> /Users/jrule/git/godel/.tools/verus-systems/source/builtin/src/lib.rs:1117:40\n     |\n1117 | pub fn spec_chained_value<IntegerType: Integer>(_a: IntegerType) -> SpecChain {\n     |                                        ^^^^^^^ required by this bound in `spec_chained_value`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0277`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

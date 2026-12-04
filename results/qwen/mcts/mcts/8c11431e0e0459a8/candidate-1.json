@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "38bc7e7c1a6d98c468a568cfcb5c8e5864cdc09da0229b4cfc86cf362def67d5",
+  "parent_sha256": "c20a6d19e7ed335944dc225fd32b0ccf131df291b1500ed588369886a7102b68",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/qwen/mcts/mcts/8c11431e0e0459a8/candidate-1.rs:113:5\n    |\n113 |     assert forall|ex: Execution<T>| #[trigger] spec.satisfied_by(ex) ==> tla_exists(a_to_p).satisfied_by(ex) ==> q.satisfied_by(ex) by {\n    |     ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/qwen/mcts/mcts/8c11431e0e0459a8/candidate-1.rs:102:1\n    |\n102 | pub proof fn leads_to_exists_intro<T, A>(spec: TempPred<T>, a_to_p: spec_fn(A) -> TempPred<T>, q: TempPred<T>)\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/qwen/mcts/mcts/8c11431e0e0459a8/candidate-1.rs:115:16\n    |\n115 |         assert(spec.satisfied_by(execution));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/qwen/mcts/mcts/8c11431e0e0459a8/candidate-1.rs:116:16\n    |\n116 |         assert(tla_exists(a_to_p).satisfied_by(execution) ==> q.satisfied_by(execution));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met: cannot prove that there exists values that satisfy the condition of the choose expression\n   --> results/qwen/mcts/mcts/8c11431e0e0459a8/candidate-1.rs:117:43\n    |\n117 |         let i = choose|i: nat| #[trigger] tla_exists(a_to_p).satisfied_by(execution.suffix(i));\n    |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met: cannot prove that there exists values that satisfy the condition of the choose expression\n   --> results/qwen/mcts/mcts/8c11431e0e0459a8/candidate-1.rs:118:41\n    |\n118 |         let a = choose|a: A| #[trigger] a_to_p(a).satisfied_by(execution.suffix(i));\n    |                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

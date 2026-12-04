@@ -1,0 +1,53 @@
+{
+  "role": "planner",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nFILE (context may be abridged):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus! {\n\npub fn vec_erase<A>(v: &mut Vec<A>, start: usize, end: usize)\n    requires\n        start <= end <= old(v).len(),\n    ensures\n        true,\n        v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n            end as int,\n            old(v)@.len() as int,\n        ),\n{\n    let mut deleted = 0;\n    while deleted < end - start {\n        v.remove(start);\n        deleted = deleted + 1;\n    }\n}\n\n} // verus!\n\n```\n\nTARGET to prove (currently):\n```rust\npub fn vec_erase<A>(v: &mut Vec<A>, start: usize, end: usize)\n    requires\n        start <= end <= old(v).len(),\n    ensures\n        true,\n        v@ == old(v)@.subrange(0, start as int) + old(v)@.subrange(\n            end as int,\n            old(v)@.len() as int,\n        ),\n{\n    let mut deleted = 0;\n    while deleted < end - start {\n        v.remove(start);\n        deleted = deleted + 1;\n    }\n}\n```\n\nVerifier feedback on the current file:\nerror: loop must have a decreases clause\n  --> results/qwen/best-of-n-norag/best-of-n/5a1d1d52ebc061f9/candidate-0.rs:18:5\n   |\n18 |     while deleted < end - start {\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: to disable this check, use #[verifier::exec_allows_no_decreases_clause] on the function\n\nerror: aborting due to 1 previous error\n\n\n\nPlan 2 distinct whole-proof approaches.\nThink about invariants, induction, quantified facts, witnesses and applicable lemmas.\nAnswer with exactly one line per approach, most promising first, in the form\n`0.6 | one concrete instruction` where the number in (0,1] is your confidence. No other text.",
+  "response": {
+    "content": "0.6 | Add a `decreases` clause to the while loop: `decreases (end - start - deleted)`  \n0.4 | Prove that `end - start - deleted` strictly decreases with each iteration using a loop invariant that tracks the remaining elements to delete.",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 61,
+      "prompt_tokens": 588,
+      "total_tokens": 649,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "0.6 | Add a `decreases` clause to the while loop: `decreases (end - start - deleted)`  \n0.4 | Prove that `end - start - deleted` strictly decreases with each iteration using a loop invariant that tracks the remaining elements to delete."
+          }
+        }
+      ],
+      "created": 1796358236,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 588,
+        "total_tokens": 649,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-kWl4QzYuXVlczeTbWLRjzfXVmA6RIS8P",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 588,
+        "prompt_ms": 1038.804,
+        "prompt_per_token_ms": 1.7666734693877553,
+        "prompt_per_second": 566.0355562743308,
+        "predicted_n": 61,
+        "predicted_ms": 2761.796,
+        "predicted_per_token_ms": 46.02993333333333,
+        "predicted_per_second": 21.724993446293645
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "role": "planner",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nFILE (context may be abridged):\n```rust\nuse vstd::bytes::*;\nuse vstd::prelude::*;\nfn main() {}\nverus! {\n\npub trait Marshalable: Sized {\n    spec fn is_marshalable(&self) -> bool;\n\n    #[verifier::external_body]\n    spec fn ghost_serialize(&self) -> Seq<u8>\n        recommends\n            self.is_marshalable(),\n    {\n        unimplemented!()\n    }\n\n    spec fn view_equal(&self, other: &Self) -> bool;\n\n    #[verifier::external_body]\n    proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self)\n        requires\n            !self.view_equal(other),\n            self.ghost_serialize().len() <= other.ghost_serialize().len(),\n        ensures\n            self.ghost_serialize() != other.ghost_serialize().subrange(\n                0,\n                self.ghost_serialize().len() as int,\n            ),\n    {\n        unimplemented!()\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialize_injective(&self, other: &Self)\n        requires\n            self.is_marshalable(),\n            other.is_marshalable(),\n            self.ghost_serialize() == other.ghost_serialize(),\n        ensures\n            self.view_equal(other),\n    {\n        unimplemented!()\n    }\n}\n\nimpl Marshalable for u64 {\n    open spec fn view_equal(&self, other: &Self) -> bool {\n        self@ === other@\n    }\n\n    open spec fn is_marshalable(&self) -> bool {\n        true\n    }\n\n    open spec fn ghost_serialize(&self) -> Seq<u8> {\n        spec_u64_to_le_bytes(*self)\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n        unimplemented!()\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n        unimplemented!()\n    }\n}\n\nimpl Marshalable for usize {\n    open spec fn view_equal(&self, other: &Self) -> bool {\n        self@ === other@\n    }\n\n    open spec fn is_marshalable(&self) -> bool {\n        &&& *self as int <= u64::MAX\n    }\n\n    open spec fn ghost_serialize(&self) -> Seq<u8> {\n        (*self as u64).ghost_serialize()\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n        unimplemented!()\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n        unimplemented!()\n    }\n}\n\nimpl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    open spec fn view_equal(&self, other: &Self) -> bool {\n        self.0.view_equal(&other.0) && self.1.view_equal(&other.1)\n    }\n\n    open spec fn is_marshalable(&self) -> bool {\n        &&& self.0.is_marshalable()\n        &&& self.1.is_marshalable()\n        &&& self.0.ghost_serialize().len() + self.1.ghost_serialize().len() <= usize::MAX\n    }\n\n    open spec fn ghost_serialize(&self) -> Seq<u8> {\n        self.0.ghost_serialize() + self.1.ghost_serialize()\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n        unimplemented!()\n    }\n\n    proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    }\n}\n\n} // verus!\n\n```\n\nTARGET to prove (currently):\n```rust\n    proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    }\n```\n\nVerifier feedback on the current file:\nverification results:: 0 verified, 1 errors\nerror: postcondition not satisfied\n   --> results/qwen/best-of-n-norag/best-of-n/f9c3d9c0ac17ea62/candidate-0.rs:40:13\n    |\n40  |             self.view_equal(other),\n    |             ^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n...\n114 |     proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    |           ------------------------------------------------------- at the end of the function body\n\nerror: aborting due to 1 previous error\n\n\n\nPlan 2 distinct whole-proof approaches.\nThink about invariants, induction, quantified facts, witnesses and applicable lemmas.\nAnswer with exactly one line per approach, most promising first, in the form\n`0.6 | one concrete instruction` where the number in (0,1] is your confidence. No other text.",
+  "response": {
+    "content": "0.9 | Add a proof case analysis on whether `self.0` and `self.1` are equal to `other.0` and `other.1` respectively, using the injectivity of the inner types.\n0.7 | Use induction on the structure of the tuple to prove that equal serializations imply equal components, leveraging the `lemma_serialize_injective` of `T` and `U`.",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 86,
+      "prompt_tokens": 1161,
+      "total_tokens": 1247,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "0.9 | Add a proof case analysis on whether `self.0` and `self.1` are equal to `other.0` and `other.1` respectively, using the injectivity of the inner types.\n0.7 | Use induction on the structure of the tuple to prove that equal serializations imply equal components, leveraging the `lemma_serialize_injective` of `T` and `U`."
+          }
+        }
+      ],
+      "created": 1796358606,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 1161,
+        "total_tokens": 1247,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-S7XVh5B9dDuNtfi9cC8lASSq67QvB6pD",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1161,
+        "prompt_ms": 1958.118,
+        "prompt_per_token_ms": 1.686578811369509,
+        "prompt_per_second": 592.9162593878408,
+        "predicted_n": 86,
+        "predicted_ms": 10739.478,
+        "predicted_per_token_ms": 126.34679999999999,
+        "predicted_per_second": 7.914723602022371
+      }
+    }
+  }
+}

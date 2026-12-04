@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 0,
+  "source_sha256": "142a54ba7244d6914d68b8bf5f2a0eee007c726a8ce6df8db190595f2ef6741f",
+  "parent_sha256": null,
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 0,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "error: postcondition not satisfied\n  --> results/qwen-big/best-of-n/best-of-n/8e3ddd1b2f4f1789/candidate-0.rs:59:9\n   |\n46 |   proof fn log_entry_alive_wrap_around_helper(\n   |  _______-\n47 | |     alive_bits: Map<LogIdx, bool>,\n48 | |     buffer_size: nat,\n49 | |     low: nat,\n50 | |     high: nat,\n51 | | )\n   | |_- at the end of the function body\n...\n59 | /         forall|i: int|\n60 | |             low + buffer_size <= i < high + buffer_size ==> !#[trigger] log_entry_is_alive( alive_bits, i, buffer_size),\n   | |_______________________________________________________________________________________________________________________^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  }
+}

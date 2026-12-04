@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "822967ce98147c1e8d96d3565a91daa09fc1920fb42f784d7619bddf4c68d04d",
+  "parent_sha256": "29f50a857e9dc7d3615baf726f336f0aea62f6f8142602d5fce77236575fcc1e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: `is_marshalable` not found\n   --> results/qwen-big/bestfs/bestfs/3da5a05e1f60ba13/candidate-6.rs:256:9\n    |\n256 |         reveal(CKeyHashMap::is_marshalable);\n    |         ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "bd3b398e4262393ec7e86e26d8e8944c4e75d7d9af4a7b11214d2d9f79d8f484",
+  "parent_sha256": "360cde47a95beccef41b7e62bbb66d25d210ef85b64994871d020ee05318dd46",
+  "status": "unsafe_edit",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "Disallowed changes made to Verus macros in the original files.\n",
+        "stderr": "Disallowed proof/program changes\n",
+        "status": "rejected"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 1,
+    "stdout": "Disallowed changes made to Verus macros in the original files.\n",
+    "stderr": "Disallowed proof/program changes\n",
+    "status": "rejected"
+  },
+  "verification": null
+}

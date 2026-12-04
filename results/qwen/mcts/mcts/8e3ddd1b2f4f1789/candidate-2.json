@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "e2e18190f86de2fc50fa24f89c9d3c0c738576dde3174179ed48ae77f36906ad",
+  "parent_sha256": "8a772efa23b070be65b630be2b9d36aa05b46ce221315fd5cfe8015d89b67706",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: trigger must be a function call, a field access, or arithmetic operator\n  --> results/qwen/mcts/mcts/8e3ddd1b2f4f1789/candidate-2.rs:83:90\n   |\n83 | ... i < high + buffer_size implies #[trigger] !log_entry_is_alive(alive_bits, i, buffer_size) by {\n   |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

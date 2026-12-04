@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "d6e3dc97eb2015983e652790dc04a655e6d39d8859a3f83e5b1561536648fe57",
+  "parent_sha256": "61454629d67f5d2c32676b005086d9ecfac54623087130ea78bf261903b454a9",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: precondition not satisfied\n   --> results/qwen/bestfs/bestfs/3da5a05e1f60ba13/candidate-3.rs:255:9\n    |\n78  |             !self.view_equal(other),\n    |             ----------------------- failed precondition\n...\n255 |         self.to_vec().lemma_serialization_is_not_a_prefix_of(&other.to_vec());\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/qwen/bestfs/bestfs/3da5a05e1f60ba13/candidate-3.rs:259:16\n    |\n68  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n259 |         assert(self.ghost_serialize() == self_vec.ghost_serialize());\n    |                ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/qwen/bestfs/bestfs/3da5a05e1f60ba13/candidate-3.rs:259:42\n    |\n68  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n259 |         assert(self.ghost_serialize() == self_vec.ghost_serialize());\n    |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/qwen/bestfs/bestfs/3da5a05e1f60ba13/candidate-3.rs:260:16\n    |\n68  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n260 |         assert(other.ghost_serialize() == other_vec.ghost_serialize());\n    |                ^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

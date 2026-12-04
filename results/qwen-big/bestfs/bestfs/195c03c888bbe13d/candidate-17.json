@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 17,
+  "source_sha256": "2956b9727f7771d324967ed1654836b89d588953f9a5eb5376fd91fca90860b4",
+  "parent_sha256": "03bb62d78c43eb1c9f31cf08f2c0aca08b48ceb06a5ec276824bec5bd109997f",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `seq_to_set_rec_is_finite_empty` in this scope\n  --> results/qwen-big/bestfs/bestfs/195c03c888bbe13d/candidate-17.rs:34:9\n   |\n34 |         seq_to_set_rec_is_finite_empty::<A>();\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

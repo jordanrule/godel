@@ -1,0 +1,60 @@
+{
+  "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective",
+  "family": "IronKV",
+  "method": "best-of-n",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 2,
+  "output_tokens": 332,
+  "verifier_calls": 2,
+  "seconds": 40.09472495800583,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 3013,
+      "completion_tokens": 119,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 1,
+      "prompt_tokens": 3065,
+      "completion_tokens": 213,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 2,
+    "output_tokens": 4000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 2,
+    "seconds": 900,
+    "branches": 1,
+    "depth": 1,
+    "repairs": 0,
+    "rollout_depth": 0,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 1
+  },
+  "event_counts": {
+    "candidate": 2,
+    "model_call": 2,
+    "expansion": 1,
+    "iteration": 1,
+    "proposal": 1
+  },
+  "search": {
+    "iterations": 1,
+    "proposals": 1,
+    "expanded_states": 1,
+    "max_depth": 1,
+    "max_fanout": 1,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

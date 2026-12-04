@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 0,
+  "source_sha256": "4923aa3b28ff036219fa00ad8dad6a96288f604d04bb16e4554b226b45d0afee",
+  "parent_sha256": null,
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 0,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: recommendation not met\n   --> results/qwen/hierarchical/hierarchical/f2ca83b9d00cd421/candidate-0.rs:133:9\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n133 | /         LogRangeMatchesQueue(\n134 | |             queue,\n135 | |             log,\n136 | |             queueIndex,\n...   |\n140 | |             updates,\n141 | |         ),\n    | |_________^\n\nerror: postcondition not satisfied\n   --> results/qwen/hierarchical/hierarchical/f2ca83b9d00cd421/candidate-0.rs:144:9\n    |\n107 |   proof fn LogRangeMatchesQueue_append<DT: Dispatch>(\n    |  _______-\n108 | |     queue: Seq<nat>,\n109 | |     log: Map<nat, LogEntry<DT>>,\n110 | |     new_log: Map<nat, LogEntry<DT>>,\n...   |\n118 | |     log_entry: LogEntry<DT>,\n119 | | )\n    | |_- at the end of the function body\n...\n144 | /         LogRangeMatchesQueue(\n145 | |             queue.push(new_rid),\n146 | |             new_log,\n147 | |             queueIndex,\n...   |\n151 | |             new_updates,\n152 | |         ),\n    | |_________^ failed this postcondition\n\nnote: recommendation not met\n   --> results/qwen/hierarchical/hierarchical/f2ca83b9d00cd421/candidate-0.rs:144:9\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n144 | /         LogRangeMatchesQueue(\n145 | |             queue.push(new_rid),\n146 | |             new_log,\n147 | |             queueIndex,\n...   |\n151 | |             new_updates,\n152 | |         ),\n    | |_________^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  }
+}

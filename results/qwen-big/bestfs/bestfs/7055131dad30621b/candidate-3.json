@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "2c9803cd253be848c4c5c38e741f1596039a790408e85e4c829e7b111f877eee",
+  "parent_sha256": "d27cedb20d9aeb7e647dfddd8fd00fb46525db74434ddf90d0cf08f1df736274",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `group_seq_properties` in this scope\n  --> results/qwen-big/bestfs/bestfs/7055131dad30621b/candidate-3.rs:15:19\n   |\n15 |     broadcast use group_seq_properties;\n   |                   ^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::seq_lib::group_seq_properties;\n   |\n\nerror[E0425]: cannot find function `lemma_filter_push` in this scope\n  --> results/qwen-big/bestfs/bestfs/7055131dad30621b/candidate-3.rs:24:13\n   |\n24 |             lemma_filter_push(s, e, pred);\n   |             ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_filter_push` in this scope\n  --> results/qwen-big/bestfs/bestfs/7055131dad30621b/candidate-3.rs:33:13\n   |\n33 |             lemma_filter_push(s, e, pred);\n   |             ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

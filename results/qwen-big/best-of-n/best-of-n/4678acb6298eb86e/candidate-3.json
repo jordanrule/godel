@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "aeab8e9ea46ae7cfe9a0cd88d49e0a5cdb8a9e9a5838a59a94ac2ddbf4980b22",
+  "parent_sha256": "f840873cf633a0e6d6271ed1ceaad3b3008c0c52fc6074e9b26fbe96190d0f61",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n  --> results/qwen-big/best-of-n/best-of-n/4678acb6298eb86e/candidate-3.rs:90:68\n   |\n90 |         assert forall|i: nat| p.satisfied_by(ex.suffix(i)) implies exists|j: nat| p.satisfied_by(ex.suffix(i + j)) by {\n   |                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

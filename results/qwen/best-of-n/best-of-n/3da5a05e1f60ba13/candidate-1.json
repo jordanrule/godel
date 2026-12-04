@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "62c4105babefef47dd6788bfa669a09c6ee997273972329e85e24b9c077262b8",
+  "parent_sha256": "117a90205346ec7b39d877f180a7af5031f583f1d84ecfcc3c5f47b1ad0a9bbd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `spec_to_vec` found for struct `vstd::map::Map` in the current scope\n   --> /tmp/g/q2/best-of-n/3da5a05e1f60ba13/candidate-1.rs:260:35\n    |\n260 |         assert(self_vec@ == self@.spec_to_vec()@);\n    |                             ----  ^^^^^^^^^^^\n    |                             |\n    |                             method `spec_to_vec` is available on `CKeyHashMap`\n    |\nhelp: there is a method `spec_le` with a similar name, but with different arguments\n   --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/map_lib.rs:104:5\n    |\n104 |     pub open spec fn spec_le(self, m2: Self) -> bool {\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[E0599]: no method named `spec_to_vec` found for struct `vstd::map::Map` in the current scope\n   --> /tmp/g/q2/best-of-n/3da5a05e1f60ba13/candidate-1.rs:261:37\n    |\n261 |         assert(other_vec@ == other@.spec_to_vec()@);\n    |                              -----  ^^^^^^^^^^^\n    |                              |\n    |                              method `spec_to_vec` is available on `CKeyHashMap`\n    |\nhelp: there is a method `spec_le` with a similar name, but with different arguments\n   --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/map_lib.rs:104:5\n    |\n104 |     pub open spec fn spec_le(self, m2: Self) -> bool {\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

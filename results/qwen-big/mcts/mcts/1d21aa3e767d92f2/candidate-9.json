@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "2ea99c5c2a669b85a4db750b29b8770cd6e658fe7895467988f0c26eae6ae6bd",
+  "parent_sha256": "9c28a15446fb91f82249fed3cccc856b109124b8d0ea22411944b3fbf26edf7d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_tracked_map_keys_in_place` in module `vstd::map`\n   --> results/qwen-big/mcts/mcts/1d21aa3e767d92f2/candidate-9.rs:160:16\n    |\n160 |     vstd::map::lemma_tracked_map_keys_in_place(&mut key_map);\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::map`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

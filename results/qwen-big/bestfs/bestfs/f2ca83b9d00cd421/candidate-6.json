@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "19d200875935e51fba9eb7b7b21f985535c8a801be250aa90fd9f76aeacfc49c",
+  "parent_sha256": "538eb970433d60c0761670d7bf310b6f0437a8d07530dd8a0ec791a2a230bd0a",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `reveal_log_range_matches_queue` in this scope\n   --> results/qwen-big/bestfs/bestfs/f2ca83b9d00cd421/candidate-6.rs:154:5\n    |\n154 |     reveal_log_range_matches_queue::<DT>();\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

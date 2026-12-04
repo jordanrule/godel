@@ -1,0 +1,53 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nFILE (context may be abridged):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus!{\n\n// File: spec/utils.rs\nspec fn seq_to_set_rec<A>(seq: Seq<A>) -> Set<A>\n    decreases seq.len(),\n    when seq.len() >= 0\n    via seq_to_set_rec_decreases::<A>\n{\n    if seq.len() == 0 {\n        Set::empty()\n    } else {\n        seq_to_set_rec(seq.drop_last()).insert(seq.last())\n    }\n}\n\n#[via_fn]\nproof fn seq_to_set_rec_decreases<A>(seq: Seq<A>) {\n    if seq.len() == 0 {\n    } else {\n        assert(seq.drop_last().len() < seq.len());  // INCOMPLETENESS weird incompleteness again\n    }\n}\n\nproof fn seq_to_set_rec_is_finite<A>(seq: Seq<A>)\n    ensures\n        seq_to_set_rec(seq).finite(),\n{\n}\n\n\n}\n\n```\n\nTARGET to prove (currently):\n```rust\nproof fn seq_to_set_rec_is_finite<A>(seq: Seq<A>)\n    ensures\n        seq_to_set_rec(seq).finite(),\n{\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 1 verified, 1 errors\nerror: postcondition not satisfied\n  --> results/qwen/best-of-n-norag/best-of-n/195c03c888bbe13d/candidate-0.rs:30:9\n   |\n28 | proof fn seq_to_set_rec_is_finite<A>(seq: Seq<A>)\n   |       ------------------------------------------- at the end of the function body\n29 |     ensures\n30 |         seq_to_set_rec(seq).finite(),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n\n\nINSTRUCTION: Produce a complete proof using: Use the `decreases` clause and `via` mechanism to prove that `seq_to_set_rec` terminates and each recursive call produces a finite set, then conclude the final result is finite by induction.\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Use only functions that appear above or in vstd. No prose.",
+  "response": {
+    "content": "```rust\nproof fn seq_to_set_rec_is_finite<A>(seq: Seq<A>)\n    ensures\n        seq_to_set_rec(seq).finite(),\n{\n    if seq.len() == 0 {\n        assert(Set::empty().finite());\n    } else {\n        seq_to_set_rec_is_finite(seq.drop_last());\n        assert(seq_to_set_rec(seq.drop_last()).finite());\n        assert(seq_to_set_rec(seq.drop_last()).insert(seq.last()).finite());\n    }\n}\n```",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 98,
+      "prompt_tokens": 614,
+      "total_tokens": 712,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```rust\nproof fn seq_to_set_rec_is_finite<A>(seq: Seq<A>)\n    ensures\n        seq_to_set_rec(seq).finite(),\n{\n    if seq.len() == 0 {\n        assert(Set::empty().finite());\n    } else {\n        seq_to_set_rec_is_finite(seq.drop_last());\n        assert(seq_to_set_rec(seq.drop_last()).finite());\n        assert(seq_to_set_rec(seq.drop_last()).insert(seq.last()).finite());\n    }\n}\n```"
+          }
+        }
+      ],
+      "created": 1796358210,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 98,
+        "prompt_tokens": 614,
+        "total_tokens": 712,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-98ULSpAiE9irTkTkjSwOHHfTXqLcukNq",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 614,
+        "prompt_ms": 1074.003,
+        "prompt_per_token_ms": 1.7491905537459282,
+        "prompt_per_second": 571.6930027197318,
+        "predicted_n": 98,
+        "predicted_ms": 4478.455,
+        "predicted_per_token_ms": 46.16963917525773,
+        "predicted_per_second": 21.65925525655611
+      }
+    }
+  }
+}

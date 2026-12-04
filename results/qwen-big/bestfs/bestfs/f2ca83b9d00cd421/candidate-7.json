@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "658497f79093fb6932fec1f63171c45e5c3c2835e278dc604eb4c179782a23bc",
+  "parent_sha256": "538eb970433d60c0761670d7bf310b6f0437a8d07530dd8a0ec791a2a230bd0a",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `logEntry` in this scope\n   --> results/qwen-big/bestfs/bestfs/f2ca83b9d00cd421/candidate-7.rs:175:16\n    |\n175 |         assert(logEntry.node_id == node_id);\n    |                ^^^^^^^^ help: a local variable with a similar name exists: `log_entry`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

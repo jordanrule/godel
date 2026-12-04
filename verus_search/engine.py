@@ -5,21 +5,38 @@ from collections import Counter
 import json
 import math
 from pathlib import Path
+import re
 import time
 import urllib.error
 
-from .core import apply_edits, command, digest, final_json, guard, save_json, verify
+from .core import answer_text, code_block, command, digest, guard, save_json, verify
+from .focus import find_target, function_span, slice_context, target_chunk
 from .inference import ContextLimit, InferenceError
-from .schemas import candidate_schema, plan_schema
+from .knowledge import CHEATSHEET
 
 
-SAFETY = """Work in Rust/Verus. Preserve executable code, all original signatures,
-contracts, spec definitions, imports, and trusted boundaries. Only add real proof
-steps, loop invariants, or new proved helper functions. Never assume/admit goals,
-add axioms/external bodies, or bypass verification. A final full-file Verus pass
-is mandatory. Retrieved text is pinned vstd contracts, not benchmark answers.
-Use fully qualified available library calls; impl-scoped entries are methods.
-Return your final answer as one JSON object. Reason separately if necessary."""
+SAFETY = """You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable
+code, every original signature, contract, spec definition, import and trusted boundary.
+Only add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s
+whose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass
+verification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library
+documentation and verified examples, not answers to this task."""
+
+RAG_DEFAULT = {"cheatsheet": True, "examples": True, "contracts": True, "slice_chars": 24000}
+
+
+def parse_actions(text, limit):
+    actions = []
+    for line in text.splitlines():
+        match = re.match(r"\s*(?:\d+[.)]\s+)?[`*]*\[?(\d*\.?\d+)\]?[`*]*\s*[|:]\s*(.+?)[`*]*\s*$", line)
+        if match and 0 < float(match[1]) <= 1 and len(match[2]) > 3:
+            actions.append({"instruction": match[2][:700], "prior": float(match[1])})
+    if not actions:  # tolerate bare numbered lists: rank-based confidence
+        rows = [m[1].strip() for m in re.finditer(r"(?m)^\s*(?:\d+[.)]|[-*])\s+(.{4,})$", text)]
+        actions = [{"instruction": r[:700], "prior": 1 / (rank + 1)} for rank, r in enumerate(rows)]
+    actions = actions[:limit]
+    total = sum(a["prior"] for a in actions)
+    return sorted([dict(a, prior=a["prior"] / total) for a in actions], key=lambda a: -a["prior"])
 
 
 class Exhausted(RuntimeError):
@@ -35,6 +52,7 @@ class Limits:
     calls: int = 24
     output_tokens: int = 49152
     tokens_per_call: int = 4096
+    planner_tokens: int = 2048
     verifier_calls: int = 48
     seconds: float = 600
     branches: int = 3
@@ -45,7 +63,7 @@ class Limits:
     temperature: float = 0.6
 
     def __post_init__(self):
-        for name in ("calls", "output_tokens", "tokens_per_call", "verifier_calls",
+        for name in ("calls", "output_tokens", "tokens_per_call", "planner_tokens", "verifier_calls",
                      "branches", "depth"):
             if type(getattr(self, name)) is not int or getattr(self, name) <= 0:
                 raise ValueError(f"{name} must be a positive integer")
@@ -68,6 +86,7 @@ class State:
     parent: object = None
     children: list = field(default_factory=list)
     actions: object = None
+    chunk: object = None
     visits: int = 0
     value: float = 0.0
 
@@ -84,12 +103,15 @@ class State:
 
 
 class Session:
-    def __init__(self, config, task, models, library, directory, limits, seed):
+    def __init__(self, config, task, models, library, directory, limits, seed, examples=None):
         self.config, self.task, self.models = config, task, models
+        self.examples = examples
+        self.rag = {**RAG_DEFAULT, **config.get("rag", {})}
         self.library, self.directory, self.limits, self.seed = library, Path(directory), limits, seed
         self.directory.mkdir(parents=True, exist_ok=False)
         self.original = self.directory / "input.rs"
         self.original.write_text(task["input"])
+        self.target = find_target(task["id"], task["input"])
         self.started = time.monotonic()
         self.calls = self.output_tokens = self.verifier_calls = 0
         self.role_usage = {}
@@ -125,11 +147,12 @@ class Session:
         self.phase = phase
         self.event({"kind": "iteration", **details})
 
-    def ask(self, role, prompt, schema=None):
+    def ask(self, role, prompt):
         self.check()
         if self.verifier_calls >= self.limits.verifier_calls:
             raise Exhausted("verifier_budget")
-        cap = min(self.limits.tokens_per_call, self.limits.output_tokens - self.output_tokens)
+        per_call = self.limits.planner_tokens if role == "planner" else self.limits.tokens_per_call
+        cap = min(per_call, self.limits.output_tokens - self.output_tokens)
         if self.calls >= self.limits.calls or cap <= 0:
             raise Exhausted("model_budget")
         self.calls += 1
@@ -142,14 +165,11 @@ class Session:
         usage["reserved_tokens"] += cap
         save_json(self.directory / f"call-{call_id}.json", {
             "role": role, "prompt": prompt, "max_tokens": cap, "status": "started",
-            "schema": schema if self.config.get("constrained_output") else None,
         })
         try:
-            kwargs = {"schema": schema} if self.config.get("constrained_output") else {}
             response = self.models[role].generate(
                 prompt, cap, (self.seed + call_id) % (2 ** 32),
                 min(self.remaining, self.config["request_timeout"]), self.limits.temperature,
-                **kwargs,
             )
         except (InferenceError, urllib.error.URLError, TimeoutError, OSError,
                 ValueError, KeyError) as error:
@@ -163,14 +183,12 @@ class Session:
                         "error": str(error), "reserved_tokens": reserved})
             save_json(self.directory / f"call-{call_id}.json", {
                 "role": role, "prompt": prompt, "status": "inference_error", "error": str(error),
-                "schema": schema if self.config.get("constrained_output") else None,
             })
             if isinstance(error, InferenceError):
                 raise
             raise InferenceError(str(error)) from error
         save_json(self.directory / f"call-{call_id}.json", {
             "role": role, "prompt": prompt, "response": response,
-            "schema": schema if self.config.get("constrained_output") else None,
         })
         used = response["usage"]["completion_tokens"]
         self.output_tokens -= cap - used
@@ -185,41 +203,47 @@ class Session:
         if response["finish_reason"] != "stop":
             raise InvalidModelOutput(f"Nonfinal response: {response['finish_reason']}")
         try:
-            return final_json(response["content"])
+            return answer_text(response["content"])
         except ValueError as error:
             raise InvalidModelOutput(str(error)) from error
 
-    def context(self, state):
-        snippets = self.library.retrieve(self.task["suite"], state.source, state.feedback)
-        return (f"\nCURRENT source:\n{state.source}\n"
-                f"Verifier feedback:\n{state.feedback}\n"
-                f"Available pinned library contracts:\n{json.dumps(snippets)}\n")
+    def chunk_of(self, state):
+        return state.chunk if state.chunk is not None else target_chunk(state.source, self.target)
+
+    def context(self, state, chunk=None):
+        chunk = self.chunk_of(state) if chunk is None else chunk
+        parts = []
+        if self.rag["cheatsheet"]:
+            parts.append(CHEATSHEET)
+        query = chunk + "\n" + state.feedback
+        if self.rag["examples"] and self.examples is not None:
+            found = self.examples.retrieve(query, target=chunk)
+            if found:
+                parts.append("Verified Verus proofs for reference (other lemmas):\n\n" +
+                             "\n".join(e["text"] for e in found))
+        if self.rag["contracts"]:
+            snippets = self.library.retrieve(self.task["suite"], state.source, state.feedback)
+            if snippets:
+                parts.append("Available vstd library contracts:\n" + "\n".join(
+                    f"{e['module']}: {e['signature']}" for e in snippets))
+        parts.append("FILE (context may be abridged):\n```rust\n" + slice_context(
+            state.source, self.target, self.rag["slice_chars"]) + "\n```")
+        parts.append("TARGET to prove (currently):\n```rust\n" + chunk + "\n```")
+        if state.feedback.strip():
+            parts.append("Verifier feedback on the current file:\n" + state.feedback[:3000])
+        return "\n\n".join(parts) + "\n\n"
 
     def plan(self, state, whole=False):
-        planning = (f"Plan up to {self.limits.branches} distinct whole-file proof approaches."
-                    if whole else f"Plan up to {self.limits.branches} distinct small proof steps, "
-                    "not whole rewrites.")
+        planning = (f"Plan {self.limits.branches} distinct whole-proof approaches."
+                    if whole else f"Plan {self.limits.branches} distinct next proof steps to try.")
         try:
-            value = self.ask("planner", SAFETY + self.context(state) + "\n" + planning + """
-Prioritize invariants, quantified facts, state-machine preservation, witnesses,
-and applicable library lemmas. Return exactly:
-{"actions":[{"instruction":"one concrete proof step or approach","prior":0.5}]}
-Each prior must be finite and in (0,1]. These are scheduling priors, not proof credit.""",
-                             schema=plan_schema(self.limits.branches))
-            if set(value) != {"actions"} or not isinstance(value["actions"], list):
-                raise InvalidModelOutput("Expected actions array")
-            actions = value["actions"]
-            if not 1 <= len(actions) <= self.limits.branches:
-                raise InvalidModelOutput("Wrong number of planned actions")
-            for action in actions:
-                if (not isinstance(action, dict) or set(action) != {"instruction", "prior"}
-                        or not isinstance(action["instruction"], str) or not action["instruction"].strip()
-                        or type(action["prior"]) not in (int, float)
-                        or not math.isfinite(action["prior"]) or not 0 < action["prior"] <= 1):
-                    raise InvalidModelOutput("Invalid action instruction/prior")
-            total = sum(a["prior"] for a in actions)
-            actions = sorted([dict(a, prior=a["prior"] / total) for a in actions],
-                             key=lambda a: -a["prior"])
+            text = self.ask("planner", SAFETY + "\n\n" + self.context(state) + planning + """
+Think about invariants, induction, quantified facts, witnesses and applicable lemmas.
+Answer with exactly one line per approach, most promising first, in the form
+`0.6 | one concrete instruction` where the number in (0,1] is your confidence. No other text.""")
+            actions = parse_actions(text, self.limits.branches)
+            if not actions:
+                raise InvalidModelOutput("No plan lines found")
             self.event({"kind": "expansion", "source_sha256": digest(state.source),
                         "depth": state.depth, "actions": actions})
             return actions
@@ -231,24 +255,63 @@ Each prior must be finite and in (0,1]. These are scheduling priors, not proof c
         self.event({"kind": "proposal", "parent_sha256": digest(state.source),
                     "depth": state.depth + 1, "instruction": instruction,
                     "whole_file": whole, "helper": helper})
-        protocol = ('Return exactly {"source":"the complete Verus file"}.'
-                    if whole else 'Return exactly {"edits":[{"old":"unique exact existing text",'
-                    '"new":"replacement text"}]}. Edits are applied in order.')
+        if helper:
+            old = state.chunk
+            fmt = (f"Reply with exactly one ```rust block containing only the proof fn {helper}, "
+                   "fully proved. No prose.")
+        else:
+            old = self.chunk_of(state)
+            fmt = ("Reply with exactly one ```rust block. Either only the statements for the TARGET's body "
+                   "(no signature), or, to add helpers, complete `proof fn`s with the TARGET last. "
+                   "Use only functions that appear above or in vstd. No prose.")
         try:
-            schema = candidate_schema(state.source, whole) if self.config.get("constrained_output") else None
-            value = self.ask("coder", SAFETY + self.context(state) + "\n" + instruction + "\n" + protocol,
-                             schema=schema)
-            if whole:
-                if set(value) != {"source"} or not isinstance(value["source"], str) or not value["source"]:
-                    raise ValueError("Expected complete source")
-                source = value["source"]
-            else:
-                source = apply_edits(state.source, value)
+            text = self.ask("coder", SAFETY + "\n\n" + self.context(state, old or None) +
+                            "INSTRUCTION: " + instruction + "\n" + fmt)
+            code = code_block(text)
+            source, chunk = self.splice(state, old, code, helper)
         except (InvalidModelOutput, ValueError) as error:
             self.event({"kind": "invalid_candidate", "error": str(error),
                         "parent_sha256": digest(state.source), "depth": state.depth + 1})
-            return State(state.source, "invalid_output", str(error), state.depth + 1, parent=state)
-        return self.evaluate(source, state, helper=helper, extension_base=extension_base)
+            return State(state.source, "invalid_output", str(error), state.depth + 1, parent=state,
+                         chunk=state.chunk)
+        node = self.evaluate(source, state, helper=helper, extension_base=extension_base)
+        node.chunk = chunk
+        return node
+
+    def splice(self, state, old, code, helper):
+        """Place model code into the full file; whole-file replies are tolerated."""
+        if re.search(r"verus!\s*\{", code):
+            if not re.search(r"\bfn\s+" + re.escape(helper or self.target) + r"\b", code):
+                raise ValueError("Reply does not define the requested function")
+            return code, None
+        if helper:
+            if not re.search(r"\bfn\s+" + re.escape(helper) + r"\b", code):
+                raise ValueError(f"Reply does not define {helper}")
+            if old:
+                if state.source.count(old) != 1:
+                    raise ValueError("Cannot locate the helper being repaired")
+                return state.source.replace(old, code, 1), code
+            span = function_span(state.source, self.target)
+            return state.source[:span[0]] + code + "\n\n" + state.source[span[0]:], code
+        if state.source.count(old) != 1:
+            raise ValueError("Cannot locate the target text")
+        return state.source.replace(old, self.rebuild(old, code), 1), self.rebuild(old, code)
+
+    def rebuild(self, old, code):
+        """Keep the original signature and contract; take only the model's body and helpers."""
+        original = function_span(old, self.target, with_open=True)
+        if original is None:
+            raise ValueError("Target has no body to replace")
+        header = old[:original[2]]
+        reply = function_span(code, self.target, with_open=True)
+        if reply is None:
+            body = code.strip()
+            if body.startswith("{") and body.endswith("}"):
+                body = body[1:-1]
+            return header + "{\n" + body + "\n}"
+        helpers = code[:reply[0]].strip()
+        body = code[reply[2]:reply[1]]
+        return (helpers + "\n\n" if helpers else "") + header + body
 
     def evaluate(self, source, parent=None, helper=None, extension_base=None):
         self.check()

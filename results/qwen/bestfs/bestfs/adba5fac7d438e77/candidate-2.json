@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "3210591ef9b054720cdd3244eccad212a6d44dee61e478437f0ac5413e774262",
+  "parent_sha256": "e37b83ca5a06c6890946a69cdfb832530dfbdc90a9f77f28626457b6cdf1ef35",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen/bestfs/bestfs/adba5fac7d438e77/candidate-2.rs:61:18\n   |\n61 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                  ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen/bestfs/bestfs/adba5fac7d438e77/candidate-2.rs:61:39\n   |\n61 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                       ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen/bestfs/bestfs/adba5fac7d438e77/candidate-2.rs:61:62\n   |\n61 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                                              ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen/bestfs/bestfs/adba5fac7d438e77/candidate-2.rs:61:84\n   |\n61 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                                                                    ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen/bestfs/bestfs/adba5fac7d438e77/candidate-2.rs:62:23\n   |\n62 |             && self.k.get_Some_0().cmp_spec(other.k.get_Some_0()).lt())\n   |                       ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen/bestfs/bestfs/adba5fac7d438e77/candidate-2.rs:62:53\n   |\n62 |             && self.k.get_Some_0().cmp_spec(other.k.get_Some_0()).lt())\n   |                                                     ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen/bestfs/bestfs/adba5fac7d438e77/candidate-2.rs:71:17\n   |\n71 |         &self.k.get_Some_0()\n   |                 ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen/bestfs/bestfs/adba5fac7d438e77/candidate-2.rs:75:16\n   |\n75 |         self.k.is_None()\n   |                ^^^^^^^\n\nerror: assertion failed\n   --> results/qwen/bestfs/bestfs/adba5fac7d438e77/candidate-2.rs:233:24\n    |\n233 |                   assert(self.lows.gap(\n    |  ________________________^\n234 | |                     KeyIterator::new_spec(self.lows.keys@[i]),\n235 | |                     KeyIterator::new_spec(self.lows.keys@[j]),\n236 | |                 ));\n    | |_________________^ assertion failed\n\nnote: automatically chose triggers for this expression:\n   --> results/qwen/bestfs/bestfs/adba5fac7d438e77/candidate-2.rs:222:13\n    |\n222 |             assert forall|k| KeyIterator::between(\n    |             ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/qwen/bestfs/bestfs/adba5fac7d438e77/candidate-2.rs:226:23\n    |\n226 |             ) implies self@[k] == id@ by {\n    |                       ^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/qwen/bestfs/bestfs/adba5fac7d438e77/candidate-2.rs:222:13\n    |\n222 |             assert forall|k| KeyIterator::between(\n    |             ^^^^^^\n\nerror: aborting due to 1 previous error; 8 warnings emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

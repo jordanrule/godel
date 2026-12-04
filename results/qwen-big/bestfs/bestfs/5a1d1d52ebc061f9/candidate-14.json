@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 14,
+  "source_sha256": "6451ad4f3917b8cf0da7cbec3a64327629130c8badfc4f962740ddb6e310a465",
+  "parent_sha256": "fe06ac8f8082786391143ff0d70503174ea4c6500657acd78a006424160668c2",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: while loop: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/qwen-big/bestfs/bestfs/5a1d1d52ebc061f9/candidate-14.rs:18:5\n   |\n18 |     while deleted < end - start\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: invariant not satisfied at end of loop body\n  --> results/qwen-big/bestfs/bestfs/5a1d1d52ebc061f9/candidate-14.rs:21:13\n   |\n21 |             start + deleted <= old(v).len(),\n   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: precondition not satisfied\n   --> results/qwen-big/bestfs/bestfs/5a1d1d52ebc061f9/candidate-14.rs:28:9\n    |\n28  |         v.remove(start);\n    |         ^^^^^^^^^^^^^^^\n    |\n   ::: /Users/jrule/git/godel/.tools/verus-systems/source/target-verus/release/vstd/std_specs/vec.rs:171:9\n    |\n171 |         i < old(vec).len(),\n    |         ------------------ failed precondition\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  }
+}

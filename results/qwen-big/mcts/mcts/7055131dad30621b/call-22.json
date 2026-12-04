@@ -1,0 +1,53 @@
+{
+  "role": "planner",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nVerified Verus proofs for reference (other lemmas):\n\n// induction-seq: prove a fact about a recursive spec fn by recursing on a smaller value.\nspec fn seq_sum(s: Seq<int>) -> int\n    decreases s.len(),\n{\n    if s.len() == 0 { 0 } else { seq_sum(s.drop_last()) + s.last() }\n}\n\nproof fn seq_sum_nonneg(s: Seq<int>)\n    requires forall|i: int| 0 <= i < s.len() ==> s[i] >= 0,\n    ensures seq_sum(s) >= 0,\n    decreases s.len(),\n{\n    if s.len() > 0 {\n        let rest = s.drop_last();\n        assert(forall|i: int| 0 <= i < rest.len() ==> rest[i] >= 0) by {\n            assert forall|i: int| 0 <= i < rest.len() implies rest[i] >= 0 by {\n                assert(rest[i] == s[i]);\n            }\n        }\n        seq_sum_nonneg(rest);\n    }\n}\n\n// lemma-chaining: call earlier lemmas with explicit arguments, then assert the conclusion.\nproof fn double_push_len<A>(s: Seq<A>, a: A, b: A)\n    ensures s.push(a).push(b).len() == s.len() + 2,\n{\n    assert(s.push(a).len() == s.len() + 1);\n}\n\n    pub broadcast proof fn lemma_filter_len(self, pred: spec_fn(A) -> bool)\n        ensures\n    // the filtered list can't grow\n\n            #[trigger] self.filter(pred).len() <= self.len(),\n        decreases self.len(),\n    {\n        reveal(Seq::filter);\n        let out = self.filter(pred);\n        if 0 < self.len() {\n            self.drop_last().lemma_filter_len(pred);\n        }\n    }\n\n    pub broadcast proof fn filter_distributes_over_add(a: Self, b: Self, pred: spec_fn(A) -> bool)\n        ensures\n            #[trigger] (a + b).filter(pred) == a.filter(pred) + b.filter(pred),\n        decreases b.len(),\n    {\n        reveal(Seq::filter);\n        if 0 < b.len() {\n            Self::drop_last_distributes_over_add(a, b);\n            Self::filter_distributes_over_add(a, b.drop_last(), pred);\n            if pred(b.last()) {\n                Self::push_distributes_over_add(\n                    a.filter(pred),\n                    b.drop_last().filter(pred),\n                    b.last(),\n                );\n            }\n        } else {\n            Self::add_empty_right(a, b);\n            Self::add_empty_right(a.filter(pred), b.filter(pred));\n        }\n    }\n\n    /// The filter() and filter_alt() methods produce equivalent results for any sequence\n    pub proof fn lemma_filter_eq_filter_alt(self, p: spec_fn(A) -> bool)\n        ensures\n            self.filter(p) =~= self.filter_alt(p),\n        decreases self.len(),\n    {\n        broadcast use group_seq_properties;\n        broadcast use Seq::lemma_filter_prepend;\n\n        reveal(Seq::filter);\n        if self.len() == 0 {\n        } else {\n            let first = self.first();\n            let but_first = self.drop_first();\n            assert(self =~= seq![first] + but_first);\n            self.drop_first().lemma_filter_eq_filter_alt(p);\n        }\n    }\n\n\nAvailable vstd library contracts:\nvstd::seq_lib: proof fn lemma_filter_push (self , elem : A , pred : spec_fn (A) -> bool) ensures # [trigger] self . push (elem) . filter (pred) == if pred (elem) { self . filter (pred) . push (elem) } else { self . filter (pred) } ,\nvstd::seq_lib: proof fn lemma_filter_len_push (self , p : spec_fn (A) -> bool , elem : A) ensures # [trigger] self . push (elem) . filter (p) . len () == self . filter (p) . len () + (if p (elem) { 1int } else { 0int }) ,\nvstd::seq_lib: proof fn lemma_filter_pred (self , pred : spec_fn (A) -> bool , i : int) requires 0 <= i < self . filter (pred) . len () , ensures pred (# [trigger] self . filter (pred) [i]) ,\nvstd::seq_lib: proof fn lemma_filter_len (self , pred : spec_fn (A) -> bool) ensures # [trigger] self . filter (pred) . len () <= self . len () , decreases self . len () ,\nvstd::seq_lib: proof fn lemma_filter_take_len (self , p : spec_fn (A) -> bool , i : int) requires 0 <= i <= self . len () , ensures self . filter (p) . len () >= self . take (i) . filter (p) . len () , decreases i ,\n\nFILE (context may be abridged):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus!{\n\n/* Seq::filter is an opaque function and needs to be revealed */ \n\npub proof fn push_filter_and_filter_push<A>(s: Seq<A>, pred: spec_fn(A) -> bool, e: A)\n    ensures\n        pred(e) ==> s.push(e).filter(pred) == s.filter(pred).push(e),\n        !pred(e) ==> s.push(e).filter(pred) == s.filter(pred),\n{\n    reveal(Seq::filter);\n    let filtered_push = s.push(e).filter(pred);\n    let push_filtered = s.filter(pred).push(e);\n    assert(filtered_push == if pred(e) { s.filter(pred).push(e) } else { s.filter(pred) }) by {\n        lemma_filter_push(s, e, pred);\n    }\n    assert(forall|i: int| 0 <= i < s.filter(pred).len() ==> s.filter(pred)[i] == s.filter(pred)[i]);\n    if pred(e) {\n        assert(s.push(e).filter(pred) == s.filter(pred).push(e));\n    } else {\n        assert(s.push(e).filter(pred) == s.filter(pred));\n    }\n}\n\n}\n\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn push_filter_and_filter_push<A>(s: Seq<A>, pred: spec_fn(A) -> bool, e: A)\n    ensures\n        pred(e) ==> s.push(e).filter(pred) == s.filter(pred).push(e),\n        !pred(e) ==> s.push(e).filter(pred) == s.filter(pred),\n{\n    reveal(Seq::filter);\n    let filtered_push = s.push(e).filter(pred);\n    let push_filtered = s.filter(pred).push(e);\n    assert(filtered_push == if pred(e) { s.filter(pred).push(e) } else { s.filter(pred) }) by {\n        lemma_filter_push(s, e, pred);\n    }\n    assert(forall|i: int| 0 <= i < s.filter(pred).len() ==> s.filter(pred)[i] == s.filter(pred)[i]);\n    if pred(e) {\n        assert(s.push(e).filter(pred) == s.filter(pred).push(e));\n    } else {\n        assert(s.push(e).filter(pred) == s.filter(pred));\n    }\n}\n```\n\nVerifier feedback on the current file:\nerror[E0425]: cannot find function `lemma_filter_push` in this scope\n  --> results/qwen-big/mcts/mcts/7055131dad30621b/candidate-5.rs:18:9\n   |\n18 |         lemma_filter_push(s, e, pred);\n   |         ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n\n\nPlan 4 distinct next proof steps to try.\nThink about invariants, induction, quantified facts, witnesses and applicable lemmas.\nAnswer with exactly one line per approach, most promising first, in the form\n`0.6 | one concrete instruction` where the number in (0,1] is your confidence. No other text.",
+  "response": {
+    "content": "0.6 | Add `use vstd::seq_lib;` to import the lemma `lemma_filter_push`\n0.5 | Define `lemma_filter_push` as a helper proof function and prove it from scratch\n0.4 | Inline the logic of `lemma_filter_push` directly into the proof\n0.3 | Replace `lemma_filter_push` call with explicit assertion about filter behavior",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 80,
+      "prompt_tokens": 2318,
+      "total_tokens": 2398,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "0.6 | Add `use vstd::seq_lib;` to import the lemma `lemma_filter_push`\n0.5 | Define `lemma_filter_push` as a helper proof function and prove it from scratch\n0.4 | Inline the logic of `lemma_filter_push` directly into the proof\n0.3 | Replace `lemma_filter_push` call with explicit assertion about filter behavior"
+          }
+        }
+      ],
+      "created": 1796370819,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 2318,
+        "total_tokens": 2398,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-ctxh7CUDjoWcEQmnKU4uBhygyoUJm05L",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2318,
+        "prompt_ms": 3991.949,
+        "prompt_per_token_ms": 1.7221522864538394,
+        "prompt_per_second": 580.6687410084647,
+        "predicted_n": 80,
+        "predicted_ms": 2464.813,
+        "predicted_per_token_ms": 31.200164556962026,
+        "predicted_per_second": 32.05111300532738
+      }
+    }
+  }
+}

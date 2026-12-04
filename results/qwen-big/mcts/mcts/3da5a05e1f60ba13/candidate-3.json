@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "de94d6bb08f7978bc46a7a318a06026ccf71731bcac70822450f6c1c8ada690b",
+  "parent_sha256": "117a90205346ec7b39d877f180a7af5031f583f1d84ecfcc3c5f47b1ad0a9bbd",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/qwen-big/mcts/mcts/3da5a05e1f60ba13/candidate-3.rs:254:11\n    |\n254 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n   --> results/qwen-big/mcts/mcts/3da5a05e1f60ba13/candidate-3.rs:81:13\n    |\n81  | /             self.ghost_serialize() != other.ghost_serialize().subrange(\n82  | |                 0,\n83  | |                 self.ghost_serialize().len() as int,\n84  | |             ),\n    | |_____________^ failed this postcondition\n...\n260 | /         if v1@.len() != v2@.len() {\n261 | |             // If lengths differ, serialization cannot be a prefix\n262 | |             assert(v1.ghost_serialize() != v2.ghost_serialize().subrange(0, v1.ghost_serialize().len() as int));\n263 | |         } else {\n...   |\n275 | |         }\n    | |_________- at the end of the function body\n\nerror: assertion failed\n   --> results/qwen-big/mcts/mcts/3da5a05e1f60ba13/candidate-3.rs:257:16\n    |\n257 |         assert(v1@.len() == v2@.len() ==> v1@ == v2@) by {\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/qwen-big/mcts/mcts/3da5a05e1f60ba13/candidate-3.rs:262:20\n    |\n68  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n262 |             assert(v1.ghost_serialize() != v2.ghost_serialize().subrange(0, v1.ghost_serialize().len() as int));\n    |                    ^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/qwen-big/mcts/mcts/3da5a05e1f60ba13/candidate-3.rs:262:20\n    |\n262 |             assert(v1.ghost_serialize() != v2.ghost_serialize().subrange(0, v1.ghost_serialize().len() as int));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/qwen-big/mcts/mcts/3da5a05e1f60ba13/candidate-3.rs:262:44\n    |\n68  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n262 |             assert(v1.ghost_serialize() != v2.ghost_serialize().subrange(0, v1.ghost_serialize().len() as int));\n    |                                            ^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

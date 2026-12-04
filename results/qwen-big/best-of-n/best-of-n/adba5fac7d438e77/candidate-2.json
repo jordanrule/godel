@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "c92199d34ecd0935a2d3a0183dcd73451b4ef7348b8bd628b51df3f8805f4051",
+  "parent_sha256": "e37b83ca5a06c6890946a69cdfb832530dfbdc90a9f77f28626457b6cdf1ef35",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-big/best-of-n/best-of-n/adba5fac7d438e77/candidate-2.rs:61:18\n   |\n61 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                  ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-big/best-of-n/best-of-n/adba5fac7d438e77/candidate-2.rs:61:39\n   |\n61 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                       ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-big/best-of-n/best-of-n/adba5fac7d438e77/candidate-2.rs:61:62\n   |\n61 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                                              ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-big/best-of-n/best-of-n/adba5fac7d438e77/candidate-2.rs:61:84\n   |\n61 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                                                                    ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-big/best-of-n/best-of-n/adba5fac7d438e77/candidate-2.rs:62:23\n   |\n62 |             && self.k.get_Some_0().cmp_spec(other.k.get_Some_0()).lt())\n   |                       ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-big/best-of-n/best-of-n/adba5fac7d438e77/candidate-2.rs:62:53\n   |\n62 |             && self.k.get_Some_0().cmp_spec(other.k.get_Some_0()).lt())\n   |                                                     ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-big/best-of-n/best-of-n/adba5fac7d438e77/candidate-2.rs:71:17\n   |\n71 |         &self.k.get_Some_0()\n   |                 ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-big/best-of-n/best-of-n/adba5fac7d438e77/candidate-2.rs:75:16\n   |\n75 |         self.k.is_None()\n   |                ^^^^^^^\n\nerror[E0599]: no method named `spec_lt` found for type parameter `K` in the current scope\n   --> results/qwen-big/best-of-n/best-of-n/adba5fac7d438e77/candidate-2.rs:233:20\n    |\n155 | impl<K: KeyTrait + VerusClone> DelegationMap<K> {\n    |      - method `spec_lt` not found for this type parameter\n...\n233 |             assert(self.lows.keys@[lo as int] < self.lows.keys@[hi as int]);\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method not found in `K`\n    |\n    = help: items from traits can only be used if the type parameter is bounded by the trait\nhelp: the following trait defines an item `spec_lt`, perhaps you need to restrict type parameter `K` with it:\n    |\n155 | impl<K: KeyTrait + VerusClone + vstd::prelude::SpecOrd> DelegationMap<K> {\n    |                               ++++++++++++++++++++++++\n\nerror[E0599]: no method named `spec_le` found for type parameter `K` in the current scope\n   --> results/qwen-big/best-of-n/best-of-n/adba5fac7d438e77/candidate-2.rs:234:20\n    |\n155 | impl<K: KeyTrait + VerusClone> DelegationMap<K> {\n    |      - method `spec_le` not found for this type parameter\n...\n234 |             assert(self.lows.keys@[lo as int] <= k && k <= self.lows.keys@[hi as int]);\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method not found in `K`\n    |\n    = help: items from traits can only be used if the type parameter is bounded by the trait\nhelp: the following trait defines an item `spec_le`, perhaps you need to restrict type parameter `K` with it:\n    |\n155 | impl<K: KeyTrait + VerusClone + vstd::prelude::SpecOrd> DelegationMap<K> {\n    |                               ++++++++++++++++++++++++\n\nerror[E0599]: no method named `spec_le` found for type parameter `K` in the current scope\n   --> results/qwen-big/best-of-n/best-of-n/adba5fac7d438e77/candidate-2.rs:234:55\n    |\n155 | impl<K: KeyTrait + VerusClone> DelegationMap<K> {\n    |      - method `spec_le` not found for this type parameter\n...\n234 |             assert(self.lows.keys@[lo as int] <= k && k <= self.lows.keys@[hi as int]);\n    |                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method not found in `K`\n    |\n    = help: items from traits can only be used if the type parameter is bounded by the trait\nhelp: the following trait defines an item `spec_le`, perhaps you need to restrict type parameter `K` with it:\n    |\n155 | impl<K: KeyTrait + VerusClone + vstd::prelude::SpecOrd> DelegationMap<K> {\n    |                               ++++++++++++++++++++++++\n\nerror: aborting due to 3 previous errors; 8 warnings emitted\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

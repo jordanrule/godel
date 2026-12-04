@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "f2d042b2b1a70eecb440ea299bc0af28b4cd154b6fd5a70d7ac7904ec8d77ed9",
+  "parent_sha256": "9c28a15446fb91f82249fed3cccc856b109124b8d0ea22411944b3fbf26edf7d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/qwen-big/best-of-n/best-of-n/1d21aa3e767d92f2/candidate-2.rs:154:41\n    |\n107 | proof fn LogRangeMatchesQueue_append_other_augment<DT: Dispatch>(\n    |                                                    -- type parameter from outer item\n...\n154 |     reveal(LogContainsEntriesUpToHere::<DT>);\n    |           -                             ^^ use of generic parameter from outer item\n    |           |\n    |           help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/qwen-big/best-of-n/best-of-n/1d21aa3e767d92f2/candidate-2.rs:160:57\n    |\n107 | proof fn LogRangeMatchesQueue_append_other_augment<DT: Dispatch>(\n    |                                                    -- type parameter from outer item\n...\n160 |                     reveal(LogContainsEntriesUpToHere::<DT>);\n    |                           -                             ^^ use of generic parameter from outer item\n    |                           |\n    |                           help: try introducing a local generic parameter here: `<DT>`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

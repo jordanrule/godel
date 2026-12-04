@@ -5,10 +5,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from verus_search.core import apply_edits, final_json
-from verus_search.engine import Exhausted, InvalidModelOutput, Limits, Session, State
+from verus_search.core import answer_text, code_block
+from verus_search.focus import find_target, function_span, slice_context, target_chunk
+from verus_search.engine import Exhausted, InvalidModelOutput, Limits, Session, State, parse_actions
 from verus_search.inference import ContextLimit, InferenceError
-from verus_search.strategies import bestfs, best_of_n, hierarchical, mcts, order_helpers, uct
+from verus_search.strategies import bestfs, best_of_n, hierarchical, mcts, parse_helpers, uct
 
 
 class GraphSession:
@@ -125,17 +126,15 @@ class TraversalTests(unittest.TestCase):
         self.assertGreater(uct(root, low, 1.4), uct(root, high, 1.4))
         self.assertEqual(uct(root, State("", "proof_failed", ""), 1), math.inf)
 
-    def test_hierarchy_topologically_sorts_and_rejects_cycles(self):
-        h0 = {"name": "godel_subgoal_0", "depends_on": [], "statement": "ensures true"}
-        h1 = {"name": "godel_subgoal_1", "depends_on": ["godel_subgoal_0"], "statement": "ensures true"}
-        self.assertEqual(order_helpers({"helpers": [h1, h0], "integration": "use both"}, 3, ""),
-                         [h0, h1])
-        for bad in (
-            [dict(h0, depends_on=["godel_subgoal_1"]), h1],
-            [dict(h0, depends_on=["missing"])], [h0, h0],
-        ):
-            with self.assertRaises(InvalidModelOutput):
-                order_helpers({"helpers": bad, "integration": "use"}, 3, "")
+    def test_hierarchy_plan_parsing_keeps_order_and_rejects_existing_names(self):
+        text = ("godel_subgoal_0: first lemma\ngodel_subgoal_1 - second lemma\n"
+                "INTEGRATION: use both")
+        helpers, integration = parse_helpers(text, 3, "")
+        self.assertEqual([h["name"] for h in helpers], ["godel_subgoal_0", "godel_subgoal_1"])
+        self.assertEqual(integration, "use both")
+        self.assertEqual(len(parse_helpers(text, 1, "")[0]), 1)
+        with self.assertRaises(InvalidModelOutput):
+            parse_helpers(text, 3, "fn godel_subgoal_0() {} fn godel_subgoal_1() {}")
 
 
 class FakeLibrary:
@@ -148,13 +147,20 @@ class QueueModel:
         self.values = iter(values)
         self.calls = []
 
-    def generate(self, prompt, max_tokens, seed, timeout, temperature, schema=None):
+    def generate(self, prompt, max_tokens, seed, timeout, temperature):
         self.calls.append((prompt, max_tokens, seed, timeout))
         value = next(self.values)
         if isinstance(value, Exception):
             raise value
-        return {"content": json.dumps(value), "usage": {"prompt_tokens": 13, "completion_tokens": 7},
+        return {"content": value, "usage": {"prompt_tokens": 13, "completion_tokens": 7},
                 "finish_reason": "stop"}
+
+
+ROOT = "verus! {\nproof fn tgt()\n    ensures true,\n{\n}\n}"
+
+
+def block(body, name="tgt"):
+    return f"```rust\nproof fn {name}()\n    ensures true,\n{{ {body} }}\n```"
 
 
 class SessionTests(unittest.TestCase):
@@ -163,7 +169,7 @@ class SessionTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.config = {"guard": "guard", "verify_timeout": 10, "request_timeout": 10,
                        "verifiers": {"VeruSAGE-Bench": {"binary": "verus", "args": []}}}
-        self.task = {"input": "ROOT", "id": "test", "suite": "VeruSAGE-Bench", "family": "Anvil"}
+        self.task = {"input": ROOT, "id": "test__tgt", "suite": "VeruSAGE-Bench", "family": "Anvil"}
         self.planner, self.coder = QueueModel([]), QueueModel([])
 
     def session(self, **limits):
@@ -171,13 +177,13 @@ class SessionTests(unittest.TestCase):
                        FakeLibrary(), Path(self.tmp.name) / "attempt", Limits(**limits), 42)
 
     def test_role_routing_and_exact_token_budget(self):
-        self.planner = QueueModel([{"actions": [action("A")]}])
-        self.coder = QueueModel([{"edits": [{"old": "ROOT", "new": "PROOF"}]}])
-        session = self.session(calls=2, output_tokens=15, tokens_per_call=10)
+        self.planner = QueueModel(["1.0 | step A"])
+        self.coder = QueueModel([block("assert(true);")])
+        session = self.session(calls=2, output_tokens=15, tokens_per_call=10, planner_tokens=10)
         with patch("verus_search.engine.guard", return_value={"status": "accepted"}), \
              patch("verus_search.engine.verify", return_value={
                  "status": "verified", "stdout": "verified", "stderr": "", "errors": 0}):
-            root = State("ROOT", "proof_failed", "")
+            root = State(ROOT, "proof_failed", "")
             steps = session.plan(root)
             session.propose(root, steps[0]["instruction"])
         self.assertEqual(len(self.planner.calls), 1)
@@ -198,7 +204,7 @@ class SessionTests(unittest.TestCase):
 
     def test_failed_calls_reserve_tokens_and_are_durable(self):
         self.planner = QueueModel([InferenceError("server unavailable")])
-        session = self.session(tokens_per_call=10)
+        session = self.session(planner_tokens=10)
         with self.assertRaises(InferenceError):
             session.ask("planner", "prompt")
         self.assertEqual(session.output_tokens, 10)
@@ -263,7 +269,7 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(session.role_usage["planner"]["reserved_tokens"], 0)
 
     def test_nonfinal_response_never_becomes_a_proof(self):
-        self.planner = QueueModel([{"actions": [action("A")]}])
+        self.planner = QueueModel(["1.0 | A"])
         original = self.planner.generate
 
         def truncated(*args):
@@ -277,14 +283,8 @@ class SessionTests(unittest.TestCase):
         self.assertIsNone(session.solved)
 
     def test_hierarchy_proves_helpers_before_full_file_and_freezes_them(self):
-        self.planner = QueueModel([{
-            "helpers": [{"name": "godel_subgoal_0", "depends_on": [], "statement": "true"}],
-            "integration": "call helper",
-        }])
-        self.coder = QueueModel([
-            {"edits": [{"old": "ROOT", "new": "ROOT HELPER"}]},
-            {"edits": [{"old": "ROOT", "new": "PROOF"}]},
-        ])
+        self.planner = QueueModel(["godel_subgoal_0: true\nINTEGRATION: call helper"])
+        self.coder = QueueModel([block("", "godel_subgoal_0"), block("godel_subgoal_0();")])
         session = self.session()
         configs = []
 
@@ -295,35 +295,30 @@ class SessionTests(unittest.TestCase):
         with patch("verus_search.engine.guard", return_value={"status": "accepted"}), \
              patch("verus_search.engine.command", return_value={"returncode": 0, "stderr": ""}) as guard, \
              patch("verus_search.engine.verify", side_effect=verify):
-            hierarchical(session, State("ROOT", "proof_failed", ""))
+            hierarchical(session, State(ROOT, "proof_failed", ""))
         self.assertIn("--verify-function", configs[0]["verifiers"]["VeruSAGE-Bench"]["args"])
         self.assertEqual(configs[1]["verifiers"]["VeruSAGE-Bench"]["args"], [])
-        self.assertEqual(session.solved.source, "PROOF HELPER")
+        self.assertIn("proof fn godel_subgoal_0", session.solved.source)
+        self.assertIn("{ godel_subgoal_0(); }", session.solved.source)
         self.assertTrue(any("freeze-helpers" in call.args[0] for call in guard.call_args_list))
 
     def test_hierarchy_failed_helper_is_not_success_or_used_by_final_goal(self):
-        self.planner = QueueModel([{
-            "helpers": [{"name": "godel_subgoal_0", "depends_on": [], "statement": "true"}],
-            "integration": "call helper",
-        }])
-        self.coder = QueueModel([{"edits": [{"old": "ROOT", "new": "ROOT HELPER"}]}])
+        self.planner = QueueModel(["godel_subgoal_0: true\nINTEGRATION: call helper"])
+        self.coder = QueueModel([block("", "godel_subgoal_0")])
         session = self.session(repairs=0)
         with patch("verus_search.engine.guard", return_value={"status": "accepted"}), \
              patch("verus_search.engine.command", return_value={"returncode": 0, "stderr": ""}), \
              patch("verus_search.engine.verify", return_value={
                  "status": "failed", "stdout": "not proved", "stderr": "", "errors": 1}):
-            hierarchical(session, State("ROOT", "proof_failed", ""))
+            hierarchical(session, State(ROOT, "proof_failed", ""))
         self.assertIsNone(session.solved)
         self.assertEqual(len(self.coder.calls), 1)
         self.assertEqual(session.events[-1]["kind"], "unproved_subgoal")
 
     def test_iteration_phase_and_sibling_attempts_are_measured_not_inferred(self):
-        self.coder = QueueModel([
-            {"edits": [{"old": "ROOT", "new": "A"}]},
-            {"edits": [{"old": "ROOT", "new": "B"}]},
-        ])
+        self.coder = QueueModel([block("assert(true);"), block("assert(1 == 1);")])
         session = self.session()
-        root = State("ROOT", "proof_failed", "")
+        root = State(ROOT, "proof_failed", "")
         with patch("verus_search.engine.guard", return_value={"status": "accepted"}), \
              patch("verus_search.engine.verify", return_value={
                  "status": "failed", "stdout": "", "stderr": "", "errors": 1}):
@@ -338,29 +333,65 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(observed["rollout_proposals"], 1)
         self.assertIsNone(observed["first_solve"])
 
-    def test_invalid_prior_is_rejected_not_silently_defaulted(self):
-        self.planner = QueueModel([{"actions": [action("A", float("nan"))]}])
+    def test_unparseable_plan_is_recorded_not_defaulted(self):
+        self.planner = QueueModel(["I could not decide."])
         session = self.session()
-        self.assertEqual(session.plan(State("ROOT", "proof_failed", "")), [])
+        self.assertEqual(session.plan(State(ROOT, "proof_failed", "")), [])
         self.assertEqual(session.events[-1]["kind"], "invalid_plan")
+
+    def test_body_only_reply_keeps_original_signature(self):
+        session = self.session()
+        old = target_chunk(ROOT, session.target)
+        rebuilt = session.rebuild(old, "assert(true);")
+        self.assertTrue(rebuilt.startswith(old[:old.index("{")]))
+        full = session.rebuild(old, "proof fn aux() {}\n\nproof fn " + session.target + "(x: int) { assert(true); }")
+        self.assertIn("proof fn aux", full)
+        self.assertNotIn("x: int", full)
+
+    def test_reply_without_code_block_is_invalid(self):
+        self.coder = QueueModel(["no code here"])
+        session = self.session()
+        root = State(ROOT, "proof_failed", "")
+        self.assertEqual(session.propose(root, "go").status, "invalid_output")
+        self.assertEqual(session.events[-1]["kind"], "invalid_candidate")
 
 
 class ProtocolTests(unittest.TestCase):
     def test_reasoning_is_not_executed_and_truncation_not_accepted(self):
-        self.assertEqual(final_json('<think>bad code</think>\n```json\n{"edits":[]}\n```'),
-                         {"edits": []})
+        self.assertEqual(answer_text("<think>bad code</think>\n```rust\nfn a() {}\n```"),
+                         "```rust\nfn a() {}\n```")
         with self.assertRaises(ValueError):
-            final_json('<think>{"edits":[]}')
+            answer_text("<think>```rust\nfn a() {}\n```")
+        self.assertEqual(code_block("text ```rust\nfn a() {}\n``` more ```\nfn b() {}\n```"),
+                         "fn b() {}")
         with self.assertRaises(ValueError):
-            final_json('explanation {"edits":[]}')
+            code_block("fn a() {}")
 
-    def test_exact_edits_reject_ambiguous_and_empty_patches(self):
-        self.assertEqual(apply_edits("abc", {"edits": [{"old": "b", "new": "x"}]}), "axc")
-        for source, value in (("aa", {"edits": [{"old": "a", "new": "b"}]}),
-                              ("a", {"edits": []}),
-                              ("a", {"edits": [{"old": "a", "new": "a"}]})):
-            with self.assertRaises(ValueError):
-                apply_edits(source, value)
+    def test_plan_parsing_accepts_priors_ranks_and_rejects_prose(self):
+        actions = parse_actions("0.8 | induct on the length\n1. 0.2: unfold it", 3)
+        self.assertEqual([a["instruction"] for a in actions], ["induct on the length", "unfold it"])
+        self.assertAlmostEqual(sum(a["prior"] for a in actions), 1)
+        ranked = parse_actions("1. first idea\n2. second idea", 3)
+        self.assertGreater(ranked[0]["prior"], ranked[1]["prior"])
+        self.assertEqual(parse_actions("no ideas", 3), [])
+
+    def test_target_location_handles_match_in_ensures_and_empty_body_fallback(self):
+        source = ("verus! {\nspec fn f() -> bool { true }\nfn g(x: u8) -> (o: Option<u8>)\n"
+                  "    ensures match o { None => true, Some(v) => v == x },\n{\n    Some(x)\n}\n"
+                  "proof fn last()\n    ensures true,\n{\n}\n}")
+        self.assertTrue(target_chunk(source, "g").rstrip().endswith("Some(x)\n}"))
+        self.assertEqual(find_target("task__g", source), "g")
+        self.assertEqual(find_target("task__missing", source), "last")
+        self.assertIsNone(function_span(source, "absent"))
+
+    def test_context_slice_keeps_target_and_dependencies_and_drops_unrelated(self):
+        source = ("verus! {\nspec fn needed() -> bool { true }\n"
+                  + "spec fn unrelated() -> bool { " + "false && " * 200 + "false }\n"
+                  + "proof fn tgt()\n    ensures needed(),\n{\n}\n}")
+        sliced = slice_context(source, "tgt", 400)
+        self.assertIn("spec fn needed", sliced)
+        self.assertIn("proof fn tgt", sliced)
+        self.assertNotIn("unrelated", sliced)
 
     def test_limit_validation(self):
         for kwargs in ({"calls": 0}, {"calls": True}, {"seconds": float("inf")},

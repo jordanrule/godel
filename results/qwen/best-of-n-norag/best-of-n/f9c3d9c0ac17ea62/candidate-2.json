@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "396440d913f6cc34fa4f117fb422841c139fccaeac854404dedccb1073a0223b",
+  "parent_sha256": "8023feffb8e1b5d8eb242603734e1b71a49d5e69bc57f9921551e8bf9781843b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_serialize_injective` in this scope\n   --> results/qwen/best-of-n-norag/best-of-n/f9c3d9c0ac17ea62/candidate-2.rs:116:13\n    |\n116 |             lemma_serialize_injective(&self.0, &other.0);\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^\n    |\nhelp: you might have meant to call the method\n    |\n116 |             self.lemma_serialize_injective(&self.0, &other.0);\n    |             +++++\n\nerror[E0425]: cannot find function `lemma_serialize_injective` in this scope\n   --> results/qwen/best-of-n-norag/best-of-n/f9c3d9c0ac17ea62/candidate-2.rs:117:13\n    |\n117 |             lemma_serialize_injective(&self.1, &other.1);\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^\n    |\nhelp: you might have meant to call the method\n    |\n117 |             self.lemma_serialize_injective(&self.1, &other.1);\n    |             +++++\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

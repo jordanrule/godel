@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "56a50329a96d202f1ea63a46af1d9f485db10c86bb7917f7fa05b49c733e9d49",
+  "parent_sha256": "65c87d8b95bf4311e748ce6758bc30699781669175caaa5be68787edabc04eb1",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: cannot call a decreases_by/recommends_by function directly\n  --> results/qwen/mcts/mcts/195c03c888bbe13d/candidate-2.rs:36:9\n   |\n36 |         seq_to_set_rec_decreases(seq);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

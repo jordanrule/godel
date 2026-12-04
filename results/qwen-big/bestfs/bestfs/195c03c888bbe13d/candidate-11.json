@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "e00349af0237bb52f67b67208d2bc8536ed4870913807c95a756a0b789d45e0e",
+  "parent_sha256": "c97414a2cf9ed77447d4c4002c70c24edc2c0a831efc4593b66cf32c63856e2a",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_set_insert_finite_iff` in this scope\n  --> results/qwen-big/bestfs/bestfs/195c03c888bbe13d/candidate-11.rs:44:5\n   |\n44 |     lemma_set_insert_finite_iff(s, a);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::set_lib::lemma_set_insert_finite_iff;\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}
