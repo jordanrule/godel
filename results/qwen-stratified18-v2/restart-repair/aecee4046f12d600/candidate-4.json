@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "db070579acc4b130a899441f94708bcbd1cd5b8dadf7131dca79a8d6557cee85",
+  "parent_sha256": "9024be8db5d80eef3c8697103c627488893dd5d85c42520a359eae1af2740bb0",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n  --> results/qwen-stratified18-v2/restart-repair/aecee4046f12d600/candidate-4.rs:88:20\n   |\n88 |             assert(spec.entails(p(0).leads_to(p(0))));\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

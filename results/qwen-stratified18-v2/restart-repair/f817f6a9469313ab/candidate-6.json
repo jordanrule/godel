@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "958f342274a6af642395185240f59a3432bd9dcfb0cd91975f0f320f7674ec75",
+  "parent_sha256": "2db1e74a4b2914a08f6a6592c9a184cf8c575c513a36d51f5b46f573d4ec2d6e",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-stratified18-v2/restart-repair/f817f6a9469313ab/candidate-6.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-stratified18-v2/restart-repair/f817f6a9469313ab/candidate-6.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/qwen-stratified18-v2/restart-repair/f817f6a9469313ab/candidate-6.rs:40:1\n   |\n40 | / pub proof fn rids_match_add_rid(\n41 | |     bools: Seq<Option<ReqId>>,\n42 | |     rids: Seq<ReqId>,\n43 | |     bools_start: nat,\n...  |\n47 | |     rid: ReqId,\n48 | | )\n   | |_^\n\nerror: assertion failed\n  --> results/qwen-stratified18-v2/restart-repair/f817f6a9469313ab/candidate-6.rs:73:16\n   |\n73 |         assert(bools_pushed == bools);\n   |                ^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/qwen-stratified18-v2/restart-repair/f817f6a9469313ab/candidate-6.rs:83:20\n   |\n83 |             assert(last_rid == rid);\n   |                    ^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/qwen-stratified18-v2/restart-repair/f817f6a9469313ab/candidate-6.rs:87:20\n   |\n87 |               assert(rids_match(\n   |  ____________________^\n88 | |                 bools_pushed,\n89 | |                 rids_pushed,\n90 | |                 bools_start_new,\n...  |\n93 | |                 rids_end_new,\n94 | |             ));\n   | |_____________^ assertion failed\n\nerror: aborting due to 3 previous errors; 2 warnings emitted\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  }
+}

@@ -47,13 +47,29 @@ Historical reports retain their original labels. These measurements do not
 establish statistical superiority or measure a controlled serving speedup.
 Sequential search success is not independent-sampling pass@k.
 
-## Next iteration
+## Frozen 18-task comparison
 
 [`qwen-iteration-v2/`](qwen-iteration-v2/README.md) catalogs the timeout/Anvil
-diagnosis, local validation, missing prerequisites, and planned sampled
-comparison. `direct` and `restart-repair` are implemented but have **no new
-measured benchmark scores**. The recipe uses 18 family/length-stratified tasks,
-not the entire benchmark; its actual manifest is pending dependency restoration.
+diagnosis and initial implementation. The subsequent
+[18-task comparison](qwen-stratified18-v2/README.md) completed with unchanged
+frozen settings:
+
+| Method | Solved / selected | Model calls | Verifier calls |
+|---|---:|---:|---:|
+| Direct | 1/18 (5.6%) | 16 | 29 |
+| Best-of-N + repair | 0/18 | 91 | 58 |
+| Restart + repair | 0/18 | 86 | 65 |
+
+The sole solve was Node Replication's `element_outside_set`. Two Anvil inputs
+exceeded context limits for every method and remain in the denominator. The
+two search methods each reached three task deadlines. Generated candidate
+failures were dominated by compiler, syntax, and integrity errors.
+
+The new sample covers each family's short/middle/long thirds with no size
+filter. Do not compare its percentages directly with the earlier filtered
+24-task selection as a controlled regression or improvement. The
+[automatic report](qwen-stratified18-v2/report/report.md) retains all 54
+task/method outcomes, costs, and trajectories.
 
 ## Evidence
 

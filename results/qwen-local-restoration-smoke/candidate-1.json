@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "150c12c499920634b5180d54ad9083be8fea79bc4dc7e7d9b2c5f5c8b85cbf83",
+  "parent_sha256": "3f6bc25c6c23375149536aadaa42a5f4255ac447bb74e12a2d4d05f6ce1d1525",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/qwen-local-restoration-smoke/candidate-1.rs:4:7\n  |\n4 | proof fn target(x: int, y: int)\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n --> results/qwen-local-restoration-smoke/candidate-1.rs:7:12\n  |\n7 |     assert((x + y) * (x + y) == x * x + x * y + y * x + y * y);\n  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n --> results/qwen-local-restoration-smoke/candidate-1.rs:9:12\n  |\n9 |     assert(x * x + x * y + y * x + y * y == x * x + 2 * x * y + y * y);\n  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

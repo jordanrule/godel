@@ -2,8 +2,8 @@
 
 This experiment aims to rank proof-search methods for verifiable systems
 engineering using local **Qwen3-Coder** for proof generation, repair, and optional
-planning. The model proposes Verus proof code, which is checked by Verus/Z3 on distributed-systems tasks
-from the benchmarks tracked by the
+planning. The model proposes Verus proof code, which is checked by Verus/Z3 on
+distributed-systems tasks from the benchmarks tracked by the
 [Verus Proof Synthesis leaderboard](https://microsoft.github.io/verus-proof-synthesis/).
 The focus is Anvil, IronKV, and Node Replication.
 
@@ -56,38 +56,78 @@ not a controlled speedup measurement. Inspect the
 [single-attempt artifacts](results/qwen-oneshot/); each includes provenance,
 per-task results, and reports with search-work and trajectory graphs.
 
-## Current iteration: faster sampled development
+### Representative 18-task comparison
 
-The next comparison is **implemented but not measured**. Local validation is
-cataloged in [results/qwen-iteration-v2/](results/qwen-iteration-v2/README.md);
-fresh benchmark runs are blocked until the local GGUF, pinned verifier, guard
-dependencies, and library index are restored. No new proof scores or measured
-speedups are claimed.
+**The frozen 18-task comparison completed.** Direct generation solved one task;
+neither search method solved a task under these ceilings.
 
-- **Search:** `direct` makes exactly one coder call, with no planner or repair.
-  `restart-repair` restarts from the original with diverse proof approaches and
-  distinguishes syntax, compiler, logical, and SMT-timeout repairs. Both use
-  the same configured guidance/contracts and unchanged full-file guard.
-- **Systems reasoning:** prompts emphasize exact lemma contracts, quantifier
-  instantiation, justified witnesses, collection equality, and invariant
-  preservation. Context slicing follows transitive lexical dependencies and
-  fails explicitly if required items cannot fit; it never cuts a target body.
-  The new configuration retrieves pinned vstd contracts, not proof examples.
-- **Iteration cost:** inference admission is bounded per endpoint, per-slot
-  context is checked, and prompt-prefix caching is enabled. Queue/request
-  timings and failure stages are recorded; completed tasks are persisted
-  without waiting for earlier slow tasks. These changes are not yet a
-  measured throughput improvement.
+| Method | Solved / selected | Model calls | Summed task time |
+|---|---:|---:|---:|
+| Direct (no planner or repair) | 1/18 (5.6%) | 16 | 5.5 min |
+| Planner-based Best-of-N + repair | 0/18 | 91 | 32.5 min |
+| Diversified restart + repair | 0/18 | 86 | 29.0 min |
 
-The bounded recipe uses **18 development tasks**: six per family, two from
+The sole solve was Node Replication's `element_outside_set`; its saved proof
+was independently rechecked against the original guard and full-file Verus.
+Both large Anvil inputs exceeded the 32,000-character dependency-context ceiling
+for every method and remain in each denominator. Best-of-N and restart-repair
+each hit three task deadlines; neither recorded an inference outage.
+Most generated failures were compiler/syntax/integrity errors rather than
+failed logical obligations. More repair calls did not produce more solves here.
+
+This is one exposed development run, not evidence that direct generation is
+generally superior. The selection, code, retrieval policy, and ceilings differ
+from the earlier 24-task runs, so **1/18 is not a controlled regression from
+3/24**. See the [run catalog](results/qwen-stratified18-v2/README.md) and
+[complete report](results/qwen-stratified18-v2/report/report.md).
+
+The frozen sample uses **18 development tasks**: six per family, two from
 each family's short/middle/long input-length thirds, without a size filter.
-The actual selection manifest has not yet been created. This is a practical
-coverage sample, not a held-out set or a task-weighted estimate of the full
-benchmark. All selected tasks, including context failures, remain counted.
-[The iteration configuration](configs/qwen-iterate.json) caps each task/method
-at six total model calls, 12,000 generated tokens, eight verifier calls, and
-180 seconds, with two workers. See [the run recipe](REPRODUCE.md#current-qwen3-coder-iteration)
-before launching anything.
+It is a practical coverage sample, not a held-out set or a task-weighted estimate
+of the full benchmark. The [configuration](configs/qwen-iterate.json) caps each
+task/method at six total model calls, 12,000 generated tokens, eight verifier
+calls, and 180 seconds, with two workers. Summed task times above include
+overlapping work, not end-to-end elapsed time.
+
+## What's next
+
+**Prioritize valid proof generation and usable context before increasing search
+budgets.** The latest run spent most generated candidates on compiler, syntax,
+and integrity failures; two selected inputs never reached inference. Example
+implementation tasks, in priority order:
+
+- [ ] **Make compiler feedback actionable.** Add synthetic regression fixtures
+  for the most common failures: mismatched types, missing/invalid triggers,
+  and helpers incorrectly capturing outer generic parameters. Route diagnostics
+  to focused repairs that preserve the original signature and contracts.
+  Measure whether more generated candidates reach logical verification.
+- [ ] **Compact systems context with the AST.** Replace lexical dependency
+  slicing with declaration-aware extraction: retain required spec definitions
+  and types, but show contracts rather than bodies of existing proof functions.
+  Exercise it on the two context-limited Anvil inputs without reading reference
+  solutions. Required context must fit or fail explicitly; full-file verification
+  and both tasks' denominator membership stay unchanged.
+- [ ] **Retrieve the right lemma or solver guidance.** Rank pinned vstd contracts
+  by relevant types, operators, and failed obligations, not just word overlap.
+  Add synthetic cases for sequence/set equality, quantified membership, and
+  nonlinear arithmetic. Check that retrieved lemma names and argument types
+  actually exist; never retrieve benchmark answers or source-project proofs.
+- [ ] **Make additional attempts meaningfully different.** Track repeated source
+  candidates and diagnostic patterns, and compare focused repair against a
+  fresh proof approach when a branch stalls. Inspect why search failed to
+  reproduce direct's `element_outside_set` solve before adding deeper trees.
+  Judge changes by additional full-file solves and cost, not fewer verifier errors.
+- [ ] **Measure each change on the frozen sample.** Keep the same
+  [18-task selection](data/ds-qwen-stratified18-v2/manifest.json), model,
+  verifier, and per-task ceilings. Change one component at a time, retain the
+  direct baseline, and report per-family solves, generated-candidate validity,
+  model/verifier work, and time. Preserve every failure and use new immutable
+  run directories; do not claim independent-sampling pass@k or held-out gains.
+
+These are proposed tasks, not demonstrated improvements. Use local synthetic
+fixtures for fast development, then authorize bounded benchmark comparisons.
+[Setup, readiness checks, and run instructions](REPRODUCE.md#current-qwen3-coder-iteration)
+are kept in the reproduction guide rather than the roadmap.
 
 ## Search methods
 
@@ -99,8 +139,8 @@ experimental arms; some augment existing search methods rather than replace them
 
 | Method | How it searches | Relevance to distributed and low-level systems | Main trade-off |
 |---|---|---|---|
-| **Direct Qwen baseline** | One coder proposal with the shared configured context; no planner or repair. | Separates initial proof generation from gains due to search. | Not a raw, unassisted model baseline when guidance/retrieval is enabled. Implemented; not yet measured. |
-| **Diversified restart + repair** | Uses distinct proof-approach prompts without a planner, restarting from the original and repairing according to failure class. | Targets quantifiers, collection facts, and state invariants without spending calls on repeated planning. | Fixed approaches may miss a useful decomposition; sequential adaptive search, not independent samples. Implemented; not yet measured. |
+| **Direct Qwen baseline** | One coder proposal with the shared configured context; no planner or repair. | Separates initial proof generation from gains due to search. | Not a raw, unassisted model baseline when guidance/retrieval is enabled. |
+| **Diversified restart + repair** | Uses distinct proof-approach prompts without a planner, restarting from the original and repairing according to failure class. | Targets quantifiers, collection facts, and state invariants without spending calls on repeated planning. | Fixed approaches may miss a useful decomposition; sequential adaptive search, not independent samples. |
 | **Best-First Search** | Prioritizes promising candidate proof edits using model priors and verifier feedback. | Can build loop invariants, sequence bounds, or protocol-state arguments incrementally, pursuing the most promising partial proof first. | Efficient when feedback is informative, but can overexploit a plausible dead end; fewer verifier errors need not mean a proof is closer. |
 | **Monte Carlo Tree Search (MCTS)** | Balances exploring alternative edits with revisiting promising branches, using bounded rollouts and backpropagated feedback. | Suits coupled obligations where an early invariant or case split only becomes useful after several subsequent proof steps, such as preserving a replicated-state invariant. | Exploration consumes model and verifier calls; sparse success signals and SMT variability make rewards difficult to calibrate. The current implementation uses heuristic rewards, not a trained value model. |
 | **Best-of-N + repair** | Tries multiple whole-file proof candidates, repairing each with compiler and verifier diagnostics. | A direct baseline for localized obligations such as arithmetic safety, buffer bounds, or preservation of a function's state invariant. | Simple and parallelizable in principle, but repeated local repairs can stall when several invariants must change together. |

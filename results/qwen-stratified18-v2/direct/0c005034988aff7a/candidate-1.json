@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "b857e9841971f2c2ecce62c5d1d3347a4349dc3d3cae4c499e10d8a988592fc5",
+  "parent_sha256": "f47e5c3ee4acb8a50f4168c3074d0108a92344e22a7b6eec54330dc62399ae55",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n  --> results/qwen-stratified18-v2/direct/0c005034988aff7a/candidate-1.rs:10:12\n   |\n10 |     assert(s.insert(x).map(f) =~= s.map(f).insert(f(x)));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

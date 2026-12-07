@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "4846dbe66d8eb7c6598653e770db4dcea3f5139d03ec692b5a53ae391da5def4",
+  "parent_sha256": "16518c04fdddd6cd7d15edef83b52623c7765169346f5f64d2b0fbefdb87b355",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: recommendation not met\n   --> results/qwen-stratified18-v2/best-of-n/82d92555b321ad34/candidate-2.rs:146:20\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n146 |             assert(self.ghost_serialize() != other.ghost_serialize().subrange(0, self.ghost_serialize().len() as int));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/qwen-stratified18-v2/best-of-n/82d92555b321ad34/candidate-2.rs:146:20\n    |\n146 |             assert(self.ghost_serialize() != other.ghost_serialize().subrange(0, self.ghost_serialize().len() as int));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/qwen-stratified18-v2/best-of-n/82d92555b321ad34/candidate-2.rs:146:46\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n146 |             assert(self.ghost_serialize() != other.ghost_serialize().subrange(0, self.ghost_serialize().len() as int));\n    |                                              ^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

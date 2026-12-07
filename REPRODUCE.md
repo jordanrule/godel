@@ -6,12 +6,23 @@ adapter, hosted inference, or benchmark-answer retrieval.
 
 ## Current Qwen3-Coder iteration
 
-**Status: implemented, locally tested, not benchmark-measured.** The current
-checkout lacks `models/`, `.tools/`, `verus-proof-synthesis/`, `llama.cpp/`, and
-`data/`. The existing loopback server responds, but a live process is not a
-replacement for checking the GGUF bytes and pinned verification tools.
-Do not bypass provenance checks or fabricate a score. The user chose to
-restore these prerequisites separately; this iteration does not download them.
+**Status: the frozen 18-task development comparison completed.**
+Direct generation solved 1/18; Best-of-N and restart-repair each solved 0/18.
+See the [run catalog](results/qwen-stratified18-v2/README.md) and
+[automatic report](results/qwen-stratified18-v2/report/report.md).
+The exact model, pinned verifier/Z3, guard, runtime, benchmark inputs, and
+contract index are present. The loopback server was restarted from the restored
+files and left running with user approval. The first generated synthetic attempt
+failed logically; a separate explicitly guided fixture passed full verification.
+See the [restoration catalog](results/local-environment-restoration/README.md).
+
+```bash
+python3 -m verus_search doctor --config configs/qwen-iterate.json
+```
+
+`doctor` validates tool hashes/versions, the library index, model bytes, server
+identity, and actual per-slot context without generating or evaluating proofs.
+It fails rather than claiming readiness when a dependency is missing.
 
 Use the dependency revisions in the table below. Once those local tools and
 the exact Qwen GGUF are restored, check the model against the measured identity:
@@ -20,11 +31,31 @@ the exact Qwen GGUF are restored, check the model against the measured identity:
 |---|---|
 | ID | `Qwen/Qwen3-Coder-30B-A3B-Instruct` |
 | Quantization | `Q4_K_M` |
+| GGUF repository / revision | `unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF` / `b17cb02dd882d5b6ab62fc777ad2995f19668350` |
+| File size | 18,556,689,568 bytes (17.3 GiB) |
 | SHA256 | `fadc3e5f8d42bf7e894a785b05082e47daee4df26680389817e2093056f088ad` |
 
-This is the historical Qwen profile's hash, not a newly downloaded or rehashed
-model. Model changes define a separate comparison. Do not silently substitute
-another quantization or a hosted endpoint.
+The restored download matches the historical Qwen profile's hash. Model changes
+define a separate comparison. Do not silently substitute another quantization
+or a hosted endpoint. Review upstream Qwen and quantization publisher license
+terms before obtaining weights.
+
+On a new machine, an explicitly authorized download can use:
+
+```bash
+mkdir -p models
+curl -fL --retry 3 \
+  'https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/resolve/b17cb02dd882d5b6ab62fc777ad2995f19668350/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf?download=true' \
+  -o models/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf
+echo 'fadc3e5f8d42bf7e894a785b05082e47daee4df26680389817e2093056f088ad  models/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf' \
+  | shasum -a 256 -c -
+```
+
+Do not overwrite a completed local model. Budget disk space for both the weights
+and build tools, plus a reserve. A server holding deleted weights can retain
+their disk storage until it exits; restoring the same pathname does not release
+that old mapping. Restart only the identified owned server with approval, never
+kill unrelated processes or remove unrelated files to make room.
 
 Serve the restored file with the pinned llama.cpp build:
 
@@ -71,8 +102,9 @@ Equal family weighting is intentional for practical coverage, not an estimate
 of the full pool's task-weighted solve rate. Length is a coverage proxy, not a
 verified difficulty measure; a new seed is not a new held-out set.
 
-The recipe fixes seed/settings, but its actual selection manifest has not been
-created in this checkout because the pinned input repository is absent.
+The selection is frozen in `data/ds-qwen-stratified18-v2/`; its task-file SHA256 is
+`8bf668a83ee196b2fea27a80e732837f39bf4d04c86e8f8930525e1b6b327be5`.
+Its 18 source files range from 204 to 202,201 characters; long inputs are retained.
 Selection reads only pinned unverified `tasks/*.rs`, never answer JSON or
 source-project reference proofs.
 
@@ -89,8 +121,10 @@ python3 -u -m verus_search run \
   --methods direct best-of-n restart-repair
 ```
 
-Run these commands only after restoring prerequisites and approving the run.
-This is the next run recipe, not an account of work already executed.
+Selection, indexing, and the comparison above have completed in this checkout.
+Do not repeat them into the same immutable output directories. An authorized
+repeat must use a new named run directory without changing the frozen selection
+or settings; do not overwrite or repair an existing result in place.
 
 | Per-task/method ceiling | Value |
 |---|---:|
@@ -143,8 +177,10 @@ and unrestricted full-file Verus success with nonzero obligations.
 python3 -m unittest discover -s tests -v
 ```
 
-Local fixture results, the historical failure audit, and blocked validation
-are cataloged in [results/qwen-iteration-v2/](results/qwen-iteration-v2/README.md).
+The historical failure audit and initially blocked validation are cataloged in
+[results/qwen-iteration-v2/](results/qwen-iteration-v2/README.md). Subsequent
+successful dependency restoration and real synthetic validation are cataloged in
+[results/local-environment-restoration/](results/local-environment-restoration/README.md).
 These code/config/context changes define a new development comparison, not
 an isolated decoder, cache, or search-policy ablation of the older runs.
 

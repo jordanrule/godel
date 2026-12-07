@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "a46f4b118fe2d8c770db0f4bf3c8642663b608e7cc31e367faa57c5d4bdac5a8",
+  "parent_sha256": "e3a7cc24ea0a7d0bd53a5b9d37e65e2fc68585bd43f2789762e4915b93c17467",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `to_seq` found for struct `vstd::multiset::Multiset` in the current scope\n  --> results/qwen-stratified18-v2/best-of-n/468589d40786a6f8/candidate-5.rs:11:15\n   |\n11 |     let s = m.to_seq();\n   |               ^^^^^^ method not found in `Multiset<V>`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

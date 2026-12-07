@@ -2,10 +2,11 @@ import argparse
 import json
 from pathlib import Path
 
+from .core import provenance
 from .inference import lock_model
-from .library import build_index
+from .library import Library, build_index
 from .reporting import report
-from .runner import run
+from .runner import load_models, run
 from .strategies import METHODS
 from .tasks import select
 
@@ -43,6 +44,8 @@ def main():
     comparison = sub.add_parser("report", help="Compare compatible completed runs")
     comparison.add_argument("--runs", nargs="+", required=True)
     comparison.add_argument("--out", required=True)
+    doctor = sub.add_parser("doctor", help="Validate local tools, library, and serving without generating")
+    doctor.add_argument("--config", default="configs/qwen-iterate.json")
     args = parser.parse_args()
     if args.command == "select":
         select(args.benchmark_root, args.out, args.seed, args.per_family, args.max_chars,
@@ -53,6 +56,18 @@ def main():
         build_index(json.loads(Path(args.config).read_text()), args.out)
     elif args.command == "run":
         run(json.loads(Path(args.config).read_text()), args.selection, args.out, args.methods)
+    elif args.command == "doctor":
+        config = json.loads(Path(args.config).read_text())
+        provenance(config)
+        library = Library(config["library"], config)
+        _, models = load_models(config)
+        print(json.dumps({"status": "ready", "library_entries": len(library.entries),
+                          "models": {role: {
+                              "id": details["profile"]["id"],
+                              "context_per_slot": details["profile"]["context_tokens"],
+                              "slot_contexts": details["slot_contexts"],
+                              "concurrency": details["concurrency"],
+                          } for role, details in models.items()}}, indent=2))
     else:
         report(args.runs, args.out)
 

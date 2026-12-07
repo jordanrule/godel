@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "0867ac3048183d5d34deb661d7ca54ba33f27f96c20fbac2cba36136d8237dfa",
+  "parent_sha256": "7bd401e632477dc91b3fbd20a91da31137d068c02adb2fd2833f666fbb8e6be7",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: triggers cannot contain let/forall/exists/lambda/choose\n  --> results/qwen-stratified18-v2/restart-repair/5d85525485c94fe5/candidate-5.rs:94:87\n   |\n94 |                 assert forall |a| #[trigger] f(a, ex_head) <==> #[trigger] lift_state(|t| f(a, t)).satisfied_by(ex) by {\n   |                                                                                       ^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

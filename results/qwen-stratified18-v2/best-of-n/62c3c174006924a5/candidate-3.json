@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "f700d075b7f2db22b93148d7e91487a6d95c1ce1f20d44ec32153807e0367d1a",
+  "parent_sha256": "a4101261d09f92a84454d55e4d8cfa8b07b17659fbd472dc7ebbdf8fc2e70ab9",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: the return value must be named in a function with an ensures clause\n  --> results/qwen-stratified18-v2/best-of-n/62c3c174006924a5/candidate-3.rs:18:7\n   |\n18 | proof fn lemma_max_of_set_property(s: Set<nat>, m: nat) -> ()\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

@@ -1,5 +1,9 @@
 # Qwen3-Coder iteration v2: implementation and diagnostic catalog
 
+**Subsequent update:** the [environment restoration](../local-environment-restoration/README.md)
+resolved the missing prerequisites and froze the 18-task manifest. The account
+below preserves the earlier validation state; no benchmark comparison has run.
+
 **2026-12-07: implementation locally validated; fresh benchmark measurement
 blocked.** There are no new task solves, leaderboard scores, or measured serving
 speedups in this directory. The earlier **3/24** best observed development

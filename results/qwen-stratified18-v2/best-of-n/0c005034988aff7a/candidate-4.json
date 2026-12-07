@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "2a378a51b4f3697fd47cbf7774b743e563ce3399df1dc322ef27864d03f5fdd1",
+  "parent_sha256": "7ae8dd97d527fed8b85a14202e1f4e8b5007e3f1d79ef547e9f6242e5c6dc7b4",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: reveal/fuel statement is not allowed here because the function `vstd::set::Set::insert` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)\n  --> results/qwen-stratified18-v2/best-of-n/0c005034988aff7a/candidate-4.rs:11:9\n   |\n11 |         reveal(Set::insert);\n   |         ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}

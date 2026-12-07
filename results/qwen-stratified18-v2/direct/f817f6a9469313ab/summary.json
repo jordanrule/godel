@@ -1,0 +1,53 @@
+{
+  "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid",
+  "family": "NodeReplication",
+  "method": "direct",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 1,
+  "output_tokens": 611,
+  "verifier_calls": 2,
+  "seconds": 26.513405375066213,
+  "roles": {
+    "coder": {
+      "calls": 1,
+      "prompt_tokens": 2287,
+      "completion_tokens": 611,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 1
+  },
+  "event_counts": {
+    "candidate": 2,
+    "iteration": 1,
+    "proposal": 1,
+    "model_call": 1
+  },
+  "search": {
+    "iterations": 1,
+    "proposals": 1,
+    "expanded_states": 0,
+    "max_depth": 1,
+    "max_fanout": 1,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

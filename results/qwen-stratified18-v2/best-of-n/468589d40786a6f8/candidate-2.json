@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "dc4f80e8518e961430fb31237693b7ebe6c7f506a3b56b3544d427359c23283f",
+  "parent_sha256": "e89cc6248ab213c70807146540c2d388400e0ebbc2be9759decd7fd066a9c4cb",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/qwen-stratified18-v2/best-of-n/468589d40786a6f8/candidate-2.rs:7:1\n  |\n7 | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n  --> results/qwen-stratified18-v2/best-of-n/468589d40786a6f8/candidate-2.rs:8:13\n   |\n8  |     ensures (forall |v| m.count(v) == 0) == (m.len() == 0),\n   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n...\n20 |     assert forall|v| m.len() == 0 implies m.count(v) == 0 by {\n   |     ------ at the end of the function body\n\nerror: assertion failed\n  --> results/qwen-stratified18-v2/best-of-n/468589d40786a6f8/candidate-2.rs:15:16\n   |\n15 |         assert(m =~= Multiset::empty());\n   |                ^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

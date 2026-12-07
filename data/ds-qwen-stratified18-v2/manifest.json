@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "benchmark_commit": "cbf9c0c6337b224fd8e5b7cb4e01ae65c0f98bc1",
+  "input_files_sha256": "8ca99ccf50f6eb5fa12be47a0b6dc5a7b1e8d2b87efee8aee5c6b30435c03d3d",
+  "seed": 20261207,
+  "tasks_sha256": "8bf668a83ee196b2fea27a80e732837f39bf4d04c86e8f8930525e1b6b327be5",
+  "per_family": 6,
+  "available": {
+    "Anvil": 167,
+    "IronKV": 118,
+    "NodeReplication": 29
+  },
+  "max_chars": null,
+  "eligible": {
+    "Anvil": 167,
+    "IronKV": 118,
+    "NodeReplication": 29
+  },
+  "selected": {
+    "Anvil": 6,
+    "IronKV": 6,
+    "NodeReplication": 6
+  },
+  "sampling": "equal-family, equal-length-tertile development sample",
+  "length_strata": {
+    "Anvil": [
+      {
+        "available": 55,
+        "selected": 2,
+        "min_chars": 171,
+        "max_chars": 1893
+      },
+      {
+        "available": 56,
+        "selected": 2,
+        "min_chars": 1895,
+        "max_chars": 23760
+      },
+      {
+        "available": 56,
+        "selected": 2,
+        "min_chars": 24053,
+        "max_chars": 223425
+      }
+    ],
+    "IronKV": [
+      {
+        "available": 39,
+        "selected": 2,
+        "min_chars": 171,
+        "max_chars": 1536
+      },
+      {
+        "available": 39,
+        "selected": 2,
+        "min_chars": 1644,
+        "max_chars": 6383
+      },
+      {
+        "available": 40,
+        "selected": 2,
+        "min_chars": 6894,
+        "max_chars": 64580
+      }
+    ],
+    "NodeReplication": [
+      {
+        "available": 9,
+        "selected": 2,
+        "min_chars": 219,
+        "max_chars": 884
+      },
+      {
+        "available": 10,
+        "selected": 2,
+        "min_chars": 965,
+        "max_chars": 2536
+      },
+      {
+        "available": 10,
+        "selected": 2,
+        "min_chars": 2702,
+        "max_chars": 4846
+      }
+    ]
+  },
+  "excluded": "Other domains and overlapping no-lemma variants",
+  "exposure": "All selections are development: this repository has used this benchmark before. AL/AC are one family. Pretraining contamination is unknown. No new held-out claim."
+}

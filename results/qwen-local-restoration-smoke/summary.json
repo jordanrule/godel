@@ -1,0 +1,52 @@
+{
+  "id": "synthetic__target",
+  "family": "synthetic",
+  "method": "direct",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 1,
+  "output_tokens": 128,
+  "verifier_calls": 2,
+  "seconds": 20.60621616698336,
+  "roles": {
+    "coder": {
+      "calls": 1,
+      "prompt_tokens": 1257,
+      "completion_tokens": 128,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 1,
+    "output_tokens": 2000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 2048,
+    "verifier_calls": 2,
+    "seconds": 120,
+    "branches": 3,
+    "depth": 6,
+    "repairs": 2,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2
+  },
+  "event_counts": {
+    "candidate": 2,
+    "iteration": 1,
+    "proposal": 1,
+    "model_call": 1
+  },
+  "search": {
+    "iterations": 1,
+    "proposals": 1,
+    "expanded_states": 0,
+    "max_depth": 1,
+    "max_fanout": 1,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

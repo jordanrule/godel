@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "d684ae481f5e73b13472dec36c79b37f47fbeda2454c1d51ef984c93a3e4b68f",
+  "parent_sha256": "dacdbc5c4fa87b160cab224752a71a0b695f10647e06377427ae199b4ea5e29d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/qwen-stratified18-v2/restart-repair/a3a07d328c2876b3/candidate-4.rs:242:45\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n242 |                 reveal(StrictlyOrderedMap::<K>::valid);\n    |                       -                     ^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<K>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/qwen-stratified18-v2/restart-repair/a3a07d328c2876b3/candidate-4.rs:248:49\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n248 |                     reveal(StrictlyOrderedMap::<K>::gap);\n    |                           -                     ^ use of generic parameter from outer item\n    |                           |\n    |                           help: try introducing a local generic parameter here: `<K>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/qwen-stratified18-v2/restart-repair/a3a07d328c2876b3/candidate-4.rs:259:45\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n259 |                 reveal(StrictlyOrderedMap::<K>::valid);\n    |                       -                     ^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<K>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/qwen-stratified18-v2/restart-repair/a3a07d328c2876b3/candidate-4.rs:265:49\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n265 |                     reveal(StrictlyOrderedMap::<K>::gap);\n    |                           -                     ^ use of generic parameter from outer item\n    |                           |\n    |                           help: try introducing a local generic parameter here: `<K>`\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  }
+}
