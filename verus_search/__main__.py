@@ -20,12 +20,16 @@ def main():
     selection.add_argument("--per-family", type=int)
     selection.add_argument("--max-chars", type=int,
                            help="Only tasks whose input fits the local model context")
+    selection.add_argument("--stratify-length", action="store_true",
+                           help="Sample each family's short/middle/long thirds, with no size filter")
     selection.add_argument("--seed", type=int, default=20261202)
     lock = sub.add_parser("lock-model", help="Hash a user-supplied local GGUF; never download")
     lock.add_argument("--file", required=True)
     lock.add_argument("--id", required=True)
     lock.add_argument("--endpoint", required=True)
     lock.add_argument("--context", type=int, default=16384)
+    lock.add_argument("--slots", type=int, default=1,
+                      help="Server --parallel value; --context is per slot, not the total")
     lock.add_argument("--out", required=True)
     index = sub.add_parser("index", help="Index exported pinned vstd contracts")
     index.add_argument("--config", default="configs/local.json")
@@ -41,9 +45,10 @@ def main():
     comparison.add_argument("--out", required=True)
     args = parser.parse_args()
     if args.command == "select":
-        select(args.benchmark_root, args.out, args.seed, args.per_family, args.max_chars)
+        select(args.benchmark_root, args.out, args.seed, args.per_family, args.max_chars,
+               args.stratify_length)
     elif args.command == "lock-model":
-        lock_model(args.file, args.id, args.endpoint, args.context, args.out)
+        lock_model(args.file, args.id, args.endpoint, args.context, args.out, args.slots)
     elif args.command == "index":
         build_index(json.loads(Path(args.config).read_text()), args.out)
     elif args.command == "run":

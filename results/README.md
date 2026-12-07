@@ -1,74 +1,75 @@
-# Distributed-systems results
+# Qwen3-Coder distributed-systems results
 
-`r1-ds12/` contains the first DeepSeek-R1-Distill-Qwen-7B proof-search pilot.
-`r1-ds12-constrained/` contains the explicitly exploratory final-JSON-schema
-follow-up. Each uses the same 12 distributed-systems tasks, four neural search
-methods, and a separate model-free library control.
+**Local proof synthesis works; these are preliminary development results, not
+leaderboard scores or a reliable ranking of search methods.** All current runs
+use **Qwen3-Coder-30B-A3B-Instruct, Q4_K_M**, for both planning and coding on an
+Apple M3 Pro (36 GB).
 
-The follow-up has shorter wall/request ceilings and a changed decoder.
-Compare search methods within each pass, not pooled across passes. The first
-pass's original implementation is retained beside its measured artifacts.
+The frozen selection contains 24 exposed VeruSAGE-Bench development tasks:
+eight each from Anvil, IronKV, and Node Replication, randomly selected after
+filtering inputs to at most 12,000 characters. These results do not estimate
+full-benchmark coverage. Unknown model pretraining contamination remains possible.
 
-## What happened
+## Measured solves
 
-**Neither pass solved a task: 0/12 for each of the four neural methods and
-the independent library-only control.**
-
-| Neural pipeline observation | Initial pass | Constrained follow-up |
+| Method (with retrieval) | 8-call ceiling | 24-call ceiling |
 |---|---:|---:|
-| Model-call attempts | 86 | 107 |
-| Proof-source proposals attempted | 35 | 53 |
-| Generated source files reaching the guard | 1 | 22 |
-| Rejected for Verus syntax | 0 | 14 |
-| Rejected for integrity/structure | 1 | 8 |
-| New neural candidates reaching Verus/Z3 | **0** | **0** |
-| Solved tasks, any method | 0 | 0 |
+| Best-of-N + repair | [2/24 (8.3%)](qwen/best-of-n/report/report.md) | [3/24 (12.5%)](qwen-big/best-of-n/report/report.md) |
+| Best-First Search | [2/24 (8.3%)](qwen/bestfs/report/report.md) | [2/24 (8.3%)](qwen-big/bestfs/report/report.md) |
+| MCTS | [2/24 (8.3%)](qwen/mcts/report/report.md) | [3/24 (12.5%)](qwen-big/mcts/report/report.md) |
+| Hierarchical lemma extraction | [0/24](qwen/hierarchical/report/report.md) | [0/24](qwen-big/hierarchical/report/report.md) |
 
-The first pass mostly failed final JSON/exact-edit protocols. Final-answer
-grammars in the follow-up improved transport/serialization, but not Verus
-correctness: generated code used invalid syntax or changed immutable
-signatures/contracts. This was not a verifier setup failure; synthetic
-guarded proofs pass with the same tools. Timeouts were also common under the
-short local budgets. The runtime's reported `inference_error` outcomes here
-are timed-out requests, not missing model files or a remote API outage.
+Additional baselines: [one proof attempt preceded by a planner call](qwen-oneshot/best-of-n/report/report.md)
+solved **1/24 (4.2%)**; [8-call Best-of-N without retrieval](qwen/best-of-n-norag/report/report.md)
+solved **2/24 (8.3%)**. The first is not an unassisted, vanilla Qwen baseline.
 
-The independent library control checked 40 generated sources in each pass;
-34 failed proof verification and six failed compilation. Five selected inputs
-were outside its narrow supported empty-proof surface. No control solve is
-shared with a neural method.
+![Preliminary Qwen3-Coder solve rates on 24 development tasks](qwen-preliminary.svg)
 
-All three project families scored 0/4 in every method/pass. One 159,849-character
-Anvil task exceeded the 16,384-token model context and remains in every
-denominator. Inputs were not truncated, replaced, or selected after outcomes.
+All three 8-call searches solved the same two IronKV tasks. At the larger
+budget, Best-of-N and MCTS additionally solved Node Replication's
+`seq_to_set_equal_rec`. No run solved an Anvil task. Retrieval changed which
+tasks Best-of-N solved, but has no demonstrated aggregate benefit here.
 
-These are **pipeline-level results**, not a useful ranking of BestFS versus
-MCTS versus the other search algorithms: neither model configuration produced
-an accepted neural proof state to search onward from. Counting original-input
-checks as model-generated proof attempts would incorrectly overstate progress.
-The generated reports' candidate-status totals include those original checks;
-the table above explicitly excludes them.
+## Interpretation and integrity
 
-Output-token totals include conservative reserved caps when a timed-out
-request's actual token usage is unavailable. They are not entirely observed
-token counts; per-role observed usage and reservations are recorded separately.
+Every reported solve passed the edit guard and unrestricted full-file Verus/Z3
+with exit status 0, nonzero obligations, and zero errors. Helper-only passes
+are not solves. Every selected task remains in its run's denominator, including
+invalid candidates, context errors, timeouts, and inference failures.
 
-## Evidence and graphs
+There is one run per setting. The larger setting changes branches, repairs,
+output lengths, and wall-time ceilings as well as calls; serving also changed
+from one worker/slot to four. Best-of-N, BestFS, and MCTS recorded inference
+errors on 1, 11, and 10 tasks respectively at the larger budget, counted as
+unsolved. A subsequent raw-event audit found all 22 timed-out calls ended at
+the 900-second task deadline, rather than demonstrating a server outage.
+Historical reports retain their original labels. These measurements do not
+establish statistical superiority or measure a controlled serving speedup.
+Sequential search success is not independent-sampling pass@k.
 
-- [Initial report](r1-ds12/report/report.md) and [CSV](r1-ds12/report/comparison.csv).
-- [Constrained report](r1-ds12-constrained/report/report.md) and
-  [CSV](r1-ds12-constrained/report/comparison.csv).
-- [Observed iterations/branching](r1-ds12-constrained/report/search-work.svg),
-  [model-call solve curves](r1-ds12-constrained/report/solve-calls.svg), and
-  [all per-task trajectory diagrams](r1-ds12-constrained/report/traces.md).
-- Each run retains raw source, responses/reasoning, checker diagnostics,
-  timestamped events, per-task summaries, provenance, and its exact
-  implementation snapshot. Unsolved tasks have `first_solve: null`.
+## Next iteration
 
-The two passes spent 45.24 and 42.39 minutes respectively in recorded task
-search (87.63 minutes combined). Setup/download and documentation work are
-outside those task timers but remained within the total two-hour authorization.
-The owned model server was stopped after measurement.
+[`qwen-iteration-v2/`](qwen-iteration-v2/README.md) catalogs the timeout/Anvil
+diagnosis, local validation, missing prerequisites, and planned sampled
+comparison. `direct` and `restart-repair` are implemented but have **no new
+measured benchmark scores**. The recipe uses 18 family/length-stratified tasks,
+not the entire benchmark; its actual manifest is pending dependency restoration.
 
-The root [README](../README.md) is the short summary.
-[REPRODUCE.md](../REPRODUCE.md) contains all setup/run instructions.
-Superseded historical results and old fine-tuning data/checkpoints were deleted.
+## Evidence
+
+Each linked report includes per-family scores, per-role model work, candidate
+outcomes, and search-work/trajectory graphs. Run directories retain raw
+candidates, prompts/responses, diagnostics, timestamped events, summaries,
+and provenance. Unsolved tasks have `first_solve: null`.
+
+Earlier protocol-development pilots remain archived separately in
+[`r1-ds12/`](r1-ds12/report/report.md) and
+[`r1-ds12-constrained/`](r1-ds12-constrained/report/report.md), with their
+original model identities, reports, and implementation snapshots unchanged.
+They are not Qwen3-Coder runs and are not pooled with the results above.
+[REPRODUCE.md](../REPRODUCE.md#current-qwen3-coder-iteration) documents the new
+Qwen iteration separately from historical pilots. Historical Qwen settings are in
+[`configs/qwen-p4.json`](../configs/qwen-p4.json) and
+[`configs/qwen-big-p4.json`](../configs/qwen-big-p4.json).
+
+The root [README](../README.md) summarizes the current experiment.

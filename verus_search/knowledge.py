@@ -26,6 +26,37 @@ CHEATSHEET = """Verus proof cheat sheet (Rust syntax; proof code is ghost code):
 - Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs."""
 
 
+def systems_guidance(target):
+    hints = [
+        "Systems-proof guidance: supplied spec definitions and lemma contracts are authoritative. "
+        "Do not invent library functions or import paths. Library contracts are not automatic "
+        "facts: a proof-function call requires proving its preconditions."
+    ]
+    if re.search(r"\b(?:forall|exists|TempPred|entails|leads_to|satisfied_by)\b", target):
+        hints.append(
+            "For quantified/temporal goals, distinguish validity on every execution from truth "
+            "on one execution. Unfold the relevant definitions, introduce the universally "
+            "quantified execution/index/value, and explicitly instantiate premises at that term. "
+            "Use `assert forall|x: T| P(x) implies Q(x) by { ... };` for pointwise reasoning. "
+            "Use `#[trigger]` on a suitable application containing every bound variable. "
+            "Prove existence before `choose`; annotate numeric witnesses as `int` or `nat`."
+        )
+    if re.search(r"\b(?:Seq|Set|Map|filter|dom|contains)\b|=~=", target):
+        hints.append(
+            "For collection equality, establish pointwise equality or membership equivalence "
+            "with explicit bounds/domain facts before asserting extensional equality (`=~=`). "
+            "Unfold filter/membership definitions only as needed; use an existing lemma only "
+            "if its exact declaration is present."
+        )
+    if re.search(r"\b(?:while|invariant|next|transition)\b", target):
+        hints.append(
+            "For loop/transition invariants, prove initialization, preservation for each actual "
+            "case, and the implication to the postcondition. Keep bounds, domains, and frame "
+            "facts available; do not alter executable transitions or invariant definitions."
+        )
+    return "\n".join(hints)
+
+
 def contract(text):
     match = re.search(r"\bensures\b(.*?)(?:\n\s*(?:decreases|{)|\{)", text, re.S)
     return re.sub(r"\s+", "", match[1]) if match else ""

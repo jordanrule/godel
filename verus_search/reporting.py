@@ -19,6 +19,9 @@ def compatibility(meta):
     }
     settings["timeouts"] = {key: meta["config"][key] for key in ("request_timeout", "verify_timeout")}
     settings["constrained_output"] = meta["config"].get("constrained_output", False)
+    settings["serving"] = {key: meta["config"].get(key, default) for key, default in (
+        ("workers", 1), ("inference_concurrency", None))}
+    settings["context_chars"] = meta["config"].get("rag", {}).get("slice_chars", 24000)
     return settings
 
 
@@ -165,6 +168,18 @@ def report(directories, out):
     for row in summaries:
         lines.append(f"- {row['run']} / {row['method']}: `{json.dumps(row['statuses'], sort_keys=True)}`")
         lines.append(f"  Candidate outcomes: `{json.dumps(row['candidate_statuses'], sort_keys=True)}`")
+    lines += ["", "Task wall-budget exhaustion (`wall_time`) is distinct from a request timeout "
+              "before the task deadline (`request_timeout`) and other inference failures. "
+              "Failed generations retain conservative token reservations when usage is unknown; "
+              "pre-generation admission/template/tokenization timeouts reserve zero generated tokens. "
+              "No timed-out generation is silently retried.", ""]
+    lines += ["## Sampling and serving", ""]
+    for name, meta in zip(names, metadata):
+        sampling = meta["selection"].get("sampling", "seeded random within family")
+        lines.append(f"- {name}: {sampling}; workers={meta['config'].get('workers', 1)}, "
+                     f"inference concurrency={meta['config'].get('inference_concurrency', 'server slots')}.")
+    lines.append("Family-balanced samples describe this development selection, not the "
+                 "task-weighted full-pool success rate. Context-limited tasks remain selected.")
     lines += ["", "## Coverage of the original distributed-system pool", ""]
     manifest = metadata[0]["selection"]
     for family, count in manifest["selected"].items():

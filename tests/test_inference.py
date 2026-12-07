@@ -1,13 +1,17 @@
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import tempfile
-from threading import Thread
+from threading import Lock, Thread
+import time
 import unittest
 from unittest.mock import patch
 
 from verus_search.core import file_digest
-from verus_search.inference import InferenceError, LocalModel, lock_model, loopback, request_json
+from verus_search.inference import (
+    InferenceError, InferenceTimeout, LocalModel, lock_model, loopback, request_json,
+)
 from verus_search.runner import load_models
 
 
@@ -43,6 +47,7 @@ class EndpointTests(unittest.TestCase):
                     "/props": {"model_path": str(test.file), "default_generation_settings": {"n_ctx": 512},
                                "build_info": "b1234-ee4671584", "total_slots": 1,
                                "model_alias": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"},
+                    "/slots": [{"id": 0, "n_ctx": 512}],
                     "/apply-template": {"prompt": "<BOS>user<SEP>assistant<think>"},
                     "/tokenize": {"tokens": list(range(20))},
                     "/v1/chat/completions": {
@@ -82,6 +87,10 @@ class EndpointTests(unittest.TestCase):
         completion = next(value for path, value in self.requests if path.endswith("completions"))
         self.assertNotIn("response_format", completion)
         self.assertEqual(completion["max_tokens"], 100)
+        self.assertTrue(completion["cache_prompt"])
+        self.assertEqual(response["client"]["prompt_tokens"], 20)
+        self.assertGreaterEqual(response["client"]["queue_seconds"], 0)
+        self.assertEqual(model.meta["slot_contexts"], [512])
 
     def test_context_limit_stops_before_generation(self):
         model = LocalModel(self.profile)
@@ -119,6 +128,97 @@ class EndpointTests(unittest.TestCase):
                                     "request_timeout": 10})
         self.assertIs(models["planner"], models["coder"])
         self.assertEqual(meta["planner"], meta["coder"])
+
+    def test_roles_with_different_profile_paths_share_endpoint_admission(self):
+        paths = [Path(self.tmp.name) / f"role-{i}.json" for i in range(2)]
+        for path in paths:
+            path.write_text(json.dumps(self.profile))
+        models, _ = load_models({"models": dict(zip(("planner", "coder"), map(str, paths))),
+                                "request_timeout": 10, "inference_concurrency": 1})
+        self.assertIs(models["planner"], models["coder"])
+        self.assertEqual(sum(path == "/props" for path, _ in self.requests), 1)
+
+    def test_per_slot_context_and_admission_capacity_are_checked(self):
+        original = request_json
+
+        def wrong_slots(url, payload, timeout):
+            if url.endswith("/slots"):
+                return [{"id": 0, "n_ctx": 128}]
+            return original(url, payload, timeout)
+
+        with patch("verus_search.inference.request_json", side_effect=wrong_slots):
+            with self.assertRaisesRegex(ValueError, "per-slot context"):
+                LocalModel(self.profile)
+        for cap in (0, 2, True):
+            with self.assertRaisesRegex(ValueError, "concurrency"):
+                LocalModel(self.profile, concurrency=cap)
+
+    def test_admission_timeout_never_sends_or_reserves_a_generation(self):
+        model = LocalModel(self.profile)
+        self.assertTrue(model.admission.acquire(blocking=False))
+        try:
+            before = len(self.requests)
+            with self.assertRaises(InferenceTimeout) as caught:
+                model.generate("queued", 10, 42, .01, .6)
+            self.assertEqual(caught.exception.stage, "slot admission")
+            self.assertFalse(caught.exception.generation_started)
+            self.assertGreater(caught.exception.queue_seconds, 0)
+            self.assertEqual(len(self.requests), before)
+        finally:
+            model.admission.release()
+        self.assertEqual(model.generate("ready", 10, 42, 10, .6)["finish_reason"], "stop")
+
+    def test_concurrent_calls_never_exceed_slot_capacity(self):
+        model = LocalModel(self.profile)
+        lock = Lock()
+        active = maximum = 0
+
+        def generation(*args):
+            nonlocal active, maximum
+            with lock:
+                active += 1
+                maximum = max(active, maximum)
+            time.sleep(.02)
+            with lock:
+                active -= 1
+            return "finished"
+
+        with patch.object(model, "_generate", side_effect=generation):
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                values = list(pool.map(lambda i: model.generate("p", 10, i, 1, .6), range(3)))
+        self.assertEqual(values, ["finished"] * 3)
+        self.assertEqual(maximum, 1)
+
+    def test_http_timeout_records_exact_stage_and_releases_admission(self):
+        model = LocalModel(self.profile)
+        original = request_json
+        for endpoint, stage, generated in (
+            ("/apply-template", "template rendering", False),
+            ("/tokenize", "token counting", False),
+            ("/v1/chat/completions", "generation", True),
+        ):
+            def timeout(url, payload, seconds):
+                if url.endswith(endpoint):
+                    raise TimeoutError("synthetic slow HTTP")
+                return original(url, payload, seconds)
+
+            with self.subTest(stage=stage), \
+                 patch("verus_search.inference.request_json", side_effect=timeout):
+                with self.assertRaises(InferenceTimeout) as caught:
+                    model.generate("prove", 10, 42, 10, .6)
+                self.assertEqual(caught.exception.stage, stage)
+                self.assertEqual(caught.exception.generation_started, generated)
+            self.assertTrue(model.admission.acquire(blocking=False))
+            model.admission.release()
+
+    def test_model_lock_records_multiple_slots_and_rejects_bad_counts(self):
+        out = Path(self.tmp.name) / "p4.json"
+        lock_model(self.file, self.profile["id"], self.endpoint, 512, out, slots=4)
+        self.assertEqual(json.loads(out.read_text())["slots"], 4)
+        for bad in (0, -1, True):
+            with self.assertRaisesRegex(ValueError, "slots"):
+                lock_model(self.file, self.profile["id"], self.endpoint, 512,
+                           Path(self.tmp.name) / "invalid.json", slots=bad)
 
 
 class LoopbackTests(unittest.TestCase):

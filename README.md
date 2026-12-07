@@ -1,8 +1,8 @@
 # Gödel: Proof search for verified systems engineering
 
 This experiment aims to rank proof-search methods for verifiable systems
-engineering using local **DeepSeek-R1 distills and Qwen3-Coder**. Models propose intermediate
-Verus proof code, which is checked by Verus/Z3 on distributed-systems tasks
+engineering using local **Qwen3-Coder** for proof generation, repair, and optional
+planning. The model proposes Verus proof code, which is checked by Verus/Z3 on distributed-systems tasks
 from the benchmarks tracked by the
 [Verus Proof Synthesis leaderboard](https://microsoft.github.io/verus-proof-synthesis/).
 The focus is Anvil, IronKV, and Node Replication.
@@ -40,9 +40,11 @@ solved **1/24 (4.2%)**; **8-call Best-of-N without retrieval** solved
   overlap between vstd and benchmark proofs.
 - **Decomposition is currently a bottleneck, not a win.** The 8-call hierarchical
   run stopped on 21 unproved subgoals and three invalid decompositions.
-- **Runtime failures limit the larger-budget comparison.** BestFS and MCTS
-  recorded inference errors on 11 and 10 tasks respectively, counted as
-  unsolved. Their scores do not isolate search quality from serving reliability.
+- **Task deadlines were mislabeled as inference failures.** All 22 recorded
+  inference errors across larger-budget Best-of-N, BestFS, and MCTS occurred
+  at the 900-second task deadline. They remain unsolved, but are not evidence
+  of a serving outage. The [diagnostic catalog](results/qwen-iteration-v2/README.md)
+  records the audit without rewriting historical artifacts.
 
 **Comparison limits:** one run per setting and only 24 development tasks cannot
 establish statistical superiority. The larger setting changes branches,
@@ -54,6 +56,39 @@ not a controlled speedup measurement. Inspect the
 [single-attempt artifacts](results/qwen-oneshot/); each includes provenance,
 per-task results, and reports with search-work and trajectory graphs.
 
+## Current iteration: faster sampled development
+
+The next comparison is **implemented but not measured**. Local validation is
+cataloged in [results/qwen-iteration-v2/](results/qwen-iteration-v2/README.md);
+fresh benchmark runs are blocked until the local GGUF, pinned verifier, guard
+dependencies, and library index are restored. No new proof scores or measured
+speedups are claimed.
+
+- **Search:** `direct` makes exactly one coder call, with no planner or repair.
+  `restart-repair` restarts from the original with diverse proof approaches and
+  distinguishes syntax, compiler, logical, and SMT-timeout repairs. Both use
+  the same configured guidance/contracts and unchanged full-file guard.
+- **Systems reasoning:** prompts emphasize exact lemma contracts, quantifier
+  instantiation, justified witnesses, collection equality, and invariant
+  preservation. Context slicing follows transitive lexical dependencies and
+  fails explicitly if required items cannot fit; it never cuts a target body.
+  The new configuration retrieves pinned vstd contracts, not proof examples.
+- **Iteration cost:** inference admission is bounded per endpoint, per-slot
+  context is checked, and prompt-prefix caching is enabled. Queue/request
+  timings and failure stages are recorded; completed tasks are persisted
+  without waiting for earlier slow tasks. These changes are not yet a
+  measured throughput improvement.
+
+The bounded recipe uses **18 development tasks**: six per family, two from
+each family's short/middle/long input-length thirds, without a size filter.
+The actual selection manifest has not yet been created. This is a practical
+coverage sample, not a held-out set or a task-weighted estimate of the full
+benchmark. All selected tasks, including context failures, remain counted.
+[The iteration configuration](configs/qwen-iterate.json) caps each task/method
+at six total model calls, 12,000 generated tokens, eight verifier calls, and
+180 seconds, with two workers. See [the run recipe](REPRODUCE.md#current-qwen3-coder-iteration)
+before launching anything.
+
 ## Search methods
 
 We compare the following methods under matched resource ceilings. Each searches
@@ -64,6 +99,8 @@ experimental arms; some augment existing search methods rather than replace them
 
 | Method | How it searches | Relevance to distributed and low-level systems | Main trade-off |
 |---|---|---|---|
+| **Direct Qwen baseline** | One coder proposal with the shared configured context; no planner or repair. | Separates initial proof generation from gains due to search. | Not a raw, unassisted model baseline when guidance/retrieval is enabled. Implemented; not yet measured. |
+| **Diversified restart + repair** | Uses distinct proof-approach prompts without a planner, restarting from the original and repairing according to failure class. | Targets quantifiers, collection facts, and state invariants without spending calls on repeated planning. | Fixed approaches may miss a useful decomposition; sequential adaptive search, not independent samples. Implemented; not yet measured. |
 | **Best-First Search** | Prioritizes promising candidate proof edits using model priors and verifier feedback. | Can build loop invariants, sequence bounds, or protocol-state arguments incrementally, pursuing the most promising partial proof first. | Efficient when feedback is informative, but can overexploit a plausible dead end; fewer verifier errors need not mean a proof is closer. |
 | **Monte Carlo Tree Search (MCTS)** | Balances exploring alternative edits with revisiting promising branches, using bounded rollouts and backpropagated feedback. | Suits coupled obligations where an early invariant or case split only becomes useful after several subsequent proof steps, such as preserving a replicated-state invariant. | Exploration consumes model and verifier calls; sparse success signals and SMT variability make rewards difficult to calibrate. The current implementation uses heuristic rewards, not a trained value model. |
 | **Best-of-N + repair** | Tries multiple whole-file proof candidates, repairing each with compiler and verifier diagnostics. | A direct baseline for localized obligations such as arithmetic safety, buffer bounds, or preservation of a function's state invariant. | Simple and parallelizable in principle, but repeated local repairs can stall when several invariants must change together. |

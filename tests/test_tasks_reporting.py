@@ -7,11 +7,11 @@ from unittest.mock import patch
 from xml.etree import ElementTree
 
 from verus_search.core import digest, file_digest, read_jsonl, save_json, write_jsonl
-from verus_search.engine import Limits
-from verus_search.inference import InferenceError
+from verus_search.engine import Limits, Session
+from verus_search.inference import ContextLimit, InferenceError, InferenceTimeout
 from verus_search.reporting import report
 from verus_search.runner import run
-from verus_search.tasks import BENCHMARK_COMMIT, load_selection, select, validate_tasks
+from verus_search.tasks import BENCHMARK_COMMIT, length_sample, load_selection, select, validate_tasks
 from test_strategies import FakeLibrary, QueueModel
 
 
@@ -88,6 +88,46 @@ class SelectionTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "dirty"):
                     select(tmp, Path(tmp) / "out")
 
+    def test_stratified_selection_covers_each_length_third_without_size_filter(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "tasks").mkdir()
+            for category in ("AL", "IR", "NO"):
+                for i in range(9):
+                    (root / "tasks" / f"{category}__{i}.rs").write_text("x" * (100 * (i + 1)))
+            commands = [
+                {"returncode": 0, "stdout": BENCHMARK_COMMIT},
+                {"returncode": 0, "stdout": ""},
+            ]
+            with patch("verus_search.tasks.command", side_effect=commands * 2):
+                select(root, root / "a", 42, 6, stratify_length=True)
+                select(root, root / "b", 42, 6, stratify_length=True)
+            rows, meta = load_selection(root / "a")
+            self.assertEqual(rows, read_jsonl(root / "b" / "tasks.jsonl"))
+            self.assertIsNone(meta["max_chars"])
+            self.assertEqual(len(rows), 18)
+            for family, strata in meta["length_strata"].items():
+                self.assertEqual([s["selected"] for s in strata], [2, 2, 2])
+                self.assertEqual([s["available"] for s in strata], [3, 3, 3])
+                lengths = [len(t["input"]) for t in rows if t["family"] == family]
+                self.assertTrue(any(n <= 300 for n in lengths))
+                self.assertTrue(any(300 < n <= 600 for n in lengths))
+                self.assertTrue(any(n > 600 for n in lengths))
+            self.assertEqual(meta["available"], meta["eligible"])
+
+    def test_stratification_rejects_small_missing_or_filtered_samples(self):
+        import random
+        for count, max_chars in ((2, None), (None, None), (6, 1000)):
+            with self.assertRaisesRegex(ValueError, "stratification"):
+                select("unused", "unused-selection", per_family=count, max_chars=max_chars,
+                       stratify_length=True)
+        with self.assertRaisesRegex(ValueError, "enough inputs"):
+            length_sample([task(i) for i in range(3)], 6, random.Random(42))
+        members = [task(i) for i in range(8)]
+        picked, bins = length_sample(members, 8, random.Random(42))
+        self.assertEqual(len(picked), 8)
+        self.assertEqual(sum(b["selected"] for b in bins), 8)
+
 
 class ReportingTests(unittest.TestCase):
     def fixture(self, path, status="completed", solved=False):
@@ -151,6 +191,20 @@ class ReportingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "per-task"):
                 report([root / "a"], root / "out")
 
+    def test_report_rejects_serving_or_context_mismatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.fixture(root / "a")
+            meta = self.fixture(root / "b")
+            for config in ({"workers": 2}, {"inference_concurrency": 1},
+                           {"rag": {"slice_chars": 32000}}):
+                original = dict(meta["config"])
+                meta["config"].update(config)
+                save_json(root / "b" / "provenance.json", meta)
+                with self.assertRaisesRegex(ValueError, "Mismatched"):
+                    report([root / "a", root / "b"], root / "out")
+                meta["config"] = original
+
 
 class RunnerTests(unittest.TestCase):
     def test_complete_fake_model_run_persists_evidence_and_auto_report(self):
@@ -165,7 +219,9 @@ class RunnerTests(unittest.TestCase):
             config = {"limits": asdict(Limits()), "seed": 42, "request_timeout": 10,
                       "verify_timeout": 10, "guard": "guard", "library": "index",
                       "verifiers": {"VeruSAGE-Bench": {"args": []}}}
-            environment = {"verifiers": {}, "guard_sha256": "", "application_sha256": {}}
+            environment = {"config": config, "verifiers": {}, "guard_sha256": "",
+                           "application_sha256": {"verus_search/strategies.py":
+                                                  file_digest("verus_search/strategies.py")}}
             with patch("verus_search.runner.provenance", return_value=environment), \
                  patch("verus_search.runner.Library", return_value=library), \
                  patch("verus_search.runner.load_models", return_value=(
@@ -188,6 +244,43 @@ class RunnerTests(unittest.TestCase):
             ElementTree.parse(traces[0])
             self.assertIn("verified", traces[0].read_text())
             self.assertEqual(len(list((root / "run").rglob("proof.rs"))), 1)
+            snapshot = root / "run" / "implementation" / "verus_search" / "strategies.py"
+            self.assertEqual(file_digest(snapshot), file_digest("verus_search/strategies.py"))
+
+    def test_planner_free_run_keeps_timeout_and_context_failures_in_denominator(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            selection(root / "selection", [task(0), task(1, "IR")])
+            library = FakeLibrary()
+            library.meta = {}
+            config = {"limits": asdict(Limits()), "seed": 42, "request_timeout": 10,
+                      "verify_timeout": 10, "guard": "guard", "library": "index",
+                      "verifiers": {"VeruSAGE-Bench": {"args": []}}}
+            environment = {"config": config, "verifiers": {}, "guard_sha256": "",
+                           "application_sha256": {}}
+            coder = QueueModel([InferenceTimeout("generation", True)])
+            original_context = Session.context
+
+            def context(session, *args):
+                if session.task["family"] == "Anvil":
+                    raise ContextLimit("complete dependency context does not fit")
+                return original_context(session, *args)
+
+            with patch("verus_search.runner.provenance", return_value=environment), \
+                 patch("verus_search.runner.Library", return_value=library), \
+                 patch("verus_search.runner.load_models", return_value=({"coder": coder}, {})), \
+                 patch("verus_search.engine.Session.context", context), \
+                 patch("verus_search.engine.guard", return_value={"status": "accepted"}), \
+                 patch("verus_search.engine.verify", return_value={
+                     "status": "failed", "stdout": "", "stderr": "unproved", "errors": 1}):
+                run(config, root / "selection", root / "run", ["direct"])
+            rows = read_jsonl(root / "run" / "results.jsonl")
+            self.assertEqual({r["status"] for r in rows}, {"context_limit", "request_timeout"})
+            self.assertFalse(any(r["solved"] for r in rows))
+            summary = json.loads((root / "run" / "report" / "comparison.json").read_text())["summary"][0]
+            self.assertEqual(summary["selected"], 2)
+            self.assertEqual(summary["roles"]["planner"]["calls"], 0)
+            self.assertEqual(summary["calls"], 1)
 
     def test_scoped_verification_args_cannot_masquerade_as_full_file_run(self):
         config = {"limits": asdict(Limits()), "seed": 42, "request_timeout": 10, "verify_timeout": 10,

@@ -11,8 +11,8 @@ import urllib.error
 
 from .core import answer_text, code_block, command, digest, guard, save_json, verify
 from .focus import find_target, function_span, slice_context, target_chunk
-from .inference import ContextLimit, InferenceError
-from .knowledge import CHEATSHEET
+from .inference import ContextLimit, InferenceError, InferenceTimeout
+from .knowledge import CHEATSHEET, systems_guidance
 
 
 SAFETY = """You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable
@@ -45,6 +45,42 @@ class Exhausted(RuntimeError):
 
 class InvalidModelOutput(ValueError):
     pass
+
+
+def repair_instruction(state):
+    if state.status == "syntax_failed":
+        return ("Repair only the reported Verus syntax errors. Use the exact quantified-assertion "
+                "syntax from the guidance; preserve the intended argument and all contracts.")
+    if state.status == "compiler_failed":
+        return ("Repair name resolution, types, and trigger annotations before changing the proof "
+                "strategy. Do not retry missing lemma names: use only declarations/contracts "
+                "actually supplied, with their exact types and arguments.")
+    if state.status == "proof_failed":
+        return ("Repair the failed logical obligation, not just its assertion. Establish each "
+                "callee precondition, unfold relevant spec definitions, instantiate quantified "
+                "premises at the needed terms, and justify witnesses before choosing them. "
+                "Preserve already established facts; do not infer progress from error counts.")
+    if state.status == "timeout":
+        return ("Simplify the proof to reduce SMT work. Use small explicit intermediate assertions "
+                "and focused instantiations rather than broad unfolding or new quantifier loops.")
+    return "Repair the candidate using the reported diagnostics without changing contracts."
+
+
+def diagnostic_excerpt(text, limit=5000):
+    """Keep actual errors ahead of verbose trigger notes, marking any omitted text."""
+    if len(text) <= limit:
+        return text
+    blocks = re.split(r"(?m)(?=^(?:error(?:\[|:)|note:|warning:|verification results::))", text)
+    ranked = sorted(enumerate(blocks),
+                    key=lambda item: (not item[1].startswith("error"), item[0]))
+    kept, budget = [], limit
+    for index, block in ranked:
+        if budget <= 0:
+            break
+        snippet = block[:budget]
+        kept.append((index, snippet))
+        budget -= len(snippet)
+    return "".join(block for _, block in sorted(kept)) + "\n[diagnostics abridged; raw output retained]"
 
 
 @dataclass(frozen=True)
@@ -174,16 +210,25 @@ class Session:
         except (InferenceError, urllib.error.URLError, TimeoutError, OSError,
                 ValueError, KeyError) as error:
             reserved = cap
-            if isinstance(error, ContextLimit):
-                # This failure is known to happen before any generation request.
+            if (isinstance(error, ContextLimit)
+                    or isinstance(error, InferenceTimeout) and not error.generation_started):
                 self.output_tokens -= cap
                 usage["reserved_tokens"] -= cap
                 reserved = 0
-            self.event({"kind": "inference_error", "role": role, "call": call_id,
-                        "error": str(error), "reserved_tokens": reserved})
-            save_json(self.directory / f"call-{call_id}.json", {
-                "role": role, "prompt": prompt, "status": "inference_error", "error": str(error),
-            })
+            timed_out = isinstance(error, (InferenceTimeout, TimeoutError)) or (
+                isinstance(error, urllib.error.URLError) and isinstance(error.reason, TimeoutError))
+            status = ("wall_time" if self.remaining <= 0 else "request_timeout") if timed_out else (
+                "context_limit" if isinstance(error, ContextLimit) else "inference_error")
+            failure = {"kind": status, "role": role, "call": call_id,
+                       "error": str(error), "reserved_tokens": reserved}
+            if isinstance(error, InferenceTimeout):
+                failure.update(stage=error.stage, generation_started=error.generation_started,
+                               queue_seconds=error.queue_seconds)
+            self.event(failure)
+            save_json(self.directory / f"call-{call_id}.json",
+                      {**failure, "prompt": prompt, "max_tokens": cap, "status": status})
+            if timed_out:
+                raise Exhausted(status) from error
             if isinstance(error, InferenceError):
                 raise
             raise InferenceError(str(error)) from error
@@ -196,7 +241,8 @@ class Session:
         usage["completion_tokens"] += used
         usage["prompt_tokens"] += response["usage"]["prompt_tokens"]
         self.event({"kind": "model_call", "call": call_id, "role": role,
-                    "usage": response["usage"], "finish_reason": response["finish_reason"]})
+                    "usage": response["usage"], "finish_reason": response["finish_reason"],
+                    "client": response.get("client", {})})
         if used > cap:
             raise InferenceError("Server exceeded the requested token budget; actual usage recorded")
         self.check()
@@ -215,6 +261,7 @@ class Session:
         parts = []
         if self.rag["cheatsheet"]:
             parts.append(CHEATSHEET)
+            parts.append(systems_guidance(chunk))
         query = chunk + "\n" + state.feedback
         if self.rag["examples"] and self.examples is not None:
             found = self.examples.retrieve(query, target=chunk)
@@ -222,15 +269,16 @@ class Session:
                 parts.append("Verified Verus proofs for reference (other lemmas):\n\n" +
                              "\n".join(e["text"] for e in found))
         if self.rag["contracts"]:
-            snippets = self.library.retrieve(self.task["suite"], state.source, state.feedback)
+            snippets = self.library.retrieve(self.task["suite"], chunk, state.feedback)
             if snippets:
                 parts.append("Available vstd library contracts:\n" + "\n".join(
                     f"{e['module']}: {e['signature']}" for e in snippets))
-        parts.append("FILE (context may be abridged):\n```rust\n" + slice_context(
+        parts.append("FILE (complete target and transitive local dependencies; unrelated items may "
+                     "be explicitly omitted):\n```rust\n" + slice_context(
             state.source, self.target, self.rag["slice_chars"]) + "\n```")
         parts.append("TARGET to prove (currently):\n```rust\n" + chunk + "\n```")
         if state.feedback.strip():
-            parts.append("Verifier feedback on the current file:\n" + state.feedback[:3000])
+            parts.append("Verifier feedback on the current file:\n" + diagnostic_excerpt(state.feedback))
         return "\n\n".join(parts) + "\n\n"
 
     def plan(self, state, whole=False):
@@ -263,7 +311,8 @@ Answer with exactly one line per approach, most promising first, in the form
             old = self.chunk_of(state)
             fmt = ("Reply with exactly one ```rust block. Either only the statements for the TARGET's body "
                    "(no signature), or, to add helpers, complete `proof fn`s with the TARGET last. "
-                   "Use only functions that appear above or in vstd. No prose.")
+                   "Call only functions with supplied declarations/contracts, using their exact "
+                   "types and preconditions. No prose.")
         try:
             text = self.ask("coder", SAFETY + "\n\n" + self.context(state, old or None) +
                             "INSTRUCTION: " + instruction + "\n" + fmt)

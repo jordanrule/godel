@@ -2,6 +2,8 @@
 
 import re
 
+from .inference import ContextLimit
+
 QUALIFIERS = ("pub", "proof", "spec", "exec", "open", "closed", "unsafe", "const", "broadcast",
               "tracked", "ghost", "async", "extern", "fn")
 CONTINUATION = set(",{&|=).+-*/<>?:.")
@@ -166,37 +168,43 @@ def defined(text):
 
 
 def slice_context(source, name, max_chars):
-    """Keep the target plus declarations it depends on, 2 hops, in source order."""
+    """Keep complete transitive dependencies, or fail explicitly rather than truncate them."""
     body = verus_body(source)
-    if body is None or len(source) <= max_chars:
+    if len(source) <= max_chars:
         return source
+    if body is None:
+        raise ContextLimit("Cannot safely slice this source; context character ceiling exceeded")
     start, end = body
     spans = items(source, start, end)
     target = function_span(source, name)
     texts = [source[a:b] for a, b in spans]
     owners = [defined(t) for t in texts]
-    anchor = next((k for k, (a, b) in enumerate(spans) if a <= target[0] < b), None)
+    anchor = next((k for k, (a, b) in enumerate(spans)
+                   if target and a <= target[0] < b), None)
     if anchor is None:
-        return source[:max_chars]
-    rank = {anchor: 0}
+        raise ContextLimit("Cannot locate a complete target item for dependency context")
+    kept = {anchor}
+    kept.update(k for k, text in enumerate(texts) if not owners[k] or re.search(r"\buse\s", text))
     needed = identifiers(texts[anchor]) - KEYWORDS
-    for hop in (1, 2):
+    needed |= set().union(*(identifiers(texts[k]) - KEYWORDS for k in kept))
+    while True:
         added = set()
         for k, owned in enumerate(owners):
-            if k not in rank and owned & needed:
-                rank[k] = hop
+            if k not in kept and owned & needed:
+                kept.add(k)
                 added |= identifiers(texts[k]) - KEYWORDS
+        if not added - needed:
+            break
         needed |= added
-    kept, budget = set(), max_chars - (start + (len(source) - end))
-    for k in sorted(rank, key=lambda k: (rank[k], -k)):
-        if len(texts[k]) <= budget or k == anchor:
-            kept.add(k)
-            budget -= len(texts[k])
-    if anchor in kept and len(texts[anchor]) > max_chars:
-        return source[:start] + "\n// ... (context omitted) ...\n" + texts[anchor][-max_chars:] \
-            + source[end:]
     parts, previous = [], -1
     for k in sorted(kept):
         parts.append(("\n// ... (omitted) ...\n" if k != previous + 1 else "") + texts[k])
         previous = k
-    return source[:start] + "".join(parts) + source[end:]
+    if previous < len(texts) - 1:
+        parts.append("\n// ... (unrelated items omitted) ...\n")
+    result = source[:start] + "".join(parts) + source[end:]
+    if len(result) > max_chars:
+        raise ContextLimit(
+            f"Complete target/dependency context needs {len(result)} characters; "
+            f"configured ceiling is {max_chars}; no required item was truncated")
+    return result

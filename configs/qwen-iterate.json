@@ -1,0 +1,41 @@
+{
+  "seed": 20261207,
+  "guard": "proof-guard/target/release/proof-guard",
+  "library": "data/library-qwen-iterate",
+  "rag": {
+    "cheatsheet": true,
+    "examples": false,
+    "contracts": true,
+    "slice_chars": 32000
+  },
+  "z3_version": "4.12.5",
+  "verifiers": {
+    "VeruSAGE-Bench": {
+      "binary": ".tools/verus-systems/source/target-verus/release/verus",
+      "args": [],
+      "expected_commit": "ddc66116aa7a844a9e19cc50922fe85c84b8b4a5"
+    }
+  },
+  "request_timeout": 120,
+  "verify_timeout": 15,
+  "models": {
+    "planner": "models/qwen3-coder-p4.profile.json",
+    "coder": null
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "workers": 2,
+  "inference_concurrency": 2
+}

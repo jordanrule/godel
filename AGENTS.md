@@ -1,12 +1,10 @@
 # Inference-only Verus proof-search experiments
 
-Read `README.md`, `REPRODUCE.md`, `configs/r1-pilot.json`,
-`configs/r1-constrained.json`, and `verus_search/`.
+Read `README.md`, `REPRODUCE.md`, `configs/qwen-iterate.json`, and `verus_search/`.
 Run from the repository root with Python 3.11+. There is no fine-tuning pipeline.
 
-- Use DeepSeek-R1 distills as planners; use the same model or an explicitly
-  configured Qwen3-Coder endpoint for proposals/repair. Never silently substitute
-  the old DeepSeek-Coder checkpoint. Keep llama.cpp as inference runtime only.
+- Use local Qwen3-Coder for proof generation/repair and, where a search method
+  requires it, planning. Keep llama.cpp as inference runtime only.
 - Do not download models, start benchmark evaluations, or enlarge experimental
   budgets without authorization. Local unit/synthetic Verus fixtures are not
   benchmark experiments. Use existing tools and model files when authorized.
@@ -30,6 +28,9 @@ Run from the repository root with Python 3.11+. There is no fine-tuning pipeline
 - Select only the distributed-system inputs: AL+AC (one Anvil family), IR, NO.
   Do not pool overlapping no-lemma variants or unrelated algorithm tasks into
   the primary denominator. Group whole project families for future holdouts.
+- Prefer small frozen family/length-stratified development samples over full
+  benchmark runs. Do not filter away long inputs; retain context failures in
+  the denominator. A family-balanced score is not a full-pool score.
 - Current benchmark selections are exposed development data. Never present a
   new seed as a fresh held-out result. Unknown model pretraining contamination
   must be acknowledged. No train split or benchmark-answer harvesting.

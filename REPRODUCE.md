@@ -1,8 +1,158 @@
-# Reproducing the distributed-systems proof-search pilot
+# Reproducing local distributed-systems proof search
 
 Results and the experiment's limitations are summarized in [README.md](README.md).
 Run commands from the repository root. This is inference-only: no training,
 adapter, hosted inference, or benchmark-answer retrieval.
+
+## Current Qwen3-Coder iteration
+
+**Status: implemented, locally tested, not benchmark-measured.** The current
+checkout lacks `models/`, `.tools/`, `verus-proof-synthesis/`, `llama.cpp/`, and
+`data/`. The existing loopback server responds, but a live process is not a
+replacement for checking the GGUF bytes and pinned verification tools.
+Do not bypass provenance checks or fabricate a score. The user chose to
+restore these prerequisites separately; this iteration does not download them.
+
+Use the dependency revisions in the table below. Once those local tools and
+the exact Qwen GGUF are restored, check the model against the measured identity:
+
+| Model artifact | Value |
+|---|---|
+| ID | `Qwen/Qwen3-Coder-30B-A3B-Instruct` |
+| Quantization | `Q4_K_M` |
+| SHA256 | `fadc3e5f8d42bf7e894a785b05082e47daee4df26680389817e2093056f088ad` |
+
+This is the historical Qwen profile's hash, not a newly downloaded or rehashed
+model. Model changes define a separate comparison. Do not silently substitute
+another quantization or a hosted endpoint.
+
+Serve the restored file with the pinned llama.cpp build:
+
+```bash
+llama.cpp/build/bin/llama-server \
+  -m "$PWD/models/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf" \
+  --alias Qwen/Qwen3-Coder-30B-A3B-Instruct \
+  --host 127.0.0.1 --port 8081 \
+  --ctx-size 65536 --parallel 4 --no-context-shift --jinja -ngl 99
+```
+
+Do not start a second server over an existing process. Reuse an existing one
+only if its model, build, and slot properties match. The client requires
+`/props` and `/slots`; enable the slots endpoint if disabled in your server.
+**65,536 is the total server context here: each of four slots has 16,384 tokens.**
+The locked profile records the per-slot value. Inference admission is limited
+to two concurrent calls by the iteration config even though the server has four
+slots; this limit is shared by planner/coder clients using the same endpoint
+within this run, not by unrelated processes.
+
+Check the restored GGUF's SHA256 against the table before locking it. `lock-model`
+records the actual local bytes; it does not itself enforce the historical hash.
+
+```bash
+shasum -a 256 models/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf
+python3 -m verus_search lock-model \
+  --file models/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf \
+  --id Qwen/Qwen3-Coder-30B-A3B-Instruct \
+  --endpoint http://127.0.0.1:8081 --context 16384 --slots 4 \
+  --out models/qwen3-coder-p4.profile.json
+```
+
+Profiles, selections, indexes, and runs refuse overwrites. If any named output
+already exists, inspect it; use a new name and a copied config rather than
+mutating frozen artifacts.
+
+### Representative sample and bounded comparison
+
+Freeze **18 exposed development tasks**: six from each project family, two
+randomly selected from each family's short/middle/long input-length rank thirds.
+AL and AC remain one Anvil family; IR and NO are the other two. There is no
+input-length exclusion. Context/setup failures stay in the denominator.
+Equal family weighting is intentional for practical coverage, not an estimate
+of the full pool's task-weighted solve rate. Length is a coverage proxy, not a
+verified difficulty measure; a new seed is not a new held-out set.
+
+The recipe fixes seed/settings, but its actual selection manifest has not been
+created in this checkout because the pinned input repository is absent.
+Selection reads only pinned unverified `tasks/*.rs`, never answer JSON or
+source-project reference proofs.
+
+```bash
+python3 -m verus_search select \
+  --per-family 6 --stratify-length --seed 20261207 \
+  --out data/ds-qwen-stratified18-v2
+python3 -m verus_search index \
+  --config configs/qwen-iterate.json --out data/library-qwen-iterate
+python3 -u -m verus_search run \
+  --config configs/qwen-iterate.json \
+  --selection data/ds-qwen-stratified18-v2 \
+  --out results/qwen-stratified18-v2 \
+  --methods direct best-of-n restart-repair
+```
+
+Run these commands only after restoring prerequisites and approving the run.
+This is the next run recipe, not an account of work already executed.
+
+| Per-task/method ceiling | Value |
+|---|---:|
+| Wall time | 180 seconds |
+| Planner + coder call attempts | 6 |
+| Generated tokens total / per coder call | 12,000 / 2,000 |
+| Per planner call | 600 tokens |
+| Verifier invocations, including original checks | 8 |
+| Request timeout / verifier timeout | 120 / 15 seconds |
+| Restarts / repairs per restart | 3 / 1 |
+| Workers / in-flight inference calls | 2 / 2 |
+
+All three methods share the same model, contracts, guidance, context policy, and
+ceilings. `direct` intentionally stops after one coder call; it has no planner
+or repair but is **not** a raw model baseline because guidance/contracts remain
+enabled. `best-of-n` retains the planner-based baseline. `restart-repair` spends
+no planner calls: it tries direct, quantified/witness, and structural approaches
+from the original source, with one failure-class-specific repair apiece. It
+carries bounded diagnostics from prior restarts, so samples are not independent.
+Error counts are never treated as proof distance.
+
+The maximum summed task search allowance is 18 x 3 x 180 = **9,720 seconds
+(162 task-minutes)**. Two workers can overlap work, but this is not a guaranteed
+81-minute end-to-end ceiling; setup, reporting, and serving contention add cost.
+No budget or full-suite expansion is automatic.
+
+The new config disables example retrieval and uses only pinned vstd contracts,
+queried by the current target/diagnostics. Local context keeps complete items
+through transitive lexical dependency closure, including imports and unknown
+items conservatively. This is not a Rust semantic dependency analyzer. A required
+item exceeding the explicit character ceiling, or a full rendered prompt
+exceeding the actual token context, produces `context_limit` rather than a
+truncated task or a replacement task.
+
+Prompt-prefix caching is enabled for faster repeated prefill. Task events retain
+queue/request timings and failure stages. A timeout at the task deadline is
+`wall_time`; an earlier request timeout is `request_timeout`. Unknown generated
+usage reserves the output cap, while known pre-generation timeouts reserve zero.
+Timed-out calls are not automatically retried; HTTP cancellation need not
+instantly stop GPU work. Admission control is a per-run bound, not a guarantee
+that a shared server has no other clients.
+
+Runs retain source snapshots, raw prompts/responses/reasoning, candidates, guard
+checks, diagnostics, timestamps, role-specific usage, and an automatic report.
+Completed tasks are persisted in completion order without waiting behind a
+slow earlier task. A solve still requires the unchanged original-file guard
+and unrestricted full-file Verus success with nonzero obligations.
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Local fixture results, the historical failure audit, and blocked validation
+are cataloged in [results/qwen-iteration-v2/](results/qwen-iteration-v2/README.md).
+These code/config/context changes define a new development comparison, not
+an isolated decoder, cache, or search-policy ablation of the older runs.
+
+## Historical protocol pilots
+
+The remaining sections describe the archived protocol-development pilots.
+Their model identities and source snapshots are historical provenance, not
+the model recommendation for current work.
 
 ## 1. Dependencies
 

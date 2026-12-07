@@ -7,9 +7,15 @@ from unittest.mock import patch
 
 from verus_search.core import answer_text, code_block
 from verus_search.focus import find_target, function_span, slice_context, target_chunk
-from verus_search.engine import Exhausted, InvalidModelOutput, Limits, Session, State, parse_actions
-from verus_search.inference import ContextLimit, InferenceError
-from verus_search.strategies import bestfs, best_of_n, hierarchical, mcts, parse_helpers, uct
+from verus_search.engine import (
+    Exhausted, InvalidModelOutput, Limits, Session, State, diagnostic_excerpt, parse_actions,
+    repair_instruction,
+)
+from verus_search.inference import ContextLimit, InferenceError, InferenceTimeout
+from verus_search.knowledge import systems_guidance
+from verus_search.strategies import (
+    APPROACHES, bestfs, best_of_n, direct, hierarchical, mcts, parse_helpers, restart_repair, uct,
+)
 
 
 class GraphSession:
@@ -212,6 +218,86 @@ class SessionTests(unittest.TestCase):
         saved = json.loads((session.directory / "call-1.json").read_text())
         self.assertEqual(saved["status"], "inference_error")
 
+    def test_direct_is_exactly_one_coder_call_and_no_planner_or_repair(self):
+        self.coder = QueueModel([block("assert(true);")])
+        session = self.session()
+        with patch("verus_search.engine.guard", return_value={"status": "accepted"}), \
+             patch("verus_search.engine.verify", return_value={
+                 "status": "failed", "stdout": "", "stderr": "assertion failed", "errors": 1}):
+            direct(session, State(ROOT, "proof_failed", ""))
+        self.assertEqual(session.calls, 1)
+        self.assertEqual(session.role_usage["coder"]["calls"], 1)
+        self.assertNotIn("planner", session.role_usage)
+        self.assertEqual(session.verifier_calls, 1)
+        self.assertIsNone(session.solved)
+
+    def test_restarts_are_diverse_from_original_and_repairs_match_failure_class(self):
+        self.coder = QueueModel([block(f"assert({i} == {i});") for i in range(4)])
+        session = self.session(branches=2, repairs=1)
+        with patch("verus_search.engine.guard", return_value={"status": "accepted"}), \
+             patch("verus_search.engine.verify", side_effect=[
+                 {"status": "failed", "stdout": "", "stderr": "missing symbol", "errors": None},
+                 {"status": "failed", "stdout": "", "stderr": "bad premise", "errors": 1},
+                 {"status": "failed", "stdout": "", "stderr": "bad witness", "errors": 1},
+                 {"status": "verified", "stdout": "", "stderr": "", "errors": 0},
+             ]):
+            restart_repair(session, State(ROOT, "proof_failed", ""))
+        proposals = [e for e in session.events if e["kind"] == "proposal"]
+        self.assertEqual(proposals[0]["parent_sha256"], proposals[2]["parent_sha256"])
+        self.assertNotEqual(proposals[0]["instruction"], proposals[2]["instruction"])
+        self.assertIn("name resolution", proposals[1]["instruction"])
+        self.assertIn("logical obligation", proposals[3]["instruction"])
+        self.assertIn("Previous attempts failed", proposals[2]["instruction"])
+        self.assertNotIn("planner", session.role_usage)
+        self.assertEqual(session.calls, 4)
+        self.assertIsNotNone(session.solved)
+
+    def test_new_searches_never_verify_rejected_candidates(self):
+        self.coder = QueueModel([block("assume(false);")] * 2)
+        session = self.session(branches=2, repairs=1)
+        with patch("verus_search.engine.guard", return_value={
+            "status": "rejected", "stderr": "New trusted construct"}), \
+             patch("verus_search.engine.verify") as verify:
+            restart_repair(session, State(ROOT, "proof_failed", ""))
+        verify.assert_not_called()
+        self.assertEqual(len(self.coder.calls), 2)
+        self.assertIsNone(session.solved)
+
+    def test_timeout_at_wall_deadline_is_not_an_inference_outage(self):
+        session = self.session(seconds=1, tokens_per_call=10)
+
+        def timeout(*args):
+            session.started -= 2
+            raise InferenceTimeout("generation", True)
+
+        self.coder.generate = timeout
+        with self.assertRaisesRegex(Exhausted, "wall_time"):
+            session.ask("coder", "prompt")
+        self.assertEqual(session.output_tokens, 10)
+        self.assertEqual(session.events[-1]["kind"], "wall_time")
+        saved = json.loads((session.directory / "call-1.json").read_text())
+        self.assertEqual(saved["status"], "wall_time")
+        self.assertEqual(saved["stage"], "generation")
+
+    def test_request_timeout_before_deadline_is_distinct_and_not_retried(self):
+        self.coder = QueueModel([InferenceTimeout("generation", True)])
+        session = self.session(tokens_per_call=10)
+        with self.assertRaisesRegex(Exhausted, "request_timeout"):
+            session.ask("coder", "prompt")
+        self.assertEqual(len(self.coder.calls), 1)
+        self.assertEqual(session.role_usage["coder"]["reserved_tokens"], 10)
+        self.assertEqual(session.events[-1]["kind"], "request_timeout")
+
+    def test_pregeneration_timeouts_record_zero_generated_tokens(self):
+        self.coder = QueueModel([InferenceTimeout("slot admission", False, .01)])
+        session = self.session(tokens_per_call=10)
+        with self.assertRaisesRegex(Exhausted, "request_timeout"):
+            session.ask("coder", "prompt")
+        self.assertEqual(session.calls, 1)
+        self.assertEqual(session.output_tokens, 0)
+        self.assertEqual(session.role_usage["coder"]["reserved_tokens"], 0)
+        self.assertEqual(session.events[-1]["queue_seconds"], .01)
+
     def test_verifier_budget_and_cache(self):
         session = self.session(verifier_calls=1)
         with patch("verus_search.engine.guard", return_value={"status": "accepted"}), \
@@ -392,6 +478,50 @@ class ProtocolTests(unittest.TestCase):
         self.assertIn("spec fn needed", sliced)
         self.assertIn("proof fn tgt", sliced)
         self.assertNotIn("unrelated", sliced)
+
+    def test_dependency_slice_follows_more_than_two_hops_and_preserves_imports(self):
+        source = ("verus! {\nuse vstd::seq::*;\n"
+                  "spec fn third() -> bool { true }\n"
+                  "spec fn second() -> bool { third() }\n"
+                  "spec fn first() -> bool { second() }\n"
+                  "proof fn tgt() ensures first(), {}\n"
+                  "spec fn unrelated() -> bool { " + "false && " * 200 + "false }\n}")
+        sliced = slice_context(source, "tgt", 500)
+        for required in ("use vstd::seq::*", "fn first", "fn second", "fn third", "fn tgt"):
+            self.assertIn(required, sliced)
+        self.assertNotIn("fn unrelated", sliced)
+        self.assertIn("omitted", sliced)
+
+    def test_target_or_dependency_overflow_never_returns_truncated_code(self):
+        target = "proof fn tgt() ensures true, {\n" + "assert(true);\n" * 100 + "}"
+        with self.assertRaisesRegex(ContextLimit, "no required item was truncated"):
+            slice_context("verus! {\n" + target + "\n}", "tgt", 100)
+        source = ("verus! {\nspec fn needed() -> bool { " + "true && " * 100 + "true }\n"
+                  "proof fn tgt() ensures needed(), {}\n}")
+        with self.assertRaises(ContextLimit):
+            slice_context(source, "tgt", 100)
+        with self.assertRaises(ContextLimit):
+            slice_context("no verus macro " * 100, "tgt", 100)
+
+    def test_diagnostics_prioritize_errors_over_verbose_trigger_notes(self):
+        raw = "note: triggers\n" + "verbose\n" * 1000 + "error[E0425]: missing lemma\n  --> x.rs:5\n"
+        excerpt = diagnostic_excerpt(raw, 200)
+        self.assertIn("missing lemma", excerpt)
+        self.assertIn("abridged", excerpt)
+        self.assertLessEqual(len(excerpt), 260)
+        self.assertEqual(diagnostic_excerpt("error: small"), "error: small")
+
+    def test_guidance_is_conditional_and_repair_classes_are_distinct(self):
+        temporal = systems_guidance("proof fn tgt(p: TempPred<T>) ensures p.entails(p), {}")
+        self.assertIn("every execution", temporal)
+        self.assertIn("Prove existence before", temporal)
+        self.assertNotIn("collection equality", temporal)
+        self.assertIn("collection equality", systems_guidance("proof fn tgt(s: Seq<int>) {}"))
+        self.assertIn("preservation", systems_guidance("invariant next"))
+        instructions = {repair_instruction(State("", status, "")) for status in (
+            "syntax_failed", "compiler_failed", "proof_failed", "timeout")}
+        self.assertEqual(len(instructions), 4)
+        self.assertEqual(len(set(APPROACHES)), len(APPROACHES))
 
     def test_limit_validation(self):
         for kwargs in ({"calls": 0}, {"calls": True}, {"seconds": float("inf")},

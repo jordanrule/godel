@@ -30,12 +30,39 @@ def validate_tasks(rows):
     return rows
 
 
-def select(benchmark_root, out, seed=20261202, per_family=None, max_chars=None):
+def length_sample(members, count, rng):
+    """Equal allocation across short/middle/long rank thirds, without outcome filtering."""
+    ordered = sorted(members, key=lambda row: (len(row["input"]), row["id"]))
+    bins = [ordered[i * len(ordered) // 3:(i + 1) * len(ordered) // 3] for i in range(3)]
+    if count < 3 or count > len(ordered) or any(not group for group in bins):
+        raise ValueError("Length-stratified sampling needs at least 3 tasks per family and enough inputs")
+    quotas = [count // 3] * 3
+    order = rng.sample(range(3), 3)
+    remainder = count % 3
+    for i in order:
+        if remainder and quotas[i] < len(bins[i]):
+            quotas[i] += 1
+            remainder -= 1
+    selected, strata = [], []
+    for group, quota in zip(bins, quotas):
+        rng.shuffle(group)
+        picked = group[:quota]
+        selected.extend(picked)
+        strata.append({"available": len(group), "selected": len(picked),
+                       "min_chars": min(len(r["input"]) for r in group),
+                       "max_chars": max(len(r["input"]) for r in group)})
+    return selected, strata
+
+
+def select(benchmark_root, out, seed=20261202, per_family=None, max_chars=None,
+           stratify_length=False):
     out = Path(out)
     if out.exists():
         raise FileExistsError(out)
     if per_family is not None and per_family <= 0:
         raise ValueError("per-family must be positive")
+    if stratify_length and (per_family is None or per_family < 3 or max_chars is not None):
+        raise ValueError("Length stratification requires per-family >= 3 and no max-chars filter")
     root = Path(benchmark_root)
     revision = command(["git", "-C", str(root), "rev-parse", "HEAD"])
     if revision["returncode"] != 0 or revision["stdout"].strip() != BENCHMARK_COMMIT:
@@ -60,11 +87,15 @@ def select(benchmark_root, out, seed=20261202, per_family=None, max_chars=None):
         pool = [r for r in pool if len(r["input"]) <= max_chars]
         if not pool:
             raise ValueError("No tasks fit max-chars")
-    selected, rng = [], random.Random(seed)
+    selected, strata, rng = [], {}, random.Random(seed)
     for family in sorted(set(FAMILIES.values())):
         members = sorted([r for r in pool if FAMILIES[r["category"]] == family], key=lambda r: r["id"])
-        rng.shuffle(members)
-        for row in members[:per_family]:
+        if stratify_length:
+            members, strata[family] = length_sample(members, per_family, rng)
+        else:
+            rng.shuffle(members)
+            members = members[:per_family]
+        for row in members:
             selected.append({
                 "id": row["id"], "suite": row["suite"], "category": row["category"],
                 "family": family, "group": row["group"], "input": row["input"],
@@ -80,6 +111,9 @@ def select(benchmark_root, out, seed=20261202, per_family=None, max_chars=None):
         "available": available, "max_chars": max_chars,
         "eligible": dict(Counter(FAMILIES[r["category"]] for r in pool)),
         "selected": dict(Counter(r["family"] for r in selected)),
+        "sampling": ("equal-family, equal-length-tertile development sample"
+                     if stratify_length else "seeded random within family"),
+        "length_strata": strata,
         "excluded": "Other domains and overlapping no-lemma variants",
         "exposure": "All selections are development: this repository has used this benchmark before. "
                     "AL/AC are one family. Pretraining contamination is unknown. No new held-out claim.",

@@ -1,4 +1,4 @@
-"""Four distinct bounded searches over guarded Verus source states."""
+"""Bounded search policies and baselines over guarded Verus source states."""
 
 from dataclasses import replace
 import heapq
@@ -6,7 +6,48 @@ import itertools
 import math
 import re
 
-from .engine import InvalidModelOutput, SAFETY
+from .engine import InvalidModelOutput, SAFETY, diagnostic_excerpt, repair_instruction
+
+
+def direct(session, root):
+    """One coder attempt: no planner, repair, retrieval override, or hidden pre-solve."""
+    session.iteration("direct")
+    session.propose(root, "Complete the TARGET proof using the supplied definitions and contracts.",
+                    whole=True)
+
+
+APPROACHES = (
+    "Try a short direct proof: use the supplied definitions and exact available lemma contracts. "
+    "Avoid unnecessary helpers and broad unfolding.",
+    "Use explicit quantified reasoning: unfold only the relevant definitions, introduce arbitrary "
+    "values, instantiate premises at the needed terms, and establish witnesses before choosing.",
+    "Use a structural argument where justified: case-split on the relevant datatype or empty/nonempty "
+    "collection, then use induction only if a valid decreasing recursive call is permitted by the "
+    "unchanged contract. Otherwise use pointwise/extensional reasoning.",
+    "Use small intermediate proof facts to bridge the preconditions to the postcondition. "
+    "For state transitions cover each case and preserve frame/domain facts; for collection "
+    "equalities prove both membership directions or pointwise equality.",
+)
+
+
+def restart_repair(session, root):
+    """Planner-free diverse restarts; each has a bounded diagnostic-specific repair chain."""
+    failures = []
+    for index in range(session.limits.branches):
+        session.iteration("restart", approach=index % len(APPROACHES))
+        instruction = APPROACHES[index % len(APPROACHES)]
+        if failures:
+            instruction += "\nPrevious attempts failed; avoid repeating these diagnostics:\n" + "\n".join(
+                failures[-2:])
+        state = session.propose(root, instruction, whole=True)
+        for _ in range(session.limits.repairs):
+            if session.solved or not state.expandable:
+                break
+            session.phase = "repair"
+            state = session.propose(state, repair_instruction(state), whole=True)
+        if session.solved:
+            return
+        failures.append(state.status + ": " + diagnostic_excerpt(state.feedback, 1200))
 
 
 def bestfs(session, root):
@@ -177,4 +218,5 @@ def typed_library(session, root):
 METHODS = {
     "bestfs": bestfs, "mcts": mcts, "best-of-n": best_of_n,
     "hierarchical": hierarchical, "typed-library": typed_library,
+    "direct": direct, "restart-repair": restart_repair,
 }
