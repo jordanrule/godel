@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "3736f6ca7aeedd0bf20ffda8af33481e70898e041218c25a568eae46769ebbe8",
+  "parent_sha256": "50f59869e671a7ddec5c195053d3d10d1e68ee1fdfa4d15f8b91ffbc852ecb76",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/qwen-improvements18-v4/retrieval/restart-repair/0c005034988aff7a/candidate-4.rs:5:1\n  |\n5 | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen-improvements18-v4/retrieval/restart-repair/0c005034988aff7a/candidate-4.rs:11:16\n   |\n11 |         assert(s.insert(x).map(f).contains(f(y)) <==> s.map(f).contains(f(y)) && s.contains(y));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/qwen-improvements18-v4/retrieval/restart-repair/0c005034988aff7a/candidate-4.rs:14:16\n   |\n14 |         assert(s.map(f).insert(f(x)).contains(f(y)) <==> s.map(f).contains(f(y)) || s.contains(y) && f(y) == f(x));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

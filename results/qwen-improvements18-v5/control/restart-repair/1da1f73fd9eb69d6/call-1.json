@@ -1,0 +1,58 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nSystems-proof guidance: supplied spec definitions and lemma contracts are authoritative. Do not invent library functions or import paths. Library contracts are not automatic facts: a proof-function call requires proving its preconditions.\nFor loop/transition invariants, prove initialization, preservation for each actual case, and the implication to the postcondition. Keep bounds, domains, and frame facts available; do not alter executable transitions or invariant definitions.\n\nAvailable vstd library contracts:\nvstd::seq_lib: proof fn unique_seq_to_set (self) requires self . no_duplicates () , ensures self . len () == self . to_set () . len () , decreases self . len () ,\nvstd::seq_lib: proof fn lemma_seq_skip_len < A > (s : Seq < A > , n : int) ensures 0 <= n <= s . len () ==> # [trigger] s . skip (n) . len () == s . len () - n ,\nvstd::seq_lib: proof fn lemma_seq_take_len < A > (s : Seq < A > , n : int) ensures 0 <= n <= s . len () ==> # [trigger] s . take (n) . len () == n ,\nvstd::seq_lib: proof fn lemma_sorted_unique < A > (x : Seq < A > , y : Seq < A > , leq : spec_fn (A , A) -> bool) requires sorted_by (x , leq) , sorted_by (y , leq) , total_ordering (leq) , x . to_multiset () == y . to_multiset () , ensures x =~= y , decreases x . len () , y . len () ,\nvstd::seq_lib: proof fn to_multiset_len < A > (s : Seq < A >) ensures s . len () == # [trigger] s . to_multiset () . len () , decreases s . len () ,\n\nFILE (complete target and transitive local dependencies; unrelated items may be explicitly omitted):\n```rust\nuse vstd::prelude::*;\nfn main() {}\nverus! {\n\npub struct AbstractEndPoint {\n    pub id: Seq<u8>,\n}\n\n#[derive(PartialEq, Eq, Hash)]\npub struct EndPoint {\n    pub id: Vec<u8>,\n}\n\nimpl EndPoint {\n    pub open spec fn view(self) -> AbstractEndPoint {\n        AbstractEndPoint { id: self.id@ }\n    }\n}\n\npub open spec fn abstractify_end_points(end_points: Vec<EndPoint>) -> Seq<AbstractEndPoint> {\n    end_points@.map(|i, end_point: EndPoint| end_point@)\n}\n\n#[verifier::opaque]\npub open spec fn seq_is_unique<T>(s: Seq<T>) -> bool {\n    forall|i: int, j: int|\n        #![trigger s[i], s[j]]\n        0 <= i && i < s.len() && 0 <= j && j < s.len() && s[i] == s[j] ==> i == j\n}\n\n#[verifier::external_body]\npub fn do_end_points_match(e1: &EndPoint, e2: &EndPoint) -> (eq: bool)\n    ensures\n        eq == (e1@ == e2@),\n{\n    unimplemented!()\n}\n\npub fn test_unique(endpoints: &Vec<EndPoint>) -> (unique: bool)\n    ensures\n        unique == seq_is_unique(abstractify_end_points(*endpoints)),\n{\n    let mut i: usize = 0;\n    while i < endpoints.len() {\n        let mut j: usize = 0;\n        while j < endpoints.len() {\n            if i != j && do_end_points_match(&endpoints[i], &endpoints[j]) {\n                return false;\n            }\n            j = j + 1;\n        }\n        i = i + 1;\n    };\n    return true;\n}\n\n} // verus!\n\n```\n\nTARGET to prove (currently):\n```rust\npub fn test_unique(endpoints: &Vec<EndPoint>) -> (unique: bool)\n    ensures\n        unique == seq_is_unique(abstractify_end_points(*endpoints)),\n{\n    let mut i: usize = 0;\n    while i < endpoints.len() {\n        let mut j: usize = 0;\n        while j < endpoints.len() {\n            if i != j && do_end_points_match(&endpoints[i], &endpoints[j]) {\n                return false;\n            }\n            j = j + 1;\n        }\n        i = i + 1;\n    };\n    return true;\n}\n```\n\nVerifier feedback on the current file:\nerror: loop must have a decreases clause\n  --> results/qwen-improvements18-v5/control/restart-repair/1da1f73fd9eb69d6/candidate-0.rs:44:5\n   |\n44 |     while i < endpoints.len() {\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: to disable this check, use #[verifier::exec_allows_no_decreases_clause] on the function\n\nerror: aborting due to 1 previous error\n\n\n\nINSTRUCTION: Try a short direct proof: use the supplied definitions and exact available lemma contracts. Avoid unnecessary helpers and broad unfolding.\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Call only functions with supplied declarations/contracts, using their exact types and preconditions. No prose.",
+  "response": {
+    "content": "```rust\npub fn test_unique(endpoints: &Vec<EndPoint>) -> (unique: bool)\n    ensures\n        unique == seq_is_unique(abstractify_end_points(*endpoints)),\n{\n    let mut i: usize = 0;\n    while i < endpoints.len() {\n        decreases(endpoints.len() - i);\n        let mut j: usize = 0;\n        while j < endpoints.len() {\n            decreases(endpoints.len() - j);\n            if i != j && do_end_points_match(&endpoints[i], &endpoints[j]) {\n                return false;\n            }\n            j = j + 1;\n        }\n        i = i + 1;\n    };\n    return true;\n}\n```",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 148,
+      "prompt_tokens": 1751,
+      "total_tokens": 1899,
+      "prompt_tokens_details": {
+        "cached_tokens": 644
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```rust\npub fn test_unique(endpoints: &Vec<EndPoint>) -> (unique: bool)\n    ensures\n        unique == seq_is_unique(abstractify_end_points(*endpoints)),\n{\n    let mut i: usize = 0;\n    while i < endpoints.len() {\n        decreases(endpoints.len() - i);\n        let mut j: usize = 0;\n        while j < endpoints.len() {\n            decreases(endpoints.len() - j);\n            if i != j && do_end_points_match(&endpoints[i], &endpoints[j]) {\n                return false;\n            }\n            j = j + 1;\n        }\n        i = i + 1;\n    };\n    return true;\n}\n```"
+          }
+        }
+      ],
+      "created": 1796764793,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 148,
+        "prompt_tokens": 1751,
+        "total_tokens": 1899,
+        "prompt_tokens_details": {
+          "cached_tokens": 644
+        }
+      },
+      "id": "chatcmpl-8Wg7hAq0hUdwUb0mBGdKD0UQEyTk8yKe",
+      "timings": {
+        "cache_n": 644,
+        "prompt_n": 1107,
+        "prompt_ms": 1952.735,
+        "prompt_per_token_ms": 1.763988256549232,
+        "prompt_per_second": 566.8971980325032,
+        "predicted_n": 148,
+        "predicted_ms": 6574.113,
+        "predicted_per_token_ms": 44.72185714285715,
+        "predicted_per_second": 22.360430981335426
+      }
+    },
+    "client": {
+      "queue_seconds": 6.708000000799075e-06,
+      "seconds": 8.560650457999145,
+      "prompt_tokens": 1751
+    }
+  }
+}

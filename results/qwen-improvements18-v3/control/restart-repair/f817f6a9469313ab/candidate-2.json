@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "24ef382d64d351ccbd6473107a7678093bcd8faf3d8941f185f8111252ff9df4",
+  "parent_sha256": "c34b73ea965b73696353fd9487b05cd79fc4d0599b581c86f7a85ea58825ae22",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v3/control/restart-repair/f817f6a9469313ab/candidate-2.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v3/control/restart-repair/f817f6a9469313ab/candidate-2.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/qwen-improvements18-v3/control/restart-repair/f817f6a9469313ab/candidate-2.rs:70:18\n   |\n70 |     assert(bools[bools_end_minus_1] === Option::Some(rid) ==> bools_pushed[bools_end as int] === Option::Some(rid));\n   |            ------^^^^^^^^^^^^^^^^^-\n   |            |     |\n   |            |     expected `int`, found `nat`\n   |            arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/qwen-improvements18-v3/control/restart-repair/f817f6a9469313ab/candidate-2.rs:71:18\n   |\n71 |     assert(bools[bools_end_minus_1] === Option::Some(rid) ==> rids[rids_end_minus_1 as int] === rid);\n   |            ------^^^^^^^^^^^^^^^^^-\n   |            |     |\n   |            |     expected `int`, found `nat`\n   |            arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/qwen-improvements18-v3/control/restart-repair/f817f6a9469313ab/candidate-2.rs:73:14\n   |\n73 |     if bools[bools_end_minus_1] matches Option::Some(_) {\n   |        ------^^^^^^^^^^^^^^^^^-\n   |        |     |\n   |        |     expected `int`, found `nat`\n   |        arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror: aborting due to 3 previous errors; 2 warnings emitted\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors; 2 warnings emitted|mismatched types"
+}

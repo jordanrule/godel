@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "51a23ae011b1b9ad56750dae06f82879858ff3ba848a1c41e9f0894998b414eb",
+  "parent_sha256": "eabe3799bea18b91aed2f098066fab83a551b1a29ccaa66ead628e144695cd7f",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v5/compiler/restart-repair/ade5b8616dd50703/candidate-1.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v5/compiler/restart-repair/ade5b8616dd50703/candidate-1.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror[E0282]: type annotations needed\n  --> results/qwen-improvements18-v5/compiler/restart-repair/ade5b8616dd50703/candidate-1.rs:61:37\n   |\n61 |         assert(bools_pushed.filter(|x| x.is_Some()) == bools.filter(|x| x.is_Some()));\n   |                                     ^  - type must be known at this point\n   |\nhelp: consider giving this closure parameter an explicit type\n   |\n61 |         assert(bools_pushed.filter(|x: /* Type */| x.is_Some()) == bools.filter(|x| x.is_Some()));\n   |                                      ++++++++++++\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v5/compiler/restart-repair/ade5b8616dd50703/candidate-1.rs:65:22\n   |\n65 |         if last_bool.is_Some() {\n   |                      ^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/qwen-improvements18-v5/compiler/restart-repair/ade5b8616dd50703/candidate-1.rs:68:33\n   |\n68 |             assert(bools_pushed[bools_end] == Option::None);\n   |                    -------------^^^^^^^^^-\n   |                    |            |\n   |                    |            expected `int`, found `nat`\n   |                    arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/qwen-improvements18-v5/compiler/restart-repair/ade5b8616dd50703/candidate-1.rs:74:33\n   |\n74 |             assert(bools_pushed[bools_end] == Option::None);\n   |                    -------------^^^^^^^^^-\n   |                    |            |\n   |                    |            expected `int`, found `nat`\n   |                    arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror: aborting due to 3 previous errors; 3 warnings emitted\n\nSome errors have detailed explanations: E0282, E0308.\nFor more information about an error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors; 3 warnings emitted|mismatched types|type annotations needed"
+}

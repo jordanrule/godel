@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "334e347ee228962a9e1c21833151169f18bd4b068dd544e149483c3619fbb150",
+  "parent_sha256": "451299212dd004f83d3a5d1e430f646d4c6cad40f910a51a117d7f8facba3fbe",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `execution` in this scope\n  --> results/qwen-improvements18-v4/context/restart-repair/aecee4046f12d600/candidate-2.rs:88:53\n   |\n88 |             assert(p(0).leads_to(p(0)).satisfied_by(execution) ==> p(0).satisfied_by(execution));\n   |                                                     ^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `execution` in this scope\n  --> results/qwen-improvements18-v4/context/restart-repair/aecee4046f12d600/candidate-2.rs:88:86\n   |\n88 |             assert(p(0).leads_to(p(0)).satisfied_by(execution) ==> p(0).satisfied_by(execution));\n   |                                                                                      ^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `execution` in this scope\n  --> results/qwen-improvements18-v4/context/restart-repair/aecee4046f12d600/candidate-2.rs:92:68\n   |\n92 |             assert(p(n).leads_to(p((n - 1) as usize)).satisfied_by(execution) ==> p((n - 1) as usize).satisfied_by(execution));\n   |                                                                    ^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `execution` in this scope\n  --> results/qwen-improvements18-v4/context/restart-repair/aecee4046f12d600/candidate-2.rs:92:116\n   |\n92 |             assert(p(n).leads_to(p((n - 1) as usize)).satisfied_by(execution) ==> p((n - 1) as usize).satisfied_by(execution));\n   |                                                                                                                    ^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `execution` in this scope\n  --> results/qwen-improvements18-v4/context/restart-repair/aecee4046f12d600/candidate-2.rs:93:71\n   |\n93 |             assert forall |i: usize| p((n - 1) as usize).satisfied_by(execution) ==> p(0).satisfied_by(execution) by {\n   |                                                                       ^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `execution` in this scope\n  --> results/qwen-improvements18-v4/context/restart-repair/aecee4046f12d600/candidate-2.rs:93:104\n   |\n93 |             assert forall |i: usize| p((n - 1) as usize).satisfied_by(execution) ==> p(0).satisfied_by(execution) by {\n   |                                                                                                        ^^^^^^^^^ not found in this scope\n\nerror: aborting due to 6 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 6 previous errors|cannot find value `execution` in this scope"
+}

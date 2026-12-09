@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "cbc53a7d49e2978a00e47cbb6fd85cd1933cd1543a1c9e6f6272594b2dc1845b",
+  "parent_sha256": "500b7e3740d33d694256cac70499416f14f6c5846049c18a27cd6d036947d2d6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/qwen-improvements18-v4/context/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:512:60\n    |\n512 | ...   assert(a.ghost_serialize().subrange(1, 1 + seqno_a.ghost_serialize().len()) == b.ghost_serialize().subrange(1, 1 + seqno_b.ghost_se...\n    |                                  --------    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `int`, found `nat`\n    |                                  |\n    |                                  arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/qwen-improvements18-v4/context/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:512:132\n    |\n512 | ...en()) == b.ghost_serialize().subrange(1, 1 + seqno_b.ghost_serialize().len()));\n    |                                 --------    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `int`, found `nat`\n    |                                 |\n    |                                 arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: arguments to this method are incorrect\n   --> results/qwen-improvements18-v4/context/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:526:48\n    |\n526 |                     assert(a.ghost_serialize().subrange(start, end) == b.ghost_serialize().subrange(start, end));\n    |                                                ^^^^^^^^ -----  --- expected `int`, found `nat`\n    |                                                         |\n    |                                                         expected `int`, found `nat`\n    |\nnote: method defined here\n   --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: arguments to this method are incorrect\n   --> results/qwen-improvements18-v4/context/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:526:92\n    |\n526 |                     assert(a.ghost_serialize().subrange(start, end) == b.ghost_serialize().subrange(start, end));\n    |                                                                                            ^^^^^^^^ -----  --- expected `int`, found `nat`\n    |                                                                                                     |\n    |                                                                                                     expected `int`, found `nat`\n    |\nnote: method defined here\n   --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: arguments to this method are incorrect\n   --> results/qwen-improvements18-v4/context/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:539:48\n    |\n539 | ...   assert(a.ghost_serialize().subrange(start, a.ghost_serialize().len()) == b.ghost_serialize().subrange(start, b.ghost_serialize().le...\n    |                                  ^^^^^^^^ -----  ------------------------- expected `int`, found `nat`\n    |                                           |\n    |                                           expected `int`, found `nat`\n    |\nnote: method defined here\n   --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: arguments to this method are incorrect\n   --> results/qwen-improvements18-v4/context/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:539:114\n    |\n539 | ...).len()) == b.ghost_serialize().subrange(start, b.ghost_serialize().len()));\n    |                                    ^^^^^^^^ -----  ------------------------- expected `int`, found `nat`\n    |                                             |\n    |                                             expected `int`, found `nat`\n    |\nnote: method defined here\n   --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/qwen-improvements18-v4/context/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:554:60\n    |\n554 | ...   assert(a.ghost_serialize().subrange(1, a.ghost_serialize().len()) == b.ghost_serialize().subrange(1, b.ghost_serialize().len()));\n    |                                  --------    ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `int`, found `nat`\n    |                                  |\n    |                                  arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/qwen-improvements18-v4/context/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:554:122\n    |\n554 | ...e().len()) == b.ghost_serialize().subrange(1, b.ghost_serialize().len()));\n    |                                      --------    ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `int`, found `nat`\n    |                                      |\n    |                                      arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror: aborting due to 8 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 8 previous errors|arguments to this method are incorrect|mismatched types"
+}

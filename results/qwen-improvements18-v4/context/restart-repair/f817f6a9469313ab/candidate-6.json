@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "a7e14574714040bc2cc31f96083c497bc7f9b9ce5e0b786f22e1717684a9a9b2",
+  "parent_sha256": "b309ab9350e3e7c9a542cd083f3d2220b0ff39ab05c769f7832813f1a778d51a",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v4/context/restart-repair/f817f6a9469313ab/candidate-6.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v4/context/restart-repair/f817f6a9469313ab/candidate-6.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror[E0308]: arguments to this function are incorrect\n  --> results/qwen-improvements18-v4/context/restart-repair/f817f6a9469313ab/candidate-6.rs:75:20\n   |\n75 |             assert(rids_match(bools, rids, bools_start, bools_end - 1, rids_start, rids_end - 1));\n   |                    ^^^^^^^^^^                           -------------              ------------ expected `nat`, found `int`\n   |                                                         |\n   |                                                         expected `nat`, found `int`\n   |\nnote: function defined here\n  --> results/qwen-improvements18-v4/context/restart-repair/f817f6a9469313ab/candidate-6.rs:9:18\n   |\n9  | pub open spec fn rids_match(\n   |                  ^^^^^^^^^^\n...\n13 |     bools_end: nat,\n   |     --------------\n14 |     rids_start: nat,\n15 |     rids_end: nat,\n   |     -------------\n\nerror[E0308]: mismatched types\n  --> results/qwen-improvements18-v4/context/restart-repair/f817f6a9469313ab/candidate-6.rs:85:57\n   |\n85 |             assert(rids_match(bools, rids, bools_start, bools_end - 1, rids_start, rids_end));\n   |                    ----------                           ^^^^^^^^^^^^^ expected `nat`, found `int`\n   |                    |\n   |                    arguments to this function are incorrect\n   |\nnote: function defined here\n  --> results/qwen-improvements18-v4/context/restart-repair/f817f6a9469313ab/candidate-6.rs:9:18\n   |\n9  | pub open spec fn rids_match(\n   |                  ^^^^^^^^^^\n...\n13 |     bools_end: nat,\n   |     --------------\n\nerror[E0308]: mismatched types\n  --> results/qwen-improvements18-v4/context/restart-repair/f817f6a9469313ab/candidate-6.rs:86:91\n   |\n86 |             assert(rids_match(bools.push(Option::Some(rid)), rids.push(rid), bools_start, bools_end - 1, rids_start, rids_end));\n   |                    ---------- arguments to this function are incorrect                    ^^^^^^^^^^^^^ expected `nat`, found `int`\n   |\nnote: function defined here\n  --> results/qwen-improvements18-v4/context/restart-repair/f817f6a9469313ab/candidate-6.rs:9:18\n   |\n9  | pub open spec fn rids_match(\n   |                  ^^^^^^^^^^\n...\n13 |     bools_end: nat,\n   |     --------------\n\nerror: aborting due to 3 previous errors; 2 warnings emitted\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors; 2 warnings emitted|arguments to this function are incorrect|mismatched types"
+}

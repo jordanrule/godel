@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "0ade370a50135b8e9d0a3747cd92938e4370a5b5ee974b5b11557c9863cb1213",
+  "parent_sha256": "12182ec59731274cb8a94bd3ac3908c4298ff1657bcd8c3e88a1fbd8bb14356e",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 2 verified, 1 errors\n",
+    "stderr": "note: recommendation not met\n   --> results/qwen-template18-v1/template-search/156264399380aab3/candidate-3.rs:137:9\n    |\n79  |     recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                 ---------------------------------------------- recommendation not met\n...\n137 |         LogRangeMatchesQueue(queue, log, queueIndex, b, c, nodeId, updates),\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n   --> results/qwen-template18-v1/template-search/156264399380aab3/candidate-3.rs:139:9\n    |\n139 |         LogRangeMatchesQueue(queue, log, queueIndex, a, c, nodeId, updates),\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n140 | {\n141 |     broadcast use vstd::seq::group_seq_axioms;\n    |     ------------------------------------------ at the end of the function body\n\nnote: recommendation not met\n   --> results/qwen-template18-v1/template-search/156264399380aab3/candidate-3.rs:139:9\n    |\n79  |     recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                 ---------------------------------------------- recommendation not met\n...\n139 |         LogRangeMatchesQueue(queue, log, queueIndex, a, c, nodeId, updates),\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 2,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|postcondition not satisfied"
+}

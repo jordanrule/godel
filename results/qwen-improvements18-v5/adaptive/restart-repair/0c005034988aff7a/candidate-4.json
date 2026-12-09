@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "18a8f4c3fa6873b726ae65615e5bf7493e56ea3f70b3b8b020c455f7a4f10ad0",
+  "parent_sha256": "f47e5c3ee4acb8a50f4168c3074d0108a92344e22a7b6eec54330dc62399ae55",
+  "status": "syntax_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Parse error: non-associative operator requires additional parentheses\n",
+        "status": "parse_error"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Parse error: non-associative operator requires additional parentheses\n",
+    "status": "parse_error"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "syntax_failed:"
+}

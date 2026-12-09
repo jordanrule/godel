@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "ec319ce72c2d8d269baee638a649e57152f32590dd44be2bf6effbbc9b1ba761",
+  "parent_sha256": "f8febdc49f3b75be82f707e5abbc47abccd401ac4dce385da6dd0249d3893814",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n  --> results/qwen-improvements18-v4/control/restart-repair/468589d40786a6f8/candidate-4.rs:20:20\n   |\n20 |             assert(false); // contradiction\n   |                    ^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

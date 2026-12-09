@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "9d8f330cd92a1673977664fd85bdbc6450dfff041851736c3e20ea5c649455fc",
+  "parent_sha256": "e58d6615fc1910d1276a0ff5dd8dcbe731374603d6cef30749e0d440653a5f73",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/qwen-improvements18-v5/control/restart-repair/f95283680ab1ca2e/candidate-2.rs:165:16\n    |\n165 |         assert(always_p_or_eventually_q_rec(ex, next, p, q, i));\n    |         ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`\n    |         |\n    |         arguments to this function are incorrect\n    |\nnote: function defined here\n   --> /Users/jrule/git/godel/.tools/verus-systems/source/builtin/src/lib.rs:319:8\n    |\n319 | pub fn assert_(_: bool) {\n    |        ^^^^^^^\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|mismatched types"
+}

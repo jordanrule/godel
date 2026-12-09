@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "a46f65ba1d5e75081a7a32efb3e078c0bb31b664ec7ed525b701e1ce481d2a82",
+  "parent_sha256": "d28b59f9d649f865142659a9ef98ed96bfc3e5ad8ef665b563cd9ed860df183a",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n  --> results/qwen-improvements18-v4/context/restart-repair/5d85525485c94fe5/candidate-2.rs:85:84\n   |\n85 |         assert(lift_state(|t| exists |a| #[trigger] f(a, t)).satisfied_by(ex) <==> exists |a| f(a, ex.head()));\n   |                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error"
+}

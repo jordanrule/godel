@@ -1,0 +1,58 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nSystems-proof guidance: supplied spec definitions and lemma contracts are authoritative. Do not invent library functions or import paths. Library contracts are not automatic facts: a proof-function call requires proving its preconditions.\n\nAvailable vstd library contracts:\nvstd::arithmetic::logarithm: proof fn lemma_log_s (base : int , pow : int) requires base > 1 , pow >= base , ensures pow / base >= 0 , log (base , pow) == 1 + log (base , pow / base) ,\nvstd::arithmetic::logarithm: proof fn lemma_log_nonnegative (base : int , pow : int) requires base > 1 , 0 <= pow , ensures log (base , pow) >= 0 , decreases pow ,\nvstd::arithmetic::logarithm: proof fn lemma_log_pow (base : int , n : nat) requires base > 1 , ensures log (base , pow (base , n)) == n , decreases n ,\nvstd::arithmetic::logarithm: proof fn lemma_log_is_ordered (base : int , pow1 : int , pow2 : int) requires base > 1 , 0 <= pow1 <= pow2 , ensures log (base , pow1) <= log (base , pow2) , decreases pow1 ,\nvstd::set_lib: proof fn lemma_map_size < A , B > (x : Set < A > , y : Set < B > , f : spec_fn (A) -> B) requires injective (f) , forall | a : A | x . contains (a) ==> y . contains (# [trigger] f (a)) , forall | b : B | (# [trigger] y . contains (b)) ==> exists | a : A | x . contains (a) && f (a) == b , x . finite () , ensures y . finite () , x . len () == y . len () , decreases x . len () ,\n\nFILE (complete target and transitive local dependencies; unrelated items may be explicitly omitted):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\npub type NodeId = nat;\npub type LogicalLogIdx = int;\n\nverus!{\n\n// File: constants.rs\npub open const LOG_SIZE: usize = 512 * 1024;\n\n// File: spec/cyclicbuffer.rs\n/// the value the alive but must have for the entry to be alive, this flips on wrap around\npub open spec fn log_entry_alive_value(logical: LogicalLogIdx, buffer_size: nat) -> bool\n    recommends\n        buffer_size == LOG_SIZE,\n{\n    ((logical / buffer_size as int) % 2) == 0\n}\n\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\n}\n\n\n}\n\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 1 verified, 1 errors\nnote: recommendation not met\n  --> results/qwen-improvements18-v5/compiler/restart-repair/2bc301aa6e6fd00a/candidate-0.rs:26:9\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n  --> results/qwen-improvements18-v5/compiler/restart-repair/2bc301aa6e6fd00a/candidate-0.rs:26:9\n   |\n22 | pub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n   | ---------------------------------------------------------------------------------- at the end of the function body\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nnote: recommendation not met\n  --> results/qwen-improvements18-v5/compiler/restart-repair/2bc301aa6e6fd00a/candidate-0.rs:26:50\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n\n\nINSTRUCTION: Use explicit quantified reasoning: unfold only the relevant definitions, introduce arbitrary values, instantiate premises at the needed terms, and establish witnesses before choosing.\nPrevious attempts failed; avoid repeating these diagnostics:\nunsafe_edit: New unreviewed attribute or macro\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Call only functions with supplied declarations/contracts, using their exact types and preconditions. No prose.",
+  "response": {
+    "content": "```rust\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\n    reveal(log_entry_alive_value);\n    let logical1 = i;\n    let logical2 = i + (buffer_size as int);\n    let half1 = logical1 / buffer_size as int;\n    let half2 = logical2 / buffer_size as int;\n    let mod1 = half1 % 2;\n    let mod2 = half2 % 2;\n    assert(mod1 == 0 ==> mod2 == 1);\n    assert(mod1 == 1 ==> mod2 == 0);\n    assert(mod1 != mod2);\n}\n```",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 178,
+      "prompt_tokens": 1834,
+      "total_tokens": 2012,
+      "prompt_tokens_details": {
+        "cached_tokens": 1723
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```rust\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\n    reveal(log_entry_alive_value);\n    let logical1 = i;\n    let logical2 = i + (buffer_size as int);\n    let half1 = logical1 / buffer_size as int;\n    let half2 = logical2 / buffer_size as int;\n    let mod1 = half1 % 2;\n    let mod2 = half2 % 2;\n    assert(mod1 == 0 ==> mod2 == 1);\n    assert(mod1 == 1 ==> mod2 == 0);\n    assert(mod1 != mod2);\n}\n```"
+          }
+        }
+      ],
+      "created": 1796765513,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 178,
+        "prompt_tokens": 1834,
+        "total_tokens": 2012,
+        "prompt_tokens_details": {
+          "cached_tokens": 1723
+        }
+      },
+      "id": "chatcmpl-oQBP1wFfMPk3Ckzqa87SIaHROMJfcn12",
+      "timings": {
+        "cache_n": 1723,
+        "prompt_n": 111,
+        "prompt_ms": 309.072,
+        "prompt_per_token_ms": 2.7844324324324323,
+        "prompt_per_second": 359.1396179530983,
+        "predicted_n": 178,
+        "predicted_ms": 5216.973,
+        "predicted_per_token_ms": 29.47442372881356,
+        "predicted_per_second": 33.927720154963424
+      }
+    },
+    "client": {
+      "queue_seconds": 2.2500025806948543e-06,
+      "seconds": 5.543493458000739,
+      "prompt_tokens": 1834
+    }
+  }
+}

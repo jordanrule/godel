@@ -1,0 +1,65 @@
+{
+  "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid",
+  "family": "NodeReplication",
+  "method": "restart-repair",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 6,
+  "output_tokens": 3424,
+  "verifier_calls": 7,
+  "seconds": 152.67031679199863,
+  "roles": {
+    "coder": {
+      "calls": 6,
+      "prompt_tokens": 19095,
+      "completion_tokens": 3424,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "compiler_failed": 5
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 5,
+    "proof_failed": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 2 previous errors; 5 warnings emitted|arguments to this function are incorrect|mismatched types": 1,
+    "compiler_failed:aborting due to 2 previous errors; 2 warnings emitted|arguments to this function are incorrect|mismatched types": 2,
+    "compiler_failed:aborting due to 4 previous errors; 2 warnings emitted|arguments to this function are incorrect|mismatched types|no method named `get_some_0` found for enum `std::option::Option` in the current scope": 1,
+    "proof_failed:aborting due to 2 previous errors; 3 warnings emitted|assertion failed": 1,
+    "compiler_failed:aborting due to 3 previous errors; 2 warnings emitted|arguments to this function are incorrect|mismatched types|no method named `get_some_0` found for enum `std::option::Option` in the current scope": 1
+  },
+  "event_counts": {
+    "candidate": 7,
+    "iteration": 3,
+    "proposal": 6,
+    "context": 4,
+    "model_call": 6
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 6,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

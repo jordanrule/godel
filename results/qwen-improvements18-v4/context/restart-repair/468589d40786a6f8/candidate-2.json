@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "1fce0ba52a18f4b23f9683b792392306854f81ef380c1ca4a3dbf72e22351078",
+  "parent_sha256": "1da9c011c6466f677087f8e0cf9a5a46e65110e60b71e298aec8ebc3fd299299",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/qwen-improvements18-v4/context/restart-repair/468589d40786a6f8/candidate-2.rs:7:1\n  |\n7 | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen-improvements18-v4/context/restart-repair/468589d40786a6f8/candidate-2.rs:10:12\n   |\n10 |     assert((forall |v| m.count(v) == 0) ==> (m.len() == 0)) by {\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/qwen-improvements18-v4/context/restart-repair/468589d40786a6f8/candidate-2.rs:18:20\n   |\n18 |             assert(m.len() == 0);\n   |                    ^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

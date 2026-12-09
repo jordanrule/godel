@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "6b0f20a3a60c0bb198481a98153dc831f277ca0df94ddf37fce3686014025d78",
+  "parent_sha256": "eabe3799bea18b91aed2f098066fab83a551b1a29ccaa66ead628e144695cd7f",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v4/adaptive/restart-repair/ade5b8616dd50703/candidate-3.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v4/adaptive/restart-repair/ade5b8616dd50703/candidate-3.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n  --> results/qwen-improvements18-v4/adaptive/restart-repair/ade5b8616dd50703/candidate-3.rs:57:12\n   |\n57 |       assert(forall|i: int| 0 <= i < bools_end - bools_start ==> \n   |  ____________^\n58 | |         rids_match(bools, rids, bools_start, bools_end, rids_start, rids_end) \n59 | |         ==> rids_match(bools.push(Option::None), rids, bools_start, bools_end, rids_start, rids_end));\n   | |____________________________________________________________________________________________________^\n\nerror: aborting due to 1 previous error; 2 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error; 2 warnings emitted"
+}

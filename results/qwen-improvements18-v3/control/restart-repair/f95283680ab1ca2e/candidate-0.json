@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 0,
+  "source_sha256": "e58d6615fc1910d1276a0ff5dd8dcbe731374603d6cef30749e0d440653a5f73",
+  "parent_sha256": null,
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 0,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: postcondition not satisfied\n   --> results/qwen-improvements18-v3/control/restart-repair/f95283680ab1ca2e/candidate-0.rs:139:13\n    |\n135 | proof fn always_p_or_eventually_q<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>)\n    |       --------------------------------------------------------------------------------------------------- at the end of the function body\n...\n139 |     ensures always(p.implies(always(p).or(eventually(q)))).satisfied_by(ex),\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

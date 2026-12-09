@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "d72a342ba8ff50bd55c2a1dbd08a34cdc5a1868a10aec3224c92295939adff7d",
+  "parent_sha256": "10c52c2e181889a09d8bb574adbfa9128b0fe80eee0398ac98c01d25ac84437f",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: reveal/fuel statement is not allowed here because the function `vstd::set::Set::insert` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)\n  --> results/qwen-improvements18-v4/control/restart-repair/0c005034988aff7a/candidate-5.rs:19:21\n   |\n19 |                     reveal(Set::insert);\n   |                     ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|reveal/fuel statement is not allowed here because the function `vstd::set::Set::insert` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)"
+}

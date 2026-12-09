@@ -1,0 +1,50 @@
+{
+  "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none",
+  "family": "NodeReplication",
+  "method": "template-search",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 0,
+  "output_tokens": 0,
+  "verifier_calls": 4,
+  "seconds": 1.4418687090001185,
+  "roles": {},
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 4
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 3
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 1 previous error; 2 warnings emitted|postcondition not satisfied": 3
+  },
+  "event_counts": {
+    "candidate": 4,
+    "iteration": 3,
+    "template_application": 3
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 0,
+    "expanded_states": 0,
+    "max_depth": 0,
+    "max_fanout": 0,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

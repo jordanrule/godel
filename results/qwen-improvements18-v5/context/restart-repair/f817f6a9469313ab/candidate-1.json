@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "204754ff7435fdbb4f2ed9bf3ff50ac87b53c6c5ea9fc7207c0c1fa3c589e55f",
+  "parent_sha256": "7d971f6557bdb106b2ee7059d024a2a512d60886ef9b3ba37f6bfe4698e2ecec",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v5/context/restart-repair/f817f6a9469313ab/candidate-1.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v5/context/restart-repair/f817f6a9469313ab/candidate-1.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror[E0282]: type annotations needed\n  --> results/qwen-improvements18-v5/context/restart-repair/f817f6a9469313ab/candidate-1.rs:66:30\n   |\n66 |     assert(new_bools.filter(|x| x.is_Some()).len() == bools.filter(|x| x.is_Some()).len() + 1);\n   |                              ^  - type must be known at this point\n   |\nhelp: consider giving this closure parameter an explicit type\n   |\n66 |     assert(new_bools.filter(|x: /* Type */| x.is_Some()).len() == bools.filter(|x| x.is_Some()).len() + 1);\n   |                               ++++++++++++\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v5/context/restart-repair/f817f6a9469313ab/candidate-1.rs:69:89\n   |\n69 |     assert forall|i| #![trigger new_bools[i]] 0 <= i < new_bools.len() ==> new_bools[i].is_Some() <==> bools[i].is_Some() || i == new_boo...\n   |                                                                                         ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v5/context/restart-repair/f817f6a9469313ab/candidate-1.rs:69:113\n   |\n69 |     assert forall|i| #![trigger new_bools[i]] 0 <= i < new_bools.len() ==> new_bools[i].is_Some() <==> bools[i].is_Some() || i == new_boo...\n   |                                                                                                                 ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v5/context/restart-repair/f817f6a9469313ab/candidate-1.rs:69:167\n   |\n69 | ...bools[i].is_Some() || i == new_bools.len() - 1 && new_bools[i].is_Some() by {\n   |                                                                   ^^^^^^^\n\nerror: aborting due to 1 previous error; 5 warnings emitted\n\nFor more information about this error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 5 warnings emitted|type annotations needed"
+}

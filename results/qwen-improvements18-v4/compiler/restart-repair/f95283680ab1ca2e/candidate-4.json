@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "48f22920b278f5530c0f08efd5bcd9cef528eb50404d08d6737d403c3bcafdd5",
+  "parent_sha256": "e58d6615fc1910d1276a0ff5dd8dcbe731374603d6cef30749e0d440653a5f73",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0282]: type annotations needed\n   --> results/qwen-improvements18-v4/compiler/restart-repair/f95283680ab1ca2e/candidate-4.rs:145:134\n    |\n145 | ...d_by(ex.suffix(j + idx)) ==> p.satisfied_by(ex.suffix(j + idx + 1)) || q.satisfied_by(ex.suffix(j + idx + 1)) by {\n    |                                                          ^^^^^^^ cannot infer type\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|type annotations needed"
+}

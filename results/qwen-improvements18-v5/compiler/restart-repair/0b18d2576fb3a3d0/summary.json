@@ -1,0 +1,67 @@
+{
+  "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective",
+  "family": "IronKV",
+  "method": "restart-repair",
+  "solved": false,
+  "status": "wall_time",
+  "calls": 5,
+  "output_tokens": 4308,
+  "verifier_calls": 3,
+  "seconds": 180.01165758299976,
+  "roles": {
+    "coder": {
+      "calls": 5,
+      "prompt_tokens": 26239,
+      "completion_tokens": 2308,
+      "reserved_tokens": 2000
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "syntax_failed": 1,
+    "compiler_failed": 1
+  },
+  "generated_candidate_statuses": {
+    "syntax_failed": 1,
+    "compiler_failed": 1,
+    "proof_failed": 1
+  },
+  "diagnostic_patterns": {
+    "syntax_failed:": 1,
+    "compiler_failed:`view` not found|aborting due to 1 previous error": 1,
+    "proof_failed:aborting due to 3 previous errors|assertion failed": 1
+  },
+  "event_counts": {
+    "candidate": 4,
+    "iteration": 3,
+    "proposal": 5,
+    "context": 3,
+    "model_call": 4,
+    "duplicate": 1,
+    "wall_time": 1
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 5,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

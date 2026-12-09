@@ -6,13 +6,14 @@ import json
 from pathlib import Path
 import random
 import shutil
+import time
 
 from .core import digest, file_digest, provenance, save_json, write_jsonl
 from .engine import Exhausted, InvalidModelOutput, Limits, Session
 from .inference import ContextLimit, InferenceError, LocalModel, RUNTIME_COMMIT, loopback
 from .knowledge import Examples, idioms
 from .library import Library
-from .strategies import METHODS
+from .strategies import METHODS, MODEL_FREE
 from .tasks import load_selection
 
 
@@ -64,7 +65,7 @@ def run(config, selection, out, methods):
         examples = Examples(idioms(config["knowledge"]["idioms"]))
         knowledge["idioms_sha256"] = file_digest(config["knowledge"]["idioms"])
         knowledge["example_count"] = len(examples.entries)
-    models, model_meta = ({}, {}) if methods == ["typed-library"] else load_models(config)
+    models, model_meta = ({}, {}) if set(methods) <= MODEL_FREE else load_models(config)
     schedule = [(method, task) for task in tasks for method in methods]
     random.Random(config["seed"]).shuffle(schedule)
     meta = {
@@ -122,6 +123,7 @@ def run(config, selection, out, methods):
         return task, row
 
     results = []
+    search_started = time.monotonic()
     try:
         with ThreadPoolExecutor(max_workers=workers) as pool:
             futures = [pool.submit(attempt, method, task) for method, task in schedule]
@@ -139,6 +141,7 @@ def run(config, selection, out, methods):
         # success-shaped run that a subsequent report would accept.
         if meta["status"] == "running":
             meta["status"] = "failed"
+        meta["search_elapsed_seconds"] = time.monotonic() - search_started
         save_json(out / "provenance.json", meta)
     from .reporting import report
     report([out], out / "report")

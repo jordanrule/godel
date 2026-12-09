@@ -3,6 +3,7 @@
 import re
 
 from .inference import ContextLimit
+from .core import command
 
 QUALIFIERS = ("pub", "proof", "spec", "exec", "open", "closed", "unsafe", "const", "broadcast",
               "tracked", "ghost", "async", "extern", "fn")
@@ -208,3 +209,42 @@ def slice_context(source, name, max_chars):
             f"Complete target/dependency context needs {len(result)} characters; "
             f"configured ceiling is {max_chars}; no required item was truncated")
     return result
+
+
+def ast_context(path, name, max_chars, guard, timeout, chunk=None):
+    """AST declaration graph; proof/exec dependencies expose contracts, never their bodies."""
+    result = command([guard, "context", str(path), name], timeout)
+    if result["returncode"] != 0:
+        raise ContextLimit("AST context extraction failed: " + result["stderr"])
+    nodes = []
+    for line in result["stdout"].splitlines():
+        key, separator, text = line.partition("\t")
+        if not separator:
+            raise ValueError("Malformed AST context record")
+        nodes.append((key, text))
+    targets = [i for i, (_, text) in enumerate(nodes)
+               if re.search(r"\bfn\s+" + re.escape(name) + r"\b", text)]
+    if len(targets) > 1 and chunk is not None:
+        # Same-named methods in several impls: the target is the node holding the exact chunk.
+        squeezed = re.sub(r"\s+", "", chunk)
+        exact = [i for i in targets if squeezed in re.sub(r"\s+", "", nodes[i][1])]
+        targets = (exact or targets)[-1:]
+    if len(targets) != 1:
+        raise ContextLimit(f"AST context needs one unambiguous target; found {len(targets)}")
+    # Keep imports/macros/unknown declarations conservatively; named items follow references.
+    kept = set(targets) | {i for i, (key, _) in enumerate(nodes) if not key}
+    needed = set().union(*(identifiers(nodes[i][1]) for i in kept)) - {name}
+    while True:
+        added = {i for i, (key, _) in enumerate(nodes) if key in needed} - kept
+        if not added:
+            break
+        kept |= added
+        needed |= set().union(*(identifiers(nodes[i][1]) for i in added))
+    text = ("// PROMPT ONLY: dependency proof/exec bodies replaced with empty stubs.\n"
+            "// Only their contracts are available; stubs are NOT verified proofs.\n"
+            "// Unreferenced named declarations omitted; original file is always verified.\n"
+            + "\n".join(nodes[i][1] for i in sorted(kept)))
+    if len(text) > max_chars:
+        raise ContextLimit(f"AST target/dependency context needs {len(text)} characters; "
+                           f"configured ceiling is {max_chars}; no required item was truncated")
+    return text

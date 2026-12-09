@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 0,
+  "source_sha256": "c3812671c77080feee6687a2ef6fab7a8bd47bf903fca4ed16760298aa129455",
+  "parent_sha256": null,
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 0,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "warning: `#[is_variant]` is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/qwen-improvements18-v3/control/direct/17333b71d9548808/candidate-0.rs:353:1\n    |\n353 | / #[is_variant]\n354 | | pub enum BuiltinControllersStep {\n355 | |     RunGarbageCollector,\n356 | | }\n    | |_^\n\nerror: postcondition not satisfied\n    --> results/qwen-improvements18-v3/control/direct/17333b71d9548808/candidate-0.rs:4264:9\n     |\n4255 | / pub proof fn lemma_always_every_msg_from_vrs_controller_carries_vrs_key(\n4256 | |     spec: TempPred<ClusterState>, cluster: Cluster, controller_id: int,\n4257 | | )\n     | |_- at the end of the function body\n...\n4264 |           spec.entails(always(lift_state(every_msg_from_vrs_controller_carries_vrs_key(controller_id)))),\n     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

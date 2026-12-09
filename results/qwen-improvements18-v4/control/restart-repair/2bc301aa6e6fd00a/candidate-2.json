@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "824d456b7cc6857a06dd64f6d700e6baff0abe93f66051eb1352a7086ba934dd",
+  "parent_sha256": "321b8f22087f201615fa78531659f6612eb118d930a4fdd3f6f59545713f6acc",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: recommendation not met\n  --> results/qwen-improvements18-v4/control/restart-repair/2bc301aa6e6fd00a/candidate-2.rs:26:9\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen-improvements18-v4/control/restart-repair/2bc301aa6e6fd00a/candidate-2.rs:37:16\n   |\n37 |         assert((i + buffer_size as int) / buffer_size as int == i / buffer_size as int + 1);\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/qwen-improvements18-v4/control/restart-repair/2bc301aa6e6fd00a/candidate-2.rs:41:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n41 |     assert(log_entry_alive_value(i, buffer_size) == ((log_i % 2) == 0)) by {\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/qwen-improvements18-v4/control/restart-repair/2bc301aa6e6fd00a/candidate-2.rs:49:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n49 |     assert(log_entry_alive_value(i + (buffer_size as int), buffer_size) == ((log_i_plus % 2) == 0)) by {\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

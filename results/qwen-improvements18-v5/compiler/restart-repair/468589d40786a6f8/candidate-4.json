@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "f970ef127110cc156f923d1ddf6550bdc295a62e2a94442cd2457622a3e6e89b",
+  "parent_sha256": "bee4cc8b6f3636eb8f60d2665f8ff6e24f48496bb459cbd4b138d93ab75e3b39",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/qwen-improvements18-v5/compiler/restart-repair/468589d40786a6f8/candidate-4.rs:7:1\n  |\n7 | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n  --> results/qwen-improvements18-v5/compiler/restart-repair/468589d40786a6f8/candidate-4.rs:8:13\n   |\n8  |     ensures (forall |v| m.count(v) == 0) == (m.len() == 0),\n   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n...\n18 |     assert forall|v| m.len() == 0 implies m.count(v) == 0 by {\n   |     ------ at the end of the function body\n\nerror: assertion failed\n  --> results/qwen-improvements18-v5/compiler/restart-repair/468589d40786a6f8/candidate-4.rs:14:16\n   |\n14 |         assert(m.len() == 0);\n   |                ^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed|postcondition not satisfied"
+}

@@ -1,0 +1,862 @@
+{
+  "plan": {
+    "base_config": "configs/qwen-iterate.json",
+    "selection": "data/ds-qwen-stratified18-v2",
+    "library": "data/library-qwen-improvements-v3",
+    "methods": [
+      "direct",
+      "restart-repair"
+    ],
+    "arms": [
+      {
+        "name": "control",
+        "features": {}
+      },
+      {
+        "name": "compiler",
+        "features": {
+          "compiler_feedback": true
+        }
+      },
+      {
+        "name": "context",
+        "features": {
+          "compiler_feedback": true,
+          "ast_context": true
+        }
+      },
+      {
+        "name": "retrieval",
+        "features": {
+          "compiler_feedback": true,
+          "ast_context": true,
+          "typed_retrieval": true
+        }
+      },
+      {
+        "name": "adaptive",
+        "features": {
+          "compiler_feedback": true,
+          "ast_context": true,
+          "typed_retrieval": true,
+          "adaptive_restarts": true
+        }
+      }
+    ]
+  },
+  "summary": [
+    {
+      "run": "control",
+      "method": "direct",
+      "selected": 18,
+      "solved": 1,
+      "calls": 16,
+      "output_tokens": 6705,
+      "verifier_calls": 32,
+      "seconds": 372.49033966699426,
+      "statuses": {
+        "context_limit": 2,
+        "unsolved": 15,
+        "solved": 1
+      },
+      "candidate_statuses": {
+        "proof_failed": 20,
+        "verified": 1,
+        "syntax_failed": 1,
+        "compiler_failed": 11,
+        "unsafe_edit": 1
+      },
+      "roles": {
+        "planner": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 16,
+          "prompt_tokens": 40817,
+          "completion_tokens": 6705,
+          "reserved_tokens": 0
+        }
+      },
+      "families": {
+        "Anvil": {
+          "solved": 0,
+          "selected": 6
+        },
+        "IronKV": {
+          "solved": 0,
+          "selected": 6
+        },
+        "NodeReplication": {
+          "solved": 1,
+          "selected": 6
+        }
+      },
+      "solved_percent": 5.555555555555555,
+      "generated_candidate_statuses": {
+        "proof_failed": 3,
+        "verified": 1,
+        "syntax_failed": 1,
+        "unsafe_edit": 1,
+        "compiler_failed": 10
+      },
+      "generated_checked": 16,
+      "generated_logical_checks": 4,
+      "generated_logical_percent": 25.0,
+      "duplicates": 0,
+      "iterations": 18,
+      "proposals": 18,
+      "expanded_states": 0,
+      "sibling_proposals": 0,
+      "rollout_proposals": 0,
+      "max_depth": 1,
+      "max_fanout": 1,
+      "planner_calls": 0,
+      "planner_prompt_tokens": 0,
+      "planner_completion_tokens": 0,
+      "planner_reserved_tokens": 0,
+      "coder_calls": 16,
+      "coder_prompt_tokens": 40817,
+      "coder_completion_tokens": 6705,
+      "coder_reserved_tokens": 0,
+      "arm": "control",
+      "features": {},
+      "search_elapsed_seconds": 1135.1156927910015
+    },
+    {
+      "run": "control",
+      "method": "restart-repair",
+      "selected": 18,
+      "solved": 0,
+      "calls": 80,
+      "output_tokens": 38560,
+      "verifier_calls": 63,
+      "seconds": 1862.1241048789961,
+      "statuses": {
+        "unsolved": 12,
+        "wall_time": 3,
+        "invalid_candidate": 1,
+        "context_limit": 2
+      },
+      "candidate_statuses": {
+        "proof_failed": 30,
+        "unsafe_edit": 7,
+        "syntax_failed": 6,
+        "compiler_failed": 33
+      },
+      "roles": {
+        "planner": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 80,
+          "prompt_tokens": 210662,
+          "completion_tokens": 32560,
+          "reserved_tokens": 6000
+        }
+      },
+      "families": {
+        "Anvil": {
+          "solved": 0,
+          "selected": 6
+        },
+        "IronKV": {
+          "solved": 0,
+          "selected": 6
+        },
+        "NodeReplication": {
+          "solved": 0,
+          "selected": 6
+        }
+      },
+      "solved_percent": 0.0,
+      "generated_candidate_statuses": {
+        "proof_failed": 13,
+        "unsafe_edit": 7,
+        "syntax_failed": 6,
+        "compiler_failed": 32
+      },
+      "generated_checked": 58,
+      "generated_logical_checks": 13,
+      "generated_logical_percent": 22.413793103448278,
+      "duplicates": 17,
+      "iterations": 48,
+      "proposals": 82,
+      "expanded_states": 0,
+      "sibling_proposals": 30,
+      "rollout_proposals": 0,
+      "max_depth": 2,
+      "max_fanout": 3,
+      "planner_calls": 0,
+      "planner_prompt_tokens": 0,
+      "planner_completion_tokens": 0,
+      "planner_reserved_tokens": 0,
+      "coder_calls": 80,
+      "coder_prompt_tokens": 210662,
+      "coder_completion_tokens": 32560,
+      "coder_reserved_tokens": 6000,
+      "arm": "control",
+      "features": {},
+      "search_elapsed_seconds": 1135.1156927910015
+    },
+    {
+      "run": "compiler",
+      "method": "direct",
+      "selected": 18,
+      "solved": 1,
+      "calls": 16,
+      "output_tokens": 9580,
+      "verifier_calls": 26,
+      "seconds": 499.1688758320015,
+      "statuses": {
+        "context_limit": 2,
+        "unsolved": 13,
+        "solved": 1,
+        "invalid_candidate": 2
+      },
+      "candidate_statuses": {
+        "proof_failed": 18,
+        "unsafe_edit": 3,
+        "verified": 1,
+        "syntax_failed": 3,
+        "compiler_failed": 7
+      },
+      "roles": {
+        "planner": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 16,
+          "prompt_tokens": 40814,
+          "completion_tokens": 9580,
+          "reserved_tokens": 0
+        }
+      },
+      "families": {
+        "Anvil": {
+          "solved": 0,
+          "selected": 6
+        },
+        "IronKV": {
+          "solved": 0,
+          "selected": 6
+        },
+        "NodeReplication": {
+          "solved": 1,
+          "selected": 6
+        }
+      },
+      "solved_percent": 5.555555555555555,
+      "generated_candidate_statuses": {
+        "proof_failed": 1,
+        "unsafe_edit": 3,
+        "verified": 1,
+        "syntax_failed": 3,
+        "compiler_failed": 6
+      },
+      "generated_checked": 14,
+      "generated_logical_checks": 2,
+      "generated_logical_percent": 14.285714285714286,
+      "duplicates": 0,
+      "iterations": 18,
+      "proposals": 18,
+      "expanded_states": 0,
+      "sibling_proposals": 0,
+      "rollout_proposals": 0,
+      "max_depth": 1,
+      "max_fanout": 1,
+      "planner_calls": 0,
+      "planner_prompt_tokens": 0,
+      "planner_completion_tokens": 0,
+      "planner_reserved_tokens": 0,
+      "coder_calls": 16,
+      "coder_prompt_tokens": 40814,
+      "coder_completion_tokens": 9580,
+      "coder_reserved_tokens": 0,
+      "arm": "compiler",
+      "features": {
+        "compiler_feedback": true
+      },
+      "search_elapsed_seconds": 1135.580047083
+    },
+    {
+      "run": "compiler",
+      "method": "restart-repair",
+      "selected": 18,
+      "solved": 0,
+      "calls": 81,
+      "output_tokens": 39187,
+      "verifier_calls": 65,
+      "seconds": 1721.746512249003,
+      "statuses": {
+        "invalid_candidate": 2,
+        "wall_time": 4,
+        "unsolved": 10,
+        "context_limit": 2
+      },
+      "candidate_statuses": {
+        "proof_failed": 32,
+        "unsafe_edit": 10,
+        "compiler_failed": 33,
+        "syntax_failed": 10
+      },
+      "roles": {
+        "planner": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 81,
+          "prompt_tokens": 216617,
+          "completion_tokens": 31187,
+          "reserved_tokens": 8000
+        }
+      },
+      "families": {
+        "Anvil": {
+          "solved": 0,
+          "selected": 6
+        },
+        "IronKV": {
+          "solved": 0,
+          "selected": 6
+        },
+        "NodeReplication": {
+          "solved": 0,
+          "selected": 6
+        }
+      },
+      "solved_percent": 0.0,
+      "generated_candidate_statuses": {
+        "unsafe_edit": 10,
+        "proof_failed": 15,
+        "compiler_failed": 32,
+        "syntax_failed": 10
+      },
+      "generated_checked": 67,
+      "generated_logical_checks": 15,
+      "generated_logical_percent": 22.388059701492537,
+      "duplicates": 8,
+      "iterations": 49,
+      "proposals": 83,
+      "expanded_states": 0,
+      "sibling_proposals": 31,
+      "rollout_proposals": 0,
+      "max_depth": 2,
+      "max_fanout": 3,
+      "planner_calls": 0,
+      "planner_prompt_tokens": 0,
+      "planner_completion_tokens": 0,
+      "planner_reserved_tokens": 0,
+      "coder_calls": 81,
+      "coder_prompt_tokens": 216617,
+      "coder_completion_tokens": 31187,
+      "coder_reserved_tokens": 8000,
+      "arm": "compiler",
+      "features": {
+        "compiler_feedback": true
+      },
+      "search_elapsed_seconds": 1135.580047083
+    },
+    {
+      "run": "context",
+      "method": "direct",
+      "selected": 18,
+      "solved": 0,
+      "calls": 16,
+      "output_tokens": 5921,
+      "verifier_calls": 28,
+      "seconds": 312.423592293002,
+      "statuses": {
+        "context_limit": 2,
+        "unsolved": 16
+      },
+      "candidate_statuses": {
+        "proof_failed": 17,
+        "unsafe_edit": 5,
+        "compiler_failed": 11,
+        "syntax_failed": 1
+      },
+      "roles": {
+        "planner": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 16,
+          "prompt_tokens": 40811,
+          "completion_tokens": 5921,
+          "reserved_tokens": 0
+        }
+      },
+      "families": {
+        "Anvil": {
+          "solved": 0,
+          "selected": 6
+        },
+        "IronKV": {
+          "solved": 0,
+          "selected": 6
+        },
+        "NodeReplication": {
+          "solved": 0,
+          "selected": 6
+        }
+      },
+      "solved_percent": 0.0,
+      "generated_candidate_statuses": {
+        "unsafe_edit": 5,
+        "compiler_failed": 10,
+        "syntax_failed": 1
+      },
+      "generated_checked": 16,
+      "generated_logical_checks": 0,
+      "generated_logical_percent": 0.0,
+      "duplicates": 0,
+      "iterations": 18,
+      "proposals": 18,
+      "expanded_states": 0,
+      "sibling_proposals": 0,
+      "rollout_proposals": 0,
+      "max_depth": 1,
+      "max_fanout": 1,
+      "planner_calls": 0,
+      "planner_prompt_tokens": 0,
+      "planner_completion_tokens": 0,
+      "planner_reserved_tokens": 0,
+      "coder_calls": 16,
+      "coder_prompt_tokens": 40811,
+      "coder_completion_tokens": 5921,
+      "coder_reserved_tokens": 0,
+      "arm": "context",
+      "features": {
+        "compiler_feedback": true,
+        "ast_context": true
+      },
+      "search_elapsed_seconds": 815.5430884170019
+    },
+    {
+      "run": "context",
+      "method": "restart-repair",
+      "selected": 18,
+      "solved": 0,
+      "calls": 63,
+      "output_tokens": 28625,
+      "verifier_calls": 53,
+      "seconds": 1276.8690323340015,
+      "statuses": {
+        "unsolved": 10,
+        "context_limit": 6,
+        "wall_time": 2
+      },
+      "candidate_statuses": {
+        "proof_failed": 23,
+        "unsafe_edit": 11,
+        "syntax_failed": 4,
+        "compiler_failed": 30
+      },
+      "roles": {
+        "planner": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 63,
+          "prompt_tokens": 176760,
+          "completion_tokens": 24625,
+          "reserved_tokens": 4000
+        }
+      },
+      "families": {
+        "Anvil": {
+          "solved": 0,
+          "selected": 6
+        },
+        "IronKV": {
+          "solved": 0,
+          "selected": 6
+        },
+        "NodeReplication": {
+          "solved": 0,
+          "selected": 6
+        }
+      },
+      "solved_percent": 0.0,
+      "generated_candidate_statuses": {
+        "unsafe_edit": 11,
+        "syntax_failed": 4,
+        "compiler_failed": 29,
+        "proof_failed": 6
+      },
+      "generated_checked": 50,
+      "generated_logical_checks": 6,
+      "generated_logical_percent": 12.0,
+      "duplicates": 11,
+      "iterations": 42,
+      "proposals": 69,
+      "expanded_states": 0,
+      "sibling_proposals": 24,
+      "rollout_proposals": 0,
+      "max_depth": 2,
+      "max_fanout": 3,
+      "planner_calls": 0,
+      "planner_prompt_tokens": 0,
+      "planner_completion_tokens": 0,
+      "planner_reserved_tokens": 0,
+      "coder_calls": 63,
+      "coder_prompt_tokens": 176760,
+      "coder_completion_tokens": 24625,
+      "coder_reserved_tokens": 4000,
+      "arm": "context",
+      "features": {
+        "compiler_feedback": true,
+        "ast_context": true
+      },
+      "search_elapsed_seconds": 815.5430884170019
+    },
+    {
+      "run": "retrieval",
+      "method": "direct",
+      "selected": 18,
+      "solved": 0,
+      "calls": 16,
+      "output_tokens": 5626,
+      "verifier_calls": 30,
+      "seconds": 336.884198123993,
+      "statuses": {
+        "context_limit": 2,
+        "unsolved": 16
+      },
+      "candidate_statuses": {
+        "proof_failed": 19,
+        "unsafe_edit": 3,
+        "compiler_failed": 11,
+        "syntax_failed": 1
+      },
+      "roles": {
+        "planner": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 16,
+          "prompt_tokens": 53355,
+          "completion_tokens": 5626,
+          "reserved_tokens": 0
+        }
+      },
+      "families": {
+        "Anvil": {
+          "solved": 0,
+          "selected": 6
+        },
+        "IronKV": {
+          "solved": 0,
+          "selected": 6
+        },
+        "NodeReplication": {
+          "solved": 0,
+          "selected": 6
+        }
+      },
+      "solved_percent": 0.0,
+      "generated_candidate_statuses": {
+        "unsafe_edit": 3,
+        "proof_failed": 2,
+        "compiler_failed": 10,
+        "syntax_failed": 1
+      },
+      "generated_checked": 16,
+      "generated_logical_checks": 2,
+      "generated_logical_percent": 12.5,
+      "duplicates": 0,
+      "iterations": 18,
+      "proposals": 18,
+      "expanded_states": 0,
+      "sibling_proposals": 0,
+      "rollout_proposals": 0,
+      "max_depth": 1,
+      "max_fanout": 1,
+      "planner_calls": 0,
+      "planner_prompt_tokens": 0,
+      "planner_completion_tokens": 0,
+      "planner_reserved_tokens": 0,
+      "coder_calls": 16,
+      "coder_prompt_tokens": 53355,
+      "coder_completion_tokens": 5626,
+      "coder_reserved_tokens": 0,
+      "arm": "retrieval",
+      "features": {
+        "compiler_feedback": true,
+        "ast_context": true,
+        "typed_retrieval": true
+      },
+      "search_elapsed_seconds": 1059.8046992089985
+    },
+    {
+      "run": "retrieval",
+      "method": "restart-repair",
+      "selected": 18,
+      "solved": 0,
+      "calls": 67,
+      "output_tokens": 35340,
+      "verifier_calls": 48,
+      "seconds": 1775.7714572489967,
+      "statuses": {
+        "unsolved": 8,
+        "wall_time": 4,
+        "context_limit": 5,
+        "invalid_candidate": 1
+      },
+      "candidate_statuses": {
+        "proof_failed": 22,
+        "unsafe_edit": 15,
+        "compiler_failed": 26,
+        "syntax_failed": 5
+      },
+      "roles": {
+        "planner": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 67,
+          "prompt_tokens": 227026,
+          "completion_tokens": 27340,
+          "reserved_tokens": 8000
+        }
+      },
+      "families": {
+        "Anvil": {
+          "solved": 0,
+          "selected": 6
+        },
+        "IronKV": {
+          "solved": 0,
+          "selected": 6
+        },
+        "NodeReplication": {
+          "solved": 0,
+          "selected": 6
+        }
+      },
+      "solved_percent": 0.0,
+      "generated_candidate_statuses": {
+        "unsafe_edit": 15,
+        "compiler_failed": 25,
+        "proof_failed": 5,
+        "syntax_failed": 5
+      },
+      "generated_checked": 50,
+      "generated_logical_checks": 5,
+      "generated_logical_percent": 10.0,
+      "duplicates": 11,
+      "iterations": 49,
+      "proposals": 72,
+      "expanded_states": 0,
+      "sibling_proposals": 31,
+      "rollout_proposals": 0,
+      "max_depth": 2,
+      "max_fanout": 3,
+      "planner_calls": 0,
+      "planner_prompt_tokens": 0,
+      "planner_completion_tokens": 0,
+      "planner_reserved_tokens": 0,
+      "coder_calls": 67,
+      "coder_prompt_tokens": 227026,
+      "coder_completion_tokens": 27340,
+      "coder_reserved_tokens": 8000,
+      "arm": "retrieval",
+      "features": {
+        "compiler_feedback": true,
+        "ast_context": true,
+        "typed_retrieval": true
+      },
+      "search_elapsed_seconds": 1059.8046992089985
+    },
+    {
+      "run": "adaptive",
+      "method": "direct",
+      "selected": 18,
+      "solved": 0,
+      "calls": 16,
+      "output_tokens": 8977,
+      "verifier_calls": 28,
+      "seconds": 431.44021549999525,
+      "statuses": {
+        "context_limit": 2,
+        "unsolved": 14,
+        "invalid_candidate": 2
+      },
+      "candidate_statuses": {
+        "proof_failed": 18,
+        "unsafe_edit": 3,
+        "compiler_failed": 10,
+        "syntax_failed": 1
+      },
+      "roles": {
+        "planner": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 16,
+          "prompt_tokens": 53322,
+          "completion_tokens": 8977,
+          "reserved_tokens": 0
+        }
+      },
+      "families": {
+        "Anvil": {
+          "solved": 0,
+          "selected": 6
+        },
+        "IronKV": {
+          "solved": 0,
+          "selected": 6
+        },
+        "NodeReplication": {
+          "solved": 0,
+          "selected": 6
+        }
+      },
+      "solved_percent": 0.0,
+      "generated_candidate_statuses": {
+        "unsafe_edit": 3,
+        "proof_failed": 1,
+        "compiler_failed": 9,
+        "syntax_failed": 1
+      },
+      "generated_checked": 14,
+      "generated_logical_checks": 1,
+      "generated_logical_percent": 7.142857142857143,
+      "duplicates": 0,
+      "iterations": 18,
+      "proposals": 18,
+      "expanded_states": 0,
+      "sibling_proposals": 0,
+      "rollout_proposals": 0,
+      "max_depth": 1,
+      "max_fanout": 1,
+      "planner_calls": 0,
+      "planner_prompt_tokens": 0,
+      "planner_completion_tokens": 0,
+      "planner_reserved_tokens": 0,
+      "coder_calls": 16,
+      "coder_prompt_tokens": 53322,
+      "coder_completion_tokens": 8977,
+      "coder_reserved_tokens": 0,
+      "arm": "adaptive",
+      "features": {
+        "compiler_feedback": true,
+        "ast_context": true,
+        "typed_retrieval": true,
+        "adaptive_restarts": true
+      },
+      "search_elapsed_seconds": 930.7102163330019
+    },
+    {
+      "run": "adaptive",
+      "method": "restart-repair",
+      "selected": 18,
+      "solved": 0,
+      "calls": 63,
+      "output_tokens": 28258,
+      "verifier_calls": 52,
+      "seconds": 1428.4199209179933,
+      "statuses": {
+        "unsolved": 13,
+        "context_limit": 4,
+        "wall_time": 1
+      },
+      "candidate_statuses": {
+        "proof_failed": 23,
+        "unsafe_edit": 10,
+        "compiler_failed": 29,
+        "syntax_failed": 5
+      },
+      "roles": {
+        "planner": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 63,
+          "prompt_tokens": 217907,
+          "completion_tokens": 26258,
+          "reserved_tokens": 2000
+        }
+      },
+      "families": {
+        "Anvil": {
+          "solved": 0,
+          "selected": 6
+        },
+        "IronKV": {
+          "solved": 0,
+          "selected": 6
+        },
+        "NodeReplication": {
+          "solved": 0,
+          "selected": 6
+        }
+      },
+      "solved_percent": 0.0,
+      "generated_candidate_statuses": {
+        "unsafe_edit": 10,
+        "compiler_failed": 28,
+        "proof_failed": 6,
+        "syntax_failed": 5
+      },
+      "generated_checked": 49,
+      "generated_logical_checks": 6,
+      "generated_logical_percent": 12.244897959183673,
+      "duplicates": 10,
+      "iterations": 49,
+      "proposals": 67,
+      "expanded_states": 0,
+      "sibling_proposals": 31,
+      "rollout_proposals": 0,
+      "max_depth": 2,
+      "max_fanout": 3,
+      "planner_calls": 0,
+      "planner_prompt_tokens": 0,
+      "planner_completion_tokens": 0,
+      "planner_reserved_tokens": 0,
+      "coder_calls": 63,
+      "coder_prompt_tokens": 217907,
+      "coder_completion_tokens": 26258,
+      "coder_reserved_tokens": 2000,
+      "arm": "adaptive",
+      "features": {
+        "compiler_feedback": true,
+        "ast_context": true,
+        "typed_retrieval": true,
+        "adaptive_restarts": true
+      },
+      "search_elapsed_seconds": 930.7102163330019
+    }
+  ]
+}

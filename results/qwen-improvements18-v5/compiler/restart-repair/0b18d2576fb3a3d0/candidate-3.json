@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "1e44c285b6d38a9e631b0e80bf164b737ba22803469401ccb034211275927281",
+  "parent_sha256": "4dd0ebb75db63764653886dc3432bb283b0602aab9a0639068345d49447d0975",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/qwen-improvements18-v5/compiler/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:491:1\n    |\n491 | pub proof fn sht_marshal_data_injective(a: &CSingleMessage, b: &CSingleMessage)\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/qwen-improvements18-v5/compiler/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:507:28\n    |\n507 |                     assert(a_view == b_view);\n    |                            ^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/qwen-improvements18-v5/compiler/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:540:28\n    |\n540 |                     assert(a_view == b_view);\n    |                            ^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/qwen-improvements18-v5/compiler/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:555:24\n    |\n555 |                 assert(a_view == b_view);\n    |                        ^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed"
+}

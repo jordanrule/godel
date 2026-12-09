@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "2c08a8d4e12981974e95cc983f70781f09f1ca6d183bac54f4cd0752a45b346a",
+  "parent_sha256": "7d971f6557bdb106b2ee7059d024a2a512d60886ef9b3ba37f6bfe4698e2ecec",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `rm_bools` in this scope\n  --> results/qwen-improvements18-v5/compiler/restart-repair/f817f6a9469313ab/candidate-1.rs:88:20\n   |\n88 |             assert(rm_bools == bools.take(bools_end - 1));\n   |                    ^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `rm_rids` in this scope\n  --> results/qwen-improvements18-v5/compiler/restart-repair/f817f6a9469313ab/candidate-1.rs:89:20\n   |\n89 |             assert(rm_rids == rids.take(rids_end - 1));\n   |                    ^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `rm_bools` in this scope\n  --> results/qwen-improvements18-v5/compiler/restart-repair/f817f6a9469313ab/candidate-1.rs:90:20\n   |\n90 |             assert(rm_bools.filter(|x| x.is_Some()) == bools.filter(|x| x.is_Some()).take(bools_end - 1));\n   |                    ^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `rm_rids` in this scope\n  --> results/qwen-improvements18-v5/compiler/restart-repair/f817f6a9469313ab/candidate-1.rs:91:20\n   |\n91 |             assert(rm_rids.filter(|x| true) == rids.filter(|x| true).take(rids_end - 1));\n   |                    ^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `rm_bools` in this scope\n  --> results/qwen-improvements18-v5/compiler/restart-repair/f817f6a9469313ab/candidate-1.rs:92:104\n   |\n92 | ...   assert(rids_match(bools, rids, bools_start, bools_end, rids_start, rids_end) == rids_match(rm_bools, rm_rids, bools_start, bools_en...\n   |                                                                                                  ^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `rm_rids` in this scope\n  --> results/qwen-improvements18-v5/compiler/restart-repair/f817f6a9469313ab/candidate-1.rs:92:114\n   |\n92 | ...end, rids_start, rids_end) == rids_match(rm_bools, rm_rids, bools_start, bools_end - 1, rids_start, rids_end - 1));\n   |                                                       ^^^^^^^ not found in this scope\n\nerror: aborting due to 6 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 6 previous errors|cannot find value `rm_bools` in this scope|cannot find value `rm_rids` in this scope"
+}

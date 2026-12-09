@@ -1,0 +1,59 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+  "family": "NodeReplication",
+  "method": "direct",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 1,
+  "output_tokens": 425,
+  "verifier_calls": 2,
+  "seconds": 21.310195875001227,
+  "roles": {
+    "coder": {
+      "calls": 1,
+      "prompt_tokens": 1790,
+      "completion_tokens": 425,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 1
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 1 previous error|assertion failed": 1
+  },
+  "event_counts": {
+    "candidate": 2,
+    "iteration": 1,
+    "proposal": 1,
+    "context": 1,
+    "model_call": 1
+  },
+  "search": {
+    "iterations": 1,
+    "proposals": 1,
+    "expanded_states": 0,
+    "max_depth": 1,
+    "max_fanout": 1,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

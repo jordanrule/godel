@@ -1,0 +1,34 @@
+{
+  "kind": "candidate",
+  "index": 0,
+  "source_sha256": "8023feffb8e1b5d8eb242603734e1b71a49d5e69bc57f9921551e8bf9781843b",
+  "parent_sha256": null,
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 0,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: postcondition not satisfied\n   --> results/qwen-improvements18-v4/adaptive/direct/f9c3d9c0ac17ea62/candidate-0.rs:40:13\n    |\n40  |             self.view_equal(other),\n    |             ^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n...\n114 |     proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    |           ------------------------------------------------------- at the end of the function body\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  }
+}

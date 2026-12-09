@@ -1,0 +1,66 @@
+{
+  "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q",
+  "family": "Anvil",
+  "method": "restart-repair",
+  "solved": false,
+  "status": "invalid_candidate",
+  "calls": 5,
+  "output_tokens": 3793,
+  "verifier_calls": 3,
+  "seconds": 175.24555612499898,
+  "roles": {
+    "coder": {
+      "calls": 5,
+      "prompt_tokens": 14661,
+      "completion_tokens": 3793,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "syntax_failed": 1,
+    "compiler_failed": 2
+  },
+  "generated_candidate_statuses": {
+    "syntax_failed": 1,
+    "compiler_failed": 2
+  },
+  "diagnostic_patterns": {
+    "syntax_failed:": 1,
+    "compiler_failed:aborting due to 1 previous error|mismatched types": 1,
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error; 2 warnings emitted": 1
+  },
+  "event_counts": {
+    "candidate": 4,
+    "iteration": 3,
+    "proposal": 5,
+    "context": 3,
+    "model_call": 5,
+    "duplicate": 1,
+    "invalid_candidate": 1
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 5,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none",
+  "family": "NodeReplication",
+  "method": "restart-repair",
+  "solved": false,
+  "status": "wall_time",
+  "calls": 5,
+  "output_tokens": 5788,
+  "verifier_calls": 4,
+  "seconds": 180.00567241599856,
+  "roles": {
+    "coder": {
+      "calls": 5,
+      "prompt_tokens": 11158,
+      "completion_tokens": 3788,
+      "reserved_tokens": 2000
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 3
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 3
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 5 previous errors; 3 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 1 previous error; 2 warnings emitted|type annotations needed": 1,
+    "compiler_failed:aborting due to 6 previous errors; 2 warnings emitted|arguments to this function are incorrect|mismatched types": 1
+  },
+  "event_counts": {
+    "candidate": 4,
+    "iteration": 3,
+    "proposal": 5,
+    "context": 3,
+    "model_call": 4,
+    "invalid_candidate": 1,
+    "wall_time": 1
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 5,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

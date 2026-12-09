@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "d197d95d18843cc9beb4d017aae385458992aedfaee7c67acf5f286541f015fb",
+  "parent_sha256": "bd039efc145a73e33a10b8b48b25d88410315637345c97657b3ce454b9de643d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `reveal_multiset` in this scope\n  --> results/qwen-improvements18-v4/compiler/direct/468589d40786a6f8/candidate-1.rs:12:13\n   |\n12 |             reveal_multiset(m);\n   |             ^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `reveal_multiset` in this scope\n  --> results/qwen-improvements18-v4/compiler/direct/468589d40786a6f8/candidate-1.rs:26:13\n   |\n26 |             reveal_multiset(m);\n   |             ^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `reveal_multiset` in this scope"
+}

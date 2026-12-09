@@ -1,0 +1,68 @@
+{
+  "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none",
+  "family": "NodeReplication",
+  "method": "restart-repair",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 5,
+  "output_tokens": 3234,
+  "verifier_calls": 5,
+  "seconds": 180.00748541706707,
+  "roles": {
+    "coder": {
+      "calls": 5,
+      "prompt_tokens": 16035,
+      "completion_tokens": 3234,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 3,
+    "unsafe_edit": 1,
+    "deadline_exceeded": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 3,
+    "unsafe_edit": 1,
+    "deadline_exceeded": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 7 previous errors; 4 warnings emitted|arguments to this function are incorrect|mismatched types|type annotations needed": 1,
+    "compiler_failed:aborting due to 5 previous errors; 9 warnings emitted|no method named `is_Some` found for struct `vstd::prelude::nat` in the current scope": 1,
+    "compiler_failed:aborting due to 8 previous errors; 8 warnings emitted|mismatched types": 1,
+    "unsafe_edit:": 1,
+    "deadline_exceeded:": 1
+  },
+  "event_counts": {
+    "candidate": 6,
+    "iteration": 3,
+    "proposal": 5,
+    "context": 3,
+    "model_call": 5
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 5,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

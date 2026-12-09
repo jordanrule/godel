@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "82743ff70ac491fd5839bd866591953725f05532657b5e4b5fc6eef4908cd02b",
+  "parent_sha256": "500b7e3740d33d694256cac70499416f14f6c5846049c18a27cd6d036947d2d6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/qwen-improvements18-v4/control/restart-repair/0b18d2576fb3a3d0/candidate-1.rs:507:67\n    |\n507 |                 assert(a_view === SingleMessage::Message { seqno: seqno_a@, dst: dst_a@, m: m_a@ });\n    |                                                                   ^^^^^^^^ expected `nat`, found `u64`\n\nerror[E0308]: mismatched types\n   --> results/qwen-improvements18-v4/control/restart-repair/0b18d2576fb3a3d0/candidate-1.rs:508:67\n    |\n508 |                 assert(b_view === SingleMessage::Message { seqno: seqno_b@, dst: dst_b@, m: m_b@ });\n    |                                                                   ^^^^^^^^ expected `nat`, found `u64`\n\nerror[E0308]: mismatched types\n   --> results/qwen-improvements18-v4/control/restart-repair/0b18d2576fb3a3d0/candidate-1.rs:515:67\n    |\n515 |                 assert(a_view === SingleMessage::Message { seqno: seqno_a@, dst: dst_a@, m: m_a@ });\n    |                                                                   ^^^^^^^^ expected `nat`, found `u64`\n\nerror[E0308]: mismatched types\n   --> results/qwen-improvements18-v4/control/restart-repair/0b18d2576fb3a3d0/candidate-1.rs:516:67\n    |\n516 |                 assert(b_view === SingleMessage::Message { seqno: seqno_b@, dst: dst_b@, m: m_b@ });\n    |                                                                   ^^^^^^^^ expected `nat`, found `u64`\n\nerror[E0308]: mismatched types\n   --> results/qwen-improvements18-v4/control/restart-repair/0b18d2576fb3a3d0/candidate-1.rs:523:67\n    |\n523 |                 assert(a_view === SingleMessage::Message { seqno: seqno_a@, dst: dst_a@, m: m_a@ });\n    |                                                                   ^^^^^^^^ expected `nat`, found `u64`\n\nerror[E0308]: mismatched types\n   --> results/qwen-improvements18-v4/control/restart-repair/0b18d2576fb3a3d0/candidate-1.rs:524:67\n    |\n524 |                 assert(b_view === SingleMessage::Message { seqno: seqno_b@, dst: dst_b@, m: m_b@ });\n    |                                                                   ^^^^^^^^ expected `nat`, found `u64`\n\nerror[E0308]: mismatched types\n   --> results/qwen-improvements18-v4/control/restart-repair/0b18d2576fb3a3d0/candidate-1.rs:535:67\n    |\n535 |                 assert(a_view === SingleMessage::Ack { ack_seqno: ack_a@ });\n    |                                                                   ^^^^^^ expected `nat`, found `u64`\n\nerror[E0308]: mismatched types\n   --> results/qwen-improvements18-v4/control/restart-repair/0b18d2576fb3a3d0/candidate-1.rs:536:67\n    |\n536 |                 assert(b_view === SingleMessage::Ack { ack_seqno: ack_b@ });\n    |                                                                   ^^^^^^ expected `nat`, found `u64`\n\nerror: aborting due to 8 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 8 previous errors|mismatched types"
+}

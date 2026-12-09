@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "8a7e836ac3b006446e33882e8fc2adef69d91b07154e54c59fe69851e26b3035",
+  "parent_sha256": "57f692ded79253f4062a3ebb85ff65b1d284c56a94bac15c5a538e440b9d50fd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n  --> results/qwen-improvements18-v5/adaptive/direct/62c3c174006924a5/candidate-1.rs:18:50\n   |\n18 | proof fn element_outside_set(s: Set<nat>) -> (r: nat)\n   |          -------------------                     ^^^ expected `nat`, found `()`\n   |          |\n   |          implicitly returns `()` as its body has no tail or `return` expression\n   |\nhelp: consider returning the local binding `r`\n   |\n25 ~     assert(!s.contains(r));\n26 +     r\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|mismatched types"
+}

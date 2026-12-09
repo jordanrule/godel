@@ -1,0 +1,58 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nSystems-proof guidance: supplied spec definitions and lemma contracts are authoritative. Do not invent library functions or import paths. Library contracts are not automatic facts: a proof-function call requires proving its preconditions.\n\n\n\nFILE (AST prompt context; full original is always checked):\n```rust\n// PROMPT ONLY: dependency proof/exec bodies replaced with empty stubs.\n// Only their contracts are available; stubs are NOT verified proofs.\n// Unreferenced named declarations omitted; original file is always verified.\nuse vstd :: bytes :: * ;\nuse vstd :: prelude :: * ;\nverus ! { pub trait Marshalable : Sized { spec fn is_marshalable (& self) -> bool ; # [verifier :: external_body] spec fn ghost_serialize (& self) -> Seq < u8 > recommends self . is_marshalable () , { unimplemented ! () } spec fn view_equal (& self , other : & Self) -> bool ; # [verifier :: external_body] proof fn lemma_serialization_is_not_a_prefix_of (& self , other : & Self) requires ! self . view_equal (other) , self . ghost_serialize () . len () <= other . ghost_serialize () . len () , ensures self . ghost_serialize () != other . ghost_serialize () . subrange (0 , self . ghost_serialize () . len () as int ,) , { } # [verifier :: external_body] proof fn lemma_serialize_injective (& self , other : & Self) requires self . is_marshalable () , other . is_marshalable () , self . ghost_serialize () == other . ghost_serialize () , ensures self . view_equal (other) , { unimplemented ! () } } }\nverus ! { impl Marshalable for u64 { open spec fn view_equal (& self , other : & Self) -> bool { self @ === other @ } } }\nverus ! { impl Marshalable for u64 { open spec fn is_marshalable (& self) -> bool { true } } }\nverus ! { impl Marshalable for u64 { open spec fn ghost_serialize (& self) -> Seq < u8 > { spec_u64_to_le_bytes (* self) } } }\nverus ! { impl Marshalable for u64 { # [verifier :: external_body] proof fn lemma_serialization_is_not_a_prefix_of (& self , other : & Self) { } } }\nverus ! { impl Marshalable for u64 { # [verifier :: external_body] proof fn lemma_serialize_injective (self : & Self , other : & Self) { unimplemented ! () } } }\nverus ! { impl Marshalable for usize { open spec fn view_equal (& self , other : & Self) -> bool { self @ === other @ } } }\nverus ! { impl Marshalable for usize { open spec fn is_marshalable (& self) -> bool { &&& * self as int <= u64 :: MAX } } }\nverus ! { impl Marshalable for usize { open spec fn ghost_serialize (& self) -> Seq < u8 > { (* self as u64) . ghost_serialize () } } }\nverus ! { impl Marshalable for usize { # [verifier :: external_body] proof fn lemma_serialization_is_not_a_prefix_of (& self , other : & Self) { } } }\nverus ! { impl Marshalable for usize { # [verifier :: external_body] proof fn lemma_serialize_injective (self : & Self , other : & Self) { unimplemented ! () } } }\nverus ! { impl < T : Marshalable , U : Marshalable > Marshalable for (T , U) { open spec fn view_equal (& self , other : & Self) -> bool { self . 0 . view_equal (& other . 0) && self . 1 . view_equal (& other . 1) } } }\nverus ! { impl < T : Marshalable , U : Marshalable > Marshalable for (T , U) { open spec fn is_marshalable (& self) -> bool { &&& self . 0 . is_marshalable () &&& self . 1 . is_marshalable () &&& self . 0 . ghost_serialize () . len () + self . 1 . ghost_serialize () . len () <= usize :: MAX } } }\nverus ! { impl < T : Marshalable , U : Marshalable > Marshalable for (T , U) { open spec fn ghost_serialize (& self) -> Seq < u8 > { self . 0 . ghost_serialize () + self . 1 . ghost_serialize () } } }\nverus ! { impl < T : Marshalable , U : Marshalable > Marshalable for (T , U) { # [verifier :: external_body] proof fn lemma_serialization_is_not_a_prefix_of (& self , other : & Self) { } } }\nverus ! { impl < T : Marshalable , U : Marshalable > Marshalable for (T , U) { proof fn lemma_serialize_injective (self : & Self , other : & Self) { } } }\n```\n\nTARGET to prove (currently):\n```rust\n    proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    }\n```\n\nVerifier feedback on the current file:\nverification results:: 0 verified, 1 errors\nerror: postcondition not satisfied\n   --> results/qwen-improvements18-v5/retrieval/restart-repair/f9c3d9c0ac17ea62/candidate-0.rs:40:13\n    |\n40  |             self.view_equal(other),\n    |             ^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n...\n114 |     proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    |           ------------------------------------------------------- at the end of the function body\n\nerror: aborting due to 1 previous error\n\n\n\nINSTRUCTION: Try a short direct proof: use the supplied definitions and exact available lemma contracts. Avoid unnecessary helpers and broad unfolding.\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Call only functions with supplied declarations/contracts, using their exact types and preconditions. No prose.",
+  "response": {
+    "content": "```rust\nproof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    reveal(Marshalable::is_marshalable);\n    reveal(Marshalable::ghost_serialize);\n    reveal(Marshalable::view_equal);\n    assert(self.is_marshalable());\n    assert(other.is_marshalable());\n    assert(self.ghost_serialize() == other.ghost_serialize());\n    assert(self.0.view_equal(&other.0));\n    assert(self.1.view_equal(&other.1));\n    assert(self.view_equal(other));\n}\n```",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 112,
+      "prompt_tokens": 1923,
+      "total_tokens": 2035,
+      "prompt_tokens_details": {
+        "cached_tokens": 1731
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```rust\nproof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    reveal(Marshalable::is_marshalable);\n    reveal(Marshalable::ghost_serialize);\n    reveal(Marshalable::view_equal);\n    assert(self.is_marshalable());\n    assert(other.is_marshalable());\n    assert(self.ghost_serialize() == other.ghost_serialize());\n    assert(self.0.view_equal(&other.0));\n    assert(self.1.view_equal(&other.1));\n    assert(self.view_equal(other));\n}\n```"
+          }
+        }
+      ],
+      "created": 1796768178,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 112,
+        "prompt_tokens": 1923,
+        "total_tokens": 2035,
+        "prompt_tokens_details": {
+          "cached_tokens": 1731
+        }
+      },
+      "id": "chatcmpl-9k8oFCOPCAMv2Apg150qfyEGPKD8hqZM",
+      "timings": {
+        "cache_n": 1731,
+        "prompt_n": 192,
+        "prompt_ms": 478.448,
+        "prompt_per_token_ms": 2.4919166666666666,
+        "prompt_per_second": 401.2975286760526,
+        "predicted_n": 112,
+        "predicted_ms": 3860.895,
+        "predicted_per_token_ms": 34.78283783783784,
+        "predicted_per_second": 28.749810600909893
+      }
+    },
+    "client": {
+      "queue_seconds": 8.125000022118911e-06,
+      "seconds": 5.745179124998685,
+      "prompt_tokens": 1923
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "b4eebf2e91e2aa572eaf7539fb406e4307ed7bcd40597fc04588c16315144502",
+  "parent_sha256": "6f049b4aa2ac45fe9c5b3c0e6f6f00793e6d456af491a9ef5c858f9169247b2c",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: recommendation not met: cannot prove that there exists values that satisfy the condition of the choose expression\n  --> results/qwen-improvements18-v4/retrieval/restart-repair/62c3c174006924a5/candidate-5.rs:36:38\n   |\n36 |         let max_val = choose|x: nat| s.contains(x) == false;\n   |                                      ^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen-improvements18-v4/retrieval/restart-repair/62c3c174006924a5/candidate-5.rs:37:16\n   |\n37 |         assert(!s.contains(max_val));\n   |                ^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

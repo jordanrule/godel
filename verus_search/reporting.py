@@ -22,6 +22,7 @@ def compatibility(meta):
     settings["serving"] = {key: meta["config"].get(key, default) for key, default in (
         ("workers", 1), ("inference_concurrency", None))}
     settings["context_chars"] = meta["config"].get("rag", {}).get("slice_chars", 24000)
+    settings["features"] = meta["config"].get("features", {})
     return settings
 
 
@@ -96,6 +97,16 @@ def report(directories, out):
                 } for f in sorted({r["family"] for r in group})},
             }
             row["solved_percent"] = 100 * row["solved"] / row["selected"]
+            generated = dict(sum((Counter(r.get("generated_candidate_statuses", {}))
+                                  for r in group), Counter()))
+            row["generated_candidate_statuses"] = generated
+            row["generated_checked"] = sum(generated.values())
+            row["generated_logical_checks"] = sum(generated.get(status, 0) for status in (
+                "proof_failed", "verified", "helper_verified", "timeout"))
+            row["generated_logical_percent"] = (
+                100 * row["generated_logical_checks"] / row["generated_checked"]
+                if row["generated_checked"] else 0)
+            row["duplicates"] = sum(r.get("event_counts", {}).get("duplicate", 0) for r in group)
             for key in ("iterations", "proposals", "expanded_states", "sibling_proposals",
                         "rollout_proposals"):
                 row[key] = sum(r.get("search", {}).get(key, 0) for r in group)
@@ -111,7 +122,8 @@ def report(directories, out):
     columns = ["run", "method", "selected", "solved", "solved_percent", "calls",
                "output_tokens", "verifier_calls", "seconds", "iterations", "proposals",
                "expanded_states", "sibling_proposals", "rollout_proposals", "max_depth",
-               "max_fanout"] + [
+               "max_fanout", "generated_checked", "generated_logical_checks",
+               "generated_logical_percent", "duplicates"] + [
                    f"{role}_{key}" for role in ("planner", "coder")
                    for key in ("calls", "prompt_tokens", "completion_tokens", "reserved_tokens")]
     with (out / "comparison.csv").open("w") as stream:
@@ -168,6 +180,14 @@ def report(directories, out):
     for row in summaries:
         lines.append(f"- {row['run']} / {row['method']}: `{json.dumps(row['statuses'], sort_keys=True)}`")
         lines.append(f"  Candidate outcomes: `{json.dumps(row['candidate_statuses'], sort_keys=True)}`")
+    lines += ["", "## Generated candidate validity", "",
+              "Original-input checks are excluded. Logical checks include proof failures, "
+              "full/helper successes, and verifier timeouts, not compiler/parse/integrity failures. "
+              "This is pipeline validity, not partial proof credit.", "",
+              "| Method | Unique generated checked | Reached logical verification | Percent | Duplicates |",
+              "|---|---:|---:|---:|---:|"]
+    lines += [f"| {r['method']} | {r['generated_checked']} | {r['generated_logical_checks']} "
+              f"| {r['generated_logical_percent']:.1f}% | {r['duplicates']} |" for r in summaries]
     lines += ["", "Task wall-budget exhaustion (`wall_time`) is distinct from a request timeout "
               "before the task deadline (`request_timeout`) and other inference failures. "
               "Failed generations retain conservative token reservations when usage is unknown; "

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "7042aa4edf2a09859ab3b5950315a4b56582ed4d003c56ee818959958c673028",
+  "parent_sha256": "0b7c66b73dd6746beacc174a84c3ef2f0d032aa84d08e50b671e6da6bb03371a",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/qwen-improvements18-v5/context/restart-repair/82d92555b321ad34/candidate-5.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/qwen-improvements18-v5/context/restart-repair/82d92555b321ad34/candidate-5.rs:139:16\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n139 |         assert(self.ghost_serialize() == other.ghost_serialize());\n    |                ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/qwen-improvements18-v5/context/restart-repair/82d92555b321ad34/candidate-5.rs:139:42\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n139 |         assert(self.ghost_serialize() == other.ghost_serialize());\n    |                                          ^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/qwen-improvements18-v5/context/restart-repair/82d92555b321ad34/candidate-5.rs:142:16\n    |\n142 |         assert(self.is_marshalable());\n    |                ^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/qwen-improvements18-v5/context/restart-repair/82d92555b321ad34/candidate-5.rs:143:16\n    |\n143 |         assert(other.is_marshalable());\n    |                ^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

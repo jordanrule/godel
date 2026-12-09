@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "d4aff601f8f945c6d82bb41313b9275eaea20636c06d21f0180a5e312379c48d",
+  "parent_sha256": "1011417343e7d38f173c5ea5833e55160cbce4d3c4cf7f9238458e2f086121bb",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: `is_marshalable` not found\n   --> results/qwen-improvements18-v5/context/restart-repair/0b18d2576fb3a3d0/candidate-2.rs:499:5\n    |\n499 |     reveal(CSingleMessage::is_marshalable);\n    |     ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:`is_marshalable` not found|aborting due to 1 previous error"
+}

@@ -89,53 +89,74 @@ task/method at six total model calls, 12,000 generated tokens, eight verifier
 calls, and 180 seconds, with two workers. Summed task times above include
 overlapping work, not end-to-end elapsed time.
 
+## Improvement ladder and template search
+
+**Canonical run: the planned "What's next" components are implemented, and none
+improved solves on the frozen 18-task sample.** The cumulative ladder
+(`configs/qwen-improvements.json`) adds one component per arm with the same
+model, selection, verifier, and per-task ceilings. Results are in
+[`results/qwen-improvements18-v5`](results/qwen-improvements18-v5/report.md).
+
+| Arm (cumulative) | direct | restart-repair | Logical-check / unique generated (restart-repair) |
+|---|---:|---:|---:|
+| control | 1/18 | 0/18 | 13/58 |
+| + compiler-specific repair guidance | 1/18 | 0/18 | 15/67 |
+| + AST declaration context (contracts, no bodies) | 0/18 | 0/18 | 6/50 |
+| + typed retrieval and solver guidance | 0/18 | 0/18 | 5/50 |
+| + adaptive restarts | 0/18 | 0/18 | 6/49 |
+
+The only solve, Node Replication's `element_outside_set`, came from direct
+generation in the control and compiler arms. The new model-free
+**template search** (vstd broadcast-hint enumeration for empty proof bodies)
+solved [0/18](results/qwen-template18-v1/report/report.md) with no model calls.
+Each run is one development sample with one seed; 0-1 solves cannot rank the
+components. Per-arm reports retain candidate outcomes, per-family solves, model
+and verifier work, and time.
+
+**Observed effects:** compiler guidance reached more logical checks in
+restart-repair but no more solves. AST/typed context and adaptive restarts cut
+model work, but did not turn that into proofs, and direct's one solve was lost.
+Two Anvil inputs still need 127,000 and 171,000 characters after compaction, so
+they remain `context_limit`. After an earlier AST-ambiguity fix (same-named
+impl methods now resolve to the exact target), the remaining AST failures are
+parse errors in unparseable repair candidates. An earlier run, `qwen-improvements18-v4`,
+exposed that ambiguity bug; it is retained as a run with the older code.
+
 ## What's next
 
-**Prioritize valid proof generation and usable context before increasing search
-budgets.** The latest run spent most generated candidates on compiler, syntax,
-and integrity failures; two selected inputs never reached inference. Example
-implementation tasks, in priority order:
+**The model rarely produces proofs that reach logical verification, and context
+changes did not help; improve proposal quality and recoverable failures first.**
 
-- [ ] **Make compiler feedback actionable.** Add synthetic regression fixtures
-  for the most common failures: mismatched types, missing/invalid triggers,
-  and helpers incorrectly capturing outer generic parameters. Route diagnostics
-  to focused repairs that preserve the original signature and contracts.
-  Measure whether more generated candidates reach logical verification.
-- [ ] **Compact systems context with the AST.** Replace lexical dependency
-  slicing with declaration-aware extraction: retain required spec definitions
-  and types, but show contracts rather than bodies of existing proof functions.
-  Exercise it on the two context-limited Anvil inputs without reading reference
-  solutions. Required context must fit or fail explicitly; full-file verification
-  and both tasks' denominator membership stay unchanged.
-- [ ] **Retrieve the right lemma or solver guidance.** Rank pinned vstd contracts
-  by relevant types, operators, and failed obligations, not just word overlap.
-  Add synthetic cases for sequence/set equality, quantified membership, and
-  nonlinear arithmetic. Check that retrieved lemma names and argument types
-  actually exist; never retrieve benchmark answers or source-project proofs.
-- [ ] **Make additional attempts meaningfully different.** Track repeated source
-  candidates and diagnostic patterns, and compare focused repair against a
-  fresh proof approach when a branch stalls. Inspect why search failed to
-  reproduce direct's `element_outside_set` solve before adding deeper trees.
-  Judge changes by additional full-file solves and cost, not fewer verifier errors.
-- [ ] **Measure each change on the frozen sample.** Keep the same
-  [18-task selection](data/ds-qwen-stratified18-v2/manifest.json), model,
-  verifier, and per-task ceilings. Change one component at a time, retain the
-  direct baseline, and report per-family solves, generated-candidate validity,
-  model/verifier work, and time. Preserve every failure and use new immutable
-  run directories; do not claim independent-sampling pass@k or held-out gains.
+- [ ] **Recover from unparseable candidates.** Fall back to the parent's context
+  instead of failing AST extraction on invalid repairs, which currently turn
+  four restart-repair tasks into `context_limit`; count and report them separately.
+- [ ] **Shrink the two huge Anvil contexts.** Prune by module/trait reachability
+  from the target's contract, not whole-file identifier closure; fail explicitly
+  if required definitions still exceed the ceiling.
+- [ ] **Teach the model the failing syntax.** The dominant errors are
+  mismatched types, `expected identifier`, and outer-generic capture. Add targeted
+  few-shot syntax checks from synthetic fixtures (never benchmark proofs) and
+  measure the compiler-failure rate per call before judging solves.
+- [ ] **Use `--expand-errors` for localized failures.** This Verus lacks
+  counterexample output, so counterexample-guided invariant synthesis is blocked;
+  per-subexpression failure locations are the available signal. Treat them as
+  diagnostics, not proof distance.
+- [ ] **Test search where direct succeeds and fails.** Investigate why
+  restart-repair never reproduces direct's `element_outside_set` solve; try
+  Best-First or MCTS arms on the same sample under identical ceilings.
+- [ ] **Add richer templates.** Extend template search to `reveal`, extensional
+  assertions, and `by(nonlinear_arith)` hints, reported as its own model-free arm.
+- [ ] **Move beyond one seed.** Re-run with several seeds on a new development
+  sample (not held-out) before claiming any component effect.
 
-These are proposed tasks, not demonstrated improvements. Use local synthetic
-fixtures for fast development, then authorize bounded benchmark comparisons.
-[Setup, readiness checks, and run instructions](REPRODUCE.md#current-qwen3-coder-iteration)
-are kept in the reproduction guide rather than the roadmap.
+These are proposed, not demonstrated. [Setup and run instructions](REPRODUCE.md).
 
 ## Search methods
 
 We compare the following methods under matched resource ceilings. Each searches
 for proofs of existing contracts, rather than changing the executable code or
 weakening its specification.
-Rows marked **proposed** are additional comparisons, not implemented
-experimental arms; some augment existing search methods rather than replace them.
+Rows marked **proposed** are not yet implemented; some augment existing search methods rather than replace them.
 
 | Method | How it searches | Relevance to distributed and low-level systems | Main trade-off |
 |---|---|---|---|
@@ -148,25 +169,7 @@ experimental arms; some augment existing search methods rather than replace them
 | **Typed-library search (model-free control)** | Searches compatible existing lemma contracts without LLM generation. | Measures how often obligations reduce to known sequence, set, map, or arithmetic facts rather than new systems reasoning. | Cheap and reproducible, but cannot invent missing invariants or domain-specific abstractions. |
 | **Retrieval-augmented search** | Supplies relevant lemma contracts and verified usage examples to guide a search policy. | Reuses recurring ownership, collection, and protocol patterns. | Compare retrieval on/off under the same policy; exclude benchmark reference proofs and disclose corpus overlap. |
 | **Counterexample-guided invariant synthesis (proposed)** | Uses available failed-obligation models to refine candidate loop or transition invariants. | Targets missing state relationships instead of relying on blind repair. | Requires usable verifier model feedback; an SMT countermodel may describe an underspecified proof state rather than a reachable program bug. |
-| **Invariant templates and bounded enumeration (proposed)** | Instantiates structured invariant patterns, then checks them with Verus. | Provides a non-neural baseline for bounds, conservation, disjointness, and monotonicity obligations. | Template coverage limits generality, and combinations can grow rapidly. |
-
-## Context and approach
-
-[AutoVerus](https://arxiv.org/abs/2409.13082) explores proof generation,
-refinement, and repair for Verus;
-[VeruSAGE](https://github.com/microsoft/verus-proof-synthesis/tree/main/verusage)
-extends agentic proof synthesis to larger systems projects.
-[LeanDojo/ReProver](https://github.com/lean-dojo/ReProver) studies
-retrieval-augmented theorem proving in Lean, while
-[DeepSeek-Prover-V1.5](https://arxiv.org/abs/2408.08152) combines proof-assistant
-feedback with reinforcement learning and MCTS.
-
-This project's distinguishing focus is a **local, inference-only comparison
-of search strategies for distributed-systems Verus proofs**, rather than a new
-trained prover. It holds the model and verification environment fixed, measures
-search trajectories and costs, and includes a model-free library-search control.
-Unlike interactive Lean tactic search, its search states are candidate Verus
-source files checked by an SMT-backed verifier.
+| **Invariant templates and bounded enumeration** (`template-search`) | Enumerates vstd broadcast-hint templates in empty proof bodies, checked with Verus; no model calls. Richer templates are proposed. | Provides a non-neural baseline for bounds, conservation, disjointness, and monotonicity obligations. | Template coverage limits generality, and combinations can grow rapidly. |
 
 ## Status
 

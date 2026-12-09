@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 
 from .core import command, file_digest, read_jsonl, save_json, verifier_provenance, write_jsonl
+from .library_search import parameters, unify
 
 
 def words(text):
@@ -66,6 +67,62 @@ class Library:
                 raise ValueError(f"Pinned library changed: {path}")
         self.entries = read_jsonl(directory / "entries.jsonl")
         self.token_sets = [words(e["name"] + " " + e["signature"]) for e in self.entries]
+
+    def retrieve_typed(self, suite, source, feedback="", limit=5):
+        """Prefer usable parameter types and matching operations; no invented lemma calls."""
+        pool = parameters(source) or []
+        types = [typ for _, typ in pool if typ]
+        identifiers = set(re.findall(r"\b\w+\b", source))
+        query = words(source + "\n" + feedback)
+        operations = set(re.findall(r"\.(\w+)\s*\(", source + "\n" + feedback))
+        scored = []
+        for entry in self.entries:
+            if entry["suite"] != suite.removesuffix("-no-lemma") or entry["name"].startswith("axiom_"):
+                continue
+            signature = entry["signature"]
+            args = parameters(signature)
+            if args is None:
+                continue
+            receiver = re.search(r"\bfor\s+(.+)$", entry["scope"])
+            receiver_name = re.match(r"\w+", receiver[1]) if receiver else None
+            if receiver and (not receiver_name or receiver_name[0] not in identifiers):
+                continue
+            # Joint substitutions matter: Seq<int>, Seq<bool> cannot satisfy two Seq<A> arguments.
+            bindings = [{}]
+            for name, typ in args:
+                if typ is None:
+                    typ = receiver[1] if receiver else ""
+                    if name != "self" or not receiver:
+                        bindings = []
+                        break
+                next_bindings = []
+                for bound in bindings:
+                    for actual in types:
+                        result = unify(typ, actual, bound)
+                        if result is not None and result not in next_bindings:
+                            next_bindings.append(result)
+                bindings = next_bindings[:16]
+                if not bindings:
+                    break
+            if not bindings:
+                continue
+            tokens = words(entry["name"] + " " + signature)
+            matched_ops = operations & (set(re.findall(r"\.(\w+)\s*\(", signature)) |
+                                        set(entry["name"].split("_")))
+            score = 4 * len(matched_ops) + len(query & tokens) / max(1, len(tokens)) ** .5
+            score += 2 * len(words(entry["name"]) & query)
+            score += 6 * (entry["name"] in identifiers)
+            score += 1 * ("proof fn" in signature)
+            if "%" in source and "%" in signature:
+                score += 3
+            if "*" in source and "*" in signature:
+                score += 2
+            if re.search(r"\b(?:forall|exists)\b", source) and re.search(r"\bforall\b", signature):
+                score += 1
+            if query & tokens or matched_ops:
+                scored.append((score, entry["module"], entry["name"], entry["scope"], entry))
+        scored.sort(key=lambda row: (-row[0], row[1], row[2], row[3]))
+        return [row[4] for row in scored[:limit]]
 
     def retrieve(self, suite, source, feedback="", limit=5):
         suite = suite.removesuffix("-no-lemma")

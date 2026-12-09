@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "18f9de99753900fcedd8fd77545672340a0fa0ad0cf98ad176fb5c416c9f624a",
+  "parent_sha256": "ece1a1076c2450a24130fb672788da958924b9e1f39d078600c96e11d8407e10",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v5/control/restart-repair/ade5b8616dd50703/candidate-2.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v5/control/restart-repair/ade5b8616dd50703/candidate-2.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror[E0282]: type annotations needed\n  --> results/qwen-improvements18-v5/control/restart-repair/ade5b8616dd50703/candidate-2.rs:62:49\n   |\n62 |         assert(bools.push(Option::None).filter(|x| x.is_Some()).len() == bools.filter(|x| x.is_Some()).len());\n   |                                                 ^  - type must be known at this point\n   |\nhelp: consider giving this closure parameter an explicit type\n   |\n62 |         assert(bools.push(Option::None).filter(|x: /* Type */| x.is_Some()).len() == bools.filter(|x| x.is_Some()).len());\n   |                                                  ++++++++++++\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v5/control/restart-repair/ade5b8616dd50703/candidate-2.rs:66:22\n   |\n66 |         if last_elem.is_Some() {\n   |                      ^^^^^^^\n\nerror: aborting due to 1 previous error; 3 warnings emitted\n\nFor more information about this error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 3 warnings emitted|type annotations needed"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "fa7fd73ec55fcd6a1591cf512607568f871a4e9b12fb77982a186721b0cea24a",
+  "parent_sha256": "500b7e3740d33d694256cac70499416f14f6c5846049c18a27cd6d036947d2d6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0609]: no field `Message` on type `SingleMessage<Message>`\n   --> results/qwen-improvements18-v4/control/restart-repair/0b18d2576fb3a3d0/candidate-4.rs:509:35\n    |\n509 |                     assert(a_view.Message.seqno === b_view.Message.seqno);\n    |                                   ^^^^^^^ unknown field\n\nerror[E0609]: no field `Message` on type `SingleMessage<Message>`\n   --> results/qwen-improvements18-v4/control/restart-repair/0b18d2576fb3a3d0/candidate-4.rs:509:60\n    |\n509 |                     assert(a_view.Message.seqno === b_view.Message.seqno);\n    |                                                            ^^^^^^^ unknown field\n\nerror[E0609]: no field `Message` on type `SingleMessage<Message>`\n   --> results/qwen-improvements18-v4/control/restart-repair/0b18d2576fb3a3d0/candidate-4.rs:517:35\n    |\n517 |                     assert(a_view.Message.dst === b_view.Message.dst);\n    |                                   ^^^^^^^ unknown field\n\nerror[E0609]: no field `Message` on type `SingleMessage<Message>`\n   --> results/qwen-improvements18-v4/control/restart-repair/0b18d2576fb3a3d0/candidate-4.rs:517:58\n    |\n517 |                     assert(a_view.Message.dst === b_view.Message.dst);\n    |                                                          ^^^^^^^ unknown field\n\nerror[E0609]: no field `Message` on type `SingleMessage<Message>`\n   --> results/qwen-improvements18-v4/control/restart-repair/0b18d2576fb3a3d0/candidate-4.rs:525:35\n    |\n525 |                     assert(a_view.Message.m === b_view.Message.m);\n    |                                   ^^^^^^^ unknown field\n\nerror[E0609]: no field `Message` on type `SingleMessage<Message>`\n   --> results/qwen-improvements18-v4/control/restart-repair/0b18d2576fb3a3d0/candidate-4.rs:525:56\n    |\n525 |                     assert(a_view.Message.m === b_view.Message.m);\n    |                                                        ^^^^^^^ unknown field\n\nerror[E0609]: no field `Ack` on type `SingleMessage<Message>`\n   --> results/qwen-improvements18-v4/control/restart-repair/0b18d2576fb3a3d0/candidate-4.rs:536:35\n    |\n536 |                     assert(a_view.Ack.ack_seqno === b_view.Ack.ack_seqno);\n    |                                   ^^^ unknown field\n\nerror[E0609]: no field `Ack` on type `SingleMessage<Message>`\n   --> results/qwen-improvements18-v4/control/restart-repair/0b18d2576fb3a3d0/candidate-4.rs:536:60\n    |\n536 |                     assert(a_view.Ack.ack_seqno === b_view.Ack.ack_seqno);\n    |                                                            ^^^ unknown field\n\nerror: aborting due to 8 previous errors\n\nFor more information about this error, try `rustc --explain E0609`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 8 previous errors|no field `Ack` on type `SingleMessage<Message>`|no field `Message` on type `SingleMessage<Message>`"
+}

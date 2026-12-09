@@ -6,7 +6,12 @@ adapter, hosted inference, or benchmark-answer retrieval.
 
 ## Current Qwen3-Coder iteration
 
-**Status: the frozen 18-task development comparison completed.**
+**Status: the frozen 18-task comparison and the improvement ladder completed.**
+The canonical ladder is [results/qwen-improvements18-v5](results/qwen-improvements18-v5/report.md)
+(0-1 solves per arm) and the model-free `template-search` run is
+[results/qwen-template18-v1](results/qwen-template18-v1/report/report.md) (0/18);
+rerun with new output names only.
+
 Direct generation solved 1/18; Best-of-N and restart-repair each solved 0/18.
 See the [run catalog](results/qwen-stratified18-v2/README.md) and
 [automatic report](results/qwen-stratified18-v2/report/report.md).
@@ -17,7 +22,8 @@ failed logically; a separate explicitly guided fixture passed full verification.
 See the [restoration catalog](results/local-environment-restoration/README.md).
 
 ```bash
-python3 -m verus_search doctor --config configs/qwen-iterate.json
+python3 -m verus_search doctor \
+  --config results/qwen-improvements18-v3/base-config.json
 ```
 
 `doctor` validates tool hashes/versions, the library index, model bytes, server
@@ -183,6 +189,73 @@ successful dependency restoration and real synthetic validation are cataloged in
 [results/local-environment-restoration/](results/local-environment-restoration/README.md).
 These code/config/context changes define a new development comparison, not
 an isolated decoder, cache, or search-policy ablation of the older runs.
+
+### One-component improvement ladder
+
+`configs/qwen-improvements.json` defines an opt-in cumulative ladder on the
+**same frozen 18 inputs**, model, seed, verifier, context ceiling, and per-task
+ceilings above:
+
+| Arm | Addition to the previous arm |
+|---|---|
+| `control` | No experimental features; retains the original prompt/retrieval policy |
+| `compiler` | Deterministic diagnostic-specific repair guidance |
+| `context` | AST declaration extraction; dependency proof/exec contracts without bodies |
+| `retrieval` | Joint parameter-type matching, operator/obligation ranking, solver guidance |
+| `adaptive` | Direct-matching initial attempt; fresh approach on duplicate/repeated failures |
+
+Both `direct` and `restart-repair` run in every arm. Planner-based Best-of-N is
+not repeated in this ladder: the comparison targets the simpler planner-free
+policy rather than spending another third of the experiment on planning.
+No support model or training is introduced. Adjacent arms add one component;
+later effects are conditional on earlier additions, not isolated global effects.
+
+```bash
+# On a new checkout only: never replace an existing named index.
+python3 -m verus_search index \
+  --config configs/qwen-iterate.json --out data/library-qwen-improvements-v3
+python3 -m unittest discover -s tests -v
+python3 -u -m verus_search experiment \
+  --plan configs/qwen-improvements.json --out results/NEW-IMMUTABLE-LADDER
+```
+
+The new index contains the same exported pinned vstd contracts, but records the
+updated guard binary. An older index deliberately fails provenance validation
+with a rebuilt guard; do not mutate a historical index to bypass that check.
+The doctor command above uses the resolved base config saved by this ladder,
+not the old config's incompatible index. The checked-in selection and result
+directories must not be overwritten.
+
+The maximum is five arms x two methods x 18 tasks = **180 task/method attempts**;
+per-task ceilings are unchanged. The experiment checks code/library/model/
+verifier/selection provenance between arms and refuses a combined report until
+every arm is complete. It revalidates saved reports against raw per-task results
+and rejects stale or mismatched evidence. Do not edit Python/Rust sources during
+a measurement. Each arm retains its own implementation snapshot and report;
+the root report compares, but never pools, changed feature settings.
+
+Real synthetic fixtures in `tests/test_improvements.py` cover type mismatches,
+missing/invalid triggers, nested generic capture, sequence/set equality,
+quantified membership, and nonlinear arithmetic. Scripted repairs exercise the
+actual immutable-original guard and pinned verifier; they are regression tests,
+not evidence that the model learned or improved. Typed retrieval returns only
+indexed names/signatures whose parameter types can be jointly matched to target
+parameters. This conservative heuristic is not Rust name resolution or a proof
+that a suggested lemma's preconditions hold; generated calls still need Verus.
+
+AST extraction preserves spec bodies, declarations, imports, attributes, and
+impl/module scope, and follows conservative identifier references between AST
+declarations. It is not semantic Rust dependency resolution. Prompt-only empty
+stubs are explicitly labeled and never verified as candidates. Required context
+either fits completely or produces `context_limit`; no selected task is dropped.
+The two large Anvil inputs still exceed 32,000 characters after compaction.
+
+Generated-candidate validity excludes original-input checks and repeated cached
+sources. Reports separately retain proposals, duplicates, diagnostic patterns,
+compiler/parse/integrity outcomes, model-role usage, verifier calls, summed task
+seconds, and per-arm elapsed search time. Logical-check counts include verifier
+timeouts; they are pipeline-validity diagnostics, not partial proof credit or
+independent-sampling pass@k.
 
 ## Historical protocol pilots
 

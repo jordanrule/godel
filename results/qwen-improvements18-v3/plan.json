@@ -1,0 +1,45 @@
+{
+  "base_config": "configs/qwen-iterate.json",
+  "selection": "data/ds-qwen-stratified18-v2",
+  "library": "data/library-qwen-improvements-v3",
+  "methods": [
+    "direct",
+    "restart-repair"
+  ],
+  "arms": [
+    {
+      "name": "control",
+      "features": {}
+    },
+    {
+      "name": "compiler",
+      "features": {
+        "compiler_feedback": true
+      }
+    },
+    {
+      "name": "context",
+      "features": {
+        "compiler_feedback": true,
+        "ast_context": true
+      }
+    },
+    {
+      "name": "retrieval",
+      "features": {
+        "compiler_feedback": true,
+        "ast_context": true,
+        "typed_retrieval": true
+      }
+    },
+    {
+      "name": "adaptive",
+      "features": {
+        "compiler_feedback": true,
+        "ast_context": true,
+        "typed_retrieval": true,
+        "adaptive_restarts": true
+      }
+    }
+  ]
+}

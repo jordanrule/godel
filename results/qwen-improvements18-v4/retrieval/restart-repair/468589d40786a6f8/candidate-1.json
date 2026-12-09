@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "eb74bc1b88667feb88bffd4c7b9e1e8c13dcbbccde53103f56f25aee7a14f726",
+  "parent_sha256": "bd039efc145a73e33a10b8b48b25d88410315637345c97657b3ce454b9de643d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n  --> results/qwen-improvements18-v4/retrieval/restart-repair/468589d40786a6f8/candidate-1.rs:14:63\n   |\n7  | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n   |                                                             - type parameter from outer item\n...\n14 |             reveal(vstd::multiset::lemma_multiset_empty_len::<V>);\n   |                   -                                           ^ use of generic parameter from outer item\n   |                   |\n   |                   help: try introducing a local generic parameter here: `<V>`\n\nerror[E0401]: can't use generic parameters from outer item\n  --> results/qwen-improvements18-v4/retrieval/restart-repair/468589d40786a6f8/candidate-1.rs:20:75\n   |\n7  | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n   |                                                             - type parameter from outer item\n...\n20 |                         reveal(vstd::multiset::lemma_multiset_empty_len::<V>);\n   |                               -                                           ^ use of generic parameter from outer item\n   |                               |\n   |                               help: try introducing a local generic parameter here: `<V>`\n\nerror[E0401]: can't use generic parameters from outer item\n  --> results/qwen-improvements18-v4/retrieval/restart-repair/468589d40786a6f8/candidate-1.rs:32:60\n   |\n7  | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n   |                                                             - type parameter from outer item\n...\n32 |         reveal(vstd::multiset::lemma_multiset_properties::<V>);\n   |               -                                            ^ use of generic parameter from outer item\n   |               |\n   |               help: try introducing a local generic parameter here: `<V>`\n\nerror[E0401]: can't use generic parameters from outer item\n  --> results/qwen-improvements18-v4/retrieval/restart-repair/468589d40786a6f8/candidate-1.rs:36:63\n   |\n7  | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n   |                                                             - type parameter from outer item\n...\n36 |             reveal(vstd::multiset::lemma_multiset_empty_len::<V>);\n   |                   -                                           ^ use of generic parameter from outer item\n   |                   |\n   |                   help: try introducing a local generic parameter here: `<V>`\n\nerror[E0401]: can't use generic parameters from outer item\n  --> results/qwen-improvements18-v4/retrieval/restart-repair/468589d40786a6f8/candidate-1.rs:40:71\n   |\n7  | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n   |                                                             - type parameter from outer item\n...\n40 |                     reveal(vstd::multiset::lemma_multiset_empty_len::<V>);\n   |                           -                                           ^ use of generic parameter from outer item\n   |                           |\n   |                           help: try introducing a local generic parameter here: `<V>`\n\nerror: aborting due to 5 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 5 previous errors|can't use generic parameters from outer item"
+}

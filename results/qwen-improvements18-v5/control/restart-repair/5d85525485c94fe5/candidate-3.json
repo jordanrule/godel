@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "83d679cc2e471f6652ac2c3d75e4d2f219bac38f28cfdf227d10865c1b3c546c",
+  "parent_sha256": "c9f2aae5ba0dc753bf9cb10e6de106bc5c9f36f57f97b4cea2327565959a1cfd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `spec_fn` in this scope\n   --> results/qwen-improvements18-v5/control/restart-repair/5d85525485c94fe5/candidate-3.rs:89:28\n    |\n89  |                     reveal(spec_fn);\n    |                            ^^^^^^^ help: a function with a similar name exists: `spec_eq`\n    |\n   ::: /Users/jrule/git/godel/.tools/verus-systems/source/builtin/src/lib.rs:984:1\n    |\n984 | pub fn spec_eq<Lhs, Rhs>(_lhs: Lhs, _rhs: Rhs) -> bool {\n    | ------------------------------------------------------ similarly named function `spec_eq` defined here\n\nerror[E0425]: cannot find value `spec_fn` in this scope\n   --> results/qwen-improvements18-v5/control/restart-repair/5d85525485c94fe5/candidate-3.rs:97:28\n    |\n97  |                     reveal(spec_fn);\n    |                            ^^^^^^^ help: a function with a similar name exists: `spec_eq`\n    |\n   ::: /Users/jrule/git/godel/.tools/verus-systems/source/builtin/src/lib.rs:984:1\n    |\n984 | pub fn spec_eq<Lhs, Rhs>(_lhs: Lhs, _rhs: Rhs) -> bool {\n    | ------------------------------------------------------ similarly named function `spec_eq` defined here\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find value `spec_fn` in this scope"
+}

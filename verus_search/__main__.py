@@ -9,6 +9,7 @@ from .reporting import report
 from .runner import load_models, run
 from .strategies import METHODS
 from .tasks import select
+from .experiment import experiment
 
 
 def main():
@@ -46,6 +47,9 @@ def main():
     comparison.add_argument("--out", required=True)
     doctor = sub.add_parser("doctor", help="Validate local tools, library, and serving without generating")
     doctor.add_argument("--config", default="configs/qwen-iterate.json")
+    ladder = sub.add_parser("experiment", help="Run a frozen one-component development ladder")
+    ladder.add_argument("--plan", default="configs/qwen-improvements.json")
+    ladder.add_argument("--out", required=True)
     args = parser.parse_args()
     if args.command == "select":
         select(args.benchmark_root, args.out, args.seed, args.per_family, args.max_chars,
@@ -56,6 +60,8 @@ def main():
         build_index(json.loads(Path(args.config).read_text()), args.out)
     elif args.command == "run":
         run(json.loads(Path(args.config).read_text()), args.selection, args.out, args.methods)
+    elif args.command == "experiment":
+        experiment(args.plan, args.out)
     elif args.command == "doctor":
         config = json.loads(Path(args.config).read_text())
         provenance(config)

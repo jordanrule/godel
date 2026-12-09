@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "1e479b8a35a0418b45d8d8bff49f997935a863524dd69e39381ee4ac4f0bb099",
+  "parent_sha256": "8023feffb8e1b5d8eb242603734e1b71a49d5e69bc57f9921551e8bf9781843b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls\n   --> results/qwen-improvements18-v5/context/direct/f9c3d9c0ac17ea62/candidate-1.rs:115:9\n    |\n115 |         reveal(Self::is_marshalable);\n    |         ^^^^^^\n\nerror: Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls\n   --> results/qwen-improvements18-v5/context/direct/f9c3d9c0ac17ea62/candidate-1.rs:116:9\n    |\n116 |         reveal(Self::ghost_serialize);\n    |         ^^^^^^\n\nerror: Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls\n   --> results/qwen-improvements18-v5/context/direct/f9c3d9c0ac17ea62/candidate-1.rs:117:9\n    |\n117 |         reveal(Self::view_equal);\n    |         ^^^^^^\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls|aborting due to 3 previous errors"
+}

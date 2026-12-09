@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "267044c09edd0e1fc5fcaa90e67ec94a8f53c5f2d8a040a90d19a458cde3e7dd",
+  "parent_sha256": "7d971f6557bdb106b2ee7059d024a2a512d60886ef9b3ba37f6bfe4698e2ecec",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v4/compiler/restart-repair/f817f6a9469313ab/candidate-5.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v4/compiler/restart-repair/f817f6a9469313ab/candidate-5.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror[E0282]: type annotations needed\n  --> results/qwen-improvements18-v4/compiler/restart-repair/f817f6a9469313ab/candidate-5.rs:69:34\n   |\n69 |         assert(new_bools.filter(|x| x.is_some()) === bools.filter(|x| x.is_some()));\n   |                                  ^  - type must be known at this point\n   |\nhelp: consider giving this closure parameter an explicit type\n   |\n69 |         assert(new_bools.filter(|x: /* Type */| x.is_some()) === bools.filter(|x| x.is_some()));\n   |                                   ++++++++++++\n\nerror[E0308]: mismatched types\n  --> results/qwen-improvements18-v4/compiler/restart-repair/f817f6a9469313ab/candidate-5.rs:74:18\n   |\n74 |         if bools[last_idx].is_some() {\n   |            ------^^^^^^^^-\n   |            |     |\n   |            |     expected `int`, found `nat`\n   |            arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/qwen-improvements18-v4/compiler/restart-repair/f817f6a9469313ab/candidate-5.rs:75:34\n   |\n75 |             let rid_last = bools[last_idx].get_some();\n   |                            ------^^^^^^^^-\n   |                            |     |\n   |                            |     expected `int`, found `nat`\n   |                            arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0599]: no method named `get_some` found for enum `std::option::Option` in the current scope\n  --> results/qwen-improvements18-v4/compiler/restart-repair/f817f6a9469313ab/candidate-5.rs:75:44\n   |\n75 |             let rid_last = bools[last_idx].get_some();\n   |                                            ^^^^^^^^\n   |\nhelp: there is a method `get_Some_0` with a similar name\n   |\n75 -             let rid_last = bools[last_idx].get_some();\n75 +             let rid_last = bools[last_idx].get_Some_0();\n   |\n\nerror[E0308]: mismatched types\n  --> results/qwen-improvements18-v4/compiler/restart-repair/f817f6a9469313ab/candidate-5.rs:76:30\n   |\n76 |             assert(new_bools[last_idx] === bools[last_idx]);\n   |                    ----------^^^^^^^^-\n   |                    |         |\n   |                    |         expected `int`, found `nat`\n   |                    arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/qwen-improvements18-v4/compiler/restart-repair/f817f6a9469313ab/candidate-5.rs:76:50\n   |\n76 |             assert(new_bools[last_idx] === bools[last_idx]);\n   |                                            ------^^^^^^^^-\n   |                                            |     |\n   |                                            |     expected `int`, found `nat`\n   |                                            arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/qwen-improvements18-v4/compiler/restart-repair/f817f6a9469313ab/candidate-5.rs:78:30\n   |\n78 |             assert(new_bools[last_idx] === Option::Some(rid_last));\n   |                    ----------^^^^^^^^-\n   |                    |         |\n   |                    |         expected `int`, found `nat`\n   |                    arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: arguments to this function are incorrect\n  --> results/qwen-improvements18-v4/compiler/restart-repair/f817f6a9469313ab/candidate-5.rs:84:20\n   |\n84 |             assert(rids_match(new_bools.drop_last(), new_rids.drop_last(), bools_start, bools_end - 1, rids_start, rids_end - 1));\n   |                    ^^^^^^^^^^                                                           -------------              ------------ expected `nat`, found `int`\n   |                                                                                         |\n   |                                                                                         expected `nat`, found `int`\n   |\nnote: function defined here\n  --> results/qwen-improvements18-v4/compiler/restart-repair/f817f6a9469313ab/candidate-5.rs:9:18\n   |\n9  | pub open spec fn rids_match(\n   |                  ^^^^^^^^^^\n...\n13 |     bools_end: nat,\n   |     --------------\n14 |     rids_start: nat,\n15 |     rids_end: nat,\n   |     -------------\n\nerror: aborting due to 8 previous errors; 2 warnings emitted\n\nSome errors have detailed explanations: E0282, E0308, E0599.\nFor more information about an error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 8 previous errors; 2 warnings emitted|arguments to this function are incorrect|mismatched types|no method named `get_some` found for enum `std::option::Option` in the current scope|type annotations needed"
+}

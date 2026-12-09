@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "f45ec00419bc475a57cf02b398a3199730067d3d7d32359bda870a754b3ae51c",
+  "parent_sha256": "500b7e3740d33d694256cac70499416f14f6c5846049c18a27cd6d036947d2d6",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/qwen-improvements18-v4/compiler/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:491:1\n    |\n491 | pub proof fn sht_marshal_data_injective(a: &CSingleMessage, b: &CSingleMessage)\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/qwen-improvements18-v4/compiler/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:503:28\n    |\n503 |                     assert(seqno@ === seqno_b@);\n    |                            ^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/qwen-improvements18-v4/compiler/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:518:28\n    |\n518 |                     assert(false);\n    |                            ^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/qwen-improvements18-v4/compiler/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:521:28\n    |\n521 |                     assert(ack_seqno@ === ack_seqno_b@);\n    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/qwen-improvements18-v4/compiler/restart-repair/0b18d2576fb3a3d0/candidate-3.rs:524:28\n    |\n524 |                     assert(false);\n    |                            ^^^^^ assertion failed\n\nerror: aborting due to 4 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 4 previous errors|assertion failed"
+}

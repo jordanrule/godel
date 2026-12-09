@@ -1,4 +1,4 @@
-use quote::ToTokens;
+use quote::{quote, ToTokens};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 use syn_verus::{Item, Signature};
@@ -150,8 +150,117 @@ fn inventory(path: &PathBuf) -> Result<Inventory, String> {
     Ok(inventory)
 }
 
+// Prompt-only declarations. These stubs are never passed to the verifier.
+fn context_declarations(items: &[Item], target: &str) -> Result<Vec<(String, String)>, String> {
+    let mut out = Vec::new();
+    for item in items {
+        match item {
+            Item::Macro(mac) if mac.mac.path.is_ident("verus") => {
+                let file: syn_verus::File = syn_verus::parse2(mac.mac.tokens.clone())
+                    .map_err(|error| format!("Parse error: {error}"))?;
+                for attr in &file.attrs {
+                    out.push((String::new(), attr.to_token_stream().to_string()));
+                }
+                for (key, text) in context_declarations(&file.items, target)? {
+                    let mut wrapper = mac.clone();
+                    wrapper.mac.tokens = text
+                        .parse()
+                        .map_err(|error| format!("Parse error: {error}"))?;
+                    out.push((key, wrapper.to_token_stream().to_string()));
+                }
+            }
+            Item::Fn(function) => {
+                let mut function = function.clone();
+                if function.sig.ident != target
+                    && !matches!(function.sig.mode, syn_verus::FnMode::Spec(_))
+                {
+                    function.block.stmts.clear();
+                }
+                out.push((
+                    function.sig.ident.to_string(),
+                    function.to_token_stream().to_string(),
+                ));
+            }
+            Item::Impl(block) => {
+                let mut header = block.clone();
+                header.items.clear();
+                for member in &block.items {
+                    let mut wrapper = header.clone();
+                    let mut member = member.clone();
+                    let key = match &mut member {
+                        syn_verus::ImplItem::Fn(function) => {
+                            if function.sig.ident != target
+                                && !matches!(function.sig.mode, syn_verus::FnMode::Spec(_))
+                            {
+                                function.block.stmts.clear();
+                            }
+                            function.sig.ident.to_string()
+                        }
+                        syn_verus::ImplItem::Type(item) => item.ident.to_string(),
+                        syn_verus::ImplItem::Const(item) => item.ident.to_string(),
+                        _ => String::new(),
+                    };
+                    wrapper.items.push(member);
+                    out.push((key, wrapper.to_token_stream().to_string()));
+                }
+            }
+            Item::Mod(module) if module.content.is_some() => {
+                for (key, text) in
+                    context_declarations(&module.content.as_ref().unwrap().1, target)?
+                {
+                    let mut wrapper = module.clone();
+                    wrapper.content.as_mut().unwrap().1.clear();
+                    let tokens: syn_verus::File = syn_verus::parse_str(&text)
+                        .map_err(|error| format!("Parse error: {error}"))?;
+                    wrapper.content.as_mut().unwrap().1 = tokens.items;
+                    out.push((key, wrapper.to_token_stream().to_string()));
+                }
+            }
+            Item::Trait(block) => {
+                let mut block = block.clone();
+                for member in &mut block.items {
+                    if let syn_verus::TraitItem::Fn(function) = member {
+                        if function.sig.ident != target
+                            && !matches!(function.sig.mode, syn_verus::FnMode::Spec(_))
+                        {
+                            if let Some(body) = &mut function.default {
+                                body.stmts.clear();
+                            }
+                        }
+                    }
+                }
+                out.push((block.ident.to_string(), block.to_token_stream().to_string()));
+            }
+            _ => {
+                let key = match item {
+                    Item::Struct(item) => item.ident.to_string(),
+                    Item::Enum(item) => item.ident.to_string(),
+                    Item::Type(item) => item.ident.to_string(),
+                    Item::Const(item) => item.ident.to_string(),
+                    Item::Static(item) => item.ident.to_string(),
+                    _ => String::new(),
+                };
+                out.push((key, quote!(#item).to_string()));
+            }
+        }
+    }
+    Ok(out)
+}
+
 fn run() -> Result<(), String> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.len() == 3 && args[0] == "context" {
+        let text = std::fs::read_to_string(&args[1]).map_err(|error| error.to_string())?;
+        let file = syn_verus::parse_file(&text).map_err(|error| format!("Parse error: {error}"))?;
+        let target = args[2].to_str().ok_or("Invalid target")?;
+        for attr in &file.attrs {
+            println!("\t{}", attr.to_token_stream());
+        }
+        for (key, text) in context_declarations(&file.items, target)? {
+            println!("{key}\t{text}");
+        }
+        return Ok(());
+    }
     if args.len() == 2 && args[0] == "index" {
         let library = inventory(&PathBuf::from(&args[1]))?;
         for (scope, signature) in library.library_entries {
@@ -204,7 +313,8 @@ fn run() -> Result<(), String> {
     if args.len() != 3 || args[0] != "additions" {
         return Err(
             "Usage: proof-guard additions|freeze-helpers ORIGINAL.rs CANDIDATE.rs; \
-                    proof-guard extend-helper ORIGINAL.rs CANDIDATE.rs NAME"
+                    proof-guard extend-helper ORIGINAL.rs CANDIDATE.rs NAME; \
+                    proof-guard context SOURCE.rs TARGET; proof-guard index SOURCE.rs"
                 .into(),
         );
     }

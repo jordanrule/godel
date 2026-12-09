@@ -1,0 +1,58 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nSystems-proof guidance: supplied spec definitions and lemma contracts are authoritative. Do not invent library functions or import paths. Library contracts are not automatic facts: a proof-function call requires proving its preconditions.\nFor collection equality, establish pointwise equality or membership equivalence with explicit bounds/domain facts before asserting extensional equality (`=~=`). Unfold filter/membership definitions only as needed; use an existing lemma only if its exact declaration is present.\n\nEstablish sequence lengths/index bounds or set/map domain membership before extensional equality. Use `assert forall|i: int| 0 <= i < s.len() implies s[i] == t[i] by { ... };` for pointwise sequence equality. For sets prove `s.contains(x) <==> t.contains(x)` under a quantified assertion.\n\nAvailable vstd library contracts:\nvstd::set_lib ::impl<< A >>  for Set < A >: proof fn lemma_set_map_insert_commute < B > (self , elt : A , f : spec_fn (A) -> B) ensures # [trigger] self . insert (elt) . map (f) =~= self . map (f) . insert (f (elt)) ,\nvstd::set_lib ::impl<< A >>  for Set < A >: open spec fn map < B > (self , f : spec_fn (A) -> B) -> Set < B >\nvstd::set ::impl<< A >>  for Set < A >: closed spec fn insert (self , a : A) -> Set < A >\nvstd::set_lib : proof fn lemma_set_insert_finite_iff < A > (s : Set < A > , a : A) ensures # [trigger] s . insert (a) . finite () <==> s . finite () ,\nvstd::set_lib ::impl<< A >>  for Set < A >: proof fn lemma_set_insert_diff_decreases (self , s : Set < A > , elt : A) requires self . contains (elt) , ! s . contains (elt) , self . finite () , ensures # [trigger] self . difference (s . insert (elt)) . len () < self . difference (s) . len () ,\n\nFILE (AST prompt context; full original is always checked):\n```rust\n// PROMPT ONLY: dependency proof/exec bodies replaced with empty stubs.\n// Only their contracts are available; stubs are NOT verified proofs.\n// Unreferenced named declarations omitted; original file is always verified.\nuse vstd :: prelude :: * ;\nverus ! { pub proof fn lemma_set_map_insert < A , B > (s : Set < A > , f : spec_fn (A) -> B , x : A) ensures s . insert (x) . map (f) == s . map (f) . insert (f (x)) , { } }\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n    ensures\n        s.insert(x).map(f) == s.map(f).insert(f(x)),\n{\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 0 verified, 1 errors\nerror: postcondition not satisfied\n --> results/qwen-improvements18-v5/retrieval/direct/0c005034988aff7a/candidate-0.rs:7:9\n  |\n5 | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n  | ---------------------------------------------------------------------------- at the end of the function body\n6 |     ensures\n7 |         s.insert(x).map(f) == s.map(f).insert(f(x)),\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n\n\nINSTRUCTION: Complete the TARGET proof using the supplied definitions and contracts.\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Call only functions with supplied declarations/contracts, using their exact types and preconditions. No prose.",
+  "response": {
+    "content": "```rust\npub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n    ensures\n        s.insert(x).map(f) == s.map(f).insert(f(x)),\n{\n    reveal(Set::map);\n    assert(s.insert(x).map(f) =~= s.map(f).insert(f(x))) by {\n        assert forall|y: B| s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y) by {\n            assert forall|a: A| #[trigger] s.insert(x).contains(a) <==> s.contains(a) || a == x by {\n                // Base case: s.insert(x).contains(a) is true iff a is in s or a equals x\n                // This follows from the definition of insert\n            };\n            assert forall|a: A| #[trigger] s.contains(a) <==> s.insert(x).contains(a) || a == x by {\n                // Reverse direction: if a is in s, then a is also in s.insert(x)\n                // If a equals x, then a is in s.insert(x)\n            };\n            // Using the map definition, we know that y is in map(f) of a set iff\n            // there exists an element a such that f(a) == y and a is in the set.\n            // The equivalence follows from the fact that insert(x) only adds x,\n            // and f(x) is the only new element in the image.\n        }\n    }\n}\n```",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 326,
+      "prompt_tokens": 1498,
+      "total_tokens": 1824,
+      "prompt_tokens_details": {
+        "cached_tokens": 644
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```rust\npub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n    ensures\n        s.insert(x).map(f) == s.map(f).insert(f(x)),\n{\n    reveal(Set::map);\n    assert(s.insert(x).map(f) =~= s.map(f).insert(f(x))) by {\n        assert forall|y: B| s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y) by {\n            assert forall|a: A| #[trigger] s.insert(x).contains(a) <==> s.contains(a) || a == x by {\n                // Base case: s.insert(x).contains(a) is true iff a is in s or a equals x\n                // This follows from the definition of insert\n            };\n            assert forall|a: A| #[trigger] s.contains(a) <==> s.insert(x).contains(a) || a == x by {\n                // Reverse direction: if a is in s, then a is also in s.insert(x)\n                // If a equals x, then a is in s.insert(x)\n            };\n            // Using the map definition, we know that y is in map(f) of a set iff\n            // there exists an element a such that f(a) == y and a is in the set.\n            // The equivalence follows from the fact that insert(x) only adds x,\n            // and f(x) is the only new element in the image.\n        }\n    }\n}\n```"
+          }
+        }
+      ],
+      "created": 1796767907,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 326,
+        "prompt_tokens": 1498,
+        "total_tokens": 1824,
+        "prompt_tokens_details": {
+          "cached_tokens": 644
+        }
+      },
+      "id": "chatcmpl-jYP88i3PhGgah6pTntbxhet5HbJJg4xC",
+      "timings": {
+        "cache_n": 644,
+        "prompt_n": 854,
+        "prompt_ms": 1477.348,
+        "prompt_per_token_ms": 1.7299156908665105,
+        "prompt_per_second": 578.0628531666202,
+        "predicted_n": 326,
+        "predicted_ms": 11280.201,
+        "predicted_per_token_ms": 34.70831076923076,
+        "predicted_per_second": 28.811543340406793
+      }
+    },
+    "client": {
+      "queue_seconds": 9.79200194706209e-06,
+      "seconds": 12.788723624998966,
+      "prompt_tokens": 1498
+    }
+  }
+}

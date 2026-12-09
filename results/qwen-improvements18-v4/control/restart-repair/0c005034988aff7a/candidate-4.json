@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "10c52c2e181889a09d8bb574adbfa9128b0fe80eee0398ac98c01d25ac84437f",
+  "parent_sha256": "f47e5c3ee4acb8a50f4168c3074d0108a92344e22a7b6eec54330dc62399ae55",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/qwen-improvements18-v4/control/restart-repair/0c005034988aff7a/candidate-4.rs:13:9\n   |\n13 |         assert forall|z: A| s.insert(x).contains(z) && f(z) == y ==> s.contains(z) && f(z) == y by {\n   |         ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/qwen-improvements18-v4/control/restart-repair/0c005034988aff7a/candidate-4.rs:22:9\n   |\n22 |         assert forall|z: A| s.contains(z) && f(z) == y ==> s.insert(x).contains(z) && f(z) == y by {\n   |         ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/qwen-improvements18-v4/control/restart-repair/0c005034988aff7a/candidate-4.rs:5:1\n  |\n5 | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/qwen-improvements18-v4/control/restart-repair/0c005034988aff7a/candidate-4.rs:12:16\n   |\n12 |         assert(s.map(f).insert(f(x)).contains(y) <==> s.map(f).contains(y) || s.contains(x) && f(x) == y);\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/qwen-improvements18-v4/control/restart-repair/0c005034988aff7a/candidate-4.rs:18:24\n   |\n18 |                 assert(z == x);\n   |                        ^^^^^^ assertion failed\n\nnote: automatically chose triggers for this expression:\n  --> results/qwen-improvements18-v4/control/restart-repair/0c005034988aff7a/candidate-4.rs:13:9\n   |\n13 |         assert forall|z: A| s.insert(x).contains(z) && f(z) == y ==> s.contains(z) && f(z) == y by {\n   |         ^^^^^^\n\nnote:   trigger 1 of 1:\n  --> results/qwen-improvements18-v4/control/restart-repair/0c005034988aff7a/candidate-4.rs:13:70\n   |\n13 |         assert forall|z: A| s.insert(x).contains(z) && f(z) == y ==> s.contains(z) && f(z) == y by {\n   |                                                                      ^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n  --> results/qwen-improvements18-v4/control/restart-repair/0c005034988aff7a/candidate-4.rs:22:9\n   |\n22 |         assert forall|z: A| s.contains(z) && f(z) == y ==> s.insert(x).contains(z) && f(z) == y by {\n   |         ^^^^^^\n\nnote:   trigger 1 of 1:\n  --> results/qwen-improvements18-v4/control/restart-repair/0c005034988aff7a/candidate-4.rs:22:29\n   |\n22 |         assert forall|z: A| s.contains(z) && f(z) == y ==> s.insert(x).contains(z) && f(z) == y by {\n   |                             ^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n  --> results/qwen-improvements18-v4/control/restart-repair/0c005034988aff7a/candidate-4.rs:22:9\n   |\n22 |         assert forall|z: A| s.contains(z) && f(z) == y ==> s.insert(x).contains(z) && f(z) == y by {\n   |         ^^^^^^\n\nerror: aborting due to 2 previous errors; 2 warnings emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors; 2 warnings emitted|assertion failed"
+}

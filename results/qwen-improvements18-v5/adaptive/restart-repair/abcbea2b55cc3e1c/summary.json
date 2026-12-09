@@ -1,0 +1,62 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+  "family": "NodeReplication",
+  "method": "restart-repair",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 4,
+  "output_tokens": 1228,
+  "verifier_calls": 3,
+  "seconds": 68.523712582999,
+  "roles": {
+    "coder": {
+      "calls": 4,
+      "prompt_tokens": 12193,
+      "completion_tokens": 1228,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 2
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 2
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error|can't use generic parameters from outer item": 2
+  },
+  "event_counts": {
+    "candidate": 3,
+    "iteration": 3,
+    "proposal": 4,
+    "context": 2,
+    "model_call": 4,
+    "duplicate": 2,
+    "restart_decision": 5
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 4,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q",
+  "family": "Anvil",
+  "method": "restart-repair",
+  "solved": false,
+  "status": "context_limit",
+  "calls": 4,
+  "output_tokens": 2985,
+  "verifier_calls": 2,
+  "seconds": 171.27384741700007,
+  "roles": {
+    "coder": {
+      "calls": 4,
+      "prompt_tokens": 11230,
+      "completion_tokens": 2985,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "unsafe_edit": 1,
+    "syntax_failed": 2
+  },
+  "generated_candidate_statuses": {
+    "unsafe_edit": 1,
+    "proof_failed": 1,
+    "syntax_failed": 2
+  },
+  "diagnostic_patterns": {
+    "unsafe_edit:": 1,
+    "proof_failed:aborting due to 2 previous errors|assertion failed": 1,
+    "syntax_failed:": 2
+  },
+  "event_counts": {
+    "candidate": 5,
+    "iteration": 3,
+    "proposal": 5,
+    "context": 2,
+    "model_call": 4,
+    "task_error": 1
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 5,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

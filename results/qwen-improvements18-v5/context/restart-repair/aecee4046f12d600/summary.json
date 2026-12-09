@@ -1,0 +1,64 @@
+{
+  "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize",
+  "family": "Anvil",
+  "method": "restart-repair",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 6,
+  "output_tokens": 1833,
+  "verifier_calls": 6,
+  "seconds": 100.72270658300113,
+  "roles": {
+    "coder": {
+      "calls": 6,
+      "prompt_tokens": 14640,
+      "completion_tokens": 1833,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 3,
+    "compiler_failed": 3
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 3,
+    "proof_failed": 2
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 2,
+    "proof_failed:aborting due to 2 previous errors|assertion failed": 2,
+    "compiler_failed:aborting due to 1 previous error|recursive function must have a decreases clause": 1
+  },
+  "event_counts": {
+    "candidate": 6,
+    "iteration": 3,
+    "proposal": 6,
+    "context": 4,
+    "model_call": 6,
+    "duplicate": 1
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 6,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

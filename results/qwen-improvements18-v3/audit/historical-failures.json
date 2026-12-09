@@ -1,0 +1,157 @@
+{
+  "source_run": "results/qwen-stratified18-v2",
+  "source_selection_sha256": "8bf668a83ee196b2fea27a80e732837f39bf4d04c86e8f8930525e1b6b327be5",
+  "interpretation": "Search failures included revealing a proof-mode function, missing/wrong return expressions, and repeated source. The direct full-file solve already existed; no model-free pre-solve is added.",
+  "methods": [
+    {
+      "method": "direct",
+      "generated_statuses": {
+        "compiler_failed": 8,
+        "proof_failed": 2,
+        "syntax_failed": 3,
+        "unsafe_edit": 2,
+        "verified": 1
+      },
+      "diagnostic_categories": {
+        "invalid_trigger": 1,
+        "type_mismatch": 2,
+        "outer_generic": 1,
+        "missing_trigger": 1
+      },
+      "element_outside_set": [
+        {
+          "artifact": "results/qwen-stratified18-v2/direct/62c3c174006924a5/candidate-1.json",
+          "status": "verified",
+          "diagnostic_categories": [],
+          "diagnostics": "verification results:: 1 verified, 0 errors\n"
+        }
+      ],
+      "element_duplicate_events": 0
+    },
+    {
+      "method": "best-of-n",
+      "generated_statuses": {
+        "compiler_failed": 31,
+        "syntax_failed": 11,
+        "unsafe_edit": 12,
+        "proof_failed": 9
+      },
+      "diagnostic_categories": {
+        "type_mismatch": 15,
+        "missing_name": 4,
+        "outer_generic": 3,
+        "invalid_trigger": 1,
+        "return_value": 3,
+        "proof_reveal": 1,
+        "missing_trigger": 2
+      },
+      "element_outside_set": [
+        {
+          "artifact": "results/qwen-stratified18-v2/best-of-n/62c3c174006924a5/candidate-1.json",
+          "status": "compiler_failed",
+          "diagnostic_categories": [
+            "type_mismatch",
+            "return_value"
+          ],
+          "diagnostics": "error[E0308]: mismatched types\n  --> results/qwen-stratified18-v2/best-of-n/62c3c174006924a5/candidate-1.rs:28:27\n   |\n28 |         assert(s.contains(r - 1) ==> r - 1 <= r - 1);\n   |                  -------- ^^^^^ expected `nat`, found `int`\n   |                  |\n   |                  arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/set.rs:84:24\n   |\n84 |     pub closed spec fn contains(self, a: A) -> bool {\n   |                        ^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/qwen-stratified18-v2/best-of-n/62c3c174006924a5/candidate-1.rs:29:27\n   |\n29 |         assert(s.contains(r - 1) ==> r - 1 <= r);\n   |                  -------- ^^^^^ expected `nat`, found `int`\n   |                  |\n   |                  arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /Users/jrule/git/godel/.tools/verus-systems/source/vstd/set.rs:84:24\n   |\n84 |     pub closed spec fn contains(self, a: A) -> bool {\n   |                        ^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/qwen-stratified18-v2/best-of-n/62c3c174006924a5/candidate-1.rs:25:5\n   |\n25 |     assert(!s.contains(r)) by {\n   |     ^^^^^^ expected `nat`, found `()`\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n"
+        },
+        {
+          "artifact": "results/qwen-stratified18-v2/best-of-n/62c3c174006924a5/candidate-2.json",
+          "status": "compiler_failed",
+          "diagnostic_categories": [
+            "proof_reveal"
+          ],
+          "diagnostics": "error: reveal/fuel statements require a spec-mode function, got proof-mode function\n  --> results/qwen-stratified18-v2/best-of-n/62c3c174006924a5/candidate-2.rs:31:9\n   |\n31 |         reveal(max_of_set);\n   |         ^^^^^^\n\nerror: aborting due to 1 previous error\n\n"
+        },
+        {
+          "artifact": "results/qwen-stratified18-v2/best-of-n/62c3c174006924a5/candidate-3.json",
+          "status": "compiler_failed",
+          "diagnostic_categories": [],
+          "diagnostics": "error: the return value must be named in a function with an ensures clause\n  --> results/qwen-stratified18-v2/best-of-n/62c3c174006924a5/candidate-3.rs:18:7\n   |\n18 | proof fn lemma_max_of_set_property(s: Set<nat>, m: nat) -> ()\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n"
+        },
+        {
+          "artifact": "results/qwen-stratified18-v2/best-of-n/62c3c174006924a5/candidate-4.json",
+          "status": "compiler_failed",
+          "diagnostic_categories": [
+            "type_mismatch",
+            "return_value"
+          ],
+          "diagnostics": "error[E0308]: mismatched types\n  --> results/qwen-stratified18-v2/best-of-n/62c3c174006924a5/candidate-4.rs:18:50\n   |\n18 | proof fn element_outside_set(s: Set<nat>) -> (r: nat)\n   |          -------------------                     ^^^ expected `nat`, found `()`\n   |          |\n   |          implicitly returns `()` as its body has no tail or `return` expression\n   |\nhelp: consider returning the local binding `r`\n   |\n25 ~     assert(!s.contains(r));\n26 +     r\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n"
+        }
+      ],
+      "element_duplicate_events": 1
+    },
+    {
+      "method": "restart-repair",
+      "generated_statuses": {
+        "compiler_failed": 35,
+        "proof_failed": 12,
+        "syntax_failed": 13,
+        "unsafe_edit": 5
+      },
+      "diagnostic_categories": {
+        "missing_name": 3,
+        "invalid_trigger": 3,
+        "type_mismatch": 10,
+        "return_value": 7,
+        "proof_reveal": 2,
+        "missing_trigger": 5,
+        "outer_generic": 4
+      },
+      "element_outside_set": [
+        {
+          "artifact": "results/qwen-stratified18-v2/restart-repair/62c3c174006924a5/candidate-1.json",
+          "status": "compiler_failed",
+          "diagnostic_categories": [
+            "type_mismatch",
+            "return_value"
+          ],
+          "diagnostics": "error[E0308]: mismatched types\n  --> results/qwen-stratified18-v2/restart-repair/62c3c174006924a5/candidate-1.rs:18:50\n   |\n18 | proof fn element_outside_set(s: Set<nat>) -> (r: nat)\n   |          -------------------                     ^^^ expected `nat`, found `()`\n   |          |\n   |          implicitly returns `()` as its body has no tail or `return` expression\n   |\nhelp: consider returning the local binding `max_elem`\n   |\n28 ~     assert(!s.contains(max_elem + 1));\n29 +     max_elem\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n"
+        },
+        {
+          "artifact": "results/qwen-stratified18-v2/restart-repair/62c3c174006924a5/candidate-2.json",
+          "status": "compiler_failed",
+          "diagnostic_categories": [
+            "proof_reveal"
+          ],
+          "diagnostics": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/qwen-stratified18-v2/restart-repair/62c3c174006924a5/candidate-2.rs:25:5\n   |\n25 |     assert forall|x: nat| #[trigger] s.contains(x) ==> x <= max_elem by {\n   |     ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nerror: reveal/fuel statements require a spec-mode function, got proof-mode function\n  --> results/qwen-stratified18-v2/restart-repair/62c3c174006924a5/candidate-2.rs:26:9\n   |\n26 |         reveal(max_of_set);\n   |         ^^^^^^\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\n"
+        },
+        {
+          "artifact": "results/qwen-stratified18-v2/restart-repair/62c3c174006924a5/candidate-3.json",
+          "status": "compiler_failed",
+          "diagnostic_categories": [
+            "type_mismatch",
+            "return_value"
+          ],
+          "diagnostics": "error[E0308]: mismatched types\n  --> results/qwen-stratified18-v2/restart-repair/62c3c174006924a5/candidate-3.rs:29:5\n   |\n29 |     assert(!s.contains(r)) by {\n   |     ^^^^^^ expected `nat`, found `()`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n"
+        },
+        {
+          "artifact": "results/qwen-stratified18-v2/restart-repair/62c3c174006924a5/candidate-4.json",
+          "status": "compiler_failed",
+          "diagnostic_categories": [
+            "type_mismatch",
+            "return_value"
+          ],
+          "diagnostics": "error[E0308]: mismatched types\n  --> results/qwen-stratified18-v2/restart-repair/62c3c174006924a5/candidate-4.rs:29:5\n   |\n29 |     assert(!s.contains(r)) by {\n   |     ^^^^^^ expected `nat`, found `()`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n"
+        },
+        {
+          "artifact": "results/qwen-stratified18-v2/restart-repair/62c3c174006924a5/candidate-5.json",
+          "status": "compiler_failed",
+          "diagnostic_categories": [
+            "proof_reveal"
+          ],
+          "diagnostics": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/qwen-stratified18-v2/restart-repair/62c3c174006924a5/candidate-5.rs:28:9\n   |\n28 |         assert forall|x: nat| #[trigger] s.contains(x) ==> x <= max_elem by {\n   |         ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nerror: reveal/fuel statements require a spec-mode function, got proof-mode function\n  --> results/qwen-stratified18-v2/restart-repair/62c3c174006924a5/candidate-5.rs:29:13\n   |\n29 |             reveal(max_of_set);\n   |             ^^^^^^\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\n"
+        },
+        {
+          "artifact": "results/qwen-stratified18-v2/restart-repair/62c3c174006924a5/candidate-6.json",
+          "status": "compiler_failed",
+          "diagnostic_categories": [
+            "missing_trigger"
+          ],
+          "diagnostics": "error: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n  --> results/qwen-stratified18-v2/restart-repair/62c3c174006924a5/candidate-6.rs:31:9\n   |\n31 |         choose|y: nat| y > max_elem && y >= 0\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n"
+        }
+      ],
+      "element_duplicate_events": 0
+    }
+  ]
+}

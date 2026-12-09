@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "5f1b695b035e465c868537600aa9af219b7abba77b048a485d98f7f0d96be57f",
+  "parent_sha256": "4a0134313904ca475234f5e650a46be0e50d31c76e96b1916b62331057e046a1",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0282]: type annotations needed\n   --> results/qwen-improvements18-v4/compiler/restart-repair/0b18d2576fb3a3d0/candidate-2.rs:542:24\n    |\n542 |                 assert(a@ == SingleMessage::Ack { ack_seqno: ack_a@ as nat });\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot infer type of the type parameter `Rhs` declared on the function `spec_eq`\n    |\nhelp: consider specifying the generic arguments\n    |\n542 |                 assert(a@ == SingleMessage::Ack { ack_seqno: ack_a@ as nat }::<SingleMessage<Message>, SingleMessage<MT>>);\n    |                                                                             +++++++++++++++++++++++++++++++++++++++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|type annotations needed"
+}

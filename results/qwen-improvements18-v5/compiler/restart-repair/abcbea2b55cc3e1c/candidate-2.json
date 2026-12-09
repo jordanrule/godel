@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "1d4ac6842ca96e8c17f2e015c8af09397b234c22f59b398d85cee6d8eba90291",
+  "parent_sha256": "46435237f509423cd9c4272f16c90f638ec86e5747e16ca75072b79b1c44f2d7",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: recommendation not met\n   --> results/qwen-improvements18-v5/compiler/restart-repair/abcbea2b55cc3e1c/candidate-2.rs:120:9\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n120 | /         LogRangeMatchesQueue(\n121 | |             queue,\n122 | |             log,\n123 | |             queueIndex,\n...   |\n127 | |             updates1,\n128 | |         ),\n    | |_________^\n\nnote: recommendation not met\n   --> results/qwen-improvements18-v5/compiler/restart-repair/abcbea2b55cc3e1c/candidate-2.rs:134:9\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n134 | /         LogRangeMatchesQueue(\n135 | |             queue,\n136 | |             log,\n137 | |             queueIndex,\n...   |\n141 | |             updates2,\n142 | |         ),\n    | |_________^\n\nerror: assertion failed\n   --> results/qwen-improvements18-v5/compiler/restart-repair/abcbea2b55cc3e1c/candidate-2.rs:145:12\n    |\n145 |       assert(LogRangeMatchesQueue(\n    |  ____________^\n146 | |         queue,\n147 | |         log,\n148 | |         queueIndex,\n...   |\n152 | |         updates2,\n153 | |     ));\n    | |_____^ assertion failed\n\nnote: recommendation not met\n   --> results/qwen-improvements18-v5/compiler/restart-repair/abcbea2b55cc3e1c/candidate-2.rs:145:12\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n145 |       assert(LogRangeMatchesQueue(\n    |  ____________^\n146 | |         queue,\n147 | |         log,\n148 | |         queueIndex,\n...   |\n152 | |         updates2,\n153 | |     ));\n    | |_____^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

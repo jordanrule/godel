@@ -1,0 +1,58 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nSystems-proof guidance: supplied spec definitions and lemma contracts are authoritative. Do not invent library functions or import paths. Library contracts are not automatic facts: a proof-function call requires proving its preconditions.\n\n\n\nFILE (AST prompt context; full original is always checked):\n```rust\n// PROMPT ONLY: dependency proof/exec bodies replaced with empty stubs.\n// Only their contracts are available; stubs are NOT verified proofs.\n// Unreferenced named declarations omitted; original file is always verified.\nuse vstd :: prelude :: * ;\npub type LogicalLogIdx = int ;\nverus ! { pub open const LOG_SIZE : usize = 512 * 1024 ; }\nverus ! { # [doc = \" the value the alive but must have for the entry to be alive, this flips on wrap around\"] pub open spec fn log_entry_alive_value (logical : LogicalLogIdx , buffer_size : nat) -> bool recommends buffer_size == LOG_SIZE , { ((logical / buffer_size as int) % 2) == 0 } }\nverus ! { pub proof fn log_entry_alive_value_wrap_around (i : LogicalLogIdx , buffer_size : nat) requires buffer_size > 0 , ensures log_entry_alive_value (i , buffer_size) != log_entry_alive_value (i + (buffer_size as int) , buffer_size) , { } }\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 1 verified, 1 errors\nnote: recommendation not met\n  --> results/qwen-improvements18-v4/retrieval/direct/2bc301aa6e6fd00a/candidate-0.rs:26:9\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n  --> results/qwen-improvements18-v4/retrieval/direct/2bc301aa6e6fd00a/candidate-0.rs:26:9\n   |\n22 | pub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n   | ---------------------------------------------------------------------------------- at the end of the function body\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nnote: recommendation not met\n  --> results/qwen-improvements18-v4/retrieval/direct/2bc301aa6e6fd00a/candidate-0.rs:26:50\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n\n\nINSTRUCTION: Complete the TARGET proof using the supplied definitions and contracts.\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Call only functions with supplied declarations/contracts, using their exact types and preconditions. No prose.",
+  "response": {
+    "content": "```rust\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\n    reveal(log_entry_alive_value);\n    let a = log_entry_alive_value(i, buffer_size);\n    let b = log_entry_alive_value(i + (buffer_size as int), buffer_size);\n    \n    // We want to show that a != b\n    // By definition:\n    // a = ((i / buffer_size) % 2) == 0\n    // b = (((i + buffer_size) / buffer_size) % 2) == 0\n    \n    // Simplify the expression for b:\n    // (i + buffer_size) / buffer_size = i / buffer_size + 1\n    // So b = ((i / buffer_size + 1) % 2) == 0\n    \n    // Let's denote k = i / buffer_size\n    // Then a = (k % 2) == 0\n    // And b = ((k + 1) % 2) == 0\n    \n    // If a is true, then k is even, so k + 1 is odd, so (k + 1) % 2 != 0, so b is false\n    // If a is false, then k is odd, so k + 1 is even, so (k + 1) % 2 == 0, so b is true\n    \n    // Thus a != b always\n    \n    assert(a == (i / buffer_size as int) % 2 == 0);\n    assert(b == (i / buffer_size as int + 1) % 2 == 0);\n    \n    // Case analysis:\n    // If (i / buffer_size) % 2 == 0, then (i / buffer_size + 1) % 2 != 0\n    // If (i / buffer_size) % 2 != 0, then (i / buffer_size + 1) % 2 == 0\n    \n    let k = i / buffer_size as int;\n    assert(k % 2 == 0 ==> (k + 1) % 2 != 0);\n    assert(k % 2 != 0 ==> (k + 1) % 2 == 0);\n    \n    // This shows that a != b\n    assert(a != b);\n}\n```",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 532,
+      "prompt_tokens": 1449,
+      "total_tokens": 1981,
+      "prompt_tokens_details": {
+        "cached_tokens": 998
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```rust\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\n    reveal(log_entry_alive_value);\n    let a = log_entry_alive_value(i, buffer_size);\n    let b = log_entry_alive_value(i + (buffer_size as int), buffer_size);\n    \n    // We want to show that a != b\n    // By definition:\n    // a = ((i / buffer_size) % 2) == 0\n    // b = (((i + buffer_size) / buffer_size) % 2) == 0\n    \n    // Simplify the expression for b:\n    // (i + buffer_size) / buffer_size = i / buffer_size + 1\n    // So b = ((i / buffer_size + 1) % 2) == 0\n    \n    // Let's denote k = i / buffer_size\n    // Then a = (k % 2) == 0\n    // And b = ((k + 1) % 2) == 0\n    \n    // If a is true, then k is even, so k + 1 is odd, so (k + 1) % 2 != 0, so b is false\n    // If a is false, then k is odd, so k + 1 is even, so (k + 1) % 2 == 0, so b is true\n    \n    // Thus a != b always\n    \n    assert(a == (i / buffer_size as int) % 2 == 0);\n    assert(b == (i / buffer_size as int + 1) % 2 == 0);\n    \n    // Case analysis:\n    // If (i / buffer_size) % 2 == 0, then (i / buffer_size + 1) % 2 != 0\n    // If (i / buffer_size) % 2 != 0, then (i / buffer_size + 1) % 2 == 0\n    \n    let k = i / buffer_size as int;\n    assert(k % 2 == 0 ==> (k + 1) % 2 != 0);\n    assert(k % 2 != 0 ==> (k + 1) % 2 == 0);\n    \n    // This shows that a != b\n    assert(a != b);\n}\n```"
+          }
+        }
+      ],
+      "created": 1796762608,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 532,
+        "prompt_tokens": 1449,
+        "total_tokens": 1981,
+        "prompt_tokens_details": {
+          "cached_tokens": 998
+        }
+      },
+      "id": "chatcmpl-Bq0ohtZE0opZtWqo4zzdHwkiFkYxkTCQ",
+      "timings": {
+        "cache_n": 998,
+        "prompt_n": 451,
+        "prompt_ms": 816.865,
+        "prompt_per_token_ms": 1.811230598669623,
+        "prompt_per_second": 552.1108139043782,
+        "predicted_n": 532,
+        "predicted_ms": 17408.142,
+        "predicted_per_token_ms": 32.78369491525424,
+        "predicted_per_second": 30.502968093895376
+      }
+    },
+    "client": {
+      "queue_seconds": 8.874998457031325e-06,
+      "seconds": 19.751429207997717,
+      "prompt_tokens": 1449
+    }
+  }
+}

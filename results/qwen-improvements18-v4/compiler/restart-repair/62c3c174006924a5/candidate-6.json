@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "082bdd400e86e54393040fd52c27a9b107c95523830b068b86a131a075d0b3fd",
+  "parent_sha256": "9f43f9796575fcf472f9582690b5cc76c7997710b445cb8da043a57b3981278d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: reveal/fuel statements require a spec-mode function, got proof-mode function\n  --> results/qwen-improvements18-v4/compiler/restart-repair/62c3c174006924a5/candidate-6.rs:30:13\n   |\n30 |             reveal(max_of_set);\n   |             ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "proof_reveal"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|reveal/fuel statements require a spec-mode function, got proof-mode function"
+}

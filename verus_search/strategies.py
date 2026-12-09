@@ -7,6 +7,7 @@ import math
 import re
 
 from .engine import InvalidModelOutput, SAFETY, diagnostic_excerpt, repair_instruction
+from .feedback import fingerprint
 
 
 def direct(session, root):
@@ -35,19 +36,33 @@ def restart_repair(session, root):
     failures = []
     for index in range(session.limits.branches):
         session.iteration("restart", approach=index % len(APPROACHES))
-        instruction = APPROACHES[index % len(APPROACHES)]
+        adaptive = session.features.get("adaptive_restarts", False)
+        instruction = ("Complete the TARGET proof using the supplied definitions and contracts."
+                       if adaptive and index == 0 else APPROACHES[index % len(APPROACHES)])
         if failures:
             instruction += "\nPrevious attempts failed; avoid repeating these diagnostics:\n" + "\n".join(
                 failures[-2:])
         state = session.propose(root, instruction, whole=True)
         for _ in range(session.limits.repairs):
-            if session.solved or not state.expandable:
+            if session.solved:
+                break
+            pattern = fingerprint(state.status, state.feedback)
+            repeated = session.diagnostic_history[pattern] > 1
+            if adaptive and (state.status == "duplicate" or repeated):
+                session.event({"kind": "restart_decision", "reason": "repeated_diagnostic",
+                               "pattern": pattern, "action": "fresh_approach"})
+                break
+            if not state.expandable:
                 break
             session.phase = "repair"
             state = session.propose(state, repair_instruction(state), whole=True)
         if session.solved:
             return
         failures.append(state.status + ": " + diagnostic_excerpt(state.feedback, 1200))
+        if adaptive:
+            session.event({"kind": "restart_decision", "reason": state.status,
+                           "pattern": fingerprint(state.status, state.feedback),
+                           "action": "fresh_approach"})
 
 
 def bestfs(session, root):
@@ -215,8 +230,26 @@ def typed_library(session, root):
         session.event({"kind": "unsupported_library_surface"})
 
 
+def template_search(session, root):
+    """Model-free enumeration of vstd broadcast-hint templates; a separate arm, never a pre-solve."""
+    from .templates import candidates
+    attempted = False
+    # Leave verifier budget for the original-input check.
+    for source, hints in candidates(root.source, session.target, session.limits.verifier_calls - 2):
+        attempted = True
+        session.iteration("template")
+        session.event({"kind": "template_application", "hints": list(hints)})
+        session.evaluate(source, root)
+        if session.solved:
+            return
+    if not attempted:
+        session.event({"kind": "unsupported_template_surface"})
+
+
+MODEL_FREE = {"typed-library", "template-search"}
+
 METHODS = {
     "bestfs": bestfs, "mcts": mcts, "best-of-n": best_of_n,
     "hierarchical": hierarchical, "typed-library": typed_library,
-    "direct": direct, "restart-repair": restart_repair,
+    "direct": direct, "restart-repair": restart_repair, "template-search": template_search,
 }

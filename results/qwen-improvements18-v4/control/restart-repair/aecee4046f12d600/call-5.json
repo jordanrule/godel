@@ -1,0 +1,58 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nSystems-proof guidance: supplied spec definitions and lemma contracts are authoritative. Do not invent library functions or import paths. Library contracts are not automatic facts: a proof-function call requires proving its preconditions.\nFor quantified/temporal goals, distinguish validity on every execution from truth on one execution. Unfold the relevant definitions, introduce the universally quantified execution/index/value, and explicitly instantiate premises at that term. Use `assert forall|x: T| P(x) implies Q(x) by { ... };` for pointwise reasoning. Use `#[trigger]` on a suitable application containing every bound variable. Prove existence before `choose`; annotate numeric witnesses as `int` or `nat`.\n\nAvailable vstd library contracts:\nvstd::seq_lib: proof fn lemma_exactly_one_view < S : View > (s : Seq < S > , p : spec_fn (S) -> bool , sp : spec_fn (S :: V) -> bool ,) requires forall | s : S | p (s) <==> sp (s . view ()) , injective (| x : S | x . view ()) , ensures s . exactly_one (p) <==> s . map_values (| x : S | x . view ()) . exactly_one (sp) ,\nvstd::arithmetic::div_mod: proof fn lemma_div_minus_one (x : int , d : int) requires 0 < d , ensures - 1 + x / d == (- d + x) / d ,\nvstd::arithmetic::div_mod: proof fn lemma_div_plus_one (x : int , d : int) requires 0 < d , ensures 1 + x / d == (d + x) / d ,\nvstd::seq_lib: proof fn lemma_seq_skip_len < A > (s : Seq < A > , n : int) ensures 0 <= n <= s . len () ==> # [trigger] s . skip (n) . len () == s . len () - n ,\nvstd::seq_lib: proof fn lemma_seq_skip_nothing < A > (s : Seq < A > , n : int) ensures n == 0 ==> # [trigger] s . skip (n) =~= s ,\n\nFILE (complete target and transitive local dependencies; unrelated items may be explicitly omitted):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\nverus!{\n\n// File: defs.rs\npub struct Execution<T> {\n    pub nat_to_state: spec_fn(nat) -> T,\n}\n\nimpl<T> Execution<T> {\n\n    pub open spec fn suffix(self, pos: nat) -> Self {\n        Execution {\n            nat_to_state: |i: nat| (self.nat_to_state)(i + pos),\n        }\n    }\n\n}\n\n\n#[verifier(reject_recursive_types(T))]\npub struct TempPred<T> {\n    pub pred: spec_fn(Execution<T>) -> bool,\n}\n\nimpl<T> TempPred<T> {\n\n    pub open spec fn new(pred: spec_fn(Execution<T>) -> bool) -> Self {\n        TempPred {\n            pred: pred,\n        }\n    }\n\n    pub open spec fn satisfied_by(self, execution: Execution<T>) -> bool {\n        (self.pred)(execution)\n    }\n\n    pub open spec fn implies(self, other: Self) -> Self {\n        TempPred::new(|ex: Execution<T>| self.satisfied_by(ex) ==> other.satisfied_by(ex))\n    }\n\n    pub open spec fn leads_to(self, other: Self) -> Self {\n        always(self.implies(eventually(other)))\n    }\n\n    pub open spec fn entails(self, other: Self) -> bool {\n        valid(self.implies(other))\n    }\n\n}\n\n\npub open spec fn always<T>(temp_pred: TempPred<T>) -> TempPred<T> {\n    TempPred::new(|ex: Execution<T>| forall |i: nat| #[trigger] temp_pred.satisfied_by(ex.suffix(i)))\n}\n\npub open spec fn eventually<T>(temp_pred: TempPred<T>) -> TempPred<T> {\n    TempPred::new(|ex: Execution<T>| exists |i: nat| #[trigger] temp_pred.satisfied_by(ex.suffix(i)))\n}\n\npub open spec fn valid<T>(temp_pred: TempPred<T>) -> bool {\n    forall |ex: Execution<T>| temp_pred.satisfied_by(ex)\n}\n\n\n// File: rules.rs\n\t#[verifier::external_body]\nproof fn leads_to_rank_step_one_usize_help<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>, n: usize)\n    requires\n        forall |n: usize| #![trigger p(n)] (n > 0 ==> spec.entails(p(n).leads_to(p((n - 1) as usize)))),\n    ensures\n        spec.entails(p(n).leads_to(p(0))),\n\t{\n\t\tunimplemented!()\n\t}\n\npub proof fn leads_to_rank_step_one_usize<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>)\n    requires\n        forall |n: usize| #![trigger p(n)] (n > 0 ==> spec.entails(p(n).leads_to(p((n - 1) as usize)))),\n    ensures\n        forall |n: usize| #[trigger] spec.entails(p(n).leads_to(p(0))),\n{\n}\n}\n\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn leads_to_rank_step_one_usize<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>)\n    requires\n        forall |n: usize| #![trigger p(n)] (n > 0 ==> spec.entails(p(n).leads_to(p((n - 1) as usize)))),\n    ensures\n        forall |n: usize| #[trigger] spec.entails(p(n).leads_to(p(0))),\n{\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 0 verified, 1 errors\nerror: postcondition not satisfied\n  --> results/qwen-improvements18-v4/control/restart-repair/aecee4046f12d600/candidate-0.rs:83:9\n   |\n79 | pub proof fn leads_to_rank_step_one_usize<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>)\n   | ------------------------------------------------------------------------------------------------- at the end of the function body\n...\n83 |         forall |n: usize| #[trigger] spec.entails(p(n).leads_to(p(0))),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n\n\nINSTRUCTION: Use a structural argument where justified: case-split on the relevant datatype or empty/nonempty collection, then use induction only if a valid decreasing recursive call is permitted by the unchanged contract. Otherwise use pointwise/extensional reasoning.\nPrevious attempts failed; avoid repeating these diagnostics:\nproof_failed: verification results:: 0 verified, 1 errors\nerror: assertion failed\n  --> results/qwen-improvements18-v4/control/restart-repair/aecee4046f12d600/candidate-2.rs:88:20\n   |\n88 |             assert(spec.entails(p(0).leads_to(p(0))));\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n\nproof_failed: verification results:: 0 verified, 1 errors\nerror: assertion failed\n  --> results/qwen-improvements18-v4/control/restart-repair/aecee4046f12d600/candidate-4.rs:88:20\n   |\n88 |             assert(spec.entails(p(0).leads_to(p(0))));\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Call only functions with supplied declarations/contracts, using their exact types and preconditions. No prose.",
+  "response": {
+    "content": "```rust\npub proof fn leads_to_rank_step_one_usize<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>)\n    requires\n        forall |n: usize| #![trigger p(n)] (n > 0 ==> spec.entails(p(n).leads_to(p((n - 1) as usize)))),\n    ensures\n        forall |n: usize| #[trigger] spec.entails(p(n).leads_to(p(0))),\n{\n    assert forall |n: usize| #[trigger] spec.entails(p(n).leads_to(p(0))) by {\n        if n == 0 {\n            // Base case: p(0) leads_to p(0) is trivially true\n            assert(spec.entails(p(0).leads_to(p(0))));\n        } else {\n            // Inductive step: use the given precondition\n            assert(spec.entails(p(n).leads_to(p((n - 1) as usize))));\n            leads_to_rank_step_one_usize_help(spec, p, n);\n        }\n    }\n}\n```",
+    "reasoning_content": null,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 224,
+      "prompt_tokens": 2334,
+      "total_tokens": 2558,
+      "prompt_tokens_details": {
+        "cached_tokens": 2003
+      }
+    },
+    "raw": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```rust\npub proof fn leads_to_rank_step_one_usize<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>)\n    requires\n        forall |n: usize| #![trigger p(n)] (n > 0 ==> spec.entails(p(n).leads_to(p((n - 1) as usize)))),\n    ensures\n        forall |n: usize| #[trigger] spec.entails(p(n).leads_to(p(0))),\n{\n    assert forall |n: usize| #[trigger] spec.entails(p(n).leads_to(p(0))) by {\n        if n == 0 {\n            // Base case: p(0) leads_to p(0) is trivially true\n            assert(spec.entails(p(0).leads_to(p(0))));\n        } else {\n            // Inductive step: use the given precondition\n            assert(spec.entails(p(n).leads_to(p((n - 1) as usize))));\n            leads_to_rank_step_one_usize_help(spec, p, n);\n        }\n    }\n}\n```"
+          }
+        }
+      ],
+      "created": 1796759900,
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "system_fingerprint": "b12949-ee4671584",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 224,
+        "prompt_tokens": 2334,
+        "total_tokens": 2558,
+        "prompt_tokens_details": {
+          "cached_tokens": 2003
+        }
+      },
+      "id": "chatcmpl-oytSRPdYdaK7kXnq4HyxhkZMowZHe3k8",
+      "timings": {
+        "cache_n": 2003,
+        "prompt_n": 331,
+        "prompt_ms": 716.486,
+        "prompt_per_token_ms": 2.164610271903323,
+        "prompt_per_second": 461.97692627629846,
+        "predicted_n": 224,
+        "predicted_ms": 6931.903,
+        "predicted_per_token_ms": 31.0847668161435,
+        "predicted_per_second": 32.17009816784799
+      }
+    },
+    "client": {
+      "queue_seconds": 8.082999556791037e-06,
+      "seconds": 7.731292083000881,
+      "prompt_tokens": 2334
+    }
+  }
+}

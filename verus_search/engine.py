@@ -10,7 +10,8 @@ import time
 import urllib.error
 
 from .core import answer_text, code_block, command, digest, guard, save_json, verify
-from .focus import find_target, function_span, slice_context, target_chunk
+from .focus import ast_context, find_target, function_span, slice_context, target_chunk
+from .feedback import categories, fingerprint, focused_feedback, solver_guidance
 from .inference import ContextLimit, InferenceError, InferenceTimeout
 from .knowledge import CHEATSHEET, systems_guidance
 
@@ -159,6 +160,9 @@ class Session:
         self.iterations = 0
         self.phase = "preflight"
         self.first_solve = None
+        self.features = config.get("features", {})
+        self.diagnostic_history = Counter()
+        self.context_cache = {}
 
     @property
     def remaining(self):
@@ -262,6 +266,12 @@ class Session:
         if self.rag["cheatsheet"]:
             parts.append(CHEATSHEET)
             parts.append(systems_guidance(chunk))
+        if self.features.get("compiler_feedback") and state.feedback:
+            hint = focused_feedback(state.feedback)
+            if hint:
+                parts.append("Focused repair guidance:\n" + hint)
+        if self.features.get("typed_retrieval"):
+            parts.append(solver_guidance(chunk, state.feedback))
         query = chunk + "\n" + state.feedback
         if self.rag["examples"] and self.examples is not None:
             found = self.examples.retrieve(query, target=chunk)
@@ -269,13 +279,35 @@ class Session:
                 parts.append("Verified Verus proofs for reference (other lemmas):\n\n" +
                              "\n".join(e["text"] for e in found))
         if self.rag["contracts"]:
-            snippets = self.library.retrieve(self.task["suite"], chunk, state.feedback)
+            if self.features.get("typed_retrieval"):
+                snippets = self.library.retrieve_typed(self.task["suite"], chunk, state.feedback)
+            else:
+                snippets = self.library.retrieve(self.task["suite"], chunk, state.feedback)
             if snippets:
                 parts.append("Available vstd library contracts:\n" + "\n".join(
-                    f"{e['module']}: {e['signature']}" for e in snippets))
-        parts.append("FILE (complete target and transitive local dependencies; unrelated items may "
-                     "be explicitly omitted):\n```rust\n" + slice_context(
-            state.source, self.target, self.rag["slice_chars"]) + "\n```")
+                    f"{e['module']}" +
+                    (f" {e['scope']}" if self.features.get("typed_retrieval") else "") +
+                    f": {e['signature']}" for e in snippets))
+        cache_key = digest(state.source)
+        if cache_key not in self.context_cache:
+            if self.features.get("ast_context"):
+                path = self.directory / "context-source.rs"
+                path.write_text(state.source)
+                rendered = ast_context(path, self.target, self.rag["slice_chars"],
+                                       self.config["guard"],
+                                       min(self.remaining, self.config["verify_timeout"]),
+                                       chunk=chunk)
+            else:
+                rendered = slice_context(state.source, self.target, self.rag["slice_chars"])
+            self.context_cache[cache_key] = rendered
+            self.event({"kind": "context", "source_sha256": cache_key,
+                        "characters": len(rendered),
+                        "mode": "ast" if self.features.get("ast_context") else "lexical"})
+        label = ("FILE (AST prompt context; full original is always checked):"
+                 if self.features.get("ast_context") else
+                 "FILE (complete target and transitive local dependencies; unrelated items may "
+                 "be explicitly omitted):")
+        parts.append(label + "\n```rust\n" + self.context_cache[cache_key] + "\n```")
         parts.append("TARGET to prove (currently):\n```rust\n" + chunk + "\n```")
         if state.feedback.strip():
             parts.append("Verifier feedback on the current file:\n" + diagnostic_excerpt(state.feedback))
@@ -432,6 +464,10 @@ Answer with exactly one line per approach, most promising first, in the form
         node = State(source, status, feedback, parent.depth + 1 if parent else 0, parent=parent)
         self.cache[key] = node
         record.update(status=status, guard=safety, verification=verification)
+        if parent is not None:
+            pattern = fingerprint(status, feedback)
+            self.diagnostic_history[pattern] += 1
+            record.update(diagnostic_categories=categories(feedback), diagnostic_pattern=pattern)
         self.event(record)
         save_json(self.directory / f"candidate-{index}.json", record)
         if status == "verified":
@@ -459,6 +495,10 @@ Answer with exactly one line per approach, most promising first, in the form
             "roles": self.role_usage, "limits": asdict(self.limits),
             "candidate_statuses": dict(Counter(e["status"] for e in self.events
                                                if e["kind"] == "candidate")),
+            "generated_candidate_statuses": dict(Counter(
+                e["status"] for e in self.events
+                if e["kind"] == "candidate" and e.get("parent_sha256") is not None)),
+            "diagnostic_patterns": dict(self.diagnostic_history),
             "event_counts": dict(Counter(e["kind"] for e in self.events)),
             "search": {
                 "iterations": self.iterations, "proposals": len(proposals),

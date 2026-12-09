@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "a906e64faffb434ee1374fd3df7283aee50a76cad640a1b0ed2a2f51583374c6",
+  "parent_sha256": "162f2b835fd979b357f7306a5195a29b679d92b24dfb9639ccb7b844d711fc32",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v4/adaptive/restart-repair/f817f6a9469313ab/candidate-2.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/qwen-improvements18-v4/adaptive/restart-repair/f817f6a9469313ab/candidate-2.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror[E0308]: arguments to this function are incorrect\n  --> results/qwen-improvements18-v4/adaptive/restart-repair/f817f6a9469313ab/candidate-2.rs:74:13\n   |\n74 |             rids_match_add_rid(bools, rids, bools_start, bools_end - 1, rids_start, rids_end - 1, rid);\n   |             ^^^^^^^^^^^^^^^^^^                           -------------              ------------ expected `nat`, found `int`\n   |                                                          |\n   |                                                          expected `nat`, found `int`\n   |\nnote: function defined here\n  --> results/qwen-improvements18-v4/adaptive/restart-repair/f817f6a9469313ab/candidate-2.rs:40:14\n   |\n40 | pub proof fn rids_match_add_rid(\n   |              ^^^^^^^^^^^^^^^^^^\n...\n44 |     bools_end: nat,\n   |     --------------\n45 |     rids_start: nat,\n46 |     rids_end: nat,\n   |     -------------\n\nerror[E0308]: mismatched types\n  --> results/qwen-improvements18-v4/adaptive/restart-repair/f817f6a9469313ab/candidate-2.rs:80:58\n   |\n80 |             rids_match_add_rid(bools, rids, bools_start, bools_end - 1, rids_start, rids_end, rid);\n   |             ------------------                           ^^^^^^^^^^^^^ expected `nat`, found `int`\n   |             |\n   |             arguments to this function are incorrect\n   |\nnote: function defined here\n  --> results/qwen-improvements18-v4/adaptive/restart-repair/f817f6a9469313ab/candidate-2.rs:40:14\n   |\n40 | pub proof fn rids_match_add_rid(\n   |              ^^^^^^^^^^^^^^^^^^\n...\n44 |     bools_end: nat,\n   |     --------------\n\nerror: aborting due to 2 previous errors; 2 warnings emitted\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors; 2 warnings emitted|arguments to this function are incorrect|mismatched types"
+}

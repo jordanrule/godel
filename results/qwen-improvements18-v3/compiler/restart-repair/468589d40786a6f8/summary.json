@@ -1,0 +1,61 @@
+{
+  "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero",
+  "family": "Anvil",
+  "method": "restart-repair",
+  "solved": false,
+  "status": "wall_time",
+  "calls": 2,
+  "output_tokens": 2243,
+  "verifier_calls": 1,
+  "seconds": 180.01376279094256,
+  "roles": {
+    "coder": {
+      "calls": 2,
+      "prompt_tokens": 1401,
+      "completion_tokens": 243,
+      "reserved_tokens": 2000
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "syntax_failed": 1
+  },
+  "generated_candidate_statuses": {
+    "syntax_failed": 1
+  },
+  "diagnostic_patterns": {
+    "syntax_failed:": 1
+  },
+  "event_counts": {
+    "candidate": 2,
+    "iteration": 1,
+    "proposal": 2,
+    "context": 2,
+    "model_call": 1,
+    "wall_time": 1
+  },
+  "search": {
+    "iterations": 1,
+    "proposals": 2,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 1,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}
