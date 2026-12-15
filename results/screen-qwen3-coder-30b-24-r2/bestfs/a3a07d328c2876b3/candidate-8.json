@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "1a561daa29b52f5a8a4c05807cc863a77663aaf950c41d62229491c7b865a10a",
+  "parent_sha256": "7d1f98a1ddae0feee8ba1475c077028ca171aaae692468c9c51c3fb9f21c54f4",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/a3a07d328c2876b3/candidate-8.rs:82:18\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                  ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/a3a07d328c2876b3/candidate-8.rs:82:39\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                       ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/a3a07d328c2876b3/candidate-8.rs:82:62\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                                              ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/a3a07d328c2876b3/candidate-8.rs:82:84\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                                                                    ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/a3a07d328c2876b3/candidate-8.rs:83:23\n   |\n83 |             && self.k.get_Some_0().cmp_spec(other.k.get_Some_0()).lt())\n   |                       ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/a3a07d328c2876b3/candidate-8.rs:83:53\n   |\n83 |             && self.k.get_Some_0().cmp_spec(other.k.get_Some_0()).lt())\n   |                                                     ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/a3a07d328c2876b3/candidate-8.rs:96:17\n   |\n96 |         &self.k.get_Some_0()\n   |                 ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/screen-qwen3-coder-30b-24-r2/bestfs/a3a07d328c2876b3/candidate-8.rs:100:16\n    |\n100 |         self.k.is_None()\n    |                ^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-24-r2/bestfs/a3a07d328c2876b3/candidate-8.rs:243:48\n    |\n243 |                 assert(self.keys@.len() == old(self.keys)@.len());\n    |                                            --- ^^^^^^^^^ expected `&mut _`, found `StrictlyOrderedVec<K>`\n    |                                            |\n    |                                            arguments to this function are incorrect\n    |\n    = note: expected mutable reference `&mut _`\n                          found struct `StrictlyOrderedVec<K>`\nnote: function defined here\n   --> /home/user/godel/.tools/verus-systems/source/builtin/src/lib.rs:284:8\n    |\n284 | pub fn old<A: ?Sized>(_: &mut A) -> &mut A {\n    |        ^^^\nhelp: consider mutably borrowing here\n    |\n243 |                 assert(self.keys@.len() == old(&mut self.keys)@.len());\n    |                                                ++++\n\nerror[E0282]: type annotations needed\n   --> results/screen-qwen3-coder-30b-24-r2/bestfs/a3a07d328c2876b3/candidate-8.rs:243:44\n    |\n243 |                 assert(self.keys@.len() == old(self.keys)@.len());\n    |                                            ^^^           - type must be known at this point\n    |                                            |\n    |                                            cannot infer type of the type parameter `A` declared on the function `old`\n    |\nhelp: consider specifying the generic argument\n    |\n243 |                 assert(self.keys@.len() == old::<A>(self.keys)@.len());\n    |                                               +++++\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-24-r2/bestfs/a3a07d328c2876b3/candidate-8.rs:244:47\n    |\n244 |                 assert(self.vals.len() == old(self.vals).len());\n    |                                           --- ^^^^^^^^^ expected `&mut _`, found `Vec<EndPoint>`\n    |                                           |\n    |                                           arguments to this function are incorrect\n    |\n    = note: expected mutable reference `&mut _`\n                          found struct `std::vec::Vec<EndPoint>`\nnote: function defined here\n   --> /home/user/godel/.tools/verus-systems/source/builtin/src/lib.rs:284:8\n    |\n284 | pub fn old<A: ?Sized>(_: &mut A) -> &mut A {\n    |        ^^^\nhelp: consider mutably borrowing here\n    |\n244 |                 assert(self.vals.len() == old(&mut self.vals).len());\n    |                                               ++++\n\nerror[E0282]: type annotations needed\n   --> results/screen-qwen3-coder-30b-24-r2/bestfs/a3a07d328c2876b3/candidate-8.rs:244:43\n    |\n244 |                 assert(self.vals.len() == old(self.vals).len());\n    |                                           ^^^            --- type must be known at this point\n    |                                           |\n    |                                           cannot infer type of the type parameter `A` declared on the function `old`\n    |\nhelp: consider specifying the generic argument\n    |\n244 |                 assert(self.vals.len() == old::<A>(self.vals).len());\n    |                                              +++++\n\nerror: aborting due to 4 previous errors; 8 warnings emitted\n\nSome errors have detailed explanations: E0282, E0308.\nFor more information about an error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors; 8 warnings emitted|mismatched types|type annotations needed"
+}

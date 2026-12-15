@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 15,
+  "source_sha256": "12c81e74540b7f8b6d3fac193bdd76c6671f0e72811bb2f084bdcf8ea1efd6be",
+  "parent_sha256": "66fcdac229c12f3b65b1fd3d2e780bf3703cbecffa590c6fdd8471a3fd3f9830",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_fundamental_div_mod` in this scope\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/2bc301aa6e6fd00a/candidate-15.rs:37:5\n   |\n37 |     lemma_fundamental_div_mod(logical1 + buffer_size as int, buffer_size as int);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod;\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_fundamental_div_mod` in this scope"
+}

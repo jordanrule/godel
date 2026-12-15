@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "f2b11936192fa660e7706f71e8ad0ade3dea9903ca192fc1753b937f8493df6b",
+  "parent_sha256": "57f692ded79253f4062a3ebb85ff65b1d284c56a94bac15c5a538e440b9d50fd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_set_remove_finite_iff` in this scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/62c3c174006924a5/candidate-3.rs:30:13\n   |\n30 |             lemma_set_remove_finite_iff(s, max);\n   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::set_lib::lemma_set_remove_finite_iff;\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_set_remove_finite_iff` in this scope"
+}

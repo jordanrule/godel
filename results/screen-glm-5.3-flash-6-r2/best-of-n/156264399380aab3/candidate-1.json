@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "8563e038be845b59febeefe54effe573228840892cd9ccf5dfb36642596700a1",
+  "parent_sha256": "12182ec59731274cb8a94bd3ac3908c4298ff1657bcd8c3e88a1fbd8bb14356e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `concat_helper` in this scope\n   --> results/screen-glm-5.3-flash-6-r2/best-of-n/156264399380aab3/candidate-1.rs:141:5\n    |\n141 |     concat_helper(queue, log, queueIndex, a, b, c, nodeId, updates);\n    |     ^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `concat_helper` in this scope"
+}

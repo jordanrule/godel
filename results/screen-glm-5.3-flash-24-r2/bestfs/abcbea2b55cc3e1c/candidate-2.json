@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "7587343bbe9031492eafeaff70e39261428a904abd6956a0ced198acb64fc3b5",
+  "parent_sha256": "6ac708b91f576bfb5576654784fe47fd1c21666708a8182b444149a3646cc81f",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 3 verified, 1 errors\n",
+    "stderr": "note: recommendation not met\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/abcbea2b55cc3e1c/candidate-2.rs:267:9\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n267 | /         LogRangeMatchesQueue(\n268 | |             queue,\n269 | |             log,\n270 | |             queueIndex,\n...   |\n274 | |             updates1,\n275 | |         ),\n    | |_________^\n\nerror: assertion failed\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/abcbea2b55cc3e1c/candidate-2.rs:292:12\n    |\n292 |     assert(forall|j: nat| 0 <= j < logIndexUpper ==> log.contains_key(j));\n    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 3,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

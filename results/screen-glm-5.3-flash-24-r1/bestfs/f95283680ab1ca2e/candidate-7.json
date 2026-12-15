@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "edf86946d7afdb8bebba1660e6a18330a4607e015bbf5ea5b9a16e660f69ffa4",
+  "parent_sha256": "5884814e95ba055454983fdaf9d736d3ca7aef23af800f37fcabf86c7d70a0ca",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-7.rs:217:21\n    |\n217 |             let j = choose |j: nat| q.satisfied_by(ex.suffix(i + j));\n    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error"
+}

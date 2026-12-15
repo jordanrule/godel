@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "219c787e66cfa92fcbe2224f2d64f17e8744caa34d8659a9bba066735d074890",
+  "parent_sha256": "9ef391885b4074597803d788d4e96c236b0c40c37e83da261c551d7a62927d63",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `k` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:183:4\n    |\n183 | if k == 0 {\n    |    ^ help: a tuple variant with a similar name exists: `Ok`\n   --> /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/result.rs:552:5\n    |\n    = note: similarly named tuple variant `Ok` defined here\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:190:51\n    |\n190 |         assert(p.and(next).satisfied_by(ex.suffix(i)));\n    |                                                   ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:191:33\n    |\n191 |         implies_apply(ex.suffix(i), p.and(next), later(p).or(later(q)));\n    |                                 ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:192:48\n    |\n192 |         assert(later(p).satisfied_by(ex.suffix(i)) || later(q).satisfied_by(ex.suffix(i)));\n    |                                                ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:192:87\n    |\n192 |         assert(later(p).satisfied_by(ex.suffix(i)) || later(q).satisfied_by(ex.suffix(i)));\n    |                                                                                       ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:193:28\n    |\n193 |         suffix_compose(ex, i, 1);\n    |                            ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:194:42\n    |\n194 |         assert(!q.satisfied_by(ex.suffix(i).suffix(1)));\n    |                                          ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:195:44\n    |\n195 |         if later(q).satisfied_by(ex.suffix(i)) {\n    |                                            ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:196:45\n    |\n196 |             assert(q.satisfied_by(ex.suffix(i).suffix(1)));\n    |                                             ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:199:41\n    |\n199 |         assert(p.satisfied_by(ex.suffix(i).suffix(1)));\n    |                                         ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:200:41\n    |\n200 |         assert(p.satisfied_by(ex.suffix(i + 1)));\n    |                                         ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `k` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:201:36\n    |\n201 |         assert(forall |l: nat| l < k - 1 ==> !q.satisfied_by(ex.suffix(i + 1 + l + 1)));\n    |                                    ^ help: a tuple variant with a similar name exists: `Ok`\n   --> /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/result.rs:552:5\n    |\n    = note: similarly named tuple variant `Ok` defined here\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:201:72\n    |\n201 |         assert(forall |l: nat| l < k - 1 ==> !q.satisfied_by(ex.suffix(i + 1 + l + 1)));\n    |                                                                        ^ help: a local variable with a similar name exists: `l`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:202:31\n    |\n202 |         step(ex, next, p, q, (i + 1) as nat, (k - 1) as nat);\n    |                               ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `k` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:202:47\n    |\n202 |         step(ex, next, p, q, (i + 1) as nat, (k - 1) as nat);\n    |                                               ^ help: a tuple variant with a similar name exists: `Ok`\n   --> /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/result.rs:552:5\n    |\n    = note: similarly named tuple variant `Ok` defined here\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:203:29\n    |\n203 |         suffix_compose(ex, (i + 1) as nat, (k - 1) as nat);\n    |                             ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `k` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-2.rs:203:45\n    |\n203 |         suffix_compose(ex, (i + 1) as nat, (k - 1) as nat);\n    |                                             ^ help: a tuple variant with a similar name exists: `Ok`\n   --> /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/result.rs:552:5\n    |\n    = note: similarly named tuple variant `Ok` defined here\n\nerror: aborting due to 17 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 17 previous errors|cannot find value `i` in this scope|cannot find value `k` in this scope"
+}

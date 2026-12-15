@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "e21de93378b3e9d2f4c6514087c23151e42270d0696fb585c05d475337ee47a5",
+  "parent_sha256": "f38383d264a2ccf4c29389ce6c98e5be56bcd09906157be1e8fe2b7bd9f366fc",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n  --> results/deepseek-methods-r2/mcts/5d85525485c94fe5/candidate-2.rs:93:20\n   |\n93 |             assert(exists|a: A| lift_state(|t: T| f(a, t)).satisfied_by(ex));\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error"
+}

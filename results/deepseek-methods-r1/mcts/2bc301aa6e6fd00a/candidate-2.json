@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "889906dba4ae338cd14100ca64ac839efaef9c4395312e0a1f3ddc520fa3a239",
+  "parent_sha256": "98c3165213f38b308ccf2bcd503374cbdf2df0441c9cb7d697a8f1142dc6e8b5",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_fundamental_div_mod_converse_div` in this scope\n  --> results/deepseek-methods-r1/mcts/2bc301aa6e6fd00a/candidate-2.rs:32:5\n   |\n32 |     lemma_fundamental_div_mod_converse_div(\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse_div;\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_fundamental_div_mod_converse_div` in this scope"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "f96f710352e8fdadea3f673a03e8ecb163be5f074910b908df6ffb12af701676",
+  "parent_sha256": "d4a2c2974ab7ef2c0dd1275d1a5b3fbe83d81e2b472fe5ec3d577e100c8dfa1c",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `valid_leads_to_reflexive_helper` in this scope\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/aecee4046f12d600/candidate-8.rs:167:13\n    |\n167 |             valid_leads_to_reflexive_helper(p(0));\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `valid_leads_to_reflexive_helper` in this scope"
+}

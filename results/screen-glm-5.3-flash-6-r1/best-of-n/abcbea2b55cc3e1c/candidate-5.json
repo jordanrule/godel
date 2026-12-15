@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "8728f44725e8bc38518b1861835444d6e15c56f854f0358b107996563e9f8ff8",
+  "parent_sha256": "6ac708b91f576bfb5576654784fe47fd1c21666708a8182b444149a3646cc81f",
+  "status": "unsafe_edit",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Changed or removed original function signature: ::LogRangeMatchesQueue_update_change\n",
+        "status": "rejected"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Changed or removed original function signature: ::LogRangeMatchesQueue_update_change\n",
+    "status": "rejected"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "unsafe_edit:"
+}

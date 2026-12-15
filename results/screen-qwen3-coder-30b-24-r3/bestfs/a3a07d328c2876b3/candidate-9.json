@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "d9556c73124ddc8b2e09c21b341a012e14128b77bba708fe248374c18d48a450",
+  "parent_sha256": "0e4e33519bb6eabb23fb782fdbf9220441767befc764e7decca3440763ffccdb",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `reveal_specification_of_strictly_ordered_vec_valid` in this scope\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-9.rs:250:25\n    |\n250 |                         reveal_specification_of_strictly_ordered_vec_valid::<K>();\n    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `reveal_specification_of_strictly_ordered_vec_valid` in this scope\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-9.rs:255:25\n    |\n255 |                         reveal_specification_of_strictly_ordered_vec_valid::<K>();\n    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `reveal_specification_of_strictly_ordered_vec_valid` in this scope\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-9.rs:259:25\n    |\n259 |                         reveal_specification_of_strictly_ordered_vec_valid::<K>();\n    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `reveal_specification_of_strictly_ordered_vec_valid` in this scope\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-9.rs:263:25\n    |\n263 |                         reveal_specification_of_strictly_ordered_vec_valid::<K>();\n    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `reveal_specification_of_strictly_ordered_vec_valid` in this scope\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-9.rs:268:25\n    |\n268 |                         reveal_specification_of_strictly_ordered_vec_valid::<K>();\n    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `reveal_specification_of_strictly_ordered_map_map_valid` in this scope\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-9.rs:272:25\n    |\n272 |                         reveal_specification_of_strictly_ordered_map_map_valid::<K>();\n    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `reveal_specification_of_strictly_ordered_map_map_valid` in this scope\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-9.rs:276:25\n    |\n276 |                         reveal_specification_of_strictly_ordered_map_map_valid::<K>();\n    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `reveal_specification_of_strictly_ordered_map_map_valid` in this scope\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-9.rs:280:25\n    |\n280 |                         reveal_specification_of_strictly_ordered_map_map_valid::<K>();\n    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 8 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 8 previous errors|cannot find function `reveal_specification_of_strictly_ordered_map_map_valid` in this scope|cannot find function `reveal_specification_of_strictly_ordered_vec_valid` in this scope"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "b06458a7eaac6677d583f8d3ee2eef1c86accef14abc29572aa4eaa0176390e1",
+  "parent_sha256": "ae07ea2dd6a9e4dbcbe5c798a753557ad995d4cc83f490ebb56c5ce6cd22c397",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `rids_match_push_helper` is defined multiple times\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f817f6a9469313ab/candidate-7.rs:103:1\n    |\n40  | / pub proof fn rids_match_push_helper(\n41  | |     bools: Seq<Option<ReqId>>,\n42  | |     rids: Seq<ReqId>,\n43  | |     bools_start: nat,\n...   |\n101 | | }\n    | |_- previous definition of the value `rids_match_push_helper` here\n102 |\n103 | / pub proof fn rids_match_push_helper(\n104 | |     bools: Seq<Option<ReqId>>,\n105 | |     rids: Seq<ReqId>,\n106 | |     bools_start: nat,\n...   |\n155 | | }\n    | |_^ `rids_match_push_helper` redefined here\n    |\n    = note: `rids_match_push_helper` must be defined only once in the value namespace of this module\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|the name `rids_match_push_helper` is defined multiple times"
+}

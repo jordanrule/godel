@@ -89,7 +89,8 @@ def report(directories, out):
                     (Counter(r["candidate_statuses"]) for r in group), Counter())),
                 "roles": {role: {
                     key: sum(r["roles"].get(role, {}).get(key, 0) for r in group)
-                    for key in ("calls", "prompt_tokens", "completion_tokens", "reserved_tokens")
+                    for key in ("calls", "prompt_tokens", "completion_tokens", "reasoning_tokens",
+                                "reserved_tokens")
                 } for role in ("planner", "coder")},
                 "families": {f: {
                     "solved": sum(r["solved"] for r in group if r["family"] == f),
@@ -167,13 +168,13 @@ def report(directories, out):
             lines.append(f"| {name} | {role} | {profile['id']} "
                          f"| {weights} | {profile['context_tokens']} |")
     lines += ["", "## Per-role model work", "",
-              "| Run / method | Role | Calls | Prompt tokens | Output tokens | Unknown-usage reservations |",
-              "|---|---|---:|---:|---:|---:|"]
+              "| Run / method | Role | Calls | Prompt tokens | Output tokens | Of which reasoning | Unknown-usage reservations |",
+              "|---|---|---:|---:|---:|---:|---:|"]
     for row in summaries:
         for role, usage in row["roles"].items():
             lines.append(f"| {row['run']} / {row['method']} | {role} | {usage['calls']} "
                          f"| {usage['prompt_tokens']} | {usage['completion_tokens']} "
-                         f"| {usage['reserved_tokens']} |")
+                         f"| {usage.get('reasoning_tokens', 0)} | {usage['reserved_tokens']} |")
     lines += ["", "| Run / method | Family | Solved / selected |", "|---|---|---:|"]
     for row in summaries:
         for family, counts in row["families"].items():

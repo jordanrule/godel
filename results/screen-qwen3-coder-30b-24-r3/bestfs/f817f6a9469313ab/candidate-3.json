@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "4b9e5bdcf0ae989faf94c6cb7c799752f98f6d6c153690774a5bc617f4d2243a",
+  "parent_sha256": "7d971f6557bdb106b2ee7059d024a2a512d60886ef9b3ba37f6bfe4698e2ecec",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_filter_len_push` in this scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/f817f6a9469313ab/candidate-3.rs:98:13\n   |\n98 |             lemma_filter_len_push(bools, p, Option::Some(rid));\n   |             ^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_filter_len_push` in this scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/f817f6a9469313ab/candidate-3.rs:99:13\n   |\n99 |             lemma_filter_len_push(rids, |x: ReqId| true, rid);\n   |             ^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_filter_len_push` in this scope\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/f817f6a9469313ab/candidate-3.rs:118:13\n    |\n118 |             lemma_filter_len_push(bools, p, Option::Some(rid));\n    |             ^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_filter_len_push` in this scope"
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "53f054de581d454039ee0f0b1ca6e6e78e04b5f5a6a1bd878fa4338b79ca162e",
+  "parent_sha256": "c9f2aae5ba0dc753bf9cb10e6de106bc5c9f36f57f97b4cea2327565959a1cfd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n    --> results/screen-glm-5.3-flash-6-r3/best-of-n/5d85525485c94fe5/candidate-3.rs:94:40\n     |\n75   | proof fn tla_exists_equality<T, A>(f: spec_fn(A, T) -> bool)\n     |                              -  - expected type parameter\n     |                              |\n     |                              found type parameter\n...\n94   |             assert(lift_state(|t: T| f(ex.head(), t)).satisfied_by(ex));\n     |                                      - ^^^^^^^^^ expected type parameter `A`, found type parameter `T`\n     |                                      |\n     |                                      arguments to this function are incorrect\n     |\n     = note: expected type parameter `A`\n                found type parameter `T`\n     = note: a type parameter was expected, but a different one was found; you might be missing a type parameter or trait bound\n     = note: for more information, visit https://doc.rust-lang.org/book/ch10-02-traits.html#traits-as-parameters\nnote: implementation defined here\n    --> /home/user/godel/.tools/verus-systems/source/builtin/src/lib.rs:1410:1\n     |\n1410 | impl<Args: core::marker::Tuple, Output> Fn<Args> for FnSpec<Args, Output> {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|mismatched types"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "f651720c63e3db14c2baa545f30cbcdc40aac25884555f9ec08c67b7c1831a95",
+  "parent_sha256": "3b991f82040b448b363ee476e4062f588edc6a8ae89379599e2bc81a72c0b774",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `suffix_compose` is defined multiple times\n   --> results/screen-glm-5.3-flash-6-r2/best-of-n/f95283680ab1ca2e/candidate-2.rs:146:7\n    |\n135 |   proof fn suffix_compose<T>(ex: Execution<T>, i: nat, j: nat)\n    |  _______-\n136 | |     ensures ex.suffix(i).suffix(j) == ex.suffix(i + j)\n137 | | {\n138 | |     assert forall |k: nat| #[trigger] ((ex.suffix(i).suffix(j)).nat_to_state)(k)\n...   |\n143 | |     execution_equality(ex.suffix(i).suffix(j), ex.suffix(i + j));\n144 | | }\n    | |_- previous definition of the value `suffix_compose` here\n145 |\n146 |   proof fn suffix_compose<T>(ex: Execution<T>, i: nat, j: nat)\n    |  _______^\n147 | |     ensures ex.suffix(i).suffix(j) == ex.suffix(i + j)\n148 | | {\n149 | |     assert forall |k: nat| #[trigger] ((ex.suffix(i).suffix(j)).nat_to_state)(k)\n...   |\n154 | |     execution_equality(ex.suffix(i).suffix(j), ex.suffix(i + j));\n155 | | }\n    | |_^ `suffix_compose` redefined here\n    |\n    = note: `suffix_compose` must be defined only once in the value namespace of this module\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|the name `suffix_compose` is defined multiple times"
+}

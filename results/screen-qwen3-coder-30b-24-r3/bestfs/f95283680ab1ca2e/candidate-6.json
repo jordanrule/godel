@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "d621eb5f3ee681905de050cc4baed75e5265259315f31e20bdf5649f9f1e8040",
+  "parent_sha256": "eac66370af3bf7b16fe84f106f35f867c1e23efe35d25eb72fb19c0b50d9bd06",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `always_p_or_eventually_q_rec_helper` in this scope\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/f95283680ab1ca2e/candidate-6.rs:149:9\n    |\n115 |   proof fn always_p_or_eventually_q_rec<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>, i: nat)\n    |  _______-\n116 | |     requires\n117 | |         forall |idx| p.satisfied_by(ex.suffix(idx)) && next.satisfied_by(ex.suffix(idx)) ==> p.satisfied_by(ex.suffix(idx + 1)) || q.sati...\n118 | |         forall |idx| next.satisfied_by(#[trigger] ex.suffix(idx)),\n...   |\n123 | |         unimplemented!()\n124 | |     }\n    | |_____- similarly named function `always_p_or_eventually_q_rec` defined here\n...\n149 |           always_p_or_eventually_q_rec_helper(ex, next, p, q, j);\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: a function with a similar name exists: `always_p_or_eventually_q_rec`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `always_p_or_eventually_q_rec_helper` in this scope"
+}

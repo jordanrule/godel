@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 13,
+  "source_sha256": "feb7c3f136ab9f2efc377ff49dd8853ff37e6e55230cfc5ef3b1109f4c9f9865",
+  "parent_sha256": "6627b2e35bf30cc5db86a6b2dfe0276c68ee6d2a9a2760197ded6758b3b53c24",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-13.rs:152:51\n    |\n152 |     assert forall |k: nat| #[trigger] ((ex.suffix(i).suffix(j)).nat_to_state)(k)\n    |                                                   ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-13.rs:152:61\n    |\n152 |     assert forall |k: nat| #[trigger] ((ex.suffix(i).suffix(j)).nat_to_state)(k)\n    |                                                             ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-13.rs:153:24\n    |\n153 |         == ((ex.suffix(i + j)).nat_to_state)(k) by {\n    |                        ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-13.rs:153:28\n    |\n153 |         == ((ex.suffix(i + j)).nat_to_state)(k) by {\n    |                            ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-13.rs:154:38\n    |\n154 |         assert((ex.nat_to_state)(k + j + i) == (ex.nat_to_state)(k + i + j));\n    |                                      ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-13.rs:154:42\n    |\n154 |         assert((ex.nat_to_state)(k + j + i) == (ex.nat_to_state)(k + i + j));\n    |                                          ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-13.rs:154:70\n    |\n154 |         assert((ex.nat_to_state)(k + j + i) == (ex.nat_to_state)(k + i + j));\n    |                                                                      ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-13.rs:154:74\n    |\n154 |         assert((ex.nat_to_state)(k + j + i) == (ex.nat_to_state)(k + i + j));\n    |                                                                          ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-13.rs:156:34\n    |\n156 |     execution_equality(ex.suffix(i).suffix(j), ex.suffix(i + j));\n    |                                  ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-13.rs:156:44\n    |\n156 |     execution_equality(ex.suffix(i).suffix(j), ex.suffix(i + j));\n    |                                            ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-13.rs:156:58\n    |\n156 |     execution_equality(ex.suffix(i).suffix(j), ex.suffix(i + j));\n    |                                                          ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-13.rs:156:62\n    |\n156 |     execution_equality(ex.suffix(i).suffix(j), ex.suffix(i + j));\n    |                                                              ^ help: a local variable with a similar name exists: `p`\n\nerror: aborting due to 12 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 12 previous errors|cannot find value `i` in this scope|cannot find value `j` in this scope"
+}

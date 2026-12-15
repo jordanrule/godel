@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "3d522ee273839c197302d8612fba163af4403919fed0ebc6589207f9a1b3b3bc",
+  "parent_sha256": "28098faaf4b61cd37f87f168812cde4315a63a70dfd389a5af166224ad9e7b84",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/aecee4046f12d600/candidate-10.rs:96:59\n   |\n96 |             assert(always_implies_eventually.satisfied_by(spec));\n   |                                              ------------ ^^^^ expected `Execution<T>`, found `TempPred<T>`\n   |                                              |\n   |                                              arguments to this method are incorrect\n   |\n   = note: expected struct `Execution<T>`\n              found struct `TempPred<T>`\nnote: method defined here\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/aecee4046f12d600/candidate-10.rs:36:22\n   |\n36 |     pub open spec fn satisfied_by(self, execution: Execution<T>) -> bool {\n   |                      ^^^^^^^^^^^^       -----------------------\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|mismatched types"
+}

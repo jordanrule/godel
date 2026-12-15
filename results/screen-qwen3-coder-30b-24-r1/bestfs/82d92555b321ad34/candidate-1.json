@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "65c66d634b0ac5527d8ec60b16da92b4f234da1dbab39a923399f0b3335e956f",
+  "parent_sha256": "16518c04fdddd6cd7d15edef83b52623c7765169346f5f64d2b0fbefdb87b355",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/82d92555b321ad34/candidate-1.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/82d92555b321ad34/candidate-1.rs:33:39\n    |\n33  |               self.ghost_serialize() != other.ghost_serialize().subrange(\n    |  _______________________________________^\n34  | |                 0,\n35  | |                 self.ghost_serialize().len() as int,\n36  | |             ),\n    | |_____________^\n    |\n   ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:116:13\n    |\n116 |               0 <= start_inclusive <= end_exclusive <= self.len(),\n    |               --------------------------------------------------- recommendation not met\n\nerror: assertion failed\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/82d92555b321ad34/candidate-1.rs:137:16\n    |\n137 |         assert(self.is_marshalable());\n    |                ^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/82d92555b321ad34/candidate-1.rs:138:16\n    |\n138 |         assert(other.is_marshalable());\n    |                ^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/82d92555b321ad34/candidate-1.rs:145:34\n    |\n145 |             let subrange_other = other.ghost_serialize().subrange(0, len_self as int);\n    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    |\n   ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:116:13\n    |\n116 |             0 <= start_inclusive <= end_exclusive <= self.len(),\n    |             --------------------------------------------------- recommendation not met\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

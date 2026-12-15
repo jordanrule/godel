@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "761d83f13c59504af8c346b9144f217d922b4debf1e5a38c7e39b4acc6a07676",
+  "parent_sha256": "5884814e95ba055454983fdaf9d736d3ca7aef23af800f37fcabf86c7d70a0ca",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `suffix_assoc` is defined multiple times\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-6.rs:159:7\n    |\n147 |   proof fn suffix_assoc<T>(ex: Execution<T>, i: nat, j: nat)\n    |  _______-\n148 | |     ensures ex.suffix(i).suffix(j) == ex.suffix(i + j),\n149 | | {\n150 | |     assert forall |m: nat| #[trigger] (ex.suffix(i).suffix(j).nat_to_state)(m)\n...   |\n156 | |     execution_equality(ex.suffix(i).suffix(j), ex.suffix(i + j));\n157 | | }\n    | |_- previous definition of the value `suffix_assoc` here\n158 |\n159 |   proof fn suffix_assoc<T>(ex: Execution<T>, i: nat, j: nat)\n    |  _______^\n160 | |     ensures ex.suffix(i).suffix(j) == ex.suffix(i + j),\n161 | | {\n162 | |     assert forall |m: nat| #[trigger] (ex.suffix(i).suffix(j).nat_to_state)(m)\n...   |\n168 | |     execution_equality(ex.suffix(i).suffix(j), ex.suffix(i + j));\n169 | | }\n    | |_^ `suffix_assoc` redefined here\n    |\n    = note: `suffix_assoc` must be defined only once in the value namespace of this module\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|the name `suffix_assoc` is defined multiple times"
+}

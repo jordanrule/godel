@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "f3ecba56f7d323c388f19955a0af9498cc6cc7dc39481c7d07ddd80d7a37c07f",
+  "parent_sha256": "90427a7b07562dfb9a49b4aa6d7c2f79bf1471deb312a66bb224587f06b11035",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/screen-qwen3-coder-30b-6-r1/best-of-n/f95283680ab1ca2e/candidate-3.rs:141:5\n    |\n141 |     assert forall|i: nat| #[trigger] p.satisfied_by(ex.suffix(i)) ==> (always(p).or(eventually(q))).satisfied_by(ex.suffix(i)) by {\n    |     ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/screen-qwen3-coder-30b-6-r1/best-of-n/f95283680ab1ca2e/candidate-3.rs:135:7\n    |\n135 | proof fn always_p_or_eventually_q<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>)\n    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/screen-qwen3-coder-30b-6-r1/best-of-n/f95283680ab1ca2e/candidate-3.rs:147:16\n    |\n147 |         assert((p.and(next)).satisfied_by(suffix_i)) by {\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: precondition not satisfied\n   --> results/screen-qwen3-coder-30b-6-r1/best-of-n/f95283680ab1ca2e/candidate-3.rs:148:13\n    |\n82  |     requires always(p).satisfied_by(ex),\n    |              -------------------------- failed precondition\n...\n148 |             always_unfold(ex, always(next));\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors; 1 warning emitted|assertion failed|precondition not satisfied"
+}

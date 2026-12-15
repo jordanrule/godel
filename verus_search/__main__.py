@@ -25,19 +25,21 @@ def main():
                            help="Sample each family's short/middle/long thirds, with no size filter")
     selection.add_argument("--seed", type=int, default=20261202)
     index = sub.add_parser("index", help="Index exported pinned vstd contracts")
-    index.add_argument("--config", default="configs/qwen-openrouter.json")
+    index.add_argument("--config", default="configs/deepseek-v4.1-flash.json")
     index.add_argument("--out", required=True)
     evaluation = sub.add_parser("run", help="Run selected algorithms with matched per-task budgets")
-    evaluation.add_argument("--config", default="configs/qwen-openrouter.json")
+    evaluation.add_argument("--config", default="configs/deepseek-v4.1-flash.json")
     evaluation.add_argument("--selection", required=True)
     evaluation.add_argument("--out", required=True)
+    evaluation.add_argument("--repeat", type=int, default=0,
+                            help="Repeat index: same frozen seed, different per-call sampling seeds")
     evaluation.add_argument("--methods", nargs="+", choices=list(METHODS),
                             default=["bestfs", "mcts", "best-of-n", "hierarchical", "typed-library"])
     comparison = sub.add_parser("report", help="Compare compatible completed runs")
     comparison.add_argument("--runs", nargs="+", required=True)
     comparison.add_argument("--out", required=True)
     doctor = sub.add_parser("doctor", help="Validate tools, library, and model serving without generating")
-    doctor.add_argument("--config", default="configs/qwen-openrouter.json")
+    doctor.add_argument("--config", default="configs/deepseek-v4.1-flash.json")
     ladder = sub.add_parser("experiment", help="Run a frozen one-component development ladder")
     ladder.add_argument("--plan", default="configs/ladder.json")
     ladder.add_argument("--out", required=True)
@@ -48,7 +50,10 @@ def main():
     elif args.command == "index":
         build_index(json.loads(Path(args.config).read_text()), args.out)
     elif args.command == "run":
-        run(json.loads(Path(args.config).read_text()), args.selection, args.out, args.methods)
+        config = json.loads(Path(args.config).read_text())
+        if args.repeat:
+            config["repeat"] = args.repeat
+        run(config, args.selection, args.out, args.methods)
     elif args.command == "experiment":
         experiment(args.plan, args.out)
     elif args.command == "doctor":

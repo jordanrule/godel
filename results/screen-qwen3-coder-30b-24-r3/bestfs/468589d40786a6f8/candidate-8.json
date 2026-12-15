@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "7f58af6642d42379dc6070f5d034c69a6b6661b669a2613b81c5504833404a42",
+  "parent_sha256": "b18a85019b6e504aaf8400ff63980bf92200293dd0bff392f7301e987f0dba5b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `to_multiset` found for struct `vstd::multiset::Multiset` in the current scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/468589d40786a6f8/candidate-8.rs:49:32\n   |\n49 |                 assert(m =~= m.to_multiset());\n   |                                ^^^^^^^^^^^ method not found in `Multiset<V>`\n\nerror[E0599]: no method named `to_multiset` found for struct `vstd::multiset::Multiset` in the current scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/468589d40786a6f8/candidate-8.rs:50:27\n   |\n50 |                 let s = m.to_multiset();\n   |                           ^^^^^^^^^^^ method not found in `Multiset<V>`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|no method named `to_multiset` found for struct `vstd::multiset::Multiset` in the current scope"
+}

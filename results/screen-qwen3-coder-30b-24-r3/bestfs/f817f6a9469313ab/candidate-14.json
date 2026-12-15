@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 14,
+  "source_sha256": "adea44ae16ea3657027a62569c5c40c4dab6caf4cf20e8b47d648ba13be9f8ca",
+  "parent_sha256": "4b9e5bdcf0ae989faf94c6cb7c799752f98f6d6c153690774a5bc617f4d2243a",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_filter_len_push` in module `vstd::seq_lib`\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/f817f6a9469313ab/candidate-14.rs:98:28\n   |\n98 |             vstd::seq_lib::lemma_filter_len_push(bools, p, Option::Some(rid));\n   |                            ^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::seq_lib`\n\nerror[E0425]: cannot find function `lemma_filter_len_push` in module `vstd::seq_lib`\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/f817f6a9469313ab/candidate-14.rs:99:28\n   |\n99 |             vstd::seq_lib::lemma_filter_len_push(rids, |x: ReqId| true, rid);\n   |                            ^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::seq_lib`\n\nerror[E0425]: cannot find function `lemma_filter_len_push` in module `vstd::seq_lib`\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/f817f6a9469313ab/candidate-14.rs:118:28\n    |\n118 |             vstd::seq_lib::lemma_filter_len_push(bools, p, Option::Some(rid));\n    |                            ^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::seq_lib`\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_filter_len_push` in module `vstd::seq_lib`"
+}

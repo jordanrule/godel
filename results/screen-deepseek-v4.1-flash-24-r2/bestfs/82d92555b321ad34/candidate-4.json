@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "2e23c7d3f188c69e0e56343ad301a2efac0dacd82375a8d942a566606fe2dc79",
+  "parent_sha256": "a4fb88fc02a33139c5899f444b9105c7734cd647bcda41fb8521e00258f699c9",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 1 verified, 0 errors\n",
+    "stderr": "note: automatically chose triggers for this expression:\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/82d92555b321ad34/candidate-4.rs:148:13\n    |\n148 | ...   assert forall|i: int| 0 <= i < self.1.ghost_serialize().len() implies self.1.ghost_serialize()[i] == other.1.ghost_serialize().subr...\n    |       ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/82d92555b321ad34/candidate-4.rs:148:83\n    |\n148 | ...   assert forall|i: int| 0 <= i < self.1.ghost_serialize().len() implies self.1.ghost_serialize()[i] == other.1.ghost_serialize().subr...\n    |                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/82d92555b321ad34/candidate-4.rs:177:17\n    |\n177 | ...   assert forall|i: int| 0 <= i < self.0.ghost_serialize().len() implies self.0.ghost_serialize()[i] == other.0.ghost_serialize().subr...\n    |       ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/82d92555b321ad34/candidate-4.rs:177:87\n    |\n177 | ...   assert forall|i: int| 0 <= i < self.0.ghost_serialize().len() implies self.0.ghost_serialize()[i] == other.0.ghost_serialize().subr...\n    |                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/82d92555b321ad34/candidate-4.rs:207:17\n    |\n207 | ...   assert forall|i: int| 0 <= i < other.0.ghost_serialize().len() implies other.0.ghost_serialize()[i] == self.0.ghost_serialize().sub...\n    |       ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/82d92555b321ad34/candidate-4.rs:207:88\n    |\n207 | ...   assert forall|i: int| 0 <= i < other.0.ghost_serialize().len() implies other.0.ghost_serialize()[i] == self.0.ghost_serialize().sub...\n    |                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/82d92555b321ad34/candidate-4.rs:207:17\n    |\n207 | ...   assert forall|i: int| 0 <= i < other.0.ghost_serialize().len() implies other.0.ghost_serialize()[i] == self.0.ghost_serialize().sub...\n    |       ^^^^^^\n\n",
+    "verified": 1,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

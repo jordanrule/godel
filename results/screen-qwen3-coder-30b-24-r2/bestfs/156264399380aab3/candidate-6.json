@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "1bc3d30d96613e7bde6ecf2edf0ed7ef816447d9088200753a215401a2fd8cca",
+  "parent_sha256": "ceff5d599e223f11f3de1558122518c240dc5dcccaa1c053ac5da0584a2c9dba",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_reveal_LogRangeNoNodeId_LogRangeMatchesQueue` in this scope\n   --> results/screen-qwen3-coder-30b-24-r2/bestfs/156264399380aab3/candidate-6.rs:150:9\n    |\n150 |         lemma_reveal_LogRangeNoNodeId_LogRangeMatchesQueue::<DT>();\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_reveal_LogRangeMatchesQueue` in this scope\n   --> results/screen-qwen3-coder-30b-24-r2/bestfs/156264399380aab3/candidate-6.rs:151:9\n    |\n151 |         lemma_reveal_LogRangeMatchesQueue::<DT>();\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_reveal_LogRangeMatchesQueue` in this scope|cannot find function `lemma_reveal_LogRangeNoNodeId_LogRangeMatchesQueue` in this scope"
+}

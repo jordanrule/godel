@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "24957e24f490e1f4793cd8287a344e1cd913e3df4f0e5ab72ecb190a95cba347",
+  "parent_sha256": "30242f95b86bb9342462675854e488501f6182907a62cb77a66d565bb5b9bbbe",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `leads_to` in this scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/aecee4046f12d600/candidate-6.rs:94:24\n   |\n94 |                 reveal(leads_to);\n   |                        ^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `leads_to` in this scope\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/aecee4046f12d600/candidate-6.rs:114:20\n    |\n114 |             reveal(leads_to);\n    |                    ^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find value `leads_to` in this scope"
+}

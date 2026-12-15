@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "a21e99a0709741277b2a3541657a461fc32fef5086cc6743455a87721e6fbe8d",
+  "parent_sha256": "2d1e53d0d767b18bb2889e77127b9a57cd0f214daaac9f2778bdc42b41585451",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-5.rs:147:7\n    |\n147 | proof fn always_p_or_eventually_q<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>)\n    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-5.rs:189:20\n    |\n189 |             assert(always(p).satisfied_by(ex.suffix(i).suffix(j)));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-5.rs:195:8\n    |\n195 | assert(always(p.implies(always(p).or(eventually(q)))).satisfied_by(ex));\n    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: automatically chose triggers for this expression:\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-5.rs:169:12\n    |\n169 |         if exists |k: nat| q.satisfied_by(ex.suffix(i).suffix(k)) {\n    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-5.rs:169:43\n    |\n169 |         if exists |k: nat| q.satisfied_by(ex.suffix(i).suffix(k)) {\n    |                                           ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-5.rs:170:21\n    |\n170 |             let k = choose |k: nat| q.satisfied_by(ex.suffix(i).suffix(k));\n    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-5.rs:170:52\n    |\n170 |             let k = choose |k: nat| q.satisfied_by(ex.suffix(i).suffix(k));\n    |                                                    ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-5.rs:170:21\n    |\n170 |             let k = choose |k: nat| q.satisfied_by(ex.suffix(i).suffix(k));\n    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

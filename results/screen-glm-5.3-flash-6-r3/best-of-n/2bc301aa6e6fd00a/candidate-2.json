@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "0224fd8ad2bdc66031d5f86e7f03974a6e487eb5731375b159ff8eb774b8ed7d",
+  "parent_sha256": "06d03cb23e840834b4d731201121d70c65a9c47a0c80db0dcb586ccee6840e83",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_fundamental_div_mod` in module `vstd::arithmetic`\n  --> results/screen-glm-5.3-flash-6-r3/best-of-n/2bc301aa6e6fd00a/candidate-2.rs:29:23\n   |\n29 |     vstd::arithmetic::lemma_fundamental_div_mod(i, b);\n   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::arithmetic`\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod;\n   |\nhelp: if you import `lemma_fundamental_div_mod`, refer to it directly\n   |\n29 -     vstd::arithmetic::lemma_fundamental_div_mod(i, b);\n29 +     lemma_fundamental_div_mod(i, b);\n   |\n\nerror[E0425]: cannot find function `lemma_fundamental_div_mod_converse` in module `vstd::arithmetic`\n  --> results/screen-glm-5.3-flash-6-r3/best-of-n/2bc301aa6e6fd00a/candidate-2.rs:35:23\n   |\n35 |     vstd::arithmetic::lemma_fundamental_div_mod_converse(i + b, b, q + 1, r);\n   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::arithmetic`\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse;\n   |\nhelp: if you import `lemma_fundamental_div_mod_converse`, refer to it directly\n   |\n35 -     vstd::arithmetic::lemma_fundamental_div_mod_converse(i + b, b, q + 1, r);\n35 +     lemma_fundamental_div_mod_converse(i + b, b, q + 1, r);\n   |\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_fundamental_div_mod_converse` in module `vstd::arithmetic`|cannot find function `lemma_fundamental_div_mod` in module `vstd::arithmetic`"
+}

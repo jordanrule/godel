@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "69323fb0ff65d1f73c218fef3907de2f1d64f5da558cf91ae0816f854dc0525d",
+  "parent_sha256": "783967224994de76ba2ae9c430402736175f715e19e066059d9f2bde96f23282",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/f817f6a9469313ab/candidate-6.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/f817f6a9469313ab/candidate-6.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/f817f6a9469313ab/candidate-6.rs:88:71\n   |\n88 |             assert(rids_new[rids_end - 1] == bools_new[bools_end - 1].get_Some_0());\n   |                                                                       ^^^^^^^^^^\n\nerror: recursive function must have a decreases clause\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/f817f6a9469313ab/candidate-6.rs:40:1\n   |\n40 | / pub proof fn rids_match_add_rid(\n41 | |     bools: Seq<Option<ReqId>>,\n42 | |     rids: Seq<ReqId>,\n43 | |     bools_start: nat,\n...  |\n47 | |     rid: ReqId,\n48 | | )\n   | |_^\n\nerror: aborting due to 1 previous error; 3 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 3 warnings emitted|recursive function must have a decreases clause"
+}

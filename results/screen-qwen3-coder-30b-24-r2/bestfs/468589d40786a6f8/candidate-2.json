@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "e8f97e5e049bb10d5a85ae0995db8bdf94a6c75a95cf87aaea6deb653b013469",
+  "parent_sha256": "bd039efc145a73e33a10b8b48b25d88410315637345c97657b3ce454b9de643d",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/screen-qwen3-coder-30b-24-r2/bestfs/468589d40786a6f8/candidate-2.rs:7:1\n  |\n7 | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/468589d40786a6f8/candidate-2.rs:20:24\n   |\n20 |                 assert(m.len() == 0);\n   |                        ^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/468589d40786a6f8/candidate-2.rs:24:20\n   |\n24 |             assert(m =~= Multiset::empty());\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

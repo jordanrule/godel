@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "169326c627a0978dda49fd4dae5235269cfebe51364da07d6ca4823360f2c54b",
+  "parent_sha256": "12182ec59731274cb8a94bd3ac3908c4298ff1657bcd8c3e88a1fbd8bb14356e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/156264399380aab3/candidate-3.rs:141:31\n    |\n123 | proof fn concat_LogRangeNoNodeId_LogRangeMatchesQueue<DT: Dispatch>(\n    |                                                       -- type parameter from outer item\n...\n141 |     reveal(LogRangeNoNodeId::<DT>);\n    |           -                   ^^ use of generic parameter from outer item\n    |           |\n    |           help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/156264399380aab3/candidate-3.rs:142:35\n    |\n123 | proof fn concat_LogRangeNoNodeId_LogRangeMatchesQueue<DT: Dispatch>(\n    |                                                       -- type parameter from outer item\n...\n142 |     reveal(LogRangeMatchesQueue::<DT>);\n    |           -                       ^^ use of generic parameter from outer item\n    |           |\n    |           help: try introducing a local generic parameter here: `<DT>`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|can't use generic parameters from outer item"
+}

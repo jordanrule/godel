@@ -1,0 +1,73 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+  "family": "NodeReplication",
+  "method": "best-of-n",
+  "solved": false,
+  "status": "invalid_candidate",
+  "calls": 5,
+  "output_tokens": 20274,
+  "verifier_calls": 3,
+  "seconds": 106.4882485080002,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 3075,
+      "completion_tokens": 739,
+      "reasoning_tokens": 411,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 4,
+      "prompt_tokens": 15161,
+      "completion_tokens": 19535,
+      "reasoning_tokens": 16625,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 48000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 8,
+    "seconds": 1800,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 3,
+    "unsafe_edit": 1
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 2,
+    "unsafe_edit": 1
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 2 previous errors; 2 warnings emitted|assertion failed": 1,
+    "proof_failed:aborting due to 2 previous errors; 4 warnings emitted|assertion failed": 1,
+    "unsafe_edit:": 1
+  },
+  "event_counts": {
+    "candidate": 4,
+    "context": 2,
+    "model_call": 5,
+    "expansion": 1,
+    "iteration": 3,
+    "proposal": 4,
+    "invalid_candidate": 1
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 4,
+    "expanded_states": 1,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

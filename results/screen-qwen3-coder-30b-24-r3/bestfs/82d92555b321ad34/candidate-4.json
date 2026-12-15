@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "dd151538141572207f92994aebf3d19808627b5fbe534d55ea5750e7276d04c1",
+  "parent_sha256": "16518c04fdddd6cd7d15edef83b52623c7765169346f5f64d2b0fbefdb87b355",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: recommendation not met\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/82d92555b321ad34/candidate-4.rs:139:20\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n139 |             assert(self.ghost_serialize() == other.ghost_serialize());\n    |                    ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/82d92555b321ad34/candidate-4.rs:146:20\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n146 |             assert(self.ghost_serialize().len() <= other.ghost_serialize().len());\n    |                    ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/82d92555b321ad34/candidate-4.rs:146:52\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n146 |             assert(self.ghost_serialize().len() <= other.ghost_serialize().len());\n    |                                                    ^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/82d92555b321ad34/candidate-4.rs:147:20\n    |\n147 |             assert(self.ghost_serialize() != other.ghost_serialize().subrange(0, self.ghost_serialize().len() as int));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

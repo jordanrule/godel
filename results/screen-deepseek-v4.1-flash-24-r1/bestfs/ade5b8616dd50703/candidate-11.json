@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "06462fa178b200c76439c2c1df086021f7914e1574c424853f7eda34b026bd30",
+  "parent_sha256": "fea4553f5b590d1279be5868c7c943e0c8c87ea404dd73a8b9608f2f9dc7df49",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-deepseek-v4.1-flash-24-r1/bestfs/ade5b8616dd50703/candidate-11.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-deepseek-v4.1-flash-24-r1/bestfs/ade5b8616dd50703/candidate-11.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/screen-deepseek-v4.1-flash-24-r1/bestfs/ade5b8616dd50703/candidate-11.rs:71:41\n   |\n71 |         assert(bools.push(Option::None)[i] == bools[i]);\n   |                -------------------------^-\n   |                |                        |\n   |                |                        expected `int`, found `nat`\n   |                arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/screen-deepseek-v4.1-flash-24-r1/bestfs/ade5b8616dd50703/candidate-11.rs:71:53\n   |\n71 |         assert(bools.push(Option::None)[i] == bools[i]);\n   |                                               ------^-\n   |                                               |     |\n   |                                               |     expected `int`, found `nat`\n   |                                               arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/screen-deepseek-v4.1-flash-24-r1/bestfs/ade5b8616dd50703/candidate-11.rs:73:18\n   |\n73 |         if bools[i].is_Some() {\n   |            ------^-\n   |            |     |\n   |            |     expected `int`, found `nat`\n   |            arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-deepseek-v4.1-flash-24-r1/bestfs/ade5b8616dd50703/candidate-11.rs:73:21\n   |\n73 |         if bools[i].is_Some() {\n   |                     ^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/screen-deepseek-v4.1-flash-24-r1/bestfs/ade5b8616dd50703/candidate-11.rs:75:48\n   |\n75 |             assert(rids[rids_end - 1] == bools[i].get_Some_0());\n   |                                          ------^-\n   |                                          |     |\n   |                                          |     expected `int`, found `nat`\n   |                                          arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-deepseek-v4.1-flash-24-r1/bestfs/ade5b8616dd50703/candidate-11.rs:75:51\n   |\n75 |             assert(rids[rids_end - 1] == bools[i].get_Some_0());\n   |                                                   ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/screen-deepseek-v4.1-flash-24-r1/bestfs/ade5b8616dd50703/candidate-11.rs:183:23\n    |\n183 |         if bools[idx].is_Some() {\n    |                       ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/screen-deepseek-v4.1-flash-24-r1/bestfs/ade5b8616dd50703/candidate-11.rs:185:53\n    |\n185 |             assert(rids[rids_end - 1] == bools[idx].get_Some_0());\n    |                                                     ^^^^^^^^^^\n\nerror: aborting due to 4 previous errors; 6 warnings emitted\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors; 6 warnings emitted|mismatched types"
+}

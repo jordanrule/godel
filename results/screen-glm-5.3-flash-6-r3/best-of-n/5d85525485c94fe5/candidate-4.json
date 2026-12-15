@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "02bb22435db3e0135bcb1e11314ad5f94349537ed496c68a97412dfcf34a2782",
+  "parent_sha256": "c9f2aae5ba0dc753bf9cb10e6de106bc5c9f36f57f97b4cea2327565959a1cfd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `ex_head_helper` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/5d85525485c94fe5/candidate-4.rs:107:21\n    |\n107 |     assert((p.pred)(ex_head_helper::<T, A>(f)) =~= (q.pred)(ex_head_helper::<T, A>(f)));\n    |                     ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `ex_head_helper` in this scope\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/5d85525485c94fe5/candidate-4.rs:107:61\n    |\n107 |     assert((p.pred)(ex_head_helper::<T, A>(f)) =~= (q.pred)(ex_head_helper::<T, A>(f)));\n    |                                                             ^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `ex_head_helper` in this scope"
+}

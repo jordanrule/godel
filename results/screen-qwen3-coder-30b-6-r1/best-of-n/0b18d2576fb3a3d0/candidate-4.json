@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "1e20be7a011292b397e80524e9044f4fdaaba0e817ce67811aa903fcd0a44c96",
+  "parent_sha256": "500b7e3740d33d694256cac70499416f14f6c5846049c18a27cd6d036947d2d6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_serialize_injective` in this scope\n   --> results/screen-qwen3-coder-30b-6-r1/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:503:17\n    |\n503 |                 lemma_serialize_injective(&seqno_a, &seqno_b);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_serialize_injective` in this scope\n   --> results/screen-qwen3-coder-30b-6-r1/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:506:17\n    |\n506 |                 lemma_serialize_injective(&dst_a, &dst_b);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_serialize_injective` in this scope\n   --> results/screen-qwen3-coder-30b-6-r1/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:509:17\n    |\n509 |                 lemma_serialize_injective(&m_a, &m_b);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_serialize_injective` in this scope\n   --> results/screen-qwen3-coder-30b-6-r1/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:516:17\n    |\n516 |                 lemma_serialize_injective(&ack_seqno_a, &ack_seqno_b);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|cannot find function `lemma_serialize_injective` in this scope"
+}

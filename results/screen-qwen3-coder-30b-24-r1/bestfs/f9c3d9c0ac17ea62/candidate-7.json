@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "8911b272370f5071327d7f74a802fcbd6cd469883b116d2ff78da13edc316296",
+  "parent_sha256": "5845a986315468f15202e87ac56692e4367a095b2d174f67d7d2f3240ff7c0cc",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_helper_serialize_injective` in this scope\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-7.rs:122:9\n    |\n122 |         lemma_helper_serialize_injective(&self.0, &other.0, &self.1, &other.1);\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_helper_serialize_injective` in this scope"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "778b4b6995991287fd0ddb4d956a4006ede91a371e0cb1f7f681745afbe2d4d1",
+  "parent_sha256": "40c7fee1313e4b6486e33b7e7d84c0a0c7ea7d2482dcaa71c72756c8ec5eceeb",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:138:8\n    |\n138 |     if n > 0 {\n    |        ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:139:34\n    |\n139 |         lemma_rank_ind(spec, p, (n - 1) as usize);\n    |                                  ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:141:51\n    |\n141 |     assert forall |ex: Execution<T>| #[trigger] p(n).leads_to(p(0)).satisfied_by(ex) by {\n    |                                                   ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:143:15\n    |\n143 |             p(n).implies(eventually(p(0))).satisfied_by(ex.suffix(i)) by {\n    |               ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:144:18\n    |\n144 |             if p(n).satisfied_by(ex.suffix(i)) {\n    |                  ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:145:20\n    |\n145 |                 if n == 0 {\n    |                    ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:151:43\n    |\n151 |                     assert(spec.entails(p(n).leads_to(p((n - 1) as usize))));\n    |                                           ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:151:58\n    |\n151 |                     assert(spec.entails(p(n).leads_to(p((n - 1) as usize))));\n    |                                                          ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:153:30\n    |\n153 |                     assert(p(n).leads_to(p((n - 1) as usize)).satisfied_by(exi));\n    |                              ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:153:45\n    |\n153 |                     assert(p(n).leads_to(p((n - 1) as usize)).satisfied_by(exi));\n    |                                             ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:156:30\n    |\n156 |                     assert(p(n).implies(eventually(p((n - 1) as usize))).satisfied_by(exi));\n    |                              ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:156:55\n    |\n156 |                     assert(p(n).implies(eventually(p((n - 1) as usize))).satisfied_by(exi));\n    |                                                       ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:157:42\n    |\n157 |                     assert(eventually(p((n - 1) as usize)).satisfied_by(exi));\n    |                                          ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:159:28\n    |\n159 |                         p((n - 1) as usize).satisfied_by(exi.suffix(k)));\n    |                            ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:160:48\n    |\n160 |                     let k = choose |k: nat| p((n - 1) as usize).satisfied_by(exi.suffix(k));\n    |                                                ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:173:31\n    |\n173 |                     assert(p((n - 1) as usize).satisfied_by(exik));\n    |                               ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:175:44\n    |\n175 |                     assert(spec.entails(p((n - 1) as usize).leads_to(p(0))));\n    |                                            ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:176:31\n    |\n176 |                     assert(p((n - 1) as usize).leads_to(p(0)).satisfied_by(exik));\n    |                               ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `n` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-5.rs:178:31\n    |\n178 |                     assert(p((n - 1) as usize).implies(eventually(p(0))).satisfied_by(exik));\n    |                               ^ help: a local variable with a similar name exists: `i`\n\nerror: aborting due to 19 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 19 previous errors|cannot find value `n` in this scope"
+}

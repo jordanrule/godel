@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "89241944b4463bd7d031f95b39a923117488eb9b14ad2079a57e5911d1277d3f",
+  "parent_sha256": "65c66d634b0ac5527d8ec60b16da92b4f234da1dbab39a923399f0b3335e956f",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: recommendation not met\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/82d92555b321ad34/candidate-5.rs:139:20\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n139 |             assert(self.ghost_serialize() == other.ghost_serialize());\n    |                    ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/82d92555b321ad34/candidate-5.rs:141:28\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n141 |             let len_self = self.ghost_serialize().len();\n    |                            ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/82d92555b321ad34/candidate-5.rs:142:29\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n142 |             let len_other = other.ghost_serialize().len();\n    |                             ^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/82d92555b321ad34/candidate-5.rs:145:20\n    |\n145 |             assert(self.ghost_serialize() != subrange_other);\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

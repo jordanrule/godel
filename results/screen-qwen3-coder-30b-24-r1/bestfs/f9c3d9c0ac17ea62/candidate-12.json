@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "542090e89781f124351dd46ea15109bda47ee0ee6e176950181b54803b396b62",
+  "parent_sha256": "502fa2a0337704851e159f497f9e0bee0d9d5521623ab7bcbd8564a6b831873d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: `vstd::seq_lib::lemma_seq_concat_contains_all_elements` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`)\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-12.rs:140:13\n    |\n140 |             reveal(vstd::seq_lib::lemma_seq_concat_contains_all_elements);\n    |             ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:`vstd::seq_lib::lemma_seq_concat_contains_all_elements` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`)|aborting due to 1 previous error"
+}

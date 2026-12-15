@@ -3,9 +3,12 @@
 Read `README.md`, `REPRODUCE.md`, `configs/qwen-openrouter.json`, and `verus_search/`.
 Run from the repository root with Python 3.11+. There is no fine-tuning pipeline.
 
-- Use Qwen3-Coder for proof generation/repair and, where a search method
-  requires it, planning, served through the pinned OpenRouter backend
-  (`HostedModel`, `configs/profiles/`). There is no local model serving path.
+- Generate, repair and plan proofs with a model served through the pinned
+  OpenRouter backend (`HostedModel`), using one profile from `configs/profiles/`.
+  A profile fixes the model, provider endpoint, quantization, sampling, seed use
+  and reasoning budget. Each profile is its own comparison; compare models only
+  under matched selection, code and per-task budgets. Count reasoning tokens as
+  generated tokens. There is no local model serving path.
 - Do not start benchmark evaluations or enlarge experimental budgets (calls,
   tokens, tasks, seeds, spend) without authorization. Unit tests and synthetic
   Verus fixtures are not benchmark experiments.

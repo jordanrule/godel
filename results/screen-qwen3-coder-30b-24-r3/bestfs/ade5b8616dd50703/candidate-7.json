@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "0a73342a33cf7a97c05294601c721a963dbcc3f408f56d7f21c03d719c2d01f6",
+  "parent_sha256": "782298f87faca414ba9f166041a13804587a775fe8de2dd72acc0add16895bf6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/ade5b8616dd50703/candidate-7.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/ade5b8616dd50703/candidate-7.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror[E0282]: type annotations needed\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/ade5b8616dd50703/candidate-7.rs:64:49\n   |\n64 |         assert(bools.push(Option::None).filter(|x| x.is_Some()).len() == bools.filter(|x| x.is_Some()).len());\n   |                                                 ^  - type must be known at this point\n   |\nhelp: consider giving this closure parameter an explicit type\n   |\n64 |         assert(bools.push(Option::None).filter(|x: /* Type */| x.is_Some()).len() == bools.filter(|x| x.is_Some()).len());\n   |                                                  ++++++++++++\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/ade5b8616dd50703/candidate-7.rs:70:22\n   |\n70 |         if last_bool.is_Some() {\n   |                      ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/ade5b8616dd50703/candidate-7.rs:75:52\n   |\n75 |             assert(rids[rids_end - 1] == last_bool.get_Some_0());\n   |                                                    ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/ade5b8616dd50703/candidate-7.rs:89:30\n   |\n89 |             assert(new_bools[bools_end] == Option::None);\n   |                    ----------^^^^^^^^^-\n   |                    |         |\n   |                    |         expected `int`, found `nat`\n   |                    arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/ade5b8616dd50703/candidate-7.rs:109:30\n    |\n109 |             assert(new_bools[bools_end] == Option::None);\n    |                    ----------^^^^^^^^^-\n    |                    |         |\n    |                    |         expected `int`, found `nat`\n    |                    arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n    |\n60  |     pub open spec fn spec_index(self, i: int) -> A\n    |                      ^^^^^^^^^^\n\nerror: aborting due to 3 previous errors; 4 warnings emitted\n\nSome errors have detailed explanations: E0282, E0308.\nFor more information about an error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors; 4 warnings emitted|mismatched types|type annotations needed"
+}

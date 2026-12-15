@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "19e5af896a01d0ab9427cfb35ae73fd942551dea462193d2ea71b3d39bef0b3b",
+  "parent_sha256": "861e5b4cc54cdc5f87a9b5adb21c9a802aa1391d70ff0e6f6113d342a593e03e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/f817f6a9469313ab/candidate-7.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/f817f6a9469313ab/candidate-7.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/f817f6a9469313ab/candidate-7.rs:73:22\n   |\n73 |         if last_bool.is_Some() {\n   |                      ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/f817f6a9469313ab/candidate-7.rs:75:30\n   |\n75 |             assert(last_bool.get_Some_0() == last_rid);\n   |                              ^^^^^^^^^^\n\nerror: recursive function must have a decreases clause\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/f817f6a9469313ab/candidate-7.rs:40:1\n   |\n40 | / pub proof fn rids_match_add_rid(\n41 | |     bools: Seq<Option<ReqId>>,\n42 | |     rids: Seq<ReqId>,\n43 | |     bools_start: nat,\n...  |\n47 | |     rid: ReqId,\n48 | | )\n   | |_^\n\nerror: aborting due to 1 previous error; 4 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 4 warnings emitted|recursive function must have a decreases clause"
+}

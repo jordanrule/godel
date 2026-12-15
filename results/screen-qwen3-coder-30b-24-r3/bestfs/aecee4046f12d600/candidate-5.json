@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "10f5e943e37b024eb02720820016239f3f30db9a3d4b027b3f7ecf94f08b5d4b",
+  "parent_sha256": "30242f95b86bb9342462675854e488501f6182907a62cb77a66d565bb5b9bbbe",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/aecee4046f12d600/candidate-5.rs:79:1\n   |\n79 | pub proof fn leads_to_rank_step_one_usize<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/aecee4046f12d600/candidate-5.rs:108:32\n    |\n108 |                         assert(suff_eventually_p0);\n    |                                ^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/aecee4046f12d600/candidate-5.rs:116:20\n    |\n116 |             assert(spec.entails(p(0).leads_to(p(0))));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "2d56c502555bbf2fdf6748677df60d5681e57d99019415499ea18d04881ccf2d",
+  "parent_sha256": "a591fdc9ed6ea87e98ac0dbf57a25f69ecda12afc5820c600d8b87c78baa0fbb",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/screen-qwen3-coder-30b-24-r3/bestfs/0c005034988aff7a/candidate-6.rs:5:1\n  |\n5 | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/0c005034988aff7a/candidate-6.rs:11:29\n   |\n11 | ...: A| #[trigger] s.insert(x).map(f).contains(y) <==> s.map(f).contains(y) || (s.insert(x).contains(z) && z == x && f(z) == y) by {\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/0c005034988aff7a/candidate-6.rs:26:24\n   |\n26 |                 assert(!exists|z: A| s.contains(z) && f(z) == y || (s.insert(x).contains(z) && z == x && f(z) == y));\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: automatically chose triggers for this expression:\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/0c005034988aff7a/candidate-6.rs:26:25\n   |\n26 |                 assert(!exists|z: A| s.contains(z) && f(z) == y || (s.insert(x).contains(z) && z == x && f(z) == y));\n   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/0c005034988aff7a/candidate-6.rs:26:38\n   |\n26 |                 assert(!exists|z: A| s.contains(z) && f(z) == y || (s.insert(x).contains(z) && z == x && f(z) == y));\n   |                                      ^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/0c005034988aff7a/candidate-6.rs:26:25\n   |\n26 |                 assert(!exists|z: A| s.contains(z) && f(z) == y || (s.insert(x).contains(z) && z == x && f(z) == y));\n   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

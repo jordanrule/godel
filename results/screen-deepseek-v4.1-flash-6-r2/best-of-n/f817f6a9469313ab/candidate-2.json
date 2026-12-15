@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "73d4f95c2e7527ac1add16c7400c0cef7a1c7ac503b36f75cef66066342873e2",
+  "parent_sha256": "7d971f6557bdb106b2ee7059d024a2a512d60886ef9b3ba37f6bfe4698e2ecec",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 3 verified, 0 errors\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/f817f6a9469313ab/candidate-2.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/f817f6a9469313ab/candidate-2.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/f817f6a9469313ab/candidate-2.rs:68:34\n   |\n68 |         if bools1[bools_end - 1].is_Some() {\n   |                                  ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/f817f6a9469313ab/candidate-2.rs:70:65\n   |\n70 |             assert(rids1[rids_end - 1] == bools1[bools_end - 1].get_Some_0());\n   |                                                                 ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/f817f6a9469313ab/candidate-2.rs:106:42\n    |\n106 |             assert(bools2[bools_end - 1].is_Some());\n    |                                          ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/f817f6a9469313ab/candidate-2.rs:107:65\n    |\n107 |             assert(rids2[rids_end - 1] == bools2[bools_end - 1].get_Some_0());\n    |                                                                 ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/f817f6a9469313ab/candidate-2.rs:109:43\n    |\n109 |             assert(!bools1[bools_end - 1].is_Some());\n    |                                           ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/f817f6a9469313ab/candidate-2.rs:137:43\n    |\n137 |             assert(!bools2[bools_end - 1].is_Some());\n    |                                           ^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/f817f6a9469313ab/candidate-2.rs:165:5\n    |\n165 |     assert forall|i: int|\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/f817f6a9469313ab/candidate-2.rs:167:17\n    |\n167 |         implies bools[i] == bools.push(Option::Some(rid))[i]\n    |                 ^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/f817f6a9469313ab/candidate-2.rs:173:5\n    |\n173 |     assert forall|i: int|\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/f817f6a9469313ab/candidate-2.rs:175:17\n    |\n175 |         implies rids[i] == rids.push(rid)[i]\n    |                 ^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/f817f6a9469313ab/candidate-2.rs:173:5\n    |\n173 |     assert forall|i: int|\n    |     ^^^^^^\n\nwarning: 8 warnings emitted\n\n",
+    "verified": 3,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

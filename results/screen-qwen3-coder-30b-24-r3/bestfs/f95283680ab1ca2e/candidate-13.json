@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 13,
+  "source_sha256": "16e3bee48881ff687f3f7b42ee2b1bd913005a0573cf30a846b2e31c8502c00c",
+  "parent_sha256": "d621eb5f3ee681905de050cc4baed75e5265259315f31e20bdf5649f9f1e8040",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/f95283680ab1ca2e/candidate-13.rs:152:5\n    |\n152 |     assert forall |i: nat| p.satisfied_by(ex.suffix(i)) ==> always(p).satisfied_by(ex.suffix(i)) || eventually(q).satisfied_by(ex.suffix(...\n    |     ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/f95283680ab1ca2e/candidate-13.rs:146:7\n    |\n146 | proof fn always_p_or_eventually_q<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>)\n    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/f95283680ab1ca2e/candidate-13.rs:154:16\n    |\n154 |         assert(p.satisfied_by(ex.suffix(j)));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/f95283680ab1ca2e/candidate-13.rs:157:16\n    |\n157 | ...rt(forall |idx| p.satisfied_by(ex.suffix(idx)) && next.satisfied_by(ex.suffix(idx)) ==> p.satisfied_by(ex.suffix(idx + 1)) || q.satisfied_by(ex.suffix(idx + 1)));\n    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: automatically chose triggers for this expression:\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/f95283680ab1ca2e/candidate-13.rs:152:5\n    |\n152 |     assert forall |i: nat| p.satisfied_by(ex.suffix(i)) ==> always(p).satisfied_by(ex.suffix(i)) || eventually(q).satisfied_by(ex.suffix(...\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/f95283680ab1ca2e/candidate-13.rs:152:43\n    |\n152 |     assert forall |i: nat| p.satisfied_by(ex.suffix(i)) ==> always(p).satisfied_by(ex.suffix(i)) || eventually(q).satisfied_by(ex.suffix(...\n    |                                           ^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/f95283680ab1ca2e/candidate-13.rs:152:5\n    |\n152 |     assert forall |i: nat| p.satisfied_by(ex.suffix(i)) ==> always(p).satisfied_by(ex.suffix(i)) || eventually(q).satisfied_by(ex.suffix(...\n    |     ^^^^^^\n\nerror: aborting due to 2 previous errors; 1 warning emitted\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors; 1 warning emitted|assertion failed"
+}

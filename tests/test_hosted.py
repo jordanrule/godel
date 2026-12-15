@@ -118,8 +118,36 @@ class HostedTests(unittest.TestCase):
                                             "request_timeout": 5})
         self.assertIs(models["planner"], models["coder"])
         self.assertEqual(meta["coder"]["provider_endpoint"]["provider_name"], "Amazon Bedrock")
-        with self.assertRaisesRegex(ValueError, "Qwen3-Coder"):
-            self.model(id="other/model")
+
+    def test_reasoning_budget_exact_tag_and_quantization_routing(self):
+        listing = {"data": {"endpoints": [
+            {"provider_name": "DeepInfra", "tag": "deepinfra/fp8", "quantization": "fp8",
+             "context_length": 1000, "supported_parameters":
+                 ["max_tokens", "temperature", "top_p", "top_k", "seed", "reasoning"]},
+            {"provider_name": "DeepInfra", "tag": "deepinfra/fp8/flex", "quantization": "fp8",
+             "context_length": 1000, "supported_parameters": ["max_tokens"]},
+        ]}}
+        reply = completion(provider="DeepInfra")
+        reply["usage"]["completion_tokens_details"] = {"reasoning_tokens": 3}
+        transport = Transport(reply)
+        original = transport.__call__
+
+        def call(url, payload, timeout, key):
+            return listing if url.endswith("/endpoints") else original(url, payload, timeout, key)
+        transport.__call__ = call
+        model = HostedModel({**PROFILE, "id": "deepseek/any", "provider": "deepinfra/fp8",
+                             "quantization": "fp8", "send_seed": True,
+                             "reasoning": {"max_tokens": 40}},
+                            request=lambda *args: call(*args))
+        self.assertEqual(model.meta["provider_endpoint"]["tag"], "deepinfra/fp8")
+        result = model.generate("p", 50, 9, 30, 0.6)
+        payload = transport.calls[-1][1]
+        self.assertEqual(payload["reasoning"], {"max_tokens": 40})
+        self.assertEqual(payload["provider"]["quantizations"], ["fp8"])
+        self.assertEqual(payload["seed"], 9)
+        self.assertEqual(result["client"]["reasoning_tokens"], 3)
+        with self.assertRaisesRegex(ValueError, "not uniquely available"):
+            HostedModel({**PROFILE, "provider": "deepinfra"}, request=lambda *args: call(*args))
 
     def test_repository_profile_is_well_formed(self):
         import json

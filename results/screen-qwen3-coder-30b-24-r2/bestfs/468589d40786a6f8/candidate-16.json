@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 16,
+  "source_sha256": "77f5861f985589105b40aab9e43cb783b41b88625ba079ba602c49564c112829",
+  "parent_sha256": "a8457ebfb9e4abd65dc8cdf9d363f101e1826e3413c1137a2ef273c0c0bee247",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: reveal/fuel statement is not allowed here because the function `vstd::multiset::impl&%0::empty` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/468589d40786a6f8/candidate-16.rs:21:17\n   |\n21 |                 reveal(Multiset::empty);\n   |                 ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|reveal/fuel statement is not allowed here because the function `vstd::multiset::impl&%0::empty` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)"
+}

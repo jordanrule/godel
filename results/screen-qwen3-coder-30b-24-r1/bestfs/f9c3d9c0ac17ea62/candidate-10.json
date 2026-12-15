@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "8173e5f1e626e763177ab95b162b53b3bc408827e3900ea7a08bdd12d3aa6341",
+  "parent_sha256": "502fa2a0337704851e159f497f9e0bee0d9d5521623ab7bcbd8564a6b831873d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_seq_concat_contains_all_elements` in this scope\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-10.rs:129:24\n    |\n129 |                 assert(lemma_seq_concat_contains_all_elements(o0, o1, x));\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n    |\nhelp: consider importing this function\n    |\n1   + use vstd::seq_lib::lemma_seq_concat_contains_all_elements;\n    |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_seq_concat_contains_all_elements` in this scope"
+}

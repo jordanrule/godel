@@ -1,0 +1,94 @@
+{
+  "role": "planner",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nSystems-proof guidance: supplied spec definitions and lemma contracts are authoritative. Do not invent library functions or import paths. Library contracts are not automatic facts: a proof-function call requires proving its preconditions.\n\nAvailable vstd library contracts:\nvstd::arithmetic::div_mod: proof fn lemma_div_by_multiple (b : int , d : int) requires 0 <= b , 0 < d , ensures (b * d) / d == b ,\nvstd::arithmetic::div_mod: proof fn lemma_div_by_multiple_is_strongly_ordered (x : int , y : int , m : int , z : int) requires x < y , y == m * z , 0 < z , ensures x / z < y / z ,\nvstd::arithmetic::div_mod: proof fn lemma_mod_is_mod_recursive (x : int , m : int) requires m > 0 , ensures mod_recursive (x , m) == # [trigger] (x % m) , decreases (if x < 0 { - x + m } else { x }) ,\nvstd::arithmetic::div_mod: proof fn lemma_mod_multiples_vanish (a : int , b : int , m : int) requires 0 < m , ensures # [trigger] ((m * a + b) % m) == b % m , decreases (if a > 0 { a } else { - a }) ,\nvstd::arithmetic::div_mod: proof fn lemma_mod_mod (x : int , a : int , b : int) requires 0 < a , 0 < b , ensures 0 < a * b , (x % (a * b)) % a == x % a ,\n\nFILE (complete target and transitive local dependencies; unrelated items may be explicitly omitted):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\npub type NodeId = nat;\npub type LogicalLogIdx = int;\n\nverus!{\n\n// File: constants.rs\npub open const LOG_SIZE: usize = 512 * 1024;\n\n// File: spec/cyclicbuffer.rs\n/// the value the alive but must have for the entry to be alive, this flips on wrap around\npub open spec fn log_entry_alive_value(logical: LogicalLogIdx, buffer_size: nat) -> bool\n    recommends\n        buffer_size == LOG_SIZE,\n{\n    ((logical / buffer_size as int) % 2) == 0\n}\n\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\n\n    let b = buffer_size as int;\n    assert((i / b) % 2 == 0 || (i / b) % 2 == 1) by (nonlinear_arith)\n        requires b > 0;\n\n    if (i / b) % 2 == 0 {\n        assert(((i + b) / b) % 2 == 1) by (nonlinear_arith)\n            requires b > 0;\n        assert(log_entry_alive_value(i + (buffer_size as int), buffer_size) == (((i + b) / b) % 2 == 1));\n        assert(!log_entry_alive_value(i, buffer_size));\n        assert(log_entry_alive_value(i + (buffer_size as int), buffer_size));\n    } else {\n        assert(((i + b) / b) % 2 == 0) by (nonlinear_arith)\n            requires b > 0;\n        assert(log_entry_alive_value(i, buffer_size));\n        assert(!log_entry_alive_value(i + (buffer_size as int), buffer_size));\n    }\n    assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size));\n\n}\n\n\n}\n\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\n\n    let b = buffer_size as int;\n    assert((i / b) % 2 == 0 || (i / b) % 2 == 1) by (nonlinear_arith)\n        requires b > 0;\n\n    if (i / b) % 2 == 0 {\n        assert(((i + b) / b) % 2 == 1) by (nonlinear_arith)\n            requires b > 0;\n        assert(log_entry_alive_value(i + (buffer_size as int), buffer_size) == (((i + b) / b) % 2 == 1));\n        assert(!log_entry_alive_value(i, buffer_size));\n        assert(log_entry_alive_value(i + (buffer_size as int), buffer_size));\n    } else {\n        assert(((i + b) / b) % 2 == 0) by (nonlinear_arith)\n            requires b > 0;\n        assert(log_entry_alive_value(i, buffer_size));\n        assert(!log_entry_alive_value(i + (buffer_size as int), buffer_size));\n    }\n    assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size));\n\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 2 verified, 3 errors\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/screen-glm-5.3-flash-24-r3/bestfs/2bc301aa6e6fd00a/candidate-5.rs:22:1\n   |\n22 | pub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/screen-glm-5.3-flash-24-r3/bestfs/2bc301aa6e6fd00a/candidate-5.rs:34:16\n   |\n34 |         assert(((i + b) / b) % 2 == 1) by (nonlinear_arith)\n   |                ^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/screen-glm-5.3-flash-24-r3/bestfs/2bc301aa6e6fd00a/candidate-5.rs:36:16\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n36 |         assert(log_entry_alive_value(i + (buffer_size as int), buffer_size) == (((i + b) / b) % 2 == 1));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/screen-glm-5.3-flash-24-r3/bestfs/2bc301aa6e6fd00a/candidate-5.rs:36:16\n   |\n36 |         assert(log_entry_alive_value(i + (buffer_size as int), buffer_size) == (((i + b) / b) % 2 == 1));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/screen-glm-5.3-flash-24-r3/bestfs/2bc301aa6e6fd00a/candidate-5.rs:40:16\n   |\n40 |         assert(((i + b) / b) % 2 == 0) by (nonlinear_arith)\n   |                ^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/screen-glm-5.3-flash-24-r3/bestfs/2bc301aa6e6fd00a/candidate-5.rs:42:16\n   |\n42 |         assert(log_entry_alive_value(i, buffer_size));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/screen-glm-5.3-flash-24-r3/bestfs/2bc301aa6e6fd00a/candidate-5.rs:42:16\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n42 |         assert(log_entry_alive_value(i, buffer_size));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 4 previous errors\n\n\n\nPlan 4 distinct next proof steps to try.\nThink about invariants, induction, quantified facts, witnesses and applicable lemmas.\nAnswer with exactly one line per approach, most promising first, in the form\n`0.6 | one concrete instruction` where the number in (0,1] is your confidence. No other text.",
+  "response": {
+    "content": "0.85 | Stop calling `log_entry_alive_value` (its `recommends buffer_size == LOG_SIZE` cannot be met); instead inline the definition manually: assert `((i / b) % 2) == 0 == (((i + b) / b) % 2) == 1`-style facts and conclude `((i / b) % 2) != (((i + b) / b) % 2)` directly.\n0.7 | Strengthen the nonlinear_arith blocks by first asserting `i == (i / b) * b + i % b` and `(i + b) == ((i / b) + 1) * b + i % b` so Z3 sees `(i + b) / b == i / b + 1`, then the parity flip follows from `(q + 1) % 2 != q % 2` for `q = i / b`.\n0.55 | Replace the branch structure with a single `assert(((i + b) / b) == (i / b) + 1) by (nonlinear_arith) requires b > 0;` and then one `assert((i / b) % 2 != ((i / b) + 1) % 2) by (nonlinear_arith) requires b > 0;` to get the final disequality without case analysis.\n0.4 | Add a helper `proof fn parity_step(q: int) ensures q % 2 != (q + 1) % 2 { assert((q + 1) % 2 == (q % 2 + 1) % 2) by (nonlinear_arith) requires 0 <= q % 2 < 2; }` and use it after establishing `(i + b) / b == i / b + 1`.",
+    "reasoning_content": "Issues: recommends not met (buffer_size == LOG_SIZE not provable), and nonlinear_arith needs i/b facts. Fix: assert log_entry_alive_value(i, buffer_size) with explicit unfolding \u2014 the recommends failure means the assert can't unfold. Actually recommends not met blocks unfolding in assert? In Verus, spec fn with recommends still evaluates; recommends not met gives a warning/error when using it in proof? It's a \"recommendation not met\" error. Need buffer_size == LOG_SIZE? We can't prove that; instead call the function with recommends satisfied \u2014 can't. Better: avoid calling log_entry_alive_value; inline its body manually: assert(((i + (buffer_size as int)) / b) % 2 == 1) etc., and prove != directly.",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2548,
+      "completion_tokens": 549,
+      "total_tokens": 3097,
+      "cost": 0.0006567,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006567,
+        "upstream_inference_prompt_cost": 0.0003822,
+        "upstream_inference_completions_cost": 0.0002745
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 159,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "raw": {
+      "id": "gen-1797366018-nr2zCUfMutvdTAVAlKDi",
+      "object": "chat.completion",
+      "created": 1797366018,
+      "model": "z-ai/glm-5.3-flash",
+      "provider": "Parasail",
+      "system_fingerprint": null,
+      "service_tier": null,
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "0.85 | Stop calling `log_entry_alive_value` (its `recommends buffer_size == LOG_SIZE` cannot be met); instead inline the definition manually: assert `((i / b) % 2) == 0 == (((i + b) / b) % 2) == 1`-style facts and conclude `((i / b) % 2) != (((i + b) / b) % 2)` directly.\n0.7 | Strengthen the nonlinear_arith blocks by first asserting `i == (i / b) * b + i % b` and `(i + b) == ((i / b) + 1) * b + i % b` so Z3 sees `(i + b) / b == i / b + 1`, then the parity flip follows from `(q + 1) % 2 != q % 2` for `q = i / b`.\n0.55 | Replace the branch structure with a single `assert(((i + b) / b) == (i / b) + 1) by (nonlinear_arith) requires b > 0;` and then one `assert((i / b) % 2 != ((i / b) + 1) % 2) by (nonlinear_arith) requires b > 0;` to get the final disequality without case analysis.\n0.4 | Add a helper `proof fn parity_step(q: int) ensures q % 2 != (q + 1) % 2 { assert((q + 1) % 2 == (q % 2 + 1) % 2) by (nonlinear_arith) requires 0 <= q % 2 < 2; }` and use it after establishing `(i + b) / b == i / b + 1`.",
+            "refusal": null,
+            "reasoning": "Issues: recommends not met (buffer_size == LOG_SIZE not provable), and nonlinear_arith needs i/b facts. Fix: assert log_entry_alive_value(i, buffer_size) with explicit unfolding \u2014 the recommends failure means the assert can't unfold. Actually recommends not met blocks unfolding in assert? In Verus, spec fn with recommends still evaluates; recommends not met gives a warning/error when using it in proof? It's a \"recommendation not met\" error. Need buffer_size == LOG_SIZE? We can't prove that; instead call the function with recommends satisfied \u2014 can't. Better: avoid calling log_entry_alive_value; inline its body manually: assert(((i + (buffer_size as int)) / b) % 2 == 1) etc., and prove != directly.",
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "Issues: recommends not met (buffer_size == LOG_SIZE not provable), and nonlinear_arith needs i/b facts. Fix: assert log_entry_alive_value(i, buffer_size) with explicit unfolding \u2014 the recommends failure means the assert can't unfold. Actually recommends not met blocks unfolding in assert? In Verus, spec fn with recommends still evaluates; recommends not met gives a warning/error when using it in proof? It's a \"recommendation not met\" error. Need buffer_size == LOG_SIZE? We can't prove that; instead call the function with recommends satisfied \u2014 can't. Better: avoid calling log_entry_alive_value; inline its body manually: assert(((i + (buffer_size as int)) / b) % 2 == 1) etc., and prove != directly.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2548,
+        "completion_tokens": 549,
+        "total_tokens": 3097,
+        "cost": 0.0006567,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0006567,
+          "upstream_inference_prompt_cost": 0.0003822,
+          "upstream_inference_completions_cost": 0.0002745
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 159,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    "client": {
+      "queue_seconds": 5.237999630480772e-06,
+      "seconds": 5.1725826249999045,
+      "prompt_tokens": 2548,
+      "provider": "Parasail",
+      "reasoning_tokens": 159,
+      "retries": []
+    }
+  }
+}

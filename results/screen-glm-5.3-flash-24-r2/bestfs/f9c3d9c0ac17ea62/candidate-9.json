@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "49113903ad8b766a2dfc3d0cf071ba7b249dd65646ccf161c7140d2b869b1fe8",
+  "parent_sha256": "706971a9834fdb68afa7cf358a9ff43015bab31958e6aad01f2084e5658dcbc4",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/f9c3d9c0ac17ea62/candidate-9.rs:114:11\n    |\n114 |     proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/f9c3d9c0ac17ea62/candidate-9.rs:115:17\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n115 |         let a = self.0.ghost_serialize();\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/f9c3d9c0ac17ea62/candidate-9.rs:116:17\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n116 |         let b = self.1.ghost_serialize();\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/f9c3d9c0ac17ea62/candidate-9.rs:117:17\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n117 |         let c = other.0.ghost_serialize();\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/f9c3d9c0ac17ea62/candidate-9.rs:119:16\n    |\n119 |         assert(a.len() == c.len());\n    |                ^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/f9c3d9c0ac17ea62/candidate-9.rs:120:16\n    |\n120 |         assert(a + b =~= (a + b).subrange(0, a.len() as int));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

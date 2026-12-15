@@ -1,0 +1,75 @@
+{
+  "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero",
+  "family": "Anvil",
+  "method": "best-of-n",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 6,
+  "output_tokens": 1604,
+  "verifier_calls": 5,
+  "seconds": 13.903135305999967,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 1389,
+      "completion_tokens": 111,
+      "reasoning_tokens": 0,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 5,
+      "prompt_tokens": 8272,
+      "completion_tokens": 1493,
+      "reasoning_tokens": 0,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 48000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 8,
+    "seconds": 1800,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 3,
+    "unsafe_edit": 1,
+    "compiler_failed": 2
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 2,
+    "unsafe_edit": 1,
+    "compiler_failed": 2
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 2 previous errors|assertion failed|postcondition not satisfied": 2,
+    "unsafe_edit:": 1,
+    "compiler_failed:aborting due to 1 previous error|no method named `to_seq` found for struct `vstd::multiset::Multiset` in the current scope": 1,
+    "compiler_failed:aborting due to 4 previous errors|no method named `to_multiset` found for struct `vstd::multiset::Multiset` in the current scope": 1
+  },
+  "event_counts": {
+    "candidate": 6,
+    "context": 3,
+    "model_call": 6,
+    "expansion": 1,
+    "iteration": 3,
+    "proposal": 5
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 5,
+    "expanded_states": 1,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

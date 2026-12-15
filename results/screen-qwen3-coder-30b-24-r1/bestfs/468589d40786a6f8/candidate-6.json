@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "27fe356975a5afde8412909abbbbfccf88df051b98073716c8ffa598fcc0c59f",
+  "parent_sha256": "3fc3e0f99d257bc914e5c66d8cff9c55a026f863bc7f59e8d04483bdc2217472",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/screen-qwen3-coder-30b-24-r1/bestfs/468589d40786a6f8/candidate-6.rs:7:1\n  |\n7 | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/468589d40786a6f8/candidate-6.rs:8:13\n   |\n8  |     ensures (forall |v| m.count(v) == 0) == (m.len() == 0),\n   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n...\n23 |     assert forall|v| m.len() == 0 implies m.count(v) == 0 by {\n   |     ------ at the end of the function body\n\nerror: assertion failed\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/468589d40786a6f8/candidate-6.rs:10:46\n   |\n10 |     assert forall|v| m.count(v) == 0 implies m.len() == 0 by {\n   |                                              ^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed|postcondition not satisfied"
+}

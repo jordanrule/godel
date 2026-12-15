@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "26d1a181e126bff85288cdd9f307b58c2af9b26b12a41ccb6d9cc57166b9fc75",
+  "parent_sha256": "59e0506b6a6f692c6e1bbe10a71c00bba20a7e5c63f37c4a5a0e18e2b3c45037",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-methods-r2/hierarchical/f95283680ab1ca2e/candidate-2.rs:164:9\n    |\n164 |         assert forall |idx: nat|\n    |         ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: verifying root module (selected functions)\n\nerror: assertion failed\n   --> results/deepseek-methods-r2/hierarchical/f95283680ab1ca2e/candidate-2.rs:168:20\n    |\n168 |             assert(idx <= start + offset);\n    |                    ^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-methods-r2/hierarchical/f95283680ab1ca2e/candidate-2.rs:148:9\n    |\n148 |         forall |idx: nat| next.satisfied_by(ex.suffix(idx)),\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-methods-r2/hierarchical/f95283680ab1ca2e/candidate-2.rs:148:45\n    |\n148 |         forall |idx: nat| next.satisfied_by(ex.suffix(idx)),\n    |                                             ^^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-methods-r2/hierarchical/f95283680ab1ca2e/candidate-2.rs:150:9\n    |\n150 | /         forall |idx: nat|\n151 | |             start <= idx && idx <= start + offset ==> !q.satisfied_by(ex.suffix(idx)),\n    | |_____________________________________________________________________________________^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-methods-r2/hierarchical/f95283680ab1ca2e/candidate-2.rs:151:71\n    |\n151 |             start <= idx && idx <= start + offset ==> !q.satisfied_by(ex.suffix(idx)),\n    |                                                                       ^^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-methods-r2/hierarchical/f95283680ab1ca2e/candidate-2.rs:164:9\n    |\n164 |         assert forall |idx: nat|\n    |         ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-methods-r2/hierarchical/f95283680ab1ca2e/candidate-2.rs:166:37\n    |\n166 |                 ==> !q.satisfied_by(ex.suffix(idx))\n    |                                     ^^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-methods-r2/hierarchical/f95283680ab1ca2e/candidate-2.rs:164:9\n    |\n164 |         assert forall |idx: nat|\n    |         ^^^^^^\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error; 1 warning emitted|assertion failed"
+}

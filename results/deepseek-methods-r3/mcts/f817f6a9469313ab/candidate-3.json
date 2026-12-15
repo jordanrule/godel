@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "559d473f4dcf28770ddcbddbe9f1714a33fb269c1408a67aa50708cbc9d913db",
+  "parent_sha256": "7d971f6557bdb106b2ee7059d024a2a512d60886ef9b3ba37f6bfe4698e2ecec",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 3 verified, 0 errors\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-methods-r3/mcts/f817f6a9469313ab/candidate-3.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-methods-r3/mcts/f817f6a9469313ab/candidate-3.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-methods-r3/mcts/f817f6a9469313ab/candidate-3.rs:75:34\n   |\n75 |         if bools1[bools_end - 1].is_Some() {\n   |                                  ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-methods-r3/mcts/f817f6a9469313ab/candidate-3.rs:77:65\n   |\n77 |             assert(rids1[rids_end - 1] == bools1[bools_end - 1].get_Some_0());\n   |                                                                 ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-methods-r3/mcts/f817f6a9469313ab/candidate-3.rs:99:42\n   |\n99 |             assert(bools2[bools_end - 1].is_Some());\n   |                                          ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-methods-r3/mcts/f817f6a9469313ab/candidate-3.rs:100:42\n    |\n100 |             assert(bools2[bools_end - 1].get_Some_0()\n    |                                          ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-methods-r3/mcts/f817f6a9469313ab/candidate-3.rs:101:42\n    |\n101 |                 == bools1[bools_end - 1].get_Some_0());\n    |                                          ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-methods-r3/mcts/f817f6a9469313ab/candidate-3.rs:103:42\n    |\n103 |                 == bools2[bools_end - 1].get_Some_0());\n    |                                          ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-methods-r3/mcts/f817f6a9469313ab/candidate-3.rs:114:43\n    |\n114 |             assert(!bools1[bools_end - 1].is_Some());\n    |                                           ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-methods-r3/mcts/f817f6a9469313ab/candidate-3.rs:115:43\n    |\n115 |             assert(!bools2[bools_end - 1].is_Some());\n    |                                           ^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-methods-r3/mcts/f817f6a9469313ab/candidate-3.rs:171:5\n    |\n171 |     assert forall|i: int| 0 <= i < bools_end\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-methods-r3/mcts/f817f6a9469313ab/candidate-3.rs:172:53\n    |\n172 |         implies bools.push(Option::Some(rid))[i] == bools[i] by {\n    |                                                     ^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-methods-r3/mcts/f817f6a9469313ab/candidate-3.rs:176:5\n    |\n176 |     assert forall|i: int| 0 <= i < rids_end\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-methods-r3/mcts/f817f6a9469313ab/candidate-3.rs:177:38\n    |\n177 |         implies rids.push(rid)[i] == rids[i] by {\n    |                                      ^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-methods-r3/mcts/f817f6a9469313ab/candidate-3.rs:176:5\n    |\n176 |     assert forall|i: int| 0 <= i < rids_end\n    |     ^^^^^^\n\nwarning: 10 warnings emitted\n\n",
+    "verified": 3,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "79156f980f5074c1d27d0396343a1c3736b6fdcd1bf502d8d1164b1bbda4ca63",
+  "parent_sha256": "eabe3799bea18b91aed2f098066fab83a551b1a29ccaa66ead628e144695cd7f",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-methods-r3/hierarchical/ade5b8616dd50703/candidate-1.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-methods-r3/hierarchical/ade5b8616dd50703/candidate-1.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-methods-r3/hierarchical/ade5b8616dd50703/candidate-1.rs:65:34\n   |\n65 |         if bools1[bools_end - 1].is_Some() {\n   |                                  ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-methods-r3/hierarchical/ade5b8616dd50703/candidate-1.rs:67:64\n   |\n67 |             assert(rids[rids_end - 1] == bools1[bools_end - 1].get_Some_0());\n   |                                                                ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-methods-r3/hierarchical/ade5b8616dd50703/candidate-1.rs:97:42\n   |\n97 |             assert(bools2[bools_end - 1].is_Some());\n   |                                          ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-methods-r3/hierarchical/ade5b8616dd50703/candidate-1.rs:98:64\n   |\n98 |             assert(rids[rids_end - 1] == bools2[bools_end - 1].get_Some_0());\n   |                                                                ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-methods-r3/hierarchical/ade5b8616dd50703/candidate-1.rs:130:43\n    |\n130 |             assert(!bools2[bools_end - 1].is_Some());\n    |                                           ^^^^^^^\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/deepseek-methods-r3/hierarchical/ade5b8616dd50703/candidate-1.rs:76:13\n   |\n76 |             assert forall|i: int| 0 <= i < bools_end - 1 ==> bools1[i] == bools2[i] by {\n   |             ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-methods-r3/hierarchical/ade5b8616dd50703/candidate-1.rs:109:13\n    |\n109 |             assert forall|i: int| 0 <= i < bools_end - 1 ==> bools1[i] == bools2[i] by {\n    |             ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: verifying root module (selected functions)\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-methods-r3/hierarchical/ade5b8616dd50703/candidate-1.rs:41:7\n   |\n41 |   proof fn godel_subgoal_0(\n   |  _______^\n42 | |     bools1: Seq<Option<ReqId>>,\n43 | |     bools2: Seq<Option<ReqId>>,\n44 | |     rids: Seq<ReqId>,\n...  |\n48 | |     rids_end: nat,\n49 | | )\n   | |_^\n\nerror: assertion failed\n  --> results/deepseek-methods-r3/hierarchical/ade5b8616dd50703/candidate-1.rs:77:24\n   |\n77 |                 assert(0 <= i < bools_end);\n   |                        ^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/deepseek-methods-r3/hierarchical/ade5b8616dd50703/candidate-1.rs:110:24\n    |\n110 |                 assert(0 <= i < bools_end);\n    |                        ^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors; 9 warnings emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors; 9 warnings emitted|assertion failed"
+}

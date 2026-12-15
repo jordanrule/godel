@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "6f7b0b840ab6800e02d5c5984e75ee4a624afcdb3792dd93190c72d0b8cf7a62",
+  "parent_sha256": "acb1c2213e08d7b2b84afd80699501bebf1bfdead66ee2d13e5a5a12871efe36",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-8.rs:79:7\n   |\n79 | proof fn lemma_rank_ind<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>, n: usize)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-8.rs:94:28\n   |\n94 |                     assert(ex.suffix(i).suffix(0) =~= ex.suffix(i));\n   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-8.rs:101:28\n    |\n101 |                     assert(p(n).leads_to(p((n - 1) as usize)).satisfied_by(exi));\n    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

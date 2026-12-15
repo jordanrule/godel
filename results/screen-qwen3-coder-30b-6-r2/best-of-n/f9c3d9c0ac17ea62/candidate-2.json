@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "d196cf6450a27b719ef8abb57b3b662b20ce5a96132402d113ce38328ced9bd6",
+  "parent_sha256": "053f02476690ffde706ec4862ebe17bcfdb001a38d1998a96e25a287f2a7c650",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls\n   --> results/screen-qwen3-coder-30b-6-r2/best-of-n/f9c3d9c0ac17ea62/candidate-2.rs:118:17\n    |\n118 |                 reveal(Self::ghost_serialize);\n    |                 ^^^^^^\n\nerror: Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls\n   --> results/screen-qwen3-coder-30b-6-r2/best-of-n/f9c3d9c0ac17ea62/candidate-2.rs:123:17\n    |\n123 |                 reveal(Self::is_marshalable);\n    |                 ^^^^^^\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-6-r2/best-of-n/f9c3d9c0ac17ea62/candidate-2.rs:119:24\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - type parameter from outer item\n...\n119 |                 reveal(T::ghost_serialize);\n    |                       -^^^^^^^^^^^^^^^^^^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-6-r2/best-of-n/f9c3d9c0ac17ea62/candidate-2.rs:120:24\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - type parameter from outer item\n...\n120 |                 reveal(U::ghost_serialize);\n    |                       -^^^^^^^^^^^^^^^^^^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<U>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-6-r2/best-of-n/f9c3d9c0ac17ea62/candidate-2.rs:121:24\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - type parameter from outer item\n...\n121 |                 reveal(T::is_marshalable);\n    |                       -^^^^^^^^^^^^^^^^^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-6-r2/best-of-n/f9c3d9c0ac17ea62/candidate-2.rs:122:24\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - type parameter from outer item\n...\n122 |                 reveal(U::is_marshalable);\n    |                       -^^^^^^^^^^^^^^^^^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<U>`\n\nerror: aborting due to 6 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls|aborting due to 6 previous errors|can't use generic parameters from outer item"
+}

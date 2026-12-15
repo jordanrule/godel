@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "b21b2975630ddfa827e193f738e5e1b68c6504e28689dc2143c93ca1532954fb",
+  "parent_sha256": "502fa2a0337704851e159f497f9e0bee0d9d5521623ab7bcbd8564a6b831873d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0407]: method `lemma_concat_injective` is not a member of trait `Marshalable`\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-9.rs:114:7\n    |\n114 |   proof fn lemma_concat_injective<A>(a1: Seq<A>, a2: Seq<A>, b1: Seq<A>, b2: Seq<A>)\n    |  _______^\n115 | |     requires\n116 | |         a1 + a2 == b1 + b2,\n117 | |         a1.len() + a2.len() == b1.len() + b2.len(),\n...   |\n143 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-9.rs:121:18\n    |\n114 | proof fn lemma_concat_injective<A>(a1: Seq<A>, a2: Seq<A>, b1: Seq<A>, b2: Seq<A>)\n    |                                 - type parameter from outer item\n...\n121 |     reveal(Seq::<A>::concat);\n    |           -      ^ use of generic parameter from outer item\n    |           |\n    |           help: try introducing a local generic parameter here: `<A>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-9.rs:122:18\n    |\n114 | proof fn lemma_concat_injective<A>(a1: Seq<A>, a2: Seq<A>, b1: Seq<A>, b2: Seq<A>)\n    |                                 - type parameter from outer item\n...\n122 |     reveal(Seq::<A>::len);\n    |           -      ^ use of generic parameter from outer item\n    |           |\n    |           help: try introducing a local generic parameter here: `<A>`\n\nerror[E0425]: cannot find function `lemma_concat_injective` in this scope\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-9.rs:149:9\n    |\n149 |         lemma_concat_injective(self.0.ghost_serialize(), self.1.ghost_serialize(), other.0.ghost_serialize(), other.1.ghost_serialize());\n    |         ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 4 previous errors\n\nSome errors have detailed explanations: E0401, E0407, E0425.\nFor more information about an error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic",
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|can't use generic parameters from outer item|cannot find function `lemma_concat_injective` in this scope|method `lemma_concat_injective` is not a member of trait `Marshalable`"
+}

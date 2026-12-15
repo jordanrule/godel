@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "f09d03071c0afa6d8970124371f145420ed83a92ea173da583493c61f93abb14",
+  "parent_sha256": "b6608083c9ca0f0aeb30872a60d9b7910c8ffaefaff71af310137b692fb25605",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: triggers cannot contain let/forall/exists/lambda/choose\n  --> results/deepseek-methods-r1/best-of-n/5d85525485c94fe5/candidate-4.rs:82:97\n   |\n82 |     assert((exists |a: A| #[trigger] f(a, ex.head())) <==> (exists |a: A| #[trigger] lift_state(|t: T| f(a, t)).satisfied_by(ex)));\n   |                                                                                                 ^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "invalid_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose"
+}

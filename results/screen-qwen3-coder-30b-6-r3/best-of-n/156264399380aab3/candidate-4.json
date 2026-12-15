@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "95d68285818f7def95e1096b28bda0b6dfa9d4b8482e18cd366cec07e07b5101",
+  "parent_sha256": "abaca6366e65852f9da053d2b816fe811778c4c69c47bf7aea1bd460be1566ab",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/156264399380aab3/candidate-4.rs:145:35\n    |\n123 | proof fn lemma_LogContainsEntriesUpToHere_from_ranges<DT: Dispatch>(\n    |                                                       -- type parameter from outer item\n...\n145 |         reveal(LogRangeNoNodeId::<DT>);\n    |               -                   ^^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/156264399380aab3/candidate-4.rs:188:39\n    |\n158 | proof fn concat_LogRangeNoNodeId_LogRangeMatchesQueue<DT: Dispatch>(\n    |                                                       -- type parameter from outer item\n...\n188 |         reveal(LogRangeMatchesQueue::<DT>);\n    |               -                       ^^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0425]: cannot find value `_nodeId` in this scope\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/156264399380aab3/candidate-4.rs:131:37\n    |\n131 |         LogRangeNoNodeId(log, a, b, _nodeId),\n    |                                     ^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `_queue` in this scope\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/156264399380aab3/candidate-4.rs:132:30\n    |\n132 |         LogRangeMatchesQueue(_queue, log, _queueIndex, b, c, _nodeId, _updates),\n    |                              ^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `_queueIndex` in this scope\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/156264399380aab3/candidate-4.rs:132:43\n    |\n132 |         LogRangeMatchesQueue(_queue, log, _queueIndex, b, c, _nodeId, _updates),\n    |                                           ^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `_nodeId` in this scope\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/156264399380aab3/candidate-4.rs:132:62\n    |\n132 |         LogRangeMatchesQueue(_queue, log, _queueIndex, b, c, _nodeId, _updates),\n    |                                                              ^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `_updates` in this scope\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/156264399380aab3/candidate-4.rs:132:71\n    |\n132 |         LogRangeMatchesQueue(_queue, log, _queueIndex, b, c, _nodeId, _updates),\n    |                                                                       ^^^^^^^^ not found in this scope\n\nerror: aborting due to 7 previous errors\n\nSome errors have detailed explanations: E0401, E0425.\nFor more information about an error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic",
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 7 previous errors|can't use generic parameters from outer item|cannot find value `_nodeId` in this scope|cannot find value `_queueIndex` in this scope|cannot find value `_queue` in this scope|cannot find value `_updates` in this scope"
+}

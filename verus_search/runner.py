@@ -45,6 +45,9 @@ def run(config, selection, out, methods):
         raise ValueError("workers must be a positive integer")
     if type(config["seed"]) is not int or not 0 <= config["seed"] < 2 ** 32:
         raise ValueError("seed must be an unsigned 32-bit integer")
+    repeat = config.get("repeat", 0)
+    if type(repeat) is not int or repeat < 0:
+        raise ValueError("repeat must be a nonnegative integer")
     for key in ("verify_timeout", "request_timeout"):
         if not isinstance(config[key], (int, float)) or not 0 < config[key] < float("inf"):
             raise ValueError(f"{key} must be finite and positive")
@@ -84,7 +87,9 @@ def run(config, selection, out, methods):
     save_json(out / "provenance.json", meta)
 
     def attempt(method, task):
-        task_seed = (config["seed"] + int(digest(task["id"])[:8], 16)) % (2 ** 32)
+        # Repeats share the frozen seed and schedule; only the per-call sampling seeds move.
+        task_seed = (config["seed"] + int(digest(task["id"])[:8], 16)
+                     + 1_000_003 * repeat) % (2 ** 32)
         session = Session(config, task, models, library,
                           out / method / digest(task["id"])[:16], limits, task_seed, examples)
         try:

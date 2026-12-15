@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "af70450e3c64823c6266d7d8e4af3f6f6e92eb79ffbbe4c441f59067b6651a5c",
+  "parent_sha256": "080a7c07d36e2a5d5396b2bce6edcc9cb9ee07ac13c42a5698ae761e9350f9e4",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/ade5b8616dd50703/candidate-7.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/ade5b8616dd50703/candidate-7.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror[E0599]: no method named `get_some_0` found for enum `std::option::Option` in the current scope\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/ade5b8616dd50703/candidate-7.rs:65:52\n   |\n65 |             assert(rids[rids_end - 1] == last_bool.get_some_0());\n   |                                                    ^^^^^^^^^^\n   |\nhelp: there is a method `get_Some_0` with a similar name (notice the capitalization difference)\n   |\n65 -             assert(rids[rids_end - 1] == last_bool.get_some_0());\n65 +             assert(rids[rids_end - 1] == last_bool.get_Some_0());\n   |\n\nerror: aborting due to 1 previous error; 2 warnings emitted\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 2 warnings emitted|no method named `get_some_0` found for enum `std::option::Option` in the current scope"
+}

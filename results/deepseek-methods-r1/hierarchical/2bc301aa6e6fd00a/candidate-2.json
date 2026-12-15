@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "64360e01727eaacc2cda3c87e3c197e21ba84ad6886e5fc01e669850df2351db",
+  "parent_sha256": "f1a3fb7c7bf5ab4dfe7eaffcfbd6e7d52a72bf697f66a748b65f198b3525ed0d",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 2 verified, 4 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nerror: assertion failed\n  --> results/deepseek-methods-r1/hierarchical/2bc301aa6e6fd00a/candidate-2.rs:32:12\n   |\n32 |     assert(i == (i / b) * b + i % b) by (nonlinear_arith);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-methods-r1/hierarchical/2bc301aa6e6fd00a/candidate-2.rs:40:12\n   |\n40 |     assert(i + b == (i / b + 1) * b + i % b) by (nonlinear_arith);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-methods-r1/hierarchical/2bc301aa6e6fd00a/candidate-2.rs:41:12\n   |\n41 |     assert(i + b == ((i + b) / b) * b + (i + b) % b) by (nonlinear_arith);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-methods-r1/hierarchical/2bc301aa6e6fd00a/candidate-2.rs:43:12\n   |\n43 |     assert((i + b) / b == i / b + 1) by (nonlinear_arith);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 4 previous errors\n\n",
+    "verified": 2,
+    "errors": 4,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 4 previous errors|assertion failed"
+}

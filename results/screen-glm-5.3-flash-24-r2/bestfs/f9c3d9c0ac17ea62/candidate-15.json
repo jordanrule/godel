@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 15,
+  "source_sha256": "ebe38e694c5ee9aff7e4eb8e423ecb687097f486f261d703e83df1d54258f470",
+  "parent_sha256": "6592091df7c2af6f8b9f9348e3aa610d6ad401341e5611e0f7e1a463de94d97b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0407]: method `lemma_split_concat` is not a member of trait `Marshalable`\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/f9c3d9c0ac17ea62/candidate-15.rs:114:7\n    |\n114 |   proof fn lemma_split_concat(a: Seq<u8>, b: Seq<u8>, c: Seq<u8>, d: Seq<u8>)\n    |  _______^\n115 | |         requires\n116 | |             a.len() == c.len(),\n117 | |             a + b == c + d,\n...   |\n124 | |         assert(b =~= d);\n125 | |     }\n    | |_____^ not a member of trait `Marshalable`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0407`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|method `lemma_split_concat` is not a member of trait `Marshalable`"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "21863d2aba9a3c814d736adc698138d8ff7949729334ea5570d100172e2d8d30",
+  "parent_sha256": "e58d6615fc1910d1276a0ff5dd8dcbe731374603d6cef30749e0d440653a5f73",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0618]: expected function, found `()`\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f95283680ab1ca2e/candidate-3.rs:168:20\n    |\n167 |             let not_q = not_eventually_unfold(ex.suffix(i), q);\n    |                 ----- `not_q` has type `()`\n168 |             assert(not_q(j));\n    |                    ^^^^^---\n    |                    |\n    |                    call expression requires function\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0618`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|expected function, found `()`"
+}

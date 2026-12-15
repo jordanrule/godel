@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "124debdd6df1ddec71a2f3acf97f2bc27b22df22772d5539dc1b174bf7a431ad",
+  "parent_sha256": "7d971f6557bdb106b2ee7059d024a2a512d60886ef9b3ba37f6bfe4698e2ecec",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `rids_match_push` in this scope\n  --> results/screen-glm-5.3-flash-6-r3/direct/f817f6a9469313ab/candidate-1.rs:63:5\n   |\n9  | / pub open spec fn rids_match(\n10 | |     bools: Seq<Option<ReqId>>,\n11 | |     rids: Seq<ReqId>,\n12 | |     bools_start: nat,\n...  |\n38 | | }\n   | |_- similarly named function `rids_match` defined here\n...\n63 |       rids_match_push(bools, rids, bools_start, bools_end, rids_start, rids_end, rid);\n   |       ^^^^^^^^^^^^^^^ help: a function with a similar name exists: `rids_match`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `rids_match_push` in this scope"
+}

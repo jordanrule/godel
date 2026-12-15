@@ -1,0 +1,88 @@
+{
+  "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none",
+  "family": "NodeReplication",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 12792,
+  "verifier_calls": 15,
+  "seconds": 73.15484795800012,
+  "roles": {
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 18466,
+      "completion_tokens": 819,
+      "reasoning_tokens": 0,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 19,
+      "prompt_tokens": 70159,
+      "completion_tokens": 11973,
+      "reasoning_tokens": 0,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "compiler_failed": 13,
+    "unsafe_edit": 4,
+    "syntax_failed": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 13,
+    "unsafe_edit": 4,
+    "proof_failed": 1,
+    "syntax_failed": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 3 previous errors; 2 warnings emitted|arguments to this function are incorrect|mismatched types|no method named `get_some_0` found for enum `std::option::Option` in the current scope": 1,
+    "compiler_failed:aborting due to 7 previous errors; 4 warnings emitted|arguments to this function are incorrect|in expressions, `_` can only be used on the left-hand side of an assignment|mismatched types": 1,
+    "compiler_failed:aborting due to 6 previous errors; 7 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 2 previous errors; 13 warnings emitted|arguments to this function are incorrect|mismatched types": 1,
+    "unsafe_edit:": 4,
+    "compiler_failed:aborting due to 1 previous error; 3 warnings emitted|recursive function must have a decreases clause": 1,
+    "compiler_failed:aborting due to 1 previous error; 2 warnings emitted|no method named `get_some_0` found for enum `std::option::Option` in the current scope": 1,
+    "compiler_failed:aborting due to 1 previous error; 2 warnings emitted|recursive function must have a decreases clause": 1,
+    "compiler_failed:aborting due to 2 previous errors; 4 warnings emitted|arguments to this function are incorrect|type annotations needed": 1,
+    "compiler_failed:aborting due to 1 previous error; 4 warnings emitted|type annotations needed": 1,
+    "compiler_failed:aborting due to 1 previous error; 5 warnings emitted|type annotations needed": 1,
+    "compiler_failed:aborting due to 2 previous errors; 7 warnings emitted|mismatched types": 2,
+    "compiler_failed:aborting due to 2 previous errors; 6 warnings emitted|mismatched types": 1,
+    "proof_failed:aborting due to 2 previous errors; 13 warnings emitted|assertion failed": 1,
+    "syntax_failed:": 1
+  },
+  "event_counts": {
+    "candidate": 20,
+    "iteration": 5,
+    "context": 5,
+    "model_call": 24,
+    "expansion": 5,
+    "proposal": 20
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 20,
+    "expanded_states": 5,
+    "max_depth": 2,
+    "max_fanout": 4,
+    "sibling_proposals": 15,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

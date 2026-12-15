@@ -1,0 +1,86 @@
+{
+  "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert",
+  "family": "IronKV",
+  "method": "bestfs",
+  "solved": true,
+  "status": "solved",
+  "calls": 10,
+  "output_tokens": 5261,
+  "verifier_calls": 5,
+  "seconds": 39.8005426159998,
+  "roles": {
+    "planner": {
+      "calls": 2,
+      "prompt_tokens": 2886,
+      "completion_tokens": 778,
+      "reasoning_tokens": 193,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 8,
+      "prompt_tokens": 12021,
+      "completion_tokens": 4483,
+      "reasoning_tokens": 2069,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 3,
+    "compiler_failed": 1,
+    "syntax_failed": 1,
+    "unsafe_edit": 3,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 1,
+    "syntax_failed": 1,
+    "unsafe_edit": 3,
+    "proof_failed": 2,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`": 1,
+    "syntax_failed:": 1,
+    "unsafe_edit:": 3,
+    "proof_failed:aborting due to 1 previous error|assertion failed": 2,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 9,
+    "iteration": 2,
+    "context": 2,
+    "model_call": 10,
+    "expansion": 2,
+    "proposal": 8
+  },
+  "search": {
+    "iterations": 2,
+    "proposals": 8,
+    "expanded_states": 2,
+    "max_depth": 2,
+    "max_fanout": 4,
+    "sibling_proposals": 6,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 2,
+      "calls": 10,
+      "verifier_calls": 5,
+      "candidate_index": 8,
+      "seconds": 39.80037148800011
+    }
+  }
+}

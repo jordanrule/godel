@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 18,
+  "source_sha256": "2bceb62bf1e44e4140f2189651609efc10d0815168f16e331e46b2c80526e880",
+  "parent_sha256": "abae11f23994f0e9ab878b124ef9b8e7243a56f1c5da8720d833e384200a8148",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `q` in this scope\n  --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:80:20\n   |\n80 |         #[trigger] q.satisfied_by(ex) ==> (exists |a: A| #[trigger] f(a, (ex.nat_to_state)(0)))\n   |                    ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `q` in this scope\n  --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:87:78\n   |\n87 |         (exists |a: A| #[trigger] f(a, (ex.nat_to_state)(0))) ==> #[trigger] q.satisfied_by(ex)\n   |                                                                              ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `q` in this scope\n  --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:89:16\n   |\n89 |         assert(q.satisfied_by(ex) == (exists |a: A| #[trigger] (lift_state(|t| f(a, t))).satisfied_by(ex)));\n   |                ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `p` in this scope\n  --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:93:20\n   |\n93 |         #[trigger] p.satisfied_by(ex) <==> (exists |a: A| #[trigger] f(a, (ex.nat_to_state)(0)))\n   |                    ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `p` in this scope\n  --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:95:16\n   |\n95 |         assert(p.satisfied_by(ex) == (exists |a: A| #[trigger] f(a, (ex.nat_to_state)(0))));\n   |                ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `p` in this scope\n  --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:99:20\n   |\n99 |         #[trigger] p.implies(q).satisfied_by(ex)\n   |                    ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `q` in this scope\n  --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:99:30\n   |\n99 |         #[trigger] p.implies(q).satisfied_by(ex)\n   |                              ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `p` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:101:16\n    |\n101 |         assert(p.satisfied_by(ex) ==> q.satisfied_by(ex));\n    |                ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `q` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:101:39\n    |\n101 |         assert(p.satisfied_by(ex) ==> q.satisfied_by(ex));\n    |                                       ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `p` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:103:18\n    |\n103 |     assert(valid(p.implies(q)));\n    |                  ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `q` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:103:28\n    |\n103 |     assert(valid(p.implies(q)));\n    |                            ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `q` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:106:20\n    |\n106 |         #[trigger] q.implies(p).satisfied_by(ex)\n    |                    ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `p` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:106:30\n    |\n106 |         #[trigger] q.implies(p).satisfied_by(ex)\n    |                              ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `q` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:108:16\n    |\n108 |         assert(q.satisfied_by(ex) ==> p.satisfied_by(ex));\n    |                ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `p` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:108:39\n    |\n108 |         assert(q.satisfied_by(ex) ==> p.satisfied_by(ex));\n    |                                       ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `q` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:110:18\n    |\n110 |     assert(valid(q.implies(p)));\n    |                  ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `p` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:110:28\n    |\n110 |     assert(valid(q.implies(p)));\n    |                            ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `p` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:112:24\n    |\n112 |     temp_pred_equality(p, q);\n    |                        ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `q` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:112:27\n    |\n112 |     temp_pred_equality(p, q);\n    |                           ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `p` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:113:12\n    |\n113 |     assert(p == q);\n    |            ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `q` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-18.rs:113:17\n    |\n113 |     assert(p == q);\n    |                 ^ help: a local variable with a similar name exists: `f`\n\nerror: aborting due to 21 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 21 previous errors|cannot find value `p` in this scope|cannot find value `q` in this scope"
+}

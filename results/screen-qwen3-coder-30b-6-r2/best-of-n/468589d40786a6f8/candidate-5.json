@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "c1ceedaa73dfa37c81fa42bfc78b8ff0c24753c17c244f8783f4ac39b632dcfc",
+  "parent_sha256": "4eb1ec3a1b9a4620318578026f2914567b11ed9b614ac79907166e370bc522ce",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `to_multiset` found for struct `vstd::multiset::Multiset` in the current scope\n  --> results/screen-qwen3-coder-30b-6-r2/best-of-n/468589d40786a6f8/candidate-5.rs:11:32\n   |\n11 |     assert(m.len() == 0 <==> m.to_multiset().len() == 0);\n   |                                ^^^^^^^^^^^ method not found in `Multiset<V>`\n\nerror[E0599]: no method named `to_multiset` found for struct `vstd::multiset::Multiset` in the current scope\n  --> results/screen-qwen3-coder-30b-6-r2/best-of-n/468589d40786a6f8/candidate-5.rs:14:14\n   |\n14 |     assert(m.to_multiset().len() == 0 <==> (forall |v| m.count(v) == 0));\n   |              ^^^^^^^^^^^ method not found in `Multiset<V>`\n\nerror[E0599]: no method named `to_multiset` found for struct `vstd::multiset::Multiset` in the current scope\n  --> results/screen-qwen3-coder-30b-6-r2/best-of-n/468589d40786a6f8/candidate-5.rs:17:33\n   |\n17 |     assert((m.len() == 0 <==> m.to_multiset().len() == 0) && \n   |                                 ^^^^^^^^^^^ method not found in `Multiset<V>`\n\nerror[E0599]: no method named `to_multiset` found for struct `vstd::multiset::Multiset` in the current scope\n  --> results/screen-qwen3-coder-30b-6-r2/best-of-n/468589d40786a6f8/candidate-5.rs:18:15\n   |\n18 |            (m.to_multiset().len() == 0 <==> (forall |v| m.count(v) == 0)));\n   |               ^^^^^^^^^^^ method not found in `Multiset<V>`\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|no method named `to_multiset` found for struct `vstd::multiset::Multiset` in the current scope"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "1c131b7ca6fdda1080884e25937347d3ccfbfeec366b086d22003c38ad7f3e94",
+  "parent_sha256": "e58d6615fc1910d1276a0ff5dd8dcbe731374603d6cef30749e0d440653a5f73",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `nat_to_state` found for struct `Execution` in the current scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-2.rs:138:63\n    |\n8   | pub struct Execution<T> {\n    | ----------------------- method `nat_to_state` not found for this struct\n...\n138 |     assert forall|n: nat| #[trigger] (ex.suffix(i).suffix(j)).nat_to_state(n)\n    |                                                               ^^^^^^^^^^^^--- help: remove the arguments\n    |                                                               |\n    |                                                               field, not a method\n\nerror[E0599]: no method named `nat_to_state` found for struct `Execution` in the current scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-2.rs:139:31\n    |\n8   | pub struct Execution<T> {\n    | ----------------------- method `nat_to_state` not found for this struct\n...\n139 |         == (ex.suffix(i + j)).nat_to_state(n) by {\n    |                               ^^^^^^^^^^^^--- help: remove the arguments\n    |                               |\n    |                               field, not a method\n\nerror[E0599]: no method named `nat_to_state` found for struct `Execution` in the current scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-2.rs:140:41\n    |\n8   | pub struct Execution<T> {\n    | ----------------------- method `nat_to_state` not found for this struct\n...\n140 |         assert((ex.suffix(i).suffix(j)).nat_to_state(n) == (ex.nat_to_state)(n + j + i));\n    |                                         ^^^^^^^^^^^^--- help: remove the arguments\n    |                                         |\n    |                                         field, not a method\n\nerror[E0599]: no method named `nat_to_state` found for struct `Execution` in the current scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-2.rs:141:35\n    |\n8   | pub struct Execution<T> {\n    | ----------------------- method `nat_to_state` not found for this struct\n...\n141 |         assert((ex.suffix(i + j)).nat_to_state(n) == (ex.nat_to_state)(n + i + j));\n    |                                   ^^^^^^^^^^^^--- help: remove the arguments\n    |                                   |\n    |                                   field, not a method\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|no method named `nat_to_state` found for struct `Execution` in the current scope"
+}

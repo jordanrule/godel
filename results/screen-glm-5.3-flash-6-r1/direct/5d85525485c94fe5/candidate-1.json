@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "03f5d61a21c14d4db851574baeea07331a9baa5a317208af4f001c0dd0f886b5",
+  "parent_sha256": "c9f2aae5ba0dc753bf9cb10e6de106bc5c9f36f57f97b4cea2327565959a1cfd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `pred` found for struct `TempPred` in the current scope\n  --> results/screen-glm-5.3-flash-6-r1/direct/5d85525485c94fe5/candidate-1.rs:92:72\n   |\n24 | pub struct TempPred<T> {\n   | ---------------------- method `pred` not found for this struct\n...\n92 |         #[trigger] lift_state(|t: T| exists |a: A| #[trigger] f(a, t)).pred(ex)\n   |                                                                        ^^^^---- help: remove the arguments\n   |                                                                        |\n   |                                                                        field, not a method\n\nerror[E0599]: no method named `pred` found for struct `TempPred` in the current scope\n  --> results/screen-glm-5.3-flash-6-r1/direct/5d85525485c94fe5/candidate-1.rs:93:69\n   |\n24 | pub struct TempPred<T> {\n   | ---------------------- method `pred` not found for this struct\n...\n93 |         == #[trigger] tla_exists(|a: A| lift_state(|t: T| f(a, t))).pred(ex) by {\n   |                                                                     ^^^^---- help: remove the arguments\n   |                                                                     |\n   |                                                                     field, not a method\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|no method named `pred` found for struct `TempPred` in the current scope"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "759476a4371bd4c51ee8e2da7d92967eb85996dfd5e54e5cb7d751da8467b578",
+  "parent_sha256": "7d971f6557bdb106b2ee7059d024a2a512d60886ef9b3ba37f6bfe4698e2ecec",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `new_rids_start` in this scope\n  --> results/screen-qwen3-coder-30b-6-r1/best-of-n/f817f6a9469313ab/candidate-4.rs:71:16\n   |\n71 |         assert(new_rids_start == rids_start);\n   |                ^^^^^^^^^^^^^^ help: a local variable with a similar name exists: `rids_start`\n\nerror[E0425]: cannot find value `new_rids_end` in this scope\n  --> results/screen-qwen3-coder-30b-6-r1/best-of-n/f817f6a9469313ab/candidate-4.rs:72:16\n   |\n72 |         assert(new_rids_end == rids_end);\n   |                ^^^^^^^^^^^^ help: a local variable with a similar name exists: `new_rids`\n\nerror[E0425]: cannot find value `new_bools_end` in this scope\n  --> results/screen-qwen3-coder-30b-6-r1/best-of-n/f817f6a9469313ab/candidate-4.rs:73:16\n   |\n73 |         assert(new_bools_end == bools_end);\n   |                ^^^^^^^^^^^^^ help: a local variable with a similar name exists: `bools_end`\n\nerror[E0425]: cannot find value `new_bools_start` in this scope\n  --> results/screen-qwen3-coder-30b-6-r1/best-of-n/f817f6a9469313ab/candidate-4.rs:74:16\n   |\n74 |         assert(new_bools_start == bools_start);\n   |                ^^^^^^^^^^^^^^^ help: a local variable with a similar name exists: `bools_start`\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|cannot find value `new_bools_end` in this scope|cannot find value `new_bools_start` in this scope|cannot find value `new_rids_end` in this scope|cannot find value `new_rids_start` in this scope"
+}

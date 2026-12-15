@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "63a39524457cfdfa89d4f0550cedae53a1e7c9c36bcea7823f3d0b49a99f12e0",
+  "parent_sha256": "1fb1a42f1f9b7f2ebfac31dd75bd58da9250d542df26369b5f474c04182ae244",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `shifted_update_premise` is defined multiple times\n   --> results/screen-glm-5.3-flash-6-r1/best-of-n/abcbea2b55cc3e1c/candidate-4.rs:136:7\n    |\n107 |   proof fn shifted_update_premise<DT: Dispatch>(\n    |  _______-\n108 | |     updates1: Map<ReqId, UpdateState<DT>>,\n109 | |     updates2: Map<ReqId, UpdateState<DT>>,\n110 | |     lo1: LogIdx,\n...   |\n134 | | }\n    | |_- previous definition of the value `shifted_update_premise` here\n135 |\n136 |   proof fn shifted_update_premise<DT: Dispatch>(\n    |  _______^\n137 | |     updates1: Map<ReqId, UpdateState<DT>>,\n138 | |     updates2: Map<ReqId, UpdateState<DT>>,\n139 | |     lo1: LogIdx,\n...   |\n157 | | }\n    | |_^ `shifted_update_premise` redefined here\n    |\n    = note: `shifted_update_premise` must be defined only once in the value namespace of this module\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|the name `shifted_update_premise` is defined multiple times"
+}

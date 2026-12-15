@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 16,
+  "source_sha256": "614112f4a774d8ff03dda06352816e9072c00da588af59d9c3fb0c70007b004c",
+  "parent_sha256": "e03a2ac4e131fc61782b5e50da102de068fe29506658a58ee5a9e8d88e5bd4c9",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_small_mod` in this scope\n  --> results/screen-glm-5.3-flash-24-r3/bestfs/2bc301aa6e6fd00a/candidate-16.rs:32:13\n   |\n32 |             lemma_small_mod((i % b) as nat, b as nat);\n   |             ^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_small_mod;\n   |\n\nerror[E0425]: cannot find function `lemma_small_mod` in this scope\n  --> results/screen-glm-5.3-flash-24-r3/bestfs/2bc301aa6e6fd00a/candidate-16.rs:45:13\n   |\n45 |             lemma_small_mod((i % b) as nat, b as nat);\n   |             ^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_small_mod;\n   |\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_small_mod` in this scope"
+}

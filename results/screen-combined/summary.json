@@ -1,0 +1,409 @@
+{
+ "qwen3-coder-30b|direct": {
+  "n": 54,
+  "solved": 1,
+  "per": [
+   0,
+   1,
+   0
+  ],
+  "A": 0,
+  "I": 0,
+  "N": 1,
+  "calls": 48,
+  "cost": 0.03843045000000001,
+  "capped": 1,
+  "checked": 47,
+  "logical": 6,
+  "reason": 0,
+  "comp": 33309,
+  "median_call_s": 2.1935063610000043,
+  "tasks": {
+   "NO__spec__unbounded_log__element_outside_set": 1
+  },
+  "statuses": {
+   "context_limit": 6,
+   "unsolved": 46,
+   "invalid_candidate": 1,
+   "solved": 1
+  }
+ },
+ "qwen3-coder-30b|best-of-n": {
+  "n": 54,
+  "solved": 2,
+  "per": [
+   1,
+   1,
+   0
+  ],
+  "A": 1,
+  "I": 0,
+  "N": 1,
+  "calls": 269,
+  "cost": 0.1918373999999999,
+  "capped": 1,
+  "checked": 189,
+  "logical": 32,
+  "reason": 0,
+  "comp": 129663,
+  "median_call_s": 2.254283315000066,
+  "tasks": {
+   "AL__len_is_zero_means_count_for_each_value_is_zero": 1,
+   "NO__spec__unbounded_log__element_outside_set": 1
+  },
+  "statuses": {
+   "unsolved": 22,
+   "model_budget": 24,
+   "context_limit": 6,
+   "solved": 2
+  }
+ },
+ "qwen3-coder-30b|bestfs": {
+  "n": 54,
+  "solved": 6,
+  "per": [
+   2,
+   3,
+   1
+  ],
+  "A": 0,
+  "I": 4,
+  "N": 2,
+  "calls": 998,
+  "cost": 0.6970699499999998,
+  "capped": 5,
+  "checked": 631,
+  "logical": 99,
+  "reason": 0,
+  "comp": 442162,
+  "median_call_s": 1.8816757675000417,
+  "tasks": {
+   "NO__spec__unbounded_log__element_outside_set": 2,
+   "IR__net_sht_v__sht_marshal_data_injective": 3,
+   "IR__verus_extra__lemma_set_map_insert": 1
+  },
+  "statuses": {
+   "model_budget": 39,
+   "solved": 6,
+   "context_limit": 6,
+   "unsolved": 3
+  }
+ },
+ "qwen4-35b|direct": {
+  "n": 54,
+  "solved": 4,
+  "per": [
+   2,
+   1,
+   1
+  ],
+  "A": 2,
+  "I": 0,
+  "N": 2,
+  "calls": 48,
+  "cost": 0.13317030000000002,
+  "capped": 39,
+  "checked": 9,
+  "logical": 5,
+  "reason": 346901,
+  "comp": 348247,
+  "median_call_s": 46.13684986050015,
+  "tasks": {
+   "NO__spec__unbounded_log__element_outside_set": 2,
+   "AL__leads_to_rank_step_one_usize": 2
+  },
+  "statuses": {
+   "context_limit": 6,
+   "invalid_candidate": 39,
+   "solved": 4,
+   "unsolved": 5
+  }
+ },
+ "qwen4-35b|best-of-n": {
+  "n": 54,
+  "solved": 3,
+  "per": [
+   2,
+   0,
+   1
+  ],
+  "A": 1,
+  "I": 0,
+  "N": 2,
+  "calls": 124,
+  "cost": 0.3199438799999999,
+  "capped": 88,
+  "checked": 9,
+  "logical": 5,
+  "reason": 819720,
+  "comp": 833430,
+  "median_call_s": 45.27951144849999,
+  "tasks": {
+   "NO__spec__unbounded_log__element_outside_set": 2,
+   "AL__len_is_zero_means_count_for_each_value_is_zero": 1
+  },
+  "statuses": {
+   "invalid_plan": 21,
+   "context_limit": 6,
+   "invalid_candidate": 23,
+   "solved": 3,
+   "inference_error": 1
+  }
+ },
+ "qwen4-35b|bestfs": {
+  "n": 54,
+  "solved": 4,
+  "per": [
+   2,
+   2,
+   0
+  ],
+  "A": 1,
+  "I": 0,
+  "N": 3,
+  "calls": 230,
+  "cost": 0.49439742,
+  "capped": 124,
+  "checked": 56,
+  "logical": 10,
+  "reason": 1237756,
+  "comp": 1279877,
+  "median_call_s": 36.794166053000026,
+  "tasks": {
+   "NO__spec__unbounded_log__element_outside_set": 2,
+   "AL__leads_to_rank_step_one_usize": 1,
+   "NO__exec__utils__rids_match_add_none": 1
+  },
+  "statuses": {
+   "invalid_plan": 25,
+   "solved": 4,
+   "context_limit": 6,
+   "invalid_candidate": 15,
+   "model_budget": 4
+  }
+ },
+ "deepseek-v4.1-flash|direct": {
+  "n": 54,
+  "solved": 16,
+  "per": [
+   5,
+   6,
+   5
+  ],
+  "A": 8,
+  "I": 0,
+  "N": 8,
+  "calls": 48,
+  "cost": 0.06743699871999999,
+  "capped": 13,
+  "checked": 35,
+  "logical": 19,
+  "reason": 197595,
+  "comp": 214666,
+  "median_call_s": 49.645116460999816,
+  "tasks": {
+   "NO__spec__unbounded_log__element_outside_set": 3,
+   "AL__len_is_zero_means_count_for_each_value_is_zero": 3,
+   "NO__exec__utils__rids_match_add_rid": 2,
+   "AL__leads_to_rank_step_one_usize": 3,
+   "NO__exec__utils__rids_match_add_none": 3,
+   "AL__always_p_or_eventually_q": 2
+  },
+  "statuses": {
+   "context_limit": 6,
+   "unsolved": 19,
+   "solved": 16,
+   "invalid_candidate": 13
+  }
+ },
+ "deepseek-v4.1-flash|best-of-n": {
+  "n": 54,
+  "solved": 17,
+  "per": [
+   4,
+   6,
+   7
+  ],
+  "A": 7,
+  "I": 1,
+  "N": 9,
+  "calls": 187,
+  "cost": 0.23135975632000003,
+  "capped": 50,
+  "checked": 84,
+  "logical": 30,
+  "reason": 681696,
+  "comp": 743018,
+  "median_call_s": 34.83103820200006,
+  "tasks": {
+   "AL__len_is_zero_means_count_for_each_value_is_zero": 3,
+   "NO__exec__utils__rids_match_add_rid": 3,
+   "AL__leads_to_rank_step_one_usize": 3,
+   "NO__spec__unbounded_log__element_outside_set": 3,
+   "NO__exec__utils__rids_match_add_none": 2,
+   "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change": 1,
+   "AL__always_p_or_eventually_q": 1,
+   "IR__verus_extra__lemma_set_map_insert": 1
+  },
+  "statuses": {
+   "model_budget": 6,
+   "context_limit": 6,
+   "solved": 17,
+   "invalid_plan": 1,
+   "invalid_candidate": 15,
+   "unsolved": 9
+  }
+ },
+ "deepseek-v4.1-flash|bestfs": {
+  "n": 54,
+  "solved": 23,
+  "per": [
+   8,
+   8,
+   7
+  ],
+  "A": 8,
+  "I": 5,
+  "N": 10,
+  "calls": 365,
+  "cost": 0.37109446752000036,
+  "capped": 65,
+  "checked": 201,
+  "logical": 54,
+  "reason": 1048881,
+  "comp": 1198019,
+  "median_call_s": 21.57519228000001,
+  "tasks": {
+   "IR__verus_extra__lemma_set_map_insert": 3,
+   "NO__spec__unbounded_log__element_outside_set": 3,
+   "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around": 1,
+   "AL__len_is_zero_means_count_for_each_value_is_zero": 3,
+   "NO__exec__utils__rids_match_add_rid": 3,
+   "IR__net_sht_v__sht_marshal_data_injective": 1,
+   "AL__leads_to_rank_step_one_usize": 3,
+   "AL__always_p_or_eventually_q": 2,
+   "NO__exec__utils__rids_match_add_none": 2,
+   "IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of": 1,
+   "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change": 1
+  },
+  "statuses": {
+   "solved": 23,
+   "invalid_candidate": 14,
+   "unsolved": 3,
+   "context_limit": 6,
+   "model_budget": 7,
+   "inference_error": 1
+  }
+ },
+ "glm-5.3-flash|direct": {
+  "n": 54,
+  "solved": 9,
+  "per": [
+   5,
+   3,
+   1
+  ],
+  "A": 4,
+  "I": 1,
+  "N": 4,
+  "calls": 48,
+  "cost": 0.09289516,
+  "capped": 12,
+  "checked": 35,
+  "logical": 14,
+  "reason": 138576,
+  "comp": 153683,
+  "median_call_s": 11.244728119500053,
+  "tasks": {
+   "NO__spec__unbounded_log__element_outside_set": 1,
+   "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change": 2,
+   "AL__len_is_zero_means_count_for_each_value_is_zero": 2,
+   "NO__exec__utils__rids_match_add_rid": 1,
+   "AL__leads_to_rank_step_one_usize": 2,
+   "IR__verus_extra__lemma_set_map_insert": 1
+  },
+  "statuses": {
+   "context_limit": 6,
+   "unsolved": 26,
+   "solved": 9,
+   "invalid_candidate": 13
+  }
+ },
+ "glm-5.3-flash|best-of-n": {
+  "n": 54,
+  "solved": 17,
+  "per": [
+   5,
+   6,
+   6
+  ],
+  "A": 6,
+  "I": 3,
+  "N": 8,
+  "calls": 203,
+  "cost": 0.33322206000000015,
+  "capped": 38,
+  "checked": 109,
+  "logical": 32,
+  "reason": 460614,
+  "comp": 542676,
+  "median_call_s": 7.947607765999919,
+  "tasks": {
+   "NO__exec__utils__rids_match_add_rid": 2,
+   "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around": 1,
+   "IR__verus_extra__lemma_set_map_insert": 2,
+   "AL__len_is_zero_means_count_for_each_value_is_zero": 3,
+   "NO__spec__unbounded_log__element_outside_set": 3,
+   "AL__always_p_or_eventually_q": 1,
+   "IR__net_sht_v__sht_marshal_data_injective": 1,
+   "AL__leads_to_rank_step_one_usize": 2,
+   "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change": 1,
+   "NO__exec__utils__rids_match_add_none": 1
+  },
+  "statuses": {
+   "solved": 17,
+   "model_budget": 9,
+   "context_limit": 6,
+   "invalid_candidate": 12,
+   "unsolved": 9,
+   "invalid_plan": 1
+  }
+ },
+ "glm-5.3-flash|bestfs": {
+  "n": 54,
+  "solved": 19,
+  "per": [
+   6,
+   6,
+   7
+  ],
+  "A": 6,
+  "I": 3,
+  "N": 10,
+  "calls": 433,
+  "cost": 0.5622330200000003,
+  "capped": 66,
+  "checked": 256,
+  "logical": 57,
+  "reason": 744333,
+  "comp": 919399,
+  "median_call_s": 3.5774234329996943,
+  "tasks": {
+   "IR__verus_extra__lemma_set_map_insert": 3,
+   "NO__exec__utils__rids_match_add_none": 3,
+   "NO__spec__unbounded_log__element_outside_set": 3,
+   "AL__len_is_zero_means_count_for_each_value_is_zero": 3,
+   "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change": 2,
+   "AL__always_p_or_eventually_q": 2,
+   "NO__exec__utils__rids_match_add_rid": 2,
+   "AL__leads_to_rank_step_one_usize": 1
+  },
+  "statuses": {
+   "solved": 19,
+   "unsolved": 7,
+   "invalid_candidate": 13,
+   "context_limit": 6,
+   "model_budget": 9
+  }
+ }
+}

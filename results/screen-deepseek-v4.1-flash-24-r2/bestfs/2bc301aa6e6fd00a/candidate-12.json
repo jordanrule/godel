@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "73397bae37e8c2df8aebe18bcb3ff32086a3dc687649432e5b35fa7c785fc309",
+  "parent_sha256": "67eea1512f1961fad4b76f8ed322ee94c0f7788c89a7115ba3aa2861820569f9",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0283]: type annotations needed\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/2bc301aa6e6fd00a/candidate-12.rs:40:39\n    |\n40  | assert((q + 1) % 2 == if q % 2 == 0 { 1 } else { 0 });\n    |                                       ^ cannot infer type of the type parameter `hint_please_add_suffix_on_literal_like_100u32_or_100int_or_100nat` declared on the function `spec_literal_integer`\n    |\n    = note: cannot satisfy `_: vstd::prelude::Integer`\nnote: required by a bound in `vstd::prelude::spec_literal_integer`\n   --> /home/user/godel/.tools/verus-systems/source/builtin/src/lib.rs:925:72\n    |\n924 | pub const fn spec_literal_integer<\n    |              -------------------- required by a bound in this function\n925 |     hint_please_add_suffix_on_literal_like_100u32_or_100int_or_100nat: Integer,\n    |                                                                        ^^^^^^^ required by this bound in `spec_literal_integer`\nhelp: consider specifying the generic argument\n    |\n40  | assert((q + 1) % 2 == if q % 2 == 0 { 1::<hint_please_add_suffix_on_literal_like_100u32_or_100int_or_100nat> } else { 0 });\n    |                                        +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0283`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|type annotations needed"
+}

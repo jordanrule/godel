@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "dc4db5e7a4e94c8a6bb5ffe116a4f70eeaf6b9c70aa85c4f6b83b71aa3ec60fc",
+  "parent_sha256": "7d971f6557bdb106b2ee7059d024a2a512d60886ef9b3ba37f6bfe4698e2ecec",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `new_bools` in this scope\n   --> results/screen-qwen3-coder-30b-6-r2/best-of-n/f817f6a9469313ab/candidate-1.rs:116:31\n    |\n116 |             assert(rids_match(new_bools, new_rids, bools_start, bools_end, rids_start, rids_end));\n    |                               ^^^^^^^^^\n    |\nhelp: the binding `new_bools` is available in a different scope in the same function\n   --> results/screen-qwen3-coder-30b-6-r2/best-of-n/f817f6a9469313ab/candidate-1.rs:79:17\n    |\n79  |             let new_bools = bools.push(Option::Some(rid));\n    |                 ^^^^^^^^^\n\nerror[E0425]: cannot find value `new_rids` in this scope\n   --> results/screen-qwen3-coder-30b-6-r2/best-of-n/f817f6a9469313ab/candidate-1.rs:116:42\n    |\n116 |             assert(rids_match(new_bools, new_rids, bools_start, bools_end, rids_start, rids_end));\n    |                                          ^^^^^^^^\n    |\nhelp: the binding `new_rids` is available in a different scope in the same function\n   --> results/screen-qwen3-coder-30b-6-r2/best-of-n/f817f6a9469313ab/candidate-1.rs:80:17\n    |\n80  |             let new_rids = rids.push(rid);\n    |                 ^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find value `new_bools` in this scope|cannot find value `new_rids` in this scope"
+}

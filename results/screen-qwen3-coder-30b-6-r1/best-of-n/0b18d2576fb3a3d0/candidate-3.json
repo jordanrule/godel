@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "d3f0d43ce9d109216fe76073aea40404df96bd260ede0848600fc75afabc13ca",
+  "parent_sha256": "783440e7081e3c731e0b046b73549b91b70c672042d5f41fbab9fe23d5bdbaea",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/screen-qwen3-coder-30b-6-r1/best-of-n/0b18d2576fb3a3d0/candidate-3.rs:522:30\n    |\n522 |                 reveal(Seq::<u8>::concat);\n    |                              ^^\n\nwarning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/screen-qwen3-coder-30b-6-r1/best-of-n/0b18d2576fb3a3d0/candidate-3.rs:527:30\n    |\n527 |                 reveal(Seq::<u8>::concat);\n    |                              ^^\n\nwarning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/screen-qwen3-coder-30b-6-r1/best-of-n/0b18d2576fb3a3d0/candidate-3.rs:532:30\n    |\n532 |                 reveal(Seq::<u8>::concat);\n    |                              ^^\n\nwarning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/screen-qwen3-coder-30b-6-r1/best-of-n/0b18d2576fb3a3d0/candidate-3.rs:556:30\n    |\n556 |                 reveal(Seq::<u8>::concat);\n    |                              ^^\n\nerror: `concat` not found\n   --> results/screen-qwen3-coder-30b-6-r1/best-of-n/0b18d2576fb3a3d0/candidate-3.rs:522:17\n    |\n522 |                 reveal(Seq::<u8>::concat);\n    |                 ^^^^^^\n\nerror: aborting due to 1 previous error; 4 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:`concat` not found|aborting due to 1 previous error; 4 warnings emitted"
+}

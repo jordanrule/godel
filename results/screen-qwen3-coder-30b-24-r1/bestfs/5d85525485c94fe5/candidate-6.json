@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "ceff87d11ac02eb5a8180054294208cc2a5865f52dee6bffd52d6e8ed874e400",
+  "parent_sha256": "8ea378a37d084dd4aa6bed1ca79c85fa1e2ce9a460c9cb5cdc675d7801dbe674",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/5d85525485c94fe5/candidate-6.rs:75:7\n   |\n75 | proof fn tla_exists_equality<T, A>(f: spec_fn(A, T) -> bool)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/5d85525485c94fe5/candidate-6.rs:99:20\n   |\n99 |             assert(rhs.satisfied_by(ex) <==> (exists |a| #[trigger] f(a, ex.head()))) by {\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/5d85525485c94fe5/candidate-6.rs:106:24\n    |\n106 |                 assert(exists |a: A| #[trigger] f(a, ex.head())) by {\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

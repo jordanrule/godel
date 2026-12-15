@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "5ad54ed9d722f7bc57e2a19f6d0751426a31a93da8d1373107ac0a83a29e30c5",
+  "parent_sha256": "4db5f67a7cdac6dd436f081b54c148200ef97dd8848db6f17bf539ad83cebf15",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `exists_lift_pointwise` is defined multiple times\n  --> results/screen-qwen4-35b-24-r3/bestfs/5d85525485c94fe5/candidate-11.rs:86:7\n   |\n75 |   proof fn exists_lift_pointwise<T, A>(f: spec_fn(A, T) -> bool)\n   |  _______-\n76 | |     ensures forall|ex: Execution<T>| lift_state(|t| exists |a| #[trigger] f(a, t)).satisfied_by(ex)\n77 | |         <==> tla_exists(|a| lift_state(|t| f(a, t))).satisfied_by(ex),\n...  |\n84 | | }\n   | |_- previous definition of the value `exists_lift_pointwise` here\n85 |\n86 |   proof fn exists_lift_pointwise<T, A>(f: spec_fn(A, T) -> bool)\n   |  _______^\n87 | |     ensures forall|ex: Execution<T>| lift_state(|t| exists |a| #[trigger] f(a, t)).satisfied_by(ex)\n88 | |         <==> tla_exists(|a| lift_state(|t| f(a, t))).satisfied_by(ex),\n...  |\n95 | | }\n   | |_^ `exists_lift_pointwise` redefined here\n   |\n   = note: `exists_lift_pointwise` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `exists_lift_pointwise` is defined multiple times\n   --> results/screen-qwen4-35b-24-r3/bestfs/5d85525485c94fe5/candidate-11.rs:97:7\n    |\n75  |   proof fn exists_lift_pointwise<T, A>(f: spec_fn(A, T) -> bool)\n    |  _______-\n76  | |     ensures forall|ex: Execution<T>| lift_state(|t| exists |a| #[trigger] f(a, t)).satisfied_by(ex)\n77  | |         <==> tla_exists(|a| lift_state(|t| f(a, t))).satisfied_by(ex),\n...   |\n84  | | }\n    | |_- previous definition of the value `exists_lift_pointwise` here\n...\n97  |   proof fn exists_lift_pointwise<T, A>(f: spec_fn(A, T) -> bool)\n    |  _______^\n98  | |     ensures forall|ex: Execution<T>| lift_state(|t| exists |a| #[trigger] f(a, t)).satisfied_by(ex)\n99  | |         <==> tla_exists(|a| lift_state(|t| f(a, t))).satisfied_by(ex),\n...   |\n106 | | }\n    | |_^ `exists_lift_pointwise` redefined here\n    |\n    = note: `exists_lift_pointwise` must be defined only once in the value namespace of this module\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|the name `exists_lift_pointwise` is defined multiple times"
+}
