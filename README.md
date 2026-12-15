@@ -17,9 +17,8 @@ Tasks come from the three distributed-systems projects in
 |---|---|
 | Pipeline | Working end to end: hosted inference, AST edit guard, full-file Verus checks, per-task event logs, automatic reports. 85 unit and real-Verus fixture tests pass. |
 | Methods | Eight implemented (table below); counterexample-guided synthesis is proposed. |
-| Evidence | **Too few solves to rank methods.** Five distinct tasks have ever been solved, all collection or data-structure lemmas. |
-| Main bottleneck | Proposal quality: most generated candidates fail to compile, so they never reach a logical check. |
-| Runs | Hosted runs are new. Earlier runs used a locally served quantized model on an Apple M3 Pro and are kept as a separate, historical comparison. |
+| Results | **None yet.** Results were reset in December 2026; new runs start from the hosted path and the frozen `data/dev18` sample. |
+| Expected bottleneck | Proposal quality: in earlier exploratory work most generated candidates failed to compile and never reached a logical check. |
 
 ## Benchmark families
 
@@ -29,7 +28,7 @@ Tasks come from the three distributed-systems projects in
 | **IronKV** (IR) | Sharded key-value store | Delegation maps, marshalling and serialization injectivity, set/seq lemmas | 118 | 6 |
 | **Node Replication** (NO) | Replicated log / NUMA replication | Log ranges, cyclic buffers, seq/set conversions | 29 | 6 |
 
-The frozen development sample (`data/ds-qwen-stratified18-v2`) takes two tasks
+The frozen development sample (`data/dev18`) takes two tasks
 from each family's short, middle and long input-length thirds, with no size
 filter. It is **exposed development data**, not a held-out set, and model
 pretraining contamination is unknown.
@@ -48,62 +47,29 @@ pretraining contamination is unknown.
 | `typed-library` | Model-free: tries type-compatible calls to existing lemma contracts. | Same, using direct lemma calls. |
 | *Counterexample-guided invariants* (proposed) | Refines invariants from failed-obligation models. | Missing state relationships. Blocked: the pinned Verus does not emit counterexamples. |
 
-## What we know so far
+## Results
 
-### Method × family
+No runs yet under the current setup. Runs go in `results/` (see the
+[catalog](results/README.md)), and this section will hold the method ×
+family matrix as it fills in.
 
-Solved / selected. Each cell is one unseeded run, so a difference of one task is noise.
+### Starting hypotheses
 
-| Run (sample, serving) | Method | Anvil | IronKV | Node Repl. |
-|---|---|---:|---:|---:|
-| 24-task size-filtered, local, 8 calls | best-of-n | 0/8 | 2/8 | 0/8 |
-| | bestfs | 0/8 | 2/8 | 0/8 |
-| | mcts | 0/8 | 2/8 | 0/8 |
-| | hierarchical | 0/8 | 0/8 | 0/8 |
-| 24-task size-filtered, local, 24 calls | best-of-n | 0/8 | 2/8 | 1/8 |
-| | bestfs | 0/8 | 1/8 | 1/8 |
-| | mcts | 0/8 | 2/8 | 1/8 |
-| | hierarchical | 0/8 | 0/8 | 0/8 |
-| 18-task stratified, local, 6 calls | direct | 0/6 | 0/6 | 1/6 |
-| | best-of-n | 0/6 | 0/6 | 0/6 |
-| | restart-repair | 0/6 | 0/6 | 0/6 |
-| | template-search (no model) | 0/6 | 0/6 | 0/6 |
-| 18-task stratified, **hosted**, 6 calls | direct | 0/6 | 0/6 | 0/6 |
+Earlier exploratory runs used a different serving setup. They were removed in
+the reset but remain in git history at commit `b643932`, and they suggest what to test first:
 
-The only tasks ever solved:
-
-| Task | Family | Kind of proof | Solved by |
-|---|---|---|---|
-| `verus_extra::lemma_to_set_union_auto` | IronKV | seq→set union lemma | best-of-n, bestfs, mcts (both budgets) |
-| `delegation_map_v::impl3::new` | IronKV | data-structure constructor invariant | best-of-n, bestfs, mcts (8 calls); best-of-n, mcts (24 calls) |
-| `delegation_map_v::impl4::all_keys_agree` | IronKV | map/range lemma | best-of-n without retrieval |
-| `spec::utils::seq_to_set_equal_rec` | Node Repl. | recursive seq/set equality | best-of-n, bestfs, mcts (24 calls) |
-| `unbounded_log::element_outside_set` | Node Repl. | set membership lemma | direct (several local runs) |
-
-### Tentative patterns
-
-These are hypotheses for the next runs to test, not findings.
-
-1. **Search helps only on short collection and data-structure lemmas.** Every
-   solve is a seq/set/map lemma or a simple constructor invariant. The planner-based
-   searches (best-of-n, bestfs, mcts) solved the same IronKV tasks, so with
-   this model the planner, not the search policy, may be doing the work.
-2. **Anvil's temporal and liveness proofs are untouched.** Nothing has solved one,
-   and two Anvil inputs exceed the context ceiling for every method. Proofs
-   about `leads_to` and `always` look like the open domain, where specialized
-   search (temporal-rule templates, hierarchical decomposition) is most needed.
-3. **Hierarchical decomposition has not paid off.** Most plans stalled on
+1. **Search may only help on short collection and data-structure lemmas.** The
+   five tasks ever solved were seq/set/map lemmas or a simple constructor
+   invariant (IronKV and Node Replication). Planner-based best-of-n, bestfs and
+   mcts solved the same tasks, so the planner rather than the search policy
+   may have done the work.
+2. **Anvil's temporal and liveness proofs are the open domain.** No method
+   solved a `leads_to`/`always` proof, and two Anvil inputs exceed the context
+   ceiling.
+3. **Hierarchical decomposition has not paid off yet.** Most plans stalled on
    unprovable or invalid helper lemmas.
-4. **More context did not help.** In the one-component ladder (compiler
-   guidance, AST context, typed retrieval, adaptive restarts), no component
-   added a solve; AST context cut model work but lost direct's one solve.
-
-### Why the matrix is still thin
-
-Only 2 of 14 hosted direct candidates (and 13 of 58 local restart-repair
-candidates) reached a logical check; the rest failed to parse, type-check or
-pass the guard. Until more proposals compile, search policies have little to
-choose between.
+4. **More prompt context alone did not add solves.** This covers compiler guidance, AST
+   context, typed retrieval and adaptive restarts.
 
 ## Workflow
 
@@ -114,7 +80,7 @@ full commands are in [REPRODUCE.md](REPRODUCE.md).
 ```bash
 python3 -m verus_search doctor --config configs/qwen-openrouter.json   # tools, library, provider
 python3 -u -m verus_search run --config configs/qwen-openrouter.json \
-  --selection data/ds-qwen-stratified18-v2 \
+  --selection data/dev18 \
   --out results/<new-run-name> --methods direct restart-repair bestfs mcts
 python3 -m verus_search report --runs results/<new-run-name> --out results/<new-run-name>/report-copy
 ```
@@ -162,5 +128,5 @@ rules.
 | `proof-guard/` | Rust AST guard: edit integrity, helper freezing, declaration context |
 | `configs/` | `qwen-openrouter.json` (run config), `ladder.json` (one-component ladder), `profiles/` (pinned provider profile) |
 | `data/` | Frozen task selection and the vstd contract index |
-| `results/` | Immutable run directories; see the [run catalog](results/README.md) |
+| `results/` | Immutable run directories (empty after the reset); see the [run catalog](results/README.md) |
 | `tests/` | Unit tests, mocked hosted-transport tests, real-Verus fixtures |

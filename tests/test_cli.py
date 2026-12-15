@@ -13,7 +13,7 @@ class DoctorTests(unittest.TestCase):
     def test_doctor_checks_tools_library_and_models_without_generation(self):
         with tempfile.TemporaryDirectory() as tmp:
             config = Path(tmp) / "config.json"
-            settings = {"request_timeout": 10, "library": "data/library-qwen-iterate"}
+            settings = {"request_timeout": 10, "library": "data/vstd-index"}
             config.write_text(json.dumps(settings))
             details = {"profile": {"id": "Qwen/test", "context_tokens": 262144},
                        "provider_endpoint": {"provider_name": "Amazon Bedrock",

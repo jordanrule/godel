@@ -78,12 +78,11 @@ What this means for measurements:
   `cost` are stored in `events.jsonl`. Rate-limit and 5xx retries are not model
   calls; they are logged under `client.retries` and still consume task time.
 - **Separate comparisons.** A model, provider or quantization change starts
-  a new comparison. Historical locally served runs are never pooled with
-  hosted runs.
+  a new comparison.
 
 ## 3. Tasks and library
 
-The frozen selection `data/ds-qwen-stratified18-v2/` holds 18 tasks: six per
+The frozen selection `data/dev18/` holds 18 tasks: six per
 family, two from each family's short/middle/long input-length thirds, with no
 size filter (204 to 202,201 characters). Its `tasks.jsonl` SHA256 is
 `8bf668a83ee196b2fea27a80e732837f39bf4d04c86e8f8930525e1b6b327be5`.
@@ -92,7 +91,7 @@ source-project proofs. AL and AC form one Anvil family; no-lemma variants and
 non-systems tasks are excluded. The primary pool has 314 tasks: 167 Anvil,
 118 IronKV and 29 Node Replication.
 
-`data/library-qwen-iterate/` indexes 608 exported vstd signatures and contracts
+`data/vstd-index/` indexes 608 exported vstd signatures and contracts
 (sequence, set, map, multiset and arithmetic modules), never proof bodies or
 benchmark answers. The index records parser, source and verifier hashes, and
 loading fails if they differ from the local build. To create a new selection or
@@ -114,7 +113,7 @@ not a held-out set.
 python3 -m verus_search doctor --config configs/qwen-openrouter.json
 python3 -m unittest discover -s tests -v
 python3 -u -m verus_search run --config configs/qwen-openrouter.json \
-  --selection data/ds-qwen-stratified18-v2 --out results/<new-run-name> \
+  --selection data/dev18 --out results/<new-run-name> \
   --methods direct restart-repair best-of-n bestfs mcts hierarchical template-search
 ```
 
@@ -218,11 +217,8 @@ Tests use deterministic search graphs, a mocked hosted transport and small
 synthetic Verus goals. Real-tool fixtures are skipped when the binaries are
 missing.
 
-## 7. Historical runs
+## 7. Fresh start
 
-Runs before December 2026 used a locally served quantized Qwen3-Coder (and,
-for the earliest pilots, DeepSeek-R1-Distill-Qwen-7B) on an Apple M3 Pro. The
-local serving path has been removed from the code. Each historical run directory
-keeps its exact configuration in `provenance.json` and the code that produced it
-in `implementation/`; reproduce such a run from that snapshot, not from the
-current tree. See the [run catalog](results/README.md).
+Results were reset in December 2026: `results/` starts empty and every new run
+uses the hosted path above. Earlier exploratory runs with a different serving setup
+are only in git history (commit `b643932`) and are not comparable with new runs.

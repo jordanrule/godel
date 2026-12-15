@@ -161,11 +161,9 @@ def report(directories, out):
             lines.append(f"| {name} | none | model-free baseline | n/a | n/a |")
         for role, details in meta["models"].items():
             profile = details["profile"]
-            # Historical runs predate hosted serving and identify local weights by hash.
             weights = (f"{profile['backend']}: {profile['provider']} "
                        f"(quantization {profile.get('quantization')}, seed honored "
-                       f"{details.get('seed_honored')})" if "backend" in profile
-                       else f"local weights `{profile['sha256']}`")
+                       f"{details.get('seed_honored')})")
             lines.append(f"| {name} | {role} | {profile['id']} "
                          f"| {weights} | {profile['context_tokens']} |")
     lines += ["", "## Per-role model work", "",
