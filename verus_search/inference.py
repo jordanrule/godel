@@ -1,4 +1,4 @@
-"""Hosted chat inference through OpenRouter, pinned to one provider; no hosted fallbacks."""
+"""Hosted chat inference through OpenRouter, pinned to one provider endpoint; no fallbacks."""
 
 import json
 import os
@@ -31,7 +31,6 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise InferenceError("Inference redirects are forbidden")
 
 
-MODEL_PREFIX = "Qwen/Qwen3-Coder-"
 
 
 HOSTED_HOSTS = ("openrouter.ai",)
@@ -95,8 +94,6 @@ class HostedModel:
             "proxy-injected" if profile.get("proxy_credential") else None)
         if not self.key:
             raise ValueError("Set the API key variable, or mark the profile proxy_credential")
-        if not profile.get("id", "").startswith(MODEL_PREFIX):
-            raise ValueError("Profiles must name a Qwen3-Coder model ID")
         if not profile.get("provider") or not profile.get("model"):
             raise ValueError("Hosted profiles must pin a model slug and one provider")
         sampling = profile.get("sampling", {})
@@ -104,13 +101,15 @@ class HostedModel:
             raise ValueError("Unsupported sampling parameter in hosted profile")
         listing = self.request(f"{self.endpoint}/models/{profile['model']}/endpoints", None,
                                timeout, self.key)["data"]
-        matches = [e for e in listing["endpoints"]
-                   if e.get("tag", "").split("/")[0] == profile["provider"]
-                   or e.get("tag") == profile["provider"]]
+        # An exact endpoint tag (e.g. "deepinfra/fp8") wins over a provider-slug prefix.
+        matches = ([e for e in listing["endpoints"] if e.get("tag") == profile["provider"]]
+                   or [e for e in listing["endpoints"]
+                       if e.get("tag", "").split("/")[0] == profile["provider"]])
         if len(matches) != 1:
             raise ValueError(f"Pinned provider {profile['provider']} is not uniquely available")
         endpoint = matches[0]
-        sent = set(sampling) | {"max_tokens"} | ({"seed"} if profile.get("send_seed") else set())
+        sent = (set(sampling) | {"max_tokens"} | ({"seed"} if profile.get("send_seed") else set())
+                | ({"reasoning"} if profile.get("reasoning") is not None else set()))
         missing = sent - set(endpoint.get("supported_parameters", []))
         if missing:
             raise ValueError(f"Pinned provider does not support: {sorted(missing)}")
@@ -149,6 +148,11 @@ class HostedModel:
                          "allow_fallbacks": False, "require_parameters": True,
                          "data_collection": profile.get("data_collection", "deny")},
         }
+        if profile.get("quantization") not in (None, "unknown"):
+            payload["provider"]["quantizations"] = [profile["quantization"]]
+        if profile.get("reasoning") is not None:
+            # Thinking budget (or {"enabled": false}); reasoning counts against max_tokens.
+            payload["reasoning"] = profile["reasoning"]
         if profile.get("send_seed"):
             payload["seed"] = seed
         retries = []
@@ -188,11 +192,16 @@ class HostedModel:
         if usage["prompt_tokens"] + usage["completion_tokens"] > profile["context_tokens"]:
             raise InferenceError("Provider accounting exceeds the pinned context; usage recorded")
         message = choice["message"]
+        details = usage.get("completion_tokens_details") or {}
+        reasoning_tokens = details.get("reasoning_tokens") or 0
+        if type(reasoning_tokens) is not int or reasoning_tokens < 0:
+            raise InferenceError("Provider returned invalid reasoning-token accounting")
         return {
             "content": message.get("content") or "",
             "reasoning_content": message.get("reasoning_content") or message.get("reasoning"),
             "finish_reason": choice.get("finish_reason"), "usage": usage, "raw": response,
             "client": {"queue_seconds": queued, "seconds": time.monotonic() - started,
                        "prompt_tokens": usage["prompt_tokens"], "provider": served,
+                       "reasoning_tokens": reasoning_tokens,
                        "retries": retries},
         }

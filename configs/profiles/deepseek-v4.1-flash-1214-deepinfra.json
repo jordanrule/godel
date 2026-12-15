@@ -1,0 +1,22 @@
+{
+  "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "provider": "deepinfra/fp8",
+  "quantization": "fp8",
+  "context_tokens": 1048576,
+  "backend": "openrouter",
+  "endpoint": "https://openrouter.ai/api/v1",
+  "sampling": {
+    "top_p": 0.95,
+    "top_k": 40
+  },
+  "send_seed": true,
+  "data_collection": "deny",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "proxy_credential": true,
+  "max_retries": 4,
+  "concurrency": 8,
+  "reasoning": {
+    "max_tokens": 4000
+  }
+}

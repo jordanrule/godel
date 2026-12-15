@@ -1,0 +1,22 @@
+{
+  "id": "zai-org/GLM-5.3-Flash",
+  "model": "z-ai/glm-5.3-flash",
+  "provider": "parasail/fp8",
+  "quantization": "fp8",
+  "context_tokens": 1048576,
+  "backend": "openrouter",
+  "endpoint": "https://openrouter.ai/api/v1",
+  "sampling": {
+    "top_p": 0.95,
+    "top_k": 40
+  },
+  "send_seed": true,
+  "data_collection": "deny",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "proxy_credential": true,
+  "max_retries": 4,
+  "concurrency": 8,
+  "reasoning": {
+    "max_tokens": 4000
+  }
+}

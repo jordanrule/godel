@@ -200,7 +200,8 @@ class Session:
         # Reserve the maximum until the server supplies actual token accounting.
         self.output_tokens += cap
         usage = self.role_usage.setdefault(role, {"calls": 0, "prompt_tokens": 0,
-                                                  "completion_tokens": 0, "reserved_tokens": 0})
+                                                  "completion_tokens": 0, "reasoning_tokens": 0,
+                                                  "reserved_tokens": 0})
         usage["calls"] += 1
         usage["reserved_tokens"] += cap
         save_json(self.directory / f"call-{call_id}.json", {
@@ -244,6 +245,8 @@ class Session:
         usage["reserved_tokens"] -= cap
         usage["completion_tokens"] += used
         usage["prompt_tokens"] += response["usage"]["prompt_tokens"]
+        # Reasoning tokens are part of completion_tokens; tracked separately for reporting.
+        usage["reasoning_tokens"] += response.get("client", {}).get("reasoning_tokens", 0)
         self.event({"kind": "model_call", "call": call_id, "role": role,
                     "usage": response["usage"], "finish_reason": response["finish_reason"],
                     "client": response.get("client", {})})

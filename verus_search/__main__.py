@@ -31,6 +31,8 @@ def main():
     evaluation.add_argument("--config", default="configs/qwen-openrouter.json")
     evaluation.add_argument("--selection", required=True)
     evaluation.add_argument("--out", required=True)
+    evaluation.add_argument("--repeat", type=int, default=0,
+                            help="Repeat index: same frozen seed, different per-call sampling seeds")
     evaluation.add_argument("--methods", nargs="+", choices=list(METHODS),
                             default=["bestfs", "mcts", "best-of-n", "hierarchical", "typed-library"])
     comparison = sub.add_parser("report", help="Compare compatible completed runs")
@@ -48,7 +50,10 @@ def main():
     elif args.command == "index":
         build_index(json.loads(Path(args.config).read_text()), args.out)
     elif args.command == "run":
-        run(json.loads(Path(args.config).read_text()), args.selection, args.out, args.methods)
+        config = json.loads(Path(args.config).read_text())
+        if args.repeat:
+            config["repeat"] = args.repeat
+        run(config, args.selection, args.out, args.methods)
     elif args.command == "experiment":
         experiment(args.plan, args.out)
     elif args.command == "doctor":
