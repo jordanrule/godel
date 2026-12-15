@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "4cb1a3b0ae05419471234da2798adbc1da27ab1e1c119912a9fd9ca954312389",
+  "parent_sha256": "8023feffb8e1b5d8eb242603734e1b71a49d5e69bc57f9921551e8bf9781843b",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-methods-r3/best-of-n/f9c3d9c0ac17ea62/candidate-5.rs:114:11\n    |\n114 |     proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/dev18-methods-r3/best-of-n/f9c3d9c0ac17ea62/candidate-5.rs:116:16\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n116 |             if self.ghost_serialize() == other.ghost_serialize() {\n    |                ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/dev18-methods-r3/best-of-n/f9c3d9c0ac17ea62/candidate-5.rs:116:42\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n116 |             if self.ghost_serialize() == other.ghost_serialize() {\n    |                                          ^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/dev18-methods-r3/best-of-n/f9c3d9c0ac17ea62/candidate-5.rs:123:24\n    |\n123 |                 assert(s0.len() == o0.len() && s1.len() == o1.len());\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-methods-r3/best-of-n/f9c3d9c0ac17ea62/candidate-5.rs:124:24\n    |\n124 |                 assert(s0 == o0);\n    |                        ^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

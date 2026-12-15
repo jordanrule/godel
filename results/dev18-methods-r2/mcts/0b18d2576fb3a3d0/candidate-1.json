@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "1caab83eb8a2b94db35bef6d117f7f68a08d6e7f99f26c5e2016e7d75629aa4f",
+  "parent_sha256": "500b7e3740d33d694256cac70499416f14f6c5846049c18a27cd6d036947d2d6",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-methods-r2/mcts/0b18d2576fb3a3d0/candidate-1.rs:491:1\n    |\n491 | pub proof fn sht_marshal_data_injective(a: &CSingleMessage, b: &CSingleMessage)\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met: value may be out of range of the target type (use `#[verifier::truncate]` on the cast to silence this warning)\n   --> results/dev18-methods-r2/mcts/0b18d2576fb3a3d0/candidate-1.rs:503:34\n    |\n503 |                 let a_marshal = (seqno_a as usize).ghost_serialize();\n    |                                  ^^^^^^^\n\nnote: recommendation not met: value may be out of range of the target type (use `#[verifier::truncate]` on the cast to silence this warning)\n   --> results/dev18-methods-r2/mcts/0b18d2576fb3a3d0/candidate-1.rs:504:34\n    |\n504 |                 let b_marshal = (seqno_b as usize).ghost_serialize();\n    |                                  ^^^^^^^\n\nerror: assertion failed\n   --> results/dev18-methods-r2/mcts/0b18d2576fb3a3d0/candidate-1.rs:509:32\n    |\n509 |                         assert(a_full == a.ghost_serialize());\n    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: precondition not satisfied\n   --> results/dev18-methods-r2/mcts/0b18d2576fb3a3d0/candidate-1.rs:548:17\n    |\n83  |             self.ghost_serialize() == other.ghost_serialize(),\n    |             ------------------------------------------------- failed precondition\n...\n548 |                 u64::lemma_serialize_injective(&ack_seqno_a, &ack_seqno_b);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/dev18-methods-r2/mcts/0b18d2576fb3a3d0/candidate-1.rs:554:20\n    |\n554 |             assert(false);\n    |                    ^^^^^ assertion failed\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed|precondition not satisfied"
+}

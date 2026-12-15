@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 15,
+  "source_sha256": "9339b46fcceaadf5613e7a213254bd1ba96beb844788c4215dae830fdf93ceb4",
+  "parent_sha256": "b7c8d3abecd7cb62e9b683020b056440562ddbd2edef75ff847f3e500fbab842",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-15.rs:172:53\n    |\n172 |                     assert(p.satisfied_by(ex.suffix(i + k_minus_one)) && next.satisfied_by(ex.suffix(i + k_minus_one)));\n    |                                              ------ ^^^^^^^^^^^^^^^ expected `nat`, found `int`\n    |                                              |\n    |                                              arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-15.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-15.rs:172:102\n    |\n172 |                     assert(p.satisfied_by(ex.suffix(i + k_minus_one)) && next.satisfied_by(ex.suffix(i + k_minus_one)));\n    |                                                                                               ------ ^^^^^^^^^^^^^^^ expected `nat`, found `int`\n    |                                                                                               |\n    |                                                                                               arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-15.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-15.rs:173:53\n    |\n173 |                     assert(p.satisfied_by(ex.suffix(i + k_minus_one + 1)) || q.satisfied_by(ex.suffix(i + k_minus_one + 1)));\n    |                                              ------ ^^^^^^^^^^^^^^^^^^^ expected `nat`, found `int`\n    |                                              |\n    |                                              arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-15.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-15.rs:173:103\n    |\n173 |                     assert(p.satisfied_by(ex.suffix(i + k_minus_one + 1)) || q.satisfied_by(ex.suffix(i + k_minus_one + 1)));\n    |                                                                                                ------ ^^^^^^^^^^^^^^^^^^^ expected `nat`, found `int`\n    |                                                                                                |\n    |                                                                                                arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-15.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-15.rs:174:54\n    |\n174 |                     assert(!q.satisfied_by(ex.suffix(i + k_minus_one + 1))); // By our assumption\n    |                                               ------ ^^^^^^^^^^^^^^^^^^^ expected `nat`, found `int`\n    |                                               |\n    |                                               arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-15.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-15.rs:175:53\n    |\n175 |                     assert(p.satisfied_by(ex.suffix(i + k_minus_one + 1)));\n    |                                              ------ ^^^^^^^^^^^^^^^^^^^ expected `nat`, found `int`\n    |                                              |\n    |                                              arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-15.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror: aborting due to 6 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 6 previous errors|mismatched types"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "069814d4223756506d9bc41f10b920100b480282e79e8e2258a85456a50b32c3",
+  "parent_sha256": "e6a8083bb959a56733f04e68c0c8e1d9c2f9fe03a9388d90403d7f4deada49c9",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no function or associated item named `lemma_equal_serializations_imply_equal_components` found for tuple `(T, U)` in the current scope\n   --> results/dev18-search24-r1/bestfs/f9c3d9c0ac17ea62/candidate-7.rs:117:19\n    |\n117 |             Self::lemma_equal_serializations_imply_equal_components(self, other);\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function or associated item not found in `(T, U)`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|no function or associated item named `lemma_equal_serializations_imply_equal_components` found for tuple `(T, U)` in the current scope"
+}

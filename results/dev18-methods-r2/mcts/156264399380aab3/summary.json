@@ -1,0 +1,72 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue",
+  "family": "NodeReplication",
+  "method": "mcts",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 6,
+  "output_tokens": 1942,
+  "verifier_calls": 3,
+  "seconds": 27.269262836000053,
+  "roles": {
+    "planner": {
+      "calls": 2,
+      "prompt_tokens": 6070,
+      "completion_tokens": 223,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 4,
+      "prompt_tokens": 11913,
+      "completion_tokens": 1719,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "unsafe_edit": 2,
+    "compiler_failed": 2
+  },
+  "generated_candidate_statuses": {
+    "unsafe_edit": 2,
+    "compiler_failed": 2
+  },
+  "diagnostic_patterns": {
+    "unsafe_edit:": 2,
+    "compiler_failed:aborting due to 2 previous errors|can't use generic parameters from outer item": 1,
+    "compiler_failed:aborting due to 4 previous errors|can't use generic parameters from outer item": 1
+  },
+  "event_counts": {
+    "candidate": 5,
+    "iteration": 4,
+    "context": 2,
+    "model_call": 6,
+    "expansion": 2,
+    "proposal": 4,
+    "backpropagation": 3
+  },
+  "search": {
+    "iterations": 4,
+    "proposals": 4,
+    "expanded_states": 2,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 1,
+    "first_solve": null
+  }
+}

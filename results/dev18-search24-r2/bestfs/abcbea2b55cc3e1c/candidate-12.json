@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "f3b8286f299759b89e381677fd8946495e44f9830a9a6e5c821779763870f97f",
+  "parent_sha256": "2bee911384a1cdfa20090305a64147f8852d15e020ebe14582a6bd695fbfae55",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_reveal_LogRangeMatchesQueue` in this scope\n   --> results/dev18-search24-r2/bestfs/abcbea2b55cc3e1c/candidate-12.rs:145:9\n    |\n145 |         lemma_reveal_LogRangeMatchesQueue::<DT>();\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_reveal_LogRangeMatchesQueue` in this scope"
+}

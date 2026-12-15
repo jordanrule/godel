@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "af214662a9944ddcd2ed41100ab839631fa9f7cbeff87265df2732ed20b59401",
+  "parent_sha256": "c9f2aae5ba0dc753bf9cb10e6de106bc5c9f36f57f97b4cea2327565959a1cfd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: cannot find attribute `trigger` in this scope\n  --> results/dev18-methods-r1/bestfs/5d85525485c94fe5/candidate-3.rs:88:39\n   |\n88 |                 assert forall|a: A| #[trigger] exists |a| #[trigger] f(a, ex.head()) implies f(a, ex.head()) by {\n   |                                       ^^^^^^^\n\nerror: cannot find attribute `trigger` in this scope\n  --> results/dev18-methods-r1/bestfs/5d85525485c94fe5/candidate-3.rs:98:39\n   |\n98 |                 assert forall|a: A| #[trigger] exists |a| #[trigger] f(a, ex.head()) implies f(a, ex.head()) by {\n   |                                       ^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find attribute `trigger` in this scope"
+}

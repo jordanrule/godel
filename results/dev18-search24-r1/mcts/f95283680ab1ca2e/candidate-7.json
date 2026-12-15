@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "3bb3df332877041acd8ccf484d64805798c281905a31c3400263ebb8999ab6ff",
+  "parent_sha256": "97d43e8b32181c47faa97b5f526a08d8149cf20df1e6ad8c074f3510d4b632c2",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n   --> results/dev18-search24-r1/mcts/f95283680ab1ca2e/candidate-7.rs:145:9\n    |\n145 | ...   assert forall |j: nat| p.satisfied_by(ex.suffix(i + j)) && next.satisfied_by(ex.suffix(i + j)) implies p.satisfied_by(ex.suffix(i +...\n    |       ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error"
+}

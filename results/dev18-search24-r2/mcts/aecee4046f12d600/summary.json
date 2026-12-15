@@ -1,0 +1,78 @@
+{
+  "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize",
+  "family": "Anvil",
+  "method": "mcts",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 6697,
+  "verifier_calls": 12,
+  "seconds": 45.552920602000086,
+  "roles": {
+    "planner": {
+      "calls": 11,
+      "prompt_tokens": 27843,
+      "completion_tokens": 1653,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 13,
+      "prompt_tokens": 30967,
+      "completion_tokens": 5044,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 7,
+    "compiler_failed": 5,
+    "syntax_failed": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 5,
+    "proof_failed": 6,
+    "syntax_failed": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 2,
+    "proof_failed:aborting due to 1 previous error|assertion failed": 5,
+    "syntax_failed:": 1,
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error; 1 warning emitted": 1,
+    "proof_failed:aborting due to 2 previous errors|assertion failed": 1,
+    "compiler_failed:aborting due to 1 previous error|mismatched types": 1,
+    "compiler_failed:aborting due to 1 previous error|type annotations needed": 1
+  },
+  "event_counts": {
+    "candidate": 13,
+    "iteration": 5,
+    "context": 10,
+    "model_call": 24,
+    "expansion": 11,
+    "proposal": 14,
+    "backpropagation": 4,
+    "duplicate": 1
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 14,
+    "expanded_states": 11,
+    "max_depth": 4,
+    "max_fanout": 4,
+    "sibling_proposals": 4,
+    "rollout_proposals": 9,
+    "first_solve": null
+  }
+}

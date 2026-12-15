@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "7388d9ba048604c97ffbf35d31ca1b62d19eafdbf3996685c639ec82f7977c40",
+  "parent_sha256": "b926972978a0dbef469911fdd5c292c310209732072cf1ab5ca995a48a138af0",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n  --> results/dev18-search24-r3/mcts/2bc301aa6e6fd00a/candidate-11.rs:38:16\n   |\n38 |         assert((i + (buffer_size as int)) / (buffer_size as int) == i / (buffer_size as int) + 1);\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/dev18-search24-r3/mcts/2bc301aa6e6fd00a/candidate-11.rs:45:16\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n45 |         assert(log_entry_alive_value(i, buffer_size) == true);\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/dev18-search24-r3/mcts/2bc301aa6e6fd00a/candidate-11.rs:48:16\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n48 |         assert(log_entry_alive_value(i, buffer_size) == false);\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/dev18-search24-r3/mcts/2bc301aa6e6fd00a/candidate-11.rs:49:16\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n49 |         assert(log_entry_alive_value(i + (buffer_size as int), buffer_size) == true);\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

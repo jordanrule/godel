@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "62ae8b7aa063cf6d71b0e640f449d0cc272673364eeacc6b1fa61229136803f3",
+  "parent_sha256": "de271f3c67b6bcc5ca6117dc01e30177eaa54fdcda77e1b59f5d4ef380a9254b",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/dev18-search24-r3/restart-repair/468589d40786a6f8/candidate-2.rs:7:1\n  |\n7 | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met: cannot prove that there exists values that satisfy the condition of the choose expression\n  --> results/dev18-search24-r3/restart-repair/468589d40786a6f8/candidate-2.rs:27:52\n   |\n27 | ...                   let x = choose |x| 0 < m.count(x); // This will work if the precondition holds\n   |                                          ^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/dev18-search24-r3/restart-repair/468589d40786a6f8/candidate-2.rs:28:40\n   |\n28 | ...                   assert(0 < m.count(x));\n   |                              ^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/dev18-search24-r3/restart-repair/468589d40786a6f8/candidate-2.rs:35:28\n   |\n35 |                     assert(false);\n   |                            ^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

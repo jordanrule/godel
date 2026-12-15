@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "f5d48cfd969e742b7b54466ee62566beef4c6d5dfe5d02f05b7d8917872e8677",
+  "parent_sha256": "aaff11bc199ab0c53f54135d8d422fc448ff9d3beeb973a88449063740716beb",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: postcondition not satisfied\n  --> results/dev18-search24-r2/restart-repair/62c3c174006924a5/candidate-4.rs:22:9\n   |\n22 |         !s.contains(r),\n   |         ^^^^^^^^^^^^^^ failed this postcondition\n...\n34 |     max\n   |     --- at the end of the function body\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|postcondition not satisfied"
+}

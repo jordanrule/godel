@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "581fef17ad502336b90c303e838ffb9ffb788ff18e7803643b1fa3b851d6d4a0",
+  "parent_sha256": "acb8f233d60d54da8b60ea34c6d04a52a05b033945da3d0062d528ef115e4188",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n  --> results/dev18-search24-r2/bestfs/aecee4046f12d600/candidate-8.rs:85:5\n   |\n85 |     assert forall |n: usize| spec.entails(p(n).leads_to(p(0))) by {\n   |     ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error"
+}

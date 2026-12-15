@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 18,
+  "source_sha256": "f0bf4fccd7bce3b25d5eb1b9d9dbdd49cb782bc3dd6c5f06321bbe35cecf8b36",
+  "parent_sha256": "68a8c4718d1243670f977eef192cf44cdc9c8d4d17009d60b0b1e979e8a257c7",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: in hide/reveal, type arguments are ignored, replace them with `_`\n  --> results/dev18-search24-r3/bestfs/f9c3d9c0ac17ea62/candidate-18.rs:51:22\n   |\n51 |         reveal(Seq::<u8>::add);\n   |                      ^^\n\nwarning: in hide/reveal, type arguments are ignored, replace them with `_`\n  --> results/dev18-search24-r3/bestfs/f9c3d9c0ac17ea62/candidate-18.rs:55:30\n   |\n55 |                 reveal(Seq::<u8>::add);\n   |                              ^^\n\nwarning: in hide/reveal, type arguments are ignored, replace them with `_`\n  --> results/dev18-search24-r3/bestfs/f9c3d9c0ac17ea62/candidate-18.rs:62:34\n   |\n62 |                     reveal(Seq::<u8>::add);\n   |                                  ^^\n\nwarning: in hide/reveal, type arguments are ignored, replace them with `_`\n  --> results/dev18-search24-r3/bestfs/f9c3d9c0ac17ea62/candidate-18.rs:66:34\n   |\n66 |                     reveal(Seq::<u8>::add);\n   |                                  ^^\n\nwarning: in hide/reveal, type arguments are ignored, replace them with `_`\n  --> results/dev18-search24-r3/bestfs/f9c3d9c0ac17ea62/candidate-18.rs:69:34\n   |\n69 |                     reveal(Seq::<u8>::add);\n   |                                  ^^\n\nerror[E0599]: no method named `lemma_seq_add_cancel` found for type parameter `T` in the current scope\n   --> results/dev18-search24-r3/bestfs/f9c3d9c0ac17ea62/candidate-18.rs:154:24\n    |\n131 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - method `lemma_seq_add_cancel` not found for this type parameter\n...\n154 |                 self.0.lemma_seq_add_cancel(self.1.ghost_serialize(), other.0.ghost_serialize());\n    |                 -------^^^^^^^^^^^^^^^^^^^^-----------------------------------------------------\n    |                 |      |\n    |                 |      this is an associated function, not a method\n    |                 help: use associated function syntax instead: `T::lemma_seq_add_cancel(self.1.ghost_serialize(), other.0.ghost_serialize())`\n    |\n    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter\nnote: the candidate is defined in the trait `Marshalable`\n   --> results/dev18-search24-r3/bestfs/f9c3d9c0ac17ea62/candidate-18.rs:45:11\n    |\n45  |     proof fn lemma_seq_add_cancel(a: Seq<u8>, b: Seq<u8>, c: Seq<u8>)\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[E0599]: no method named `lemma_seq_add_cancel` found for type parameter `U` in the current scope\n   --> results/dev18-search24-r3/bestfs/f9c3d9c0ac17ea62/candidate-18.rs:155:24\n    |\n131 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - method `lemma_seq_add_cancel` not found for this type parameter\n...\n155 |                 self.1.lemma_seq_add_cancel(self.0.ghost_serialize(), other.1.ghost_serialize());\n    |                 -------^^^^^^^^^^^^^^^^^^^^-----------------------------------------------------\n    |                 |      |\n    |                 |      this is an associated function, not a method\n    |                 help: use associated function syntax instead: `U::lemma_seq_add_cancel(self.0.ghost_serialize(), other.1.ghost_serialize())`\n    |\n    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter\nnote: the candidate is defined in the trait `Marshalable`\n   --> results/dev18-search24-r3/bestfs/f9c3d9c0ac17ea62/candidate-18.rs:45:11\n    |\n45  |     proof fn lemma_seq_add_cancel(a: Seq<u8>, b: Seq<u8>, c: Seq<u8>)\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors; 5 warnings emitted\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors; 5 warnings emitted|no method named `lemma_seq_add_cancel` found for type parameter `T` in the current scope|no method named `lemma_seq_add_cancel` found for type parameter `U` in the current scope"
+}

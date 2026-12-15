@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "11dd777c0f790f8f5e1e126c2188f90b40ed5b16020cca71cfc6b053ba039a85",
+  "parent_sha256": "c13caa47ed6681c63fc57e9212337708d93d3c9749118c59a831c0f0669324ae",
+  "status": "syntax_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Parse error: unexpected token, expected `)`\n",
+        "status": "parse_error"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Parse error: unexpected token, expected `)`\n",
+    "status": "parse_error"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "syntax_failed:"
+}

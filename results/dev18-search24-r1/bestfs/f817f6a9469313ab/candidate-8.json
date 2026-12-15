@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "272aceb12b3ca2621b2ccbf9578356ab69c601cf04880993850a17340cab915e",
+  "parent_sha256": "0e0e03e8d42549f706151be2a426f787028b8f42395c6a3163216e4f18d8cd58",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `int_of_nat` in this scope\n  --> results/dev18-search24-r1/bestfs/f817f6a9469313ab/candidate-8.rs:44:20\n   |\n44 |         s[i] === s[int_of_nat(i)],\n   |                    ^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `int_of_nat` in this scope"
+}

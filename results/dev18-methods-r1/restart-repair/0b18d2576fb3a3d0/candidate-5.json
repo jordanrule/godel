@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "749d8d33494c78095e93c16fec81a85f5ea0f92d54debbcdbbc814c689a926af",
+  "parent_sha256": "6cf03a719ab6e503df77b402b6f02612a1528e9a3adc5f7c090e987e96baed4b",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-methods-r1/restart-repair/0b18d2576fb3a3d0/candidate-5.rs:491:1\n    |\n491 | pub proof fn sht_marshal_data_injective(a: &CSingleMessage, b: &CSingleMessage)\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/dev18-methods-r1/restart-repair/0b18d2576fb3a3d0/candidate-5.rs:509:24\n    |\n509 |                 assert(seqno_a@ === seqno_b@);\n    |                        ^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-methods-r1/restart-repair/0b18d2576fb3a3d0/candidate-5.rs:540:24\n    |\n540 |                 assert(ack_a@ === ack_b@);\n    |                        ^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-methods-r1/restart-repair/0b18d2576fb3a3d0/candidate-5.rs:550:20\n    |\n550 |             assert(false);\n    |                    ^^^^^ assertion failed\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed"
+}

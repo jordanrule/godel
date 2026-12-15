@@ -1,0 +1,68 @@
+{
+  "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective",
+  "family": "IronKV",
+  "method": "restart-repair",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 11,
+  "output_tokens": 3592,
+  "verifier_calls": 8,
+  "seconds": 23.769763690999753,
+  "roles": {
+    "coder": {
+      "calls": 11,
+      "prompt_tokens": 29521,
+      "completion_tokens": 3592,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "compiler_failed": 6,
+    "unsafe_edit": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 6,
+    "proof_failed": 1,
+    "unsafe_edit": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:": 4,
+    "proof_failed:aborting due to 1 previous error|assertion failed": 1,
+    "compiler_failed:aborting due to 2 previous errors; 1 warning emitted|arguments to this function are incorrect": 1,
+    "compiler_failed:aborting due to 4 previous errors; 1 warning emitted|mismatched types": 1,
+    "unsafe_edit:": 1
+  },
+  "event_counts": {
+    "candidate": 9,
+    "iteration": 4,
+    "proposal": 11,
+    "context": 8,
+    "model_call": 11,
+    "duplicate": 3
+  },
+  "search": {
+    "iterations": 4,
+    "proposals": 11,
+    "expanded_states": 0,
+    "max_depth": 4,
+    "max_fanout": 4,
+    "sibling_proposals": 3,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

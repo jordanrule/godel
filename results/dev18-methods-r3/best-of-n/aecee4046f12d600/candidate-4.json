@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "83b66b9169d0ef5a5217c74ffcf14c103c4d99cb1f425f5ffc7dfee66586f69f",
+  "parent_sha256": "7b113e9ce6ddefd27990591ba6bf3c10e41027aa998557c8ca4f0208a2405411",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/dev18-methods-r3/best-of-n/aecee4046f12d600/candidate-4.rs:93:13\n   |\n93 | ...   assert forall |ex: Execution<T>| #[trigger] p(0).satisfied_by(ex) ==> exists |j: nat| #[trigger] p(0).satisfied_by(ex.suffix(j)) by {\n   |       ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/dev18-methods-r3/best-of-n/aecee4046f12d600/candidate-4.rs:79:1\n   |\n79 | pub proof fn leads_to_rank_step_one_usize<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/dev18-methods-r3/best-of-n/aecee4046f12d600/candidate-4.rs:95:24\n   |\n95 |                 assert(p(0).satisfied_by(ex.suffix(0)));\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-methods-r3/best-of-n/aecee4046f12d600/candidate-4.rs:105:20\n    |\n105 |             assert(valid(always(p(0)).implies(eventually(p(0)))));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors; 1 warning emitted|assertion failed"
+}

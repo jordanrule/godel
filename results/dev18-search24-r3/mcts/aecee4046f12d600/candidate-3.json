@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "a0634e1005e3fb50eb444be0d8428f23ab82aa6408f212422961e7687320598f",
+  "parent_sha256": "451299212dd004f83d3a5d1e430f646d4c6cad40f910a51a117d7f8facba3fbe",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/dev18-search24-r3/mcts/aecee4046f12d600/candidate-3.rs:93:53\n    |\n93  |                 assert(forall |n: usize| #[trigger] p(n) ==> spec.entails(p(n).leads_to(p((n - 1) as usize))));\n    |                                          -----------^^^^-----------------------------------------------------\n    |                                          |          |\n    |                                          |          expected `bool`, found `TempPred<T>`\n    |                                          arguments to this function are incorrect\n    |\n    = note: expected type `bool`\n             found struct `TempPred<T>`\nnote: function defined here\n   --> /home/user/godel/.tools/verus-systems/source/builtin/src/lib.rs:198:8\n    |\n198 | pub fn imply(_b1: bool, _b2: bool) -> bool {\n    |        ^^^^^\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r3/mcts/aecee4046f12d600/candidate-3.rs:94:24\n    |\n94  |                 assert(p(n) ==> spec.entails(p(n).leads_to(p((n - 1) as usize))));\n    |                        ^^^^-----------------------------------------------------\n    |                        |\n    |                        expected `bool`, found `TempPred<T>`\n    |                        arguments to this function are incorrect\n    |\n    = note: expected type `bool`\n             found struct `TempPred<T>`\nnote: function defined here\n   --> /home/user/godel/.tools/verus-systems/source/builtin/src/lib.rs:198:8\n    |\n198 | pub fn imply(_b1: bool, _b2: bool) -> bool {\n    |        ^^^^^\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|mismatched types"
+}

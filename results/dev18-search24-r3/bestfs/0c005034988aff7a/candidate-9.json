@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "04fe16bb5b4066b4d4d1edfbc444d27a49a62c5febc57505d5ffc16c6f12bf89",
+  "parent_sha256": "e48a26434977ddef155fc467b759b1fbe9ecabfd17f5e61025379dccec8f1518",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `lemma_set_map_insert_commute` in module `vstd::set_lib`\n --> results/dev18-search24-r3/bestfs/0c005034988aff7a/candidate-9.rs:9:27\n  |\n9 |     reveal(vstd::set_lib::lemma_set_map_insert_commute);\n  |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::set_lib`\n\nerror[E0425]: cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`\n  --> results/dev18-search24-r3/bestfs/0c005034988aff7a/candidate-9.rs:11:24\n   |\n11 |         vstd::set_lib::lemma_set_map_insert_commute(s, x, f);\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::set_lib`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`|cannot find value `lemma_set_map_insert_commute` in module `vstd::set_lib`"
+}

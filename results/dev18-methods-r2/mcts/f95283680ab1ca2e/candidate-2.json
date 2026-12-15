@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "108bdd4fb0b94aa38028e0e3e94bf94e64855bfa9725b55e67117b37b6143a1d",
+  "parent_sha256": "3bc33c52737053f662ddcec97effb5836162341bd613951817714d1583b392dd",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-methods-r2/mcts/f95283680ab1ca2e/candidate-2.rs:135:7\n    |\n135 | proof fn always_p_or_eventually_q<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>)\n    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/dev18-methods-r2/mcts/f95283680ab1ca2e/candidate-2.rs:143:16\n    |\n143 |         assert(p.and(next).implies(later(p).or(later(q))).satisfied_by(ex));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-methods-r2/mcts/f95283680ab1ca2e/candidate-2.rs:145:16\n    |\n145 |         assert(later(p).or(later(q)).satisfied_by(ex.suffix(i + 1)));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: automatically chose triggers for this expression:\n   --> results/dev18-methods-r2/mcts/f95283680ab1ca2e/candidate-2.rs:167:5\n    |\n167 |     assert forall |i: nat| p.satisfied_by(ex.suffix(i)) by {\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/dev18-methods-r2/mcts/f95283680ab1ca2e/candidate-2.rs:167:43\n    |\n167 |     assert forall |i: nat| p.satisfied_by(ex.suffix(i)) by {\n    |                                           ^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/dev18-methods-r2/mcts/f95283680ab1ca2e/candidate-2.rs:167:5\n    |\n167 |     assert forall |i: nat| p.satisfied_by(ex.suffix(i)) by {\n    |     ^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

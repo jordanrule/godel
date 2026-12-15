@@ -1,0 +1,73 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue",
+  "family": "NodeReplication",
+  "method": "best-of-n",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 6,
+  "output_tokens": 3610,
+  "verifier_calls": 4,
+  "seconds": 16.170765102000132,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 2952,
+      "completion_tokens": 129,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 5,
+      "prompt_tokens": 16498,
+      "completion_tokens": 3481,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "unsafe_edit": 1,
+    "compiler_failed": 3
+  },
+  "generated_candidate_statuses": {
+    "unsafe_edit": 1,
+    "compiler_failed": 3
+  },
+  "diagnostic_patterns": {
+    "unsafe_edit:": 1,
+    "compiler_failed:aborting due to 2 previous errors|can't use generic parameters from outer item": 1,
+    "compiler_failed:aborting due to 1 previous error|cannot use while in proof or spec mode": 1,
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_log_contains_entries_up_to_here_induction` in this scope": 1
+  },
+  "event_counts": {
+    "candidate": 5,
+    "context": 3,
+    "model_call": 6,
+    "expansion": 1,
+    "iteration": 3,
+    "proposal": 5,
+    "duplicate": 1
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 5,
+    "expanded_states": 1,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

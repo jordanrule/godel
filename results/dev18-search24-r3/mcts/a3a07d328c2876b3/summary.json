@@ -1,0 +1,76 @@
+{
+  "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set",
+  "family": "IronKV",
+  "method": "mcts",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 7933,
+  "verifier_calls": 6,
+  "seconds": 51.32952331300021,
+  "roles": {
+    "planner": {
+      "calls": 11,
+      "prompt_tokens": 53084,
+      "completion_tokens": 1758,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 13,
+      "prompt_tokens": 63860,
+      "completion_tokens": 6175,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 5,
+    "syntax_failed": 5,
+    "compiler_failed": 1
+  },
+  "generated_candidate_statuses": {
+    "syntax_failed": 5,
+    "proof_failed": 4,
+    "compiler_failed": 1
+  },
+  "diagnostic_patterns": {
+    "syntax_failed:": 5,
+    "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|postcondition not satisfied": 3,
+    "compiler_failed:aborting due to 1 previous error|the name `K` is already used for a generic parameter in this item's generic parameters": 1,
+    "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|assertion failed|postcondition not satisfied": 1
+  },
+  "event_counts": {
+    "candidate": 11,
+    "iteration": 7,
+    "context": 8,
+    "model_call": 24,
+    "expansion": 11,
+    "proposal": 14,
+    "duplicate": 2,
+    "backpropagation": 6,
+    "invalid_candidate": 1
+  },
+  "search": {
+    "iterations": 7,
+    "proposals": 14,
+    "expanded_states": 11,
+    "max_depth": 3,
+    "max_fanout": 4,
+    "sibling_proposals": 6,
+    "rollout_proposals": 7,
+    "first_solve": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "55383b95ea343723b5bfb909d518258f1ed243de41f1668d55c9e9171f0adb07",
+  "parent_sha256": "2ec85d502813d1def0edae0a8a4a0246d4025c863dad569292c921ebb6eb82cc",
+  "status": "unsafe_edit",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Changed or added non-proof declarations, imports, macros, or attributes\n",
+        "status": "rejected"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Changed or added non-proof declarations, imports, macros, or attributes\n",
+    "status": "rejected"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "unsafe_edit:"
+}

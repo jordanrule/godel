@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "74c46cf337eeea5e148da8610c75149dc445004755a52aa28fe589bc787b2159",
+  "parent_sha256": "c9f2aae5ba0dc753bf9cb10e6de106bc5c9f36f57f97b4cea2327565959a1cfd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0423]: expected value, found type alias `StatePred`\n  --> results/dev18-methods-r1/best-of-n/5d85525485c94fe5/candidate-5.rs:87:20\n   |\n87 |             reveal(StatePred);\n   |                    ^^^^^^^^^\n   |\n   = note: can't use a type alias as a constructor\n\nerror[E0423]: expected value, found type alias `StatePred`\n   --> results/dev18-methods-r1/best-of-n/5d85525485c94fe5/candidate-5.rs:103:28\n    |\n103 |                     reveal(StatePred);\n    |                            ^^^^^^^^^\n    |\n    = note: can't use a type alias as a constructor\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0423`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|expected value, found type alias `StatePred`"
+}

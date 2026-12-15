@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "92caf83932b3bf57bcf6f2a3b9e641818e471aa9b23e7b45213f003f7720fc41",
+  "parent_sha256": "7d971f6557bdb106b2ee7059d024a2a512d60886ef9b3ba37f6bfe4698e2ecec",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-methods-r3/best-of-n/f817f6a9469313ab/candidate-5.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-methods-r3/best-of-n/f817f6a9469313ab/candidate-5.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/dev18-methods-r3/best-of-n/f817f6a9469313ab/candidate-5.rs:79:18\n   |\n79 |         if bools[bools_end_prev].is_Some() {\n   |            ------^^^^^^^^^^^^^^-\n   |            |     |\n   |            |     expected `int`, found `nat`\n   |            arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-methods-r3/best-of-n/f817f6a9469313ab/candidate-5.rs:79:34\n   |\n79 |         if bools[bools_end_prev].is_Some() {\n   |                                  ^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/dev18-methods-r3/best-of-n/f817f6a9469313ab/candidate-5.rs:81:30\n   |\n81 |             assert(bools_new[bools_end] === Option::Some(rid));\n   |                    ----------^^^^^^^^^-\n   |                    |         |\n   |                    |         expected `int`, found `nat`\n   |                    arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/dev18-methods-r3/best-of-n/f817f6a9469313ab/candidate-5.rs:82:29\n   |\n82 |             assert(rids_new[rids_end] === rid);\n   |                    ---------^^^^^^^^-\n   |                    |        |\n   |                    |        expected `int`, found `nat`\n   |                    arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/dev18-methods-r3/best-of-n/f817f6a9469313ab/candidate-5.rs:95:30\n   |\n95 |             assert(bools_new[bools_end] === Option::Some(rid));\n   |                    ----------^^^^^^^^^-\n   |                    |         |\n   |                    |         expected `int`, found `nat`\n   |                    arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/dev18-methods-r3/best-of-n/f817f6a9469313ab/candidate-5.rs:96:29\n   |\n96 |             assert(rids_new[rids_end] === rid);\n   |                    ---------^^^^^^^^-\n   |                    |        |\n   |                    |        expected `int`, found `nat`\n   |                    arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror: aborting due to 5 previous errors; 3 warnings emitted\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 5 previous errors; 3 warnings emitted|mismatched types"
+}

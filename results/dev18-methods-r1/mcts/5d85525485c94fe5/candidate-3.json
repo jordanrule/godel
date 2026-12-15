@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "fa72396b6e4b47bfb65b16a422e9c83b3e74460b2a20decb199992d72046bd95",
+  "parent_sha256": "c9f2aae5ba0dc753bf9cb10e6de106bc5c9f36f57f97b4cea2327565959a1cfd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0434]: can't capture dynamic environment in a fn item\n  --> results/dev18-methods-r1/mcts/5d85525485c94fe5/candidate-3.rs:84:20\n   |\n84 |             reveal(p);\n   |                    ^\n   |\n   = help: use the `|| { ... }` closure form instead\n\nerror[E0434]: can't capture dynamic environment in a fn item\n  --> results/dev18-methods-r1/mcts/5d85525485c94fe5/candidate-3.rs:85:20\n   |\n85 |             reveal(q);\n   |                    ^\n   |\n   = help: use the `|| { ... }` closure form instead\n\nerror[E0434]: can't capture dynamic environment in a fn item\n  --> results/dev18-methods-r1/mcts/5d85525485c94fe5/candidate-3.rs:93:20\n   |\n93 |             reveal(p);\n   |                    ^\n   |\n   = help: use the `|| { ... }` closure form instead\n\nerror[E0434]: can't capture dynamic environment in a fn item\n  --> results/dev18-methods-r1/mcts/5d85525485c94fe5/candidate-3.rs:94:20\n   |\n94 |             reveal(q);\n   |                    ^\n   |\n   = help: use the `|| { ... }` closure form instead\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0434`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|can't capture dynamic environment in a fn item"
+}

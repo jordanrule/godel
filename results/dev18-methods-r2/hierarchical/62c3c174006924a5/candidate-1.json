@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "2cdc653140e71bf2be428f8abbc71d84456ac16803b2c3012f47335ea8c34605",
+  "parent_sha256": "57f692ded79253f4062a3ebb85ff65b1d284c56a94bac15c5a538e440b9d50fd",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0434]: can't capture dynamic environment in a fn item\n  --> results/dev18-methods-r2/hierarchical/62c3c174006924a5/candidate-1.rs:39:16\n   |\n39 |         reveal(s);\n   |                ^\n   |\n   = help: use the `|| { ... }` closure form instead\n\nerror[E0425]: cannot find value `r` in this scope\n  --> results/dev18-methods-r2/hierarchical/62c3c174006924a5/candidate-1.rs:27:65\n   |\n27 |         assert(forall|x: nat| #[trigger] s.contains(x) ==> x <= r) by {\n   |                                                                 ^ help: a local variable with a similar name exists: `s`\n\nerror[E0425]: cannot find value `r` in this scope\n  --> results/dev18-methods-r2/hierarchical/62c3c174006924a5/candidate-1.rs:28:73\n   |\n28 |             assert forall|x: nat| #[trigger] s.contains(x) implies x <= r by {\n   |                                                                         ^ help: a local variable with a similar name exists: `s`\n\nerror: aborting due to 3 previous errors\n\nSome errors have detailed explanations: E0425, E0434.\nFor more information about an error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|can't capture dynamic environment in a fn item|cannot find value `r` in this scope"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set",
+  "family": "IronKV",
+  "method": "restart-repair",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 9,
+  "output_tokens": 5177,
+  "verifier_calls": 6,
+  "seconds": 24.82469970799957,
+  "roles": {
+    "coder": {
+      "calls": 9,
+      "prompt_tokens": 50092,
+      "completion_tokens": 5177,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 6
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 5
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|assertion failed": 5
+  },
+  "event_counts": {
+    "candidate": 6,
+    "iteration": 4,
+    "proposal": 9,
+    "context": 6,
+    "model_call": 9,
+    "duplicate": 4
+  },
+  "search": {
+    "iterations": 4,
+    "proposals": 9,
+    "expanded_states": 0,
+    "max_depth": 3,
+    "max_fanout": 4,
+    "sibling_proposals": 3,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

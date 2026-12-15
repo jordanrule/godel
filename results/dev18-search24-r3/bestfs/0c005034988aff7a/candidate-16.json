@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 16,
+  "source_sha256": "372c8dab1d3738db88dcddf6b9a6e2869b413f91b28c06e77c76b5fe8e503bae",
+  "parent_sha256": "15c0776d0e71f7cc7fd9c2c5567edd81a49f1ca2e5b368e849341db590b335b5",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/dev18-search24-r3/bestfs/0c005034988aff7a/candidate-16.rs:12:63\n    |\n5   | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n    |                                      - found this type parameter\n...\n12  |         assert forall|y: A| #[trigger] s.insert(x).filter_map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y) by {\n    |                                                    ---------- ^ expected `FnSpec<(A,), Option<_>>`, found `FnSpec<(A,), B>`\n    |                                                    |\n    |                                                    arguments to this method are incorrect\n    |\n    = note: expected struct `vstd::prelude::FnSpec<_, std::option::Option<_>>`\n               found struct `vstd::prelude::FnSpec<_, B>`\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/set_lib.rs:504:22\n    |\n504 |     pub open spec fn filter_map<B>(self, f: spec_fn(A) -> Option<B>) -> Set<B> {\n    |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/dev18-search24-r3/bestfs/0c005034988aff7a/candidate-16.rs:12:114\n   |\n5  | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n   |                                   -  - expected type parameter\n   |                                   |\n   |                                   found type parameter\n...\n12 |         assert forall|y: A| #[trigger] s.insert(x).filter_map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y) by {\n   |                                                                                                         -------- ^ expected type parameter `B`, found type parameter `A`\n   |                                                                                                         |\n   |                                                                                                         arguments to this method are incorrect\n   |\n   = note: expected type parameter `B`\n              found type parameter `A`\n   = note: a type parameter was expected, but a different one was found; you might be missing a type parameter or trait bound\n   = note: for more information, visit https://doc.rust-lang.org/book/ch10-02-traits.html#traits-as-parameters\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/set.rs:84:24\n   |\n84 |     pub closed spec fn contains(self, a: A) -> bool {\n   |                        ^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r3/bestfs/0c005034988aff7a/candidate-16.rs:13:43\n    |\n5   | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n    |                                      - found this type parameter\n...\n13  |             assert(s.insert(x).filter_map(f).contains(y) <==> (s.insert(x).contains(y) && f(y) == y)) by {\n    |                                ---------- ^ expected `FnSpec<(A,), Option<_>>`, found `FnSpec<(A,), B>`\n    |                                |\n    |                                arguments to this method are incorrect\n    |\n    = note: expected struct `vstd::prelude::FnSpec<_, std::option::Option<_>>`\n               found struct `vstd::prelude::FnSpec<_, B>`\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/set_lib.rs:504:22\n    |\n504 |     pub open spec fn filter_map<B>(self, f: spec_fn(A) -> Option<B>) -> Set<B> {\n    |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/dev18-search24-r3/bestfs/0c005034988aff7a/candidate-16.rs:16:51\n   |\n5  | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n   |                                   -  - expected type parameter\n   |                                   |\n   |                                   found type parameter\n...\n16 |             assert(s.map(f).insert(f(x)).contains(y) <==> (s.contains(y) && f(y) == y || y == x && f(x) == y)) by {\n   |                                          -------- ^ expected type parameter `B`, found type parameter `A`\n   |                                          |\n   |                                          arguments to this method are incorrect\n   |\n   = note: expected type parameter `B`\n              found type parameter `A`\n   = note: a type parameter was expected, but a different one was found; you might be missing a type parameter or trait bound\n   = note: for more information, visit https://doc.rust-lang.org/book/ch10-02-traits.html#traits-as-parameters\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/set.rs:84:24\n   |\n84 |     pub closed spec fn contains(self, a: A) -> bool {\n   |                        ^^^^^^^^\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|mismatched types"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert",
+  "family": "IronKV",
+  "method": "best-of-n",
+  "solved": true,
+  "status": "solved",
+  "calls": 6,
+  "output_tokens": 1300,
+  "verifier_calls": 3,
+  "seconds": 12.615792173000045,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 1408,
+      "completion_tokens": 151,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 5,
+      "prompt_tokens": 7623,
+      "completion_tokens": 1149,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 1,
+    "syntax_failed": 1,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 1,
+    "syntax_failed": 1,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_set_map_insert_commute` in this scope": 1,
+    "syntax_failed:": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 4,
+    "context": 3,
+    "model_call": 6,
+    "expansion": 1,
+    "iteration": 3,
+    "proposal": 5,
+    "duplicate": 2
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 5,
+    "expanded_states": 1,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 3,
+      "calls": 6,
+      "verifier_calls": 3,
+      "candidate_index": 3,
+      "seconds": 12.61555118599972
+    }
+  }
+}

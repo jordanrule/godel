@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 15,
+  "source_sha256": "2dfa572d0bc5dd1fc877e73cbbb743c609c18e727e2229bd194a3e8cea872555",
+  "parent_sha256": "6053a285d09ecb99be7cc09f870b882ab17ec99a61173fa60cc77d89d1a9b7eb",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-search24-r2/bestfs/abcbea2b55cc3e1c/candidate-15.rs:107:7\n    |\n107 |   proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |  _______^\n108 | |     queue: Seq<nat>,\n109 | |     log: Map<nat, LogEntry<DT>>,\n110 | |     queueIndex: nat,\n...   |\n115 | |     updates2: Map<ReqId, UpdateState<DT>>,\n116 | | )\n    | |_^\n\nnote: recommendation not met\n   --> results/dev18-search24-r2/bestfs/abcbea2b55cc3e1c/candidate-15.rs:120:9\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n120 | /         LogRangeMatchesQueue(\n121 | |             queue,\n122 | |             log,\n123 | |             queueIndex,\n...   |\n127 | |             updates1,\n128 | |         ),\n    | |_________^\n\nerror: assertion failed\n   --> results/dev18-search24-r2/bestfs/abcbea2b55cc3e1c/candidate-15.rs:145:16\n    |\n145 |         assert(LogContainsEntriesUpToHere(log, logIndexUpper));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-search24-r2/bestfs/abcbea2b55cc3e1c/candidate-15.rs:158:20\n    |\n158 |             assert(LogContainsEntriesUpToHere(log, logIndexLower + 1));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-search24-r2/bestfs/abcbea2b55cc3e1c/candidate-15.rs:159:20\n    |\n159 |               assert(LogRangeMatchesQueue(\n    |  ____________________^\n160 | |                 queue,\n161 | |                 log,\n162 | |                 queueIndex + 1,\n...   |\n166 | |                 updates2,\n167 | |             ));\n    | |_____________^ assertion failed\n\nnote: recommendation not met\n   --> results/dev18-search24-r2/bestfs/abcbea2b55cc3e1c/candidate-15.rs:159:20\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n159 |               assert(LogRangeMatchesQueue(\n    |  ____________________^\n160 | |                 queue,\n161 | |                 log,\n162 | |                 queueIndex + 1,\n...   |\n166 | |                 updates2,\n167 | |             ));\n    | |_____________^\n\nnote: recommendation not met\n   --> results/dev18-search24-r2/bestfs/abcbea2b55cc3e1c/candidate-15.rs:170:20\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n170 |               assert(LogRangeMatchesQueue(\n    |  ____________________^\n171 | |                 queue,\n172 | |                 log,\n173 | |                 queueIndex,\n...   |\n177 | |                 updates2,\n178 | |             ));\n    | |_____________^\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed"
+}

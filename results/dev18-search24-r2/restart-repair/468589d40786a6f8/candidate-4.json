@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "fc01296a1f2178eb9c2bf12f11261fbaf0d64aadf83bd32bf1458312e3a04023",
+  "parent_sha256": "697e52b871375c7ec13551f60321c41da6a65b615538e6ae08c23f418d97c04a",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/dev18-search24-r2/restart-repair/468589d40786a6f8/candidate-4.rs:7:1\n  |\n7 | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/dev18-search24-r2/restart-repair/468589d40786a6f8/candidate-4.rs:10:12\n   |\n10 |     assert((forall |v| m.count(v) == 0) ==> (m.len() == 0));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/dev18-search24-r2/restart-repair/468589d40786a6f8/candidate-4.rs:13:16\n   |\n13 |         assert(m =~= m_empty);\n   |                ^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

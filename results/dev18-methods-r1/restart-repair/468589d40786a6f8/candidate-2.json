@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "a37ace343c8e5a678a8fefa1368b6496b862066eb262855ca5d900c483588e21",
+  "parent_sha256": "79e0846a4060510b2c01c30f4f9445bdef4aba36a66e60becd1f8325fc0bba7e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: expected pure mathematical expression\n  --> results/dev18-methods-r1/restart-repair/468589d40786a6f8/candidate-2.rs:10:33\n   |\n10 |       let left_implies_right = || {\n   |  _________________________________^\n11 | |         assert(forall |v| m.count(v) == 0 ==> m.len() == 0);\n12 | |         assert(m.len() == 0);\n13 | |     };\n   | |_____^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|expected pure mathematical expression"
+}

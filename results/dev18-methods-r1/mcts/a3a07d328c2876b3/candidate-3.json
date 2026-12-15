@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "ad85329e36a39730d15f2ac4f2c709fa39f317a0c7454d27ac4b0bf46e6255de",
+  "parent_sha256": "dacdbc5c4fa87b160cab224752a71a0b695f10647e06377427ae199b4ea5e29d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/dev18-methods-r1/mcts/a3a07d328c2876b3/candidate-3.rs:242:45\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n242 |                 reveal(StrictlyOrderedVec::<K>::valid);\n    |                       -                     ^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<K>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/dev18-methods-r1/mcts/a3a07d328c2876b3/candidate-3.rs:251:45\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n251 |                 reveal(StrictlyOrderedVec::<K>::valid);\n    |                       -                     ^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<K>`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|can't use generic parameters from outer item"
+}

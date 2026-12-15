@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "756240437073932b2a66e959a228855e32ceeed2d9df2743ef1e3447182fbb0a",
+  "parent_sha256": "dacdbc5c4fa87b160cab224752a71a0b695f10647e06377427ae199b4ea5e29d",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-methods-r2/restart-repair/a3a07d328c2876b3/candidate-1.rs:82:18\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                  ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-methods-r2/restart-repair/a3a07d328c2876b3/candidate-1.rs:82:39\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                       ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-methods-r2/restart-repair/a3a07d328c2876b3/candidate-1.rs:82:62\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                                              ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-methods-r2/restart-repair/a3a07d328c2876b3/candidate-1.rs:82:84\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                                                                    ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-methods-r2/restart-repair/a3a07d328c2876b3/candidate-1.rs:83:23\n   |\n83 |             && self.k.get_Some_0().cmp_spec(other.k.get_Some_0()).lt())\n   |                       ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-methods-r2/restart-repair/a3a07d328c2876b3/candidate-1.rs:83:53\n   |\n83 |             && self.k.get_Some_0().cmp_spec(other.k.get_Some_0()).lt())\n   |                                                     ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-methods-r2/restart-repair/a3a07d328c2876b3/candidate-1.rs:96:17\n   |\n96 |         &self.k.get_Some_0()\n   |                 ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/dev18-methods-r2/restart-repair/a3a07d328c2876b3/candidate-1.rs:100:16\n    |\n100 |         self.k.is_None()\n    |                ^^^^^^^\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-methods-r2/restart-repair/a3a07d328c2876b3/candidate-1.rs:226:5\n    |\n226 |     fn set(&mut self, k: K, v: ID)\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/dev18-methods-r2/restart-repair/a3a07d328c2876b3/candidate-1.rs:243:24\n    |\n243 |                 assert(self.valid());\n    |                        ^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-methods-r2/restart-repair/a3a07d328c2876b3/candidate-1.rs:244:39\n    |\n244 |                   assert forall|lo, hi| self.gap(lo, hi) <==> old(self).gap(lo, hi) && !(lo.lt_spec(\n    |  _______________________________________^\n245 | |                     KeyIterator::new_spec(k),\n246 | |                 ) && KeyIterator::new_spec(k).lt_spec(hi)) by {\n    | |__________________________________________________________^ assertion failed\n\nerror: aborting due to 2 previous errors; 8 warnings emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|assertion failed"
+}

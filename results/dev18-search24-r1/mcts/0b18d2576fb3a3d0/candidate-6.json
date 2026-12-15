@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "28ddd6f56023521fc312bcf3c413ae023961de3911b5360213dbb584a6e0733f",
+  "parent_sha256": "fbd820ff47c1474179435dd99c6a0c68397727f6e3a15e8d4446921bc400858c",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-search24-r1/mcts/0b18d2576fb3a3d0/candidate-6.rs:491:1\n    |\n491 | pub proof fn sht_marshal_data_injective(a: &CSingleMessage, b: &CSingleMessage)\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: precondition not satisfied\n   --> results/dev18-search24-r1/mcts/0b18d2576fb3a3d0/candidate-6.rs:502:17\n    |\n83  |             self.ghost_serialize() == other.ghost_serialize(),\n    |             ------------------------------------------------- failed precondition\n...\n502 |                 u64::lemma_serialize_injective(&seqno_a, &seqno_b);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: precondition not satisfied\n   --> results/dev18-search24-r1/mcts/0b18d2576fb3a3d0/candidate-6.rs:513:17\n    |\n83  |             self.ghost_serialize() == other.ghost_serialize(),\n    |             ------------------------------------------------- failed precondition\n...\n513 |                 u64::lemma_serialize_injective(&ack_a, &ack_b);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/dev18-search24-r1/mcts/0b18d2576fb3a3d0/candidate-6.rs:519:20\n    |\n519 |             assert(false);\n    |                    ^^^^^ assertion failed\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed|precondition not satisfied"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize",
+  "family": "Anvil",
+  "method": "hierarchical",
+  "solved": false,
+  "status": "unproved_subgoal",
+  "calls": 3,
+  "output_tokens": 1975,
+  "verifier_calls": 3,
+  "seconds": 11.541455652999957,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 2099,
+      "completion_tokens": 419,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 2,
+      "prompt_tokens": 6187,
+      "completion_tokens": 1556,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 2
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 2
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error|trigger must be a function call, a field access, or arithmetic operator": 2
+  },
+  "event_counts": {
+    "candidate": 3,
+    "context": 2,
+    "model_call": 3,
+    "iteration": 3,
+    "proposal": 2,
+    "unproved_subgoal": 1
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 2,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 1,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "53cdc4ce637ac8afa74ce94526401e50229cbae0a6b5c6997b595e547c4f47ad",
+  "parent_sha256": "1de915ab9884cb8672509793a16dfa712491e31ef19a12d95c9beb29a326d368",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: trigger must be a function call, a field access, or arithmetic operator\n  --> results/dev18-methods-r3/best-of-n/62c3c174006924a5/candidate-2.rs:28:24\n   |\n28 |         choose|r: nat| #[trigger] r > m\n   |                        ^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|trigger must be a function call, a field access, or arithmetic operator"
+}

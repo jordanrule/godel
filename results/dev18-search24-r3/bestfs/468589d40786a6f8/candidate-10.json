@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "0375bc3c243d7660dfe0b586e605807d9b0662c2d09a7111da596509a44747cf",
+  "parent_sha256": "f9c16a6d1942eb5ab2a6745d1b1b6c97786fca1cb5976a814e205456791bd8f0",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n  --> results/dev18-search24-r3/bestfs/468589d40786a6f8/candidate-10.rs:28:39\n   |\n25 | proof fn lemma_multiset_nonempty_implies_exists_positive_count<V>(m: Multiset<V>)\n   |                                                                - type parameter from outer item\n...\n28 |     reveal(lemma_multiset_empty_len::<V>);\n   |           -                           ^ use of generic parameter from outer item\n   |           |\n   |           help: try introducing a local generic parameter here: `<V>`\n\nerror[E0401]: can't use generic parameters from outer item\n  --> results/dev18-search24-r3/bestfs/468589d40786a6f8/candidate-10.rs:35:39\n   |\n32 | proof fn lemma_multiset_empty_implies_all_counts_zero<V>(m: Multiset<V>)\n   |                                                       - type parameter from outer item\n...\n35 |     reveal(lemma_multiset_empty_len::<V>);\n   |           -                           ^ use of generic parameter from outer item\n   |           |\n   |           help: try introducing a local generic parameter here: `<V>`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|can't use generic parameters from outer item"
+}

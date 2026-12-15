@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "ac558efa540da3b87ba5320b0d8602b181d5685264ec93e6a2e99e8b27cad9df",
+  "parent_sha256": "08d9c1ea45feafb09e222762e8e0e08f067d3aa9f970a2a05fa8d8b635261d9f",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/dev18-methods-r1/restart-repair/f95283680ab1ca2e/candidate-4.rs:157:49\n    |\n157 |                 assert(p.satisfied_by(ex.suffix(j + k - 1)));\n    |                                          ------ ^^^^^^^^^ expected `nat`, found `int`\n    |                                          |\n    |                                          arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/dev18-methods-r1/restart-repair/f95283680ab1ca2e/candidate-4.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r1/restart-repair/f95283680ab1ca2e/candidate-4.rs:158:52\n    |\n158 |                 assert(next.satisfied_by(ex.suffix(j + k - 1)));\n    |                                             ------ ^^^^^^^^^ expected `nat`, found `int`\n    |                                             |\n    |                                             arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/dev18-methods-r1/restart-repair/f95283680ab1ca2e/candidate-4.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r1/restart-repair/f95283680ab1ca2e/candidate-4.rs:160:92\n    |\n160 |                 assert((p.and(next).implies(later(p).or(later(q)))).satisfied_by(ex.suffix(j + k - 1)));\n    |                                                                                     ------ ^^^^^^^^^ expected `nat`, found `int`\n    |                                                                                     |\n    |                                                                                     arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/dev18-methods-r1/restart-repair/f95283680ab1ca2e/candidate-4.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r1/restart-repair/f95283680ab1ca2e/candidate-4.rs:161:49\n    |\n161 | ...   assert(p.satisfied_by(ex.suffix(j + k - 1)) && next.satisfied_by(ex.suffix(j + k - 1)) ==> p.satisfied_by(ex.suffix(j + k)) || q.sa...\n    |                                ------ ^^^^^^^^^ expected `nat`, found `int`\n    |                                |\n    |                                arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/dev18-methods-r1/restart-repair/f95283680ab1ca2e/candidate-4.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r1/restart-repair/f95283680ab1ca2e/candidate-4.rs:161:92\n    |\n161 | ...   assert(p.satisfied_by(ex.suffix(j + k - 1)) && next.satisfied_by(ex.suffix(j + k - 1)) ==> p.satisfied_by(ex.suffix(j + k)) || q.sa...\n    |                                                                           ------ ^^^^^^^^^ expected `nat`, found `int`\n    |                                                                           |\n    |                                                                           arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/dev18-methods-r1/restart-repair/f95283680ab1ca2e/candidate-4.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r1/restart-repair/f95283680ab1ca2e/candidate-4.rs:162:49\n    |\n162 | ...   assert(p.satisfied_by(ex.suffix(j + k - 1)) && next.satisfied_by(ex.suffix(j + k - 1)) ==> p.satisfied_by(ex.suffix(j + k)) || q.sa...\n    |                                ------ ^^^^^^^^^ expected `nat`, found `int`\n    |                                |\n    |                                arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/dev18-methods-r1/restart-repair/f95283680ab1ca2e/candidate-4.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r1/restart-repair/f95283680ab1ca2e/candidate-4.rs:162:92\n    |\n162 | ...   assert(p.satisfied_by(ex.suffix(j + k - 1)) && next.satisfied_by(ex.suffix(j + k - 1)) ==> p.satisfied_by(ex.suffix(j + k)) || q.sa...\n    |                                                                           ------ ^^^^^^^^^ expected `nat`, found `int`\n    |                                                                           |\n    |                                                                           arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/dev18-methods-r1/restart-repair/f95283680ab1ca2e/candidate-4.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror: aborting due to 7 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 7 previous errors|mismatched types"
+}

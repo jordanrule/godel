@@ -1,0 +1,76 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set",
+  "family": "NodeReplication",
+  "method": "mcts",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 4503,
+  "verifier_calls": 8,
+  "seconds": 35.58152563299973,
+  "roles": {
+    "planner": {
+      "calls": 11,
+      "prompt_tokens": 18004,
+      "completion_tokens": 1586,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 13,
+      "prompt_tokens": 20883,
+      "completion_tokens": 2917,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "unsafe_edit": 2,
+    "compiler_failed": 7
+  },
+  "generated_candidate_statuses": {
+    "unsafe_edit": 2,
+    "compiler_failed": 7
+  },
+  "diagnostic_patterns": {
+    "unsafe_edit:": 2,
+    "compiler_failed:aborting due to 1 previous error|reveal/fuel statements require a spec-mode function, got proof-mode function": 2,
+    "compiler_failed:aborting due to 1 previous error|cannot call function `candidate_3::max_of_set` with mode proof": 1,
+    "compiler_failed:aborting due to 1 previous error|mismatched types": 2,
+    "compiler_failed:aborting due to 1 previous error|cannot find value `lemma_set_remove_finite_iff` in this scope": 1,
+    "compiler_failed:aborting due to 1 previous error|cannot find function `reveal_spec_fn` in this scope": 1
+  },
+  "event_counts": {
+    "candidate": 10,
+    "iteration": 7,
+    "context": 7,
+    "model_call": 24,
+    "expansion": 11,
+    "proposal": 14,
+    "backpropagation": 6,
+    "duplicate": 4
+  },
+  "search": {
+    "iterations": 7,
+    "proposals": 14,
+    "expanded_states": 11,
+    "max_depth": 3,
+    "max_fanout": 4,
+    "sibling_proposals": 7,
+    "rollout_proposals": 7,
+    "first_solve": null
+  }
+}

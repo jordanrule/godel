@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "d9d9656d19c6518367d39a483ae6c43f3317d615b9b06191fd592a30ba8dfea7",
+  "parent_sha256": "b8ae555e0c61a6905edc566830c962e0ad9177026deadbe11745416dec6aea45",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: trigger must be a function call, a field access, or arithmetic operator\n   --> results/dev18-methods-r1/bestfs/f95283680ab1ca2e/candidate-4.rs:158:39\n    |\n158 |     assert forall |i: nat| #[trigger] !q.satisfied_by(ex.suffix(i)) by {\n    |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|trigger must be a function call, a field access, or arithmetic operator"
+}

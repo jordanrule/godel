@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "7044b3dee43e50c127f1030b94333526152dba9a9fdbe4eca7b17ded78e4254b",
+  "parent_sha256": "3b0bddefd01b4db22761d77357b4ea6388a0bbc50e4bd45bd8a3450cfdf2fd1d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls\n   --> results/dev18-search24-r3/mcts/82d92555b321ad34/candidate-4.rs:142:9\n    |\n142 |         reveal(Self::is_marshalable);\n    |         ^^^^^^\n\nerror[E0407]: method `lemma_serialize_len_nonzero` is not a member of trait `Marshalable`\n   --> results/dev18-search24-r3/mcts/82d92555b321ad34/candidate-4.rs:136:7\n    |\n136 |   proof fn lemma_serialize_len_nonzero(&self)\n    |  _______^\n137 | |         requires\n138 | |             self.is_marshalable(),\n139 | |         ensures\n...   |\n147 | |     }\n    | |_____^ not a member of trait `Marshalable`\n\nerror[E0425]: cannot find function `lemma_serialize_len_nonzero` in this scope\n   --> results/dev18-search24-r3/mcts/82d92555b321ad34/candidate-4.rs:157:13\n    |\n157 |             lemma_serialize_len_nonzero(self);\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^------\n    |             |\n    |             help: try calling `lemma_serialize_len_nonzero` as a method: `self.lemma_serialize_len_nonzero()`\n\nerror: aborting due to 3 previous errors\n\nSome errors have detailed explanations: E0407, E0425.\nFor more information about an error, try `rustc --explain E0407`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls|aborting due to 3 previous errors|cannot find function `lemma_serialize_len_nonzero` in this scope|method `lemma_serialize_len_nonzero` is not a member of trait `Marshalable`"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "665686f3a77c3ea3f8fcf0ca33bafc1c3b923320bf606b14a87b09919691706e",
+  "parent_sha256": "e6f05b06ed05a30617d7869bc1f02e661adbc1da6e22abf57b9f533b87d9621c",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `is_message` found for reference `&CSingleMessage` in the current scope\n   --> results/dev18-search24-r2/mcts/0b18d2576fb3a3d0/candidate-7.rs:496:12\n    |\n496 |         !a.is_message() || !b.is_message(),\n    |            ^^^^^^^^^^ method not found in `&CSingleMessage`\n\nerror[E0599]: no method named `is_message` found for reference `&CSingleMessage` in the current scope\n   --> results/dev18-search24-r2/mcts/0b18d2576fb3a3d0/candidate-7.rs:496:31\n    |\n496 |         !a.is_message() || !b.is_message(),\n    |                               ^^^^^^^^^^ method not found in `&CSingleMessage`\n\nerror[E0599]: no method named `is_ack` found for reference `&CSingleMessage` in the current scope\n   --> results/dev18-search24-r2/mcts/0b18d2576fb3a3d0/candidate-7.rs:497:12\n    |\n497 |         !a.is_ack() || !b.is_ack(),\n    |            ^^^^^^ method not found in `&CSingleMessage`\n\nerror[E0599]: no method named `is_ack` found for reference `&CSingleMessage` in the current scope\n   --> results/dev18-search24-r2/mcts/0b18d2576fb3a3d0/candidate-7.rs:497:27\n    |\n497 |         !a.is_ack() || !b.is_ack(),\n    |                           ^^^^^^ method not found in `&CSingleMessage`\n\nerror[E0599]: no method named `is_invalid_message` found for reference `&CSingleMessage` in the current scope\n   --> results/dev18-search24-r2/mcts/0b18d2576fb3a3d0/candidate-7.rs:498:12\n    |\n498 |         !a.is_invalid_message() || !b.is_invalid_message(),\n    |            ^^^^^^^^^^^^^^^^^^ method not found in `&CSingleMessage`\n\nerror[E0599]: no method named `is_invalid_message` found for reference `&CSingleMessage` in the current scope\n   --> results/dev18-search24-r2/mcts/0b18d2576fb3a3d0/candidate-7.rs:498:39\n    |\n498 |         !a.is_invalid_message() || !b.is_invalid_message(),\n    |                                       ^^^^^^^^^^^^^^^^^^ method not found in `&CSingleMessage`\n\nerror: aborting due to 6 previous errors\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 6 previous errors|no method named `is_ack` found for reference `&CSingleMessage` in the current scope|no method named `is_invalid_message` found for reference `&CSingleMessage` in the current scope|no method named `is_message` found for reference `&CSingleMessage` in the current scope"
+}

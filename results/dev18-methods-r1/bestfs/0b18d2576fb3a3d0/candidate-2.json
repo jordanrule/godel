@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "051badf205e9dcea29e839b6173f56aea41c3cfb4bc5bd7d7be1a5555f5848f6",
+  "parent_sha256": "500b7e3740d33d694256cac70499416f14f6c5846049c18a27cd6d036947d2d6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no variant named `Message` found for enum `CMessage`\n   --> results/dev18-methods-r1/bestfs/0b18d2576fb3a3d0/candidate-2.rs:502:39\n    |\n10  | pub enum CMessage {\n    | ----------------- variant `Message` not found here\n...\n502 |                 let a_msg = CMessage::Message { seqno: seqno_a, dst: dst_a, m: m_a };\n    |                                       ^^^^^^^ variant not found in `CMessage`\n\nerror[E0599]: no variant named `Message` found for enum `CMessage`\n   --> results/dev18-methods-r1/bestfs/0b18d2576fb3a3d0/candidate-2.rs:503:39\n    |\n10  | pub enum CMessage {\n    | ----------------- variant `Message` not found here\n...\n503 |                 let b_msg = CMessage::Message { seqno: seqno_b, dst: dst_b, m: m_b };\n    |                                       ^^^^^^^ variant not found in `CMessage`\n\nerror[E0599]: no variant named `Message` found for enum `CMessage`\n   --> results/dev18-methods-r1/bestfs/0b18d2576fb3a3d0/candidate-2.rs:507:39\n    |\n10  | pub enum CMessage {\n    | ----------------- variant `Message` not found here\n...\n507 |                 let a_msg = CMessage::Message { seqno: seqno_a, dst: dst_a, m: m_a };\n    |                                       ^^^^^^^ variant not found in `CMessage`\n\nerror[E0599]: no variant named `Message` found for enum `CMessage`\n   --> results/dev18-methods-r1/bestfs/0b18d2576fb3a3d0/candidate-2.rs:508:39\n    |\n10  | pub enum CMessage {\n    | ----------------- variant `Message` not found here\n...\n508 |                 let b_msg = CMessage::Message { seqno: seqno_b, dst: dst_b, m: m_b };\n    |                                       ^^^^^^^ variant not found in `CMessage`\n\nerror[E0599]: no variant named `Message` found for enum `CMessage`\n   --> results/dev18-methods-r1/bestfs/0b18d2576fb3a3d0/candidate-2.rs:512:39\n    |\n10  | pub enum CMessage {\n    | ----------------- variant `Message` not found here\n...\n512 |                 let a_msg = CMessage::Message { seqno: seqno_a, dst: dst_a, m: m_a };\n    |                                       ^^^^^^^ variant not found in `CMessage`\n\nerror[E0599]: no variant named `Message` found for enum `CMessage`\n   --> results/dev18-methods-r1/bestfs/0b18d2576fb3a3d0/candidate-2.rs:513:39\n    |\n10  | pub enum CMessage {\n    | ----------------- variant `Message` not found here\n...\n513 |                 let b_msg = CMessage::Message { seqno: seqno_b, dst: dst_b, m: m_b };\n    |                                       ^^^^^^^ variant not found in `CMessage`\n\nerror[E0599]: no variant named `Ack` found for enum `CMessage`\n   --> results/dev18-methods-r1/bestfs/0b18d2576fb3a3d0/candidate-2.rs:519:39\n    |\n10  | pub enum CMessage {\n    | ----------------- variant `Ack` not found here\n...\n519 |                 let a_msg = CMessage::Ack { ack_seqno: ack_a };\n    |                                       ^^^ variant not found in `CMessage`\n\nerror[E0599]: no variant named `Ack` found for enum `CMessage`\n   --> results/dev18-methods-r1/bestfs/0b18d2576fb3a3d0/candidate-2.rs:520:39\n    |\n10  | pub enum CMessage {\n    | ----------------- variant `Ack` not found here\n...\n520 |                 let b_msg = CMessage::Ack { ack_seqno: ack_b };\n    |                                       ^^^ variant not found in `CMessage`\n\nerror: aborting due to 8 previous errors\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 8 previous errors|no variant named `Ack` found for enum `CMessage`|no variant named `Message` found for enum `CMessage`"
+}

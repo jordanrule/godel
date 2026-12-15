@@ -1,0 +1,75 @@
+{
+  "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid",
+  "family": "NodeReplication",
+  "method": "restart-repair",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 17,
+  "output_tokens": 17605,
+  "verifier_calls": 14,
+  "seconds": 87.54606194000007,
+  "roles": {
+    "coder": {
+      "calls": 17,
+      "prompt_tokens": 67592,
+      "completion_tokens": 17605,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 13,
+    "unsafe_edit": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 13,
+    "unsafe_edit": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 13 previous errors; 4 warnings emitted|arguments to this function are incorrect|mismatched types|type annotations needed": 1,
+    "compiler_failed:aborting due to 8 previous errors; 6 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 2 previous errors; 6 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 1 previous error; 6 warnings emitted|type annotations needed": 1,
+    "unsafe_edit:": 1,
+    "compiler_failed:aborting due to 7 previous errors; 5 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 5 previous errors; 5 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 3 previous errors; 3 warnings emitted|mismatched types": 2,
+    "compiler_failed:aborting due to 2 previous errors; 3 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 18 previous errors; 3 warnings emitted|arguments to this function are incorrect|mismatched types": 1,
+    "compiler_failed:aborting due to 1 previous error; 3 warnings emitted|type annotations needed": 1,
+    "compiler_failed:aborting due to 1 previous error; 2 warnings emitted|recursive function must have a decreases clause": 1,
+    "compiler_failed:aborting due to 9 previous errors; 8 warnings emitted|mismatched types": 1
+  },
+  "event_counts": {
+    "candidate": 15,
+    "iteration": 4,
+    "proposal": 17,
+    "context": 14,
+    "model_call": 17,
+    "duplicate": 3
+  },
+  "search": {
+    "iterations": 4,
+    "proposals": 17,
+    "expanded_states": 0,
+    "max_depth": 6,
+    "max_fanout": 4,
+    "sibling_proposals": 3,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

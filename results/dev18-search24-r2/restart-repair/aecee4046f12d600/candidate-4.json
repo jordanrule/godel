@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "8abbf94d6c647e1e3dcf337f527cdbe27e2908c41cabba725dbd331435940619",
+  "parent_sha256": "451299212dd004f83d3a5d1e430f646d4c6cad40f910a51a117d7f8facba3fbe",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/dev18-search24-r2/restart-repair/aecee4046f12d600/candidate-4.rs:89:20\n    |\n89  |             assert(p(0).leads_to(p(0)));\n    |             ------ ^^^^^^^^^^^^^^^^^^^ expected `bool`, found `TempPred<T>`\n    |             |\n    |             arguments to this function are incorrect\n    |\n    = note: expected type `bool`\n             found struct `TempPred<T>`\nnote: function defined here\n   --> /home/user/godel/.tools/verus-systems/source/builtin/src/lib.rs:319:8\n    |\n319 | pub fn assert_(_: bool) {\n    |        ^^^^^^^\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|mismatched types"
+}

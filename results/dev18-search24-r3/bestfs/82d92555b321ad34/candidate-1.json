@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "ca59a11432fe4bebb37755903d31915808890e0a0bf752235e6460180ebab28d",
+  "parent_sha256": "16518c04fdddd6cd7d15edef83b52623c7765169346f5f64d2b0fbefdb87b355",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0061]: this method takes 1 argument but 2 arguments were supplied\n   --> results/dev18-search24-r3/bestfs/82d92555b321ad34/candidate-1.rs:145:18\n    |\n145 |             self.lemma_serialization_is_not_a_prefix_of(self, other);\n    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^       ----- unexpected argument #2 of type `&(T, U)`\n    |\nnote: method defined here\n   --> results/dev18-search24-r3/bestfs/82d92555b321ad34/candidate-1.rs:28:14\n    |\n28  |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self)\n    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nhelp: remove the extra argument\n    |\n145 -             self.lemma_serialization_is_not_a_prefix_of(self, other);\n145 +             self.lemma_serialization_is_not_a_prefix_of(self);\n    |\n\nerror[E0061]: this method takes 1 argument but 2 arguments were supplied\n   --> results/dev18-search24-r3/bestfs/82d92555b321ad34/candidate-1.rs:147:19\n    |\n147 |             other.lemma_serialization_is_not_a_prefix_of(other, self);\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^        ---- unexpected argument #2 of type `&(T, U)`\n    |\nnote: method defined here\n   --> results/dev18-search24-r3/bestfs/82d92555b321ad34/candidate-1.rs:28:14\n    |\n28  |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self)\n    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nhelp: remove the extra argument\n    |\n147 -             other.lemma_serialization_is_not_a_prefix_of(other, self);\n147 +             other.lemma_serialization_is_not_a_prefix_of(other);\n    |\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0061`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|this method takes 1 argument but 2 arguments were supplied"
+}

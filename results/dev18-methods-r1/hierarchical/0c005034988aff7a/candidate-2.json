@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "057b9bdf897dc68c8199149a9850bb00e23233b3a34a7aad55f8467529078540",
+  "parent_sha256": "9f658350a63608674192cea502d39177bc1d90a1549eac03ddd02d02158a3cb4",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: `self` parameter is only allowed in associated functions\n --> results/dev18-methods-r1/hierarchical/0c005034988aff7a/candidate-2.rs:5:36\n  |\n5 | pub proof fn godel_subgoal_0<A, B>(self: Set<A>, elt: A, f: spec_fn(A) -> B)\n  |                                    ^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions\n\nerror[E0433]: failed to resolve: could not find `SetSpec` in `set_lib`\n  --> results/dev18-methods-r1/hierarchical/0c005034988aff7a/candidate-2.rs:12:39\n   |\n12 |                 reveal(vstd::set_lib::SetSpec::insert);\n   |                                       ^^^^^^^ could not find `SetSpec` in `set_lib`\n\nerror[E0433]: failed to resolve: could not find `SetSpec` in `set_lib`\n  --> results/dev18-methods-r1/hierarchical/0c005034988aff7a/candidate-2.rs:15:39\n   |\n15 |                 reveal(vstd::set_lib::SetSpec::map);\n   |                                       ^^^^^^^ could not find `SetSpec` in `set_lib`\n\nerror[E0433]: failed to resolve: could not find `SetSpec` in `set_lib`\n  --> results/dev18-methods-r1/hierarchical/0c005034988aff7a/candidate-2.rs:18:39\n   |\n18 |                 reveal(vstd::set_lib::SetSpec::insert);\n   |                                       ^^^^^^^ could not find `SetSpec` in `set_lib`\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0433`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:`self` parameter is only allowed in associated functions|aborting due to 4 previous errors|failed to resolve: could not find `SetSpec` in `set_lib`"
+}

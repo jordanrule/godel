@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "e10891035a05fb499231465e03538fdd7470971e345443b1607e6bf26468fbd5",
+  "parent_sha256": "98b691c4a1206c285b81183368c04b45e91aab9e0cc68eb57213184df7aa5c6e",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 2 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-search24-r3/mcts/156264399380aab3/candidate-2.rs:123:7\n    |\n123 |   proof fn concat_LogRangeNoNodeId_LogRangeMatchesQueue<DT: Dispatch>(\n    |  _______^\n124 | |     queue: Seq<ReqId>,\n125 | |     log: Map<LogIdx, LogEntry<DT>>,\n126 | |     queueIndex: nat,\n...   |\n131 | |     updates: Map<ReqId, UpdateState<DT>>,\n132 | | )\n    | |_^\n\nnote: recommendation not met\n   --> results/dev18-search24-r3/mcts/156264399380aab3/candidate-2.rs:137:9\n    |\n79  |     recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                 ---------------------------------------------- recommendation not met\n...\n137 |         LogRangeMatchesQueue(queue, log, queueIndex, b, c, nodeId, updates),\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/dev18-search24-r3/mcts/156264399380aab3/candidate-2.rs:153:20\n    |\n79  |     recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                 ---------------------------------------------- recommendation not met\n...\n153 |             assert(LogRangeMatchesQueue(queue, log, queueIndex, b, c, nodeId, updates));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/dev18-search24-r3/mcts/156264399380aab3/candidate-2.rs:155:20\n    |\n155 |             assert(forall|i: nat| 0 <= i < c ==> log.contains_key(i));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-search24-r3/mcts/156264399380aab3/candidate-2.rs:158:20\n    |\n158 |             assert(LogRangeMatchesQueue(queue, log, queueIndex, a + 1, c, nodeId, updates));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 2,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

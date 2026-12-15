@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "c0647cea94a840eb9612b81bdc591aadb3f0d846eb4943934582a5f44b6e6840",
+  "parent_sha256": "80507ab5aa8b33f9cd2c1d9bcb8c75881ff68ad07f0b3ec2e2ed37401ec7b204",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-methods-r2/restart-repair/ade5b8616dd50703/candidate-4.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-methods-r2/restart-repair/ade5b8616dd50703/candidate-4.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-methods-r2/restart-repair/ade5b8616dd50703/candidate-4.rs:65:22\n   |\n65 |         if last_bool.is_Some() {\n   |                      ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-methods-r2/restart-repair/ade5b8616dd50703/candidate-4.rs:68:52\n   |\n68 |             assert(rids[rids_end - 1] == last_bool.get_Some_0());\n   |                                                    ^^^^^^^^^^\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/dev18-methods-r2/restart-repair/ade5b8616dd50703/candidate-4.rs:41:1\n   |\n41 | / pub proof fn rids_match_add_none(\n42 | |     bools: Seq<Option<ReqId>>,\n43 | |     rids: Seq<ReqId>,\n44 | |     bools_start: nat,\n...  |\n47 | |     rids_end: nat,\n48 | | )\n   | |_^\n\nerror: postcondition not satisfied\n  --> results/dev18-methods-r2/restart-repair/ade5b8616dd50703/candidate-4.rs:54:9\n   |\n54 |           rids_match(bools.push(Option::None), rids, bools_start, bools_end, rids_start, rids_end),\n   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n...\n58 | /     if bools_end == bools_start {\n59 | |         assert(bools_new == bools);\n60 | |         assert(rids_end == rids_start);\n61 | |     } else {\n...  |\n73 | |     }\n   | |_____- at the end of the function body\n\nerror: assertion failed\n  --> results/dev18-methods-r2/restart-repair/ade5b8616dd50703/candidate-4.rs:59:16\n   |\n59 |         assert(bools_new == bools);\n   |                ^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/dev18-methods-r2/restart-repair/ade5b8616dd50703/candidate-4.rs:71:20\n   |\n71 |             assert(rids_match(bools_new.drop_last(), rids, bools_start, (bools_end - 1) as nat, rids_start, rids_end));\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 3 previous errors; 4 warnings emitted\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors; 4 warnings emitted|assertion failed|postcondition not satisfied"
+}

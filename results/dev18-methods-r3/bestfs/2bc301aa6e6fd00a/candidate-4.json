@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "70998b1f15dd4413e39b11b4fb399f3a4bc3b643ba6daecd5278c688cf3eb063",
+  "parent_sha256": "405497049c0358298caba27707ce6c1f781eeaf9136d202348939e643c48f6ca",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 2 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/dev18-methods-r3/bestfs/2bc301aa6e6fd00a/candidate-4.rs:22:1\n   |\n22 | pub proof fn lemma_div_addition(buffer_size: nat, i: int)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/dev18-methods-r3/bestfs/2bc301aa6e6fd00a/candidate-4.rs:40:12\n   |\n40 |     assert(i == q * buffer_size as int + r);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/dev18-methods-r3/bestfs/2bc301aa6e6fd00a/candidate-4.rs:51:12\n   |\n51 |     assert((i + buffer_size as int) == (q + 1) * buffer_size as int + r);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 2,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

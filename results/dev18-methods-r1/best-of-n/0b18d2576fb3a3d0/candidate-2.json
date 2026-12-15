@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "bcf779c2bde541422c993657a9af75ae3f390fd279e04aac14d3b557a2f3233a",
+  "parent_sha256": "500b7e3740d33d694256cac70499416f14f6c5846049c18a27cd6d036947d2d6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/dev18-methods-r1/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:501:23\n    |\n501 |     reveal(KeyRange::<CKey>::ghost_serialize);\n    |                       ^^^^\n\nwarning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/dev18-methods-r1/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:505:18\n    |\n505 |     reveal(Vec::<u8>::ghost_serialize);\n    |                  ^^\n\nwarning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/dev18-methods-r1/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:506:21\n    |\n506 |     reveal(Option::<Vec::<u8>>::ghost_serialize);\n    |                     ^^^^^^^^^\n\nerror: `ghost_serialize` not found\n   --> results/dev18-methods-r1/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:499:5\n    |\n499 |     reveal(CSingleMessage::ghost_serialize);\n    |     ^^^^^^\n\nerror: aborting due to 1 previous error; 3 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:`ghost_serialize` not found|aborting due to 1 previous error; 3 warnings emitted"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set",
+  "family": "NodeReplication",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 6,
+  "output_tokens": 749,
+  "verifier_calls": 4,
+  "seconds": 9.058081154999854,
+  "roles": {
+    "planner": {
+      "calls": 2,
+      "prompt_tokens": 2943,
+      "completion_tokens": 231,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 4,
+      "prompt_tokens": 5857,
+      "completion_tokens": 518,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 3,
+    "unsafe_edit": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 3,
+    "unsafe_edit": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_finite_set_induct` in this scope": 1,
+    "compiler_failed:aborting due to 1 previous error|mismatched types": 1,
+    "compiler_failed:aborting due to 4 previous errors|cannot find value `r` in this scope": 1,
+    "unsafe_edit:": 1
+  },
+  "event_counts": {
+    "candidate": 5,
+    "iteration": 2,
+    "context": 2,
+    "model_call": 6,
+    "expansion": 2,
+    "proposal": 5
+  },
+  "search": {
+    "iterations": 2,
+    "proposals": 5,
+    "expanded_states": 2,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 3,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

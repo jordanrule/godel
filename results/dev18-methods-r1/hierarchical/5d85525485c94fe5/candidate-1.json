@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "0c2fe5118acb2e9c20656a0a8417da5c27fe1e243342e1eb1779fe51a7a56a97",
+  "parent_sha256": "c9f2aae5ba0dc753bf9cb10e6de106bc5c9f36f57f97b4cea2327565959a1cfd",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: cannot find attribute `trigger` in this scope\n  --> results/dev18-methods-r1/hierarchical/5d85525485c94fe5/candidate-1.rs:78:40\n   |\n78 |     assert forall |ex: Execution<T>| #[trigger] exists |a| f(a, ex.head()) <==> exists |a| #[trigger] lift_state(|t| f(a, t)).satisfied_b...\n   |                                        ^^^^^^^\n\nerror: cannot find attribute `trigger` in this scope\n  --> results/dev18-methods-r1/hierarchical/5d85525485c94fe5/candidate-1.rs:76:41\n   |\n76 |     ensures forall |ex: Execution<T>| #[trigger] exists |a| f(a, ex.head()) <==> exists |a| #[trigger] lift_state(|t| f(a, t)).satisfied_...\n   |                                         ^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find attribute `trigger` in this scope"
+}

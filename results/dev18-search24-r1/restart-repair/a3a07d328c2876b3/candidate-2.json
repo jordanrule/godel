@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "9b703e241ae9a057c0b9e768b01c54bea2eee8ad02b17c1771809f598dd7b6a9",
+  "parent_sha256": "6e4ea3f425cc9d6d9fe493fd26920f64daf2ad8c214061cb60281d76925d9af7",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/dev18-search24-r1/restart-repair/a3a07d328c2876b3/candidate-2.rs:258:34\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n258 |             reveal(KeyIterator::<K>::lt_spec);\n    |                   -              ^ use of generic parameter from outer item\n    |                   |\n    |                   help: try introducing a local generic parameter here: `<K>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/dev18-search24-r1/restart-repair/a3a07d328c2876b3/candidate-2.rs:259:34\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n259 |             reveal(KeyIterator::<K>::geq_spec);\n    |                   -              ^ use of generic parameter from outer item\n    |                   |\n    |                   help: try introducing a local generic parameter here: `<K>`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|can't use generic parameters from outer item"
+}

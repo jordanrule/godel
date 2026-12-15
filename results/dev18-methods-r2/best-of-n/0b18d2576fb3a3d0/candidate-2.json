@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "7374eab8d6bb72e6b22f5f7d81bfd15cfedb620fae784dcd58b87187ac148155",
+  "parent_sha256": "8ca6d94104d35b4152bf59ecee45b118c0afbd458a1c6d6a626ddbfd8b5d35a0",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:503:77\n    |\n503 |                 let a_msg = CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a };\n    |                                                                             ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:503:87\n    |\n503 |                 let a_msg = CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a };\n    |                                                                                       ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:504:77\n    |\n504 |                 let b_msg = CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b };\n    |                                                                             ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:504:87\n    |\n504 |                 let b_msg = CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b };\n    |                                                                                       ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:512:77\n    |\n512 |                 let a_msg = CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a };\n    |                                                                             ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:512:87\n    |\n512 |                 let a_msg = CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a };\n    |                                                                                       ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:513:77\n    |\n513 |                 let b_msg = CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b };\n    |                                                                             ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:513:87\n    |\n513 |                 let b_msg = CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b };\n    |                                                                                       ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:521:77\n    |\n521 |                 let a_msg = CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a };\n    |                                                                             ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:521:87\n    |\n521 |                 let a_msg = CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a };\n    |                                                                                       ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:522:77\n    |\n522 |                 let b_msg = CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b };\n    |                                                                             ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:522:87\n    |\n522 |                 let b_msg = CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b };\n    |                                                                                       ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: arguments to this function are incorrect\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:527:17\n    |\n527 |                 sht_marshal_data_injective(&m_a, &m_b);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ ----  ---- expected `&CSingleMessage`, found `&&CMessage`\n    |                                            |\n    |                                            expected `&CSingleMessage`, found `&&CMessage`\n    |\n    = note: expected reference `&CSingleMessage`\n               found reference `&&CMessage`\n    = note: expected reference `&CSingleMessage`\n               found reference `&&CMessage`\nnote: function defined here\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:491:14\n    |\n491 | pub proof fn sht_marshal_data_injective(a: &CSingleMessage, b: &CSingleMessage)\n    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^ ------------------  ------------------\n\nerror: aborting due to 13 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 13 previous errors|arguments to this function are incorrect|mismatched types"
+}

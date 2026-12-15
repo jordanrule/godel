@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "410c2be51c010baaa3ac01552925d7f1d7589a73774eb85b656b2c268c172cd5",
+  "parent_sha256": "6ac708b91f576bfb5576654784fe47fd1c21666708a8182b444149a3646cc81f",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-methods-r1/mcts/abcbea2b55cc3e1c/candidate-1.rs:107:7\n    |\n107 |   proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |  _______^\n108 | |     queue: Seq<nat>,\n109 | |     log: Map<nat, LogEntry<DT>>,\n110 | |     queueIndex: nat,\n...   |\n115 | |     updates2: Map<ReqId, UpdateState<DT>>,\n116 | | )\n    | |_^\n\nnote: recommendation not met\n   --> results/dev18-methods-r1/mcts/abcbea2b55cc3e1c/candidate-1.rs:120:9\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n120 | /         LogRangeMatchesQueue(\n121 | |             queue,\n122 | |             log,\n123 | |             queueIndex,\n...   |\n127 | |             updates1,\n128 | |         ),\n    | |_________^\n\nerror: assertion failed\n   --> results/dev18-methods-r1/mcts/abcbea2b55cc3e1c/candidate-1.rs:167:20\n    |\n167 |               assert(LogRangeMatchesQueue(\n    |  ____________________^\n168 | |                 queue,\n169 | |                 log,\n170 | |                 queueIndex + 1,\n...   |\n174 | |                 updates2,\n175 | |             ));\n    | |_____________^ assertion failed\n\nnote: recommendation not met\n   --> results/dev18-methods-r1/mcts/abcbea2b55cc3e1c/candidate-1.rs:167:20\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n167 |               assert(LogRangeMatchesQueue(\n    |  ____________________^\n168 | |                 queue,\n169 | |                 log,\n170 | |                 queueIndex + 1,\n...   |\n174 | |                 updates2,\n175 | |             ));\n    | |_____________^\n\nerror: assertion failed\n   --> results/dev18-methods-r1/mcts/abcbea2b55cc3e1c/candidate-1.rs:177:20\n    |\n177 |               assert(LogRangeMatchesQueue(\n    |  ____________________^\n178 | |                 queue,\n179 | |                 log,\n180 | |                 queueIndex,\n...   |\n184 | |                 updates2,\n185 | |             ));\n    | |_____________^ assertion failed\n\nnote: recommendation not met\n   --> results/dev18-methods-r1/mcts/abcbea2b55cc3e1c/candidate-1.rs:177:20\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n177 |               assert(LogRangeMatchesQueue(\n    |  ____________________^\n178 | |                 queue,\n179 | |                 log,\n180 | |                 queueIndex,\n...   |\n184 | |                 updates2,\n185 | |             ));\n    | |_____________^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

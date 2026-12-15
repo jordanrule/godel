@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "cc7b3e7f7606e75c95427c463c320db26dcf166f2eff1be97ff346756b87daa0",
+  "parent_sha256": "b42c5158d06e47c151b410a9c8149a6fa7ea695d0403febc79aa89fb85aefc6f",
+  "status": "syntax_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Parse error: struct literals are not allowed here; try surrounding the struct literal with parentheses\n",
+        "status": "parse_error"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Parse error: struct literals are not allowed here; try surrounding the struct literal with parentheses\n",
+    "status": "parse_error"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "syntax_failed:"
+}

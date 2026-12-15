@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "5b97e8998595f0fe18c9af84491dda5410ecf6b40ff8ff7c0580aab4fc27c745",
+  "parent_sha256": "ff9973222ed96efa25dbcf587f8c6f2d99d19148b8e0608d7271f9554598e632",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/dev18-methods-r3/best-of-n/468589d40786a6f8/candidate-2.rs:7:1\n  |\n7 | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n  --> results/dev18-methods-r3/best-of-n/468589d40786a6f8/candidate-2.rs:8:13\n   |\n8  |       ensures (forall |v| m.count(v) == 0) == (m.len() == 0),\n   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n...\n26 | /     if m.len() == 0 {\n27 | |         // If the multiset has length 0, it must be empty.\n28 | |         lemma_multiset_empty_len(m);\n29 | |         assert(m =~= Multiset::empty());\n30 | |         assert(forall |v| m.count(v) == 0);\n31 | |     }\n   | |_____- at the end of the function body\n\nerror: assertion failed\n  --> results/dev18-methods-r3/best-of-n/468589d40786a6f8/candidate-2.rs:21:20\n   |\n21 |             assert(false); // contradiction\n   |                    ^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed|postcondition not satisfied"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "a0103077b623791c5ce10a5061a5080a48cba8a767bdad322edf75c05eed7387",
+  "parent_sha256": "e0961ed7b00770fe3c026ba05743fba17771dc74c9133838709c57691cedbc28",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_filter_len_push` in module `vstd::seq_lib`\n  --> results/dev18-methods-r2/best-of-n/f817f6a9469313ab/candidate-2.rs:87:28\n   |\n87 |             vstd::seq_lib::lemma_filter_len_push(bools, |x: Option<ReqId>| x.is_Some(), Option::Some(rid));\n   |                            ^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::seq_lib`\n\nerror[E0425]: cannot find function `lemma_filter_len_push` in module `vstd::seq_lib`\n  --> results/dev18-methods-r2/best-of-n/f817f6a9469313ab/candidate-2.rs:88:28\n   |\n88 |             vstd::seq_lib::lemma_filter_len_push(rids, |x: ReqId| true, rid);\n   |                            ^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::seq_lib`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_filter_len_push` in module `vstd::seq_lib`"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "8ddb0ace3f8fbc3f2e6bd63ebb26f7f469ec02db0814adbe91ccc7709bbe73d1",
+  "parent_sha256": "a016d4ba9ab1e8f9d81fabbbb6999b37799a1d7c8e1fb819ffbc6be5c3186b34",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:491:1\n    |\n491 | pub proof fn sht_marshal_data_injective(a: &CSingleMessage, b: &CSingleMessage)\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:509:28\n    |\n509 |                     assert(ser_a[2] === ser_b[2]);\n    |                            ^^^^^^^^\n    |\n   ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:62:13\n    |\n62  |             0 <= i < self.len(),\n    |             ------------------- recommendation not met\n\nnote: recommendation not met\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:509:41\n    |\n509 |                     assert(ser_a[2] === ser_b[2]);\n    |                                         ^^^^^^^^\n    |\n   ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:62:13\n    |\n62  |             0 <= i < self.len(),\n    |             ------------------- recommendation not met\n\nerror: assertion failed\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:515:28\n    |\n515 |                     assert(seqno_a_m.ghost_serialize() == seqno_b_m.ghost_serialize());\n    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:541:28\n    |\n541 |                     assert(ack_seqno_a_m.ghost_serialize() == ack_seqno_b_m.ghost_serialize());\n    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:552:20\n    |\n552 |             assert(false);\n    |                    ^^^^^ assertion failed\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed"
+}

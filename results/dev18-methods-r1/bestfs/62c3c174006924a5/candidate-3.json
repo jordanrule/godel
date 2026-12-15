@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "51e2febb5b207bc9b890abc510c5312dd2fce63296c6fdf41cb90ce30992d8c2",
+  "parent_sha256": "57f692ded79253f4062a3ebb85ff65b1d284c56a94bac15c5a538e440b9d50fd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `r` in this scope\n  --> results/dev18-methods-r1/bestfs/62c3c174006924a5/candidate-3.rs:25:9\n   |\n25 |         r = 0;\n   |         ^\n   |\nhelp: a local variable with a similar name exists\n   |\n25 -         r = 0;\n25 +         s = 0;\n   |\nhelp: you might have meant to introduce a new binding\n   |\n25 |         let r = 0;\n   |         +++\n\nerror[E0425]: cannot find value `r` in this scope\n  --> results/dev18-methods-r1/bestfs/62c3c174006924a5/candidate-3.rs:26:28\n   |\n26 |         assert(!s.contains(r));\n   |                            ^ help: a local variable with a similar name exists: `s`\n\nerror[E0425]: cannot find value `r` in this scope\n  --> results/dev18-methods-r1/bestfs/62c3c174006924a5/candidate-3.rs:29:9\n   |\n29 |         r = m + 1;\n   |         ^\n   |\nhelp: a local variable with a similar name exists\n   |\n29 -         r = m + 1;\n29 +         m = m + 1;\n   |\nhelp: you might have meant to introduce a new binding\n   |\n29 |         let r = m + 1;\n   |         +++\n\nerror[E0425]: cannot find value `r` in this scope\n  --> results/dev18-methods-r1/bestfs/62c3c174006924a5/candidate-3.rs:30:28\n   |\n30 |         assert(!s.contains(r));\n   |                            ^ help: a local variable with a similar name exists: `m`\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|cannot find value `r` in this scope"
+}

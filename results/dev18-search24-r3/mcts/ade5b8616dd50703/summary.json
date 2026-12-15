@@ -1,0 +1,78 @@
+{
+  "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none",
+  "family": "NodeReplication",
+  "method": "mcts",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 11962,
+  "verifier_calls": 9,
+  "seconds": 60.42383458899985,
+  "roles": {
+    "planner": {
+      "calls": 11,
+      "prompt_tokens": 44545,
+      "completion_tokens": 1742,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 13,
+      "prompt_tokens": 47990,
+      "completion_tokens": 10220,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 8,
+    "unsafe_edit": 5
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 8,
+    "unsafe_edit": 5
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 5 previous errors; 4 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 1 previous error; 4 warnings emitted|recursive function must have a decreases clause": 1,
+    "compiler_failed:aborting due to 1 previous error; 2 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 9 previous errors; 7 warnings emitted|mismatched types": 1,
+    "unsafe_edit:": 5,
+    "compiler_failed:aborting due to 2 previous errors; 6 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 1 previous error; 3 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 4 previous errors; 3 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 1 previous error; 7 warnings emitted|recursive function must have a decreases clause": 1
+  },
+  "event_counts": {
+    "candidate": 14,
+    "iteration": 7,
+    "context": 8,
+    "model_call": 24,
+    "expansion": 11,
+    "proposal": 14,
+    "backpropagation": 6
+  },
+  "search": {
+    "iterations": 7,
+    "proposals": 14,
+    "expanded_states": 11,
+    "max_depth": 3,
+    "max_fanout": 4,
+    "sibling_proposals": 6,
+    "rollout_proposals": 7,
+    "first_solve": null
+  }
+}

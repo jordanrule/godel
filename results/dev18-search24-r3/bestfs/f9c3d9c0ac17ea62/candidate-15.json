@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 15,
+  "source_sha256": "4ec34da0faed10e49d455e7abb03ee51ea9425decc7cf27bc741eae92a12f173",
+  "parent_sha256": "ed3071b0c802f9cbb09a7bd13e73d56fa1c40ab9ffa6cf13dd6bfddd9f489ad1",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_view_equal_iff_components` in this scope\n   --> results/dev18-search24-r3/bestfs/f9c3d9c0ac17ea62/candidate-15.rs:115:9\n    |\n115 |         lemma_view_equal_iff_components(self, other);\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-------------\n    |         |\n    |         help: try calling `lemma_view_equal_iff_components` as a method: `self.lemma_view_equal_iff_components(other)`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_view_equal_iff_components` in this scope"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "61c825329d7a7a5bb46642052d94cdfa7dcf127172c68016643e17e10c2faa79",
+  "parent_sha256": "eb1ca29757789fa861e4973af07d4d338a23d3e900326bacdd7e976344806751",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 6,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: `view` not found\n   --> results/dev18-search24-r1/restart-repair/0b18d2576fb3a3d0/candidate-12.rs:505:13\n    |\n505 |             reveal(KeyRange::view);\n    |             ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:`view` not found|aborting due to 1 previous error"
+}

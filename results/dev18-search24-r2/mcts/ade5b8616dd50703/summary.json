@@ -1,0 +1,78 @@
+{
+  "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none",
+  "family": "NodeReplication",
+  "method": "mcts",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 10891,
+  "verifier_calls": 7,
+  "seconds": 49.567589432000204,
+  "roles": {
+    "planner": {
+      "calls": 11,
+      "prompt_tokens": 43905,
+      "completion_tokens": 1750,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 13,
+      "prompt_tokens": 47057,
+      "completion_tokens": 9141,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "compiler_failed": 5,
+    "unsafe_edit": 5
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 5,
+    "unsafe_edit": 5,
+    "proof_failed": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 3 previous errors; 3 warnings emitted|mismatched types": 1,
+    "unsafe_edit:": 5,
+    "compiler_failed:aborting due to 6 previous errors; 8 warnings emitted|arguments to this function are incorrect|mismatched types": 1,
+    "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|assertion failed": 1,
+    "compiler_failed:aborting due to 7 previous errors; 7 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 17 previous errors; 9 warnings emitted|mismatched types|type annotations needed": 1,
+    "compiler_failed:aborting due to 13 previous errors; 15 warnings emitted|mismatched types|no method named `is_Some` found for struct `vstd::prelude::nat` in the current scope": 1
+  },
+  "event_counts": {
+    "candidate": 12,
+    "iteration": 7,
+    "context": 7,
+    "model_call": 24,
+    "expansion": 11,
+    "proposal": 14,
+    "backpropagation": 6,
+    "duplicate": 2
+  },
+  "search": {
+    "iterations": 7,
+    "proposals": 14,
+    "expanded_states": 11,
+    "max_depth": 3,
+    "max_fanout": 4,
+    "sibling_proposals": 7,
+    "rollout_proposals": 7,
+    "first_solve": null
+  }
+}

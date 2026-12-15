@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "93aea3a353e87509b6a01ec16a06cb9efaf1afb8b675c11142e77fad3ae72386",
+  "parent_sha256": "8fc3b4ac52312989076c6f9cdcc32b98092d1a09c6d33e506c841c952e422ff4",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `view` found for struct `vstd::multiset::Multiset` in the current scope\n  --> results/dev18-search24-r2/mcts/468589d40786a6f8/candidate-10.rs:18:18\n   |\n18 |                 m@.len() == n + m.len(),\n   |                  ^ method not found in `Multiset<V>`\n\nerror[E0599]: no method named `view` found for struct `vstd::multiset::Multiset` in the current scope\n  --> results/dev18-search24-r2/mcts/468589d40786a6f8/candidate-10.rs:38:22\n   |\n38 |         assert(n == m@.len());\n   |                      ^ method not found in `Multiset<V>`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|no method named `view` found for struct `vstd::multiset::Multiset` in the current scope"
+}

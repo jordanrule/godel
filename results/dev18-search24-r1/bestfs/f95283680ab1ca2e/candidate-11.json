@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "74bc110f3ae3aa7abf759da8dad457977115ba7c0299c457820431fa3b068b96",
+  "parent_sha256": "e2b2ab123c802eee2894db5231b3ddbc02dc2fd7e97e48d2a2559f8cf8908a3b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `reveal_temp_pred_and` in this scope\n   --> results/dev18-search24-r1/bestfs/f95283680ab1ca2e/candidate-11.rs:144:13\n    |\n144 |             reveal_temp_pred_and::<T>(ex.suffix(i), p, next);\n    |             ^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `reveal_temp_pred_suffix` in this scope\n   --> results/dev18-search24-r1/bestfs/f95283680ab1ca2e/candidate-11.rs:146:17\n    |\n146 |                 reveal_temp_pred_suffix::<T>(ex, p.and(next).implies(later(p).or(later(q))), i);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `reveal_temp_pred_and` in this scope|cannot find function `reveal_temp_pred_suffix` in this scope"
+}

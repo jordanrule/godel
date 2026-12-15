@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "2ec85d502813d1def0edae0a8a4a0246d4025c863dad569292c921ebb6eb82cc",
+  "parent_sha256": "7d971f6557bdb106b2ee7059d024a2a512d60886ef9b3ba37f6bfe4698e2ecec",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_filter_len_push` in this scope\n  --> results/dev18-search24-r2/mcts/f817f6a9469313ab/candidate-4.rs:84:9\n   |\n84 |         lemma_filter_len_push(bools, |x| x.is_Some(), Option::Some(rid));\n   |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_filter_len_push` in this scope\n  --> results/dev18-search24-r2/mcts/f817f6a9469313ab/candidate-4.rs:85:9\n   |\n85 |         lemma_filter_len_push(rids, |x| x.is_Some(), rid);\n   |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_filter_len_push` in this scope"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set",
+  "family": "NodeReplication",
+  "method": "bestfs",
+  "solved": true,
+  "status": "solved",
+  "calls": 4,
+  "output_tokens": 649,
+  "verifier_calls": 4,
+  "seconds": 7.073049132000051,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 1405,
+      "completion_tokens": 184,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 3,
+      "prompt_tokens": 4322,
+      "completion_tokens": 465,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 2,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 2,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 1,
+    "compiler_failed:aborting due to 1 previous error|mismatched types": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 4,
+    "iteration": 1,
+    "context": 1,
+    "model_call": 4,
+    "expansion": 1,
+    "proposal": 3
+  },
+  "search": {
+    "iterations": 1,
+    "proposals": 3,
+    "expanded_states": 1,
+    "max_depth": 1,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 1,
+      "calls": 4,
+      "verifier_calls": 4,
+      "candidate_index": 3,
+      "seconds": 7.072903205999864
+    }
+  }
+}

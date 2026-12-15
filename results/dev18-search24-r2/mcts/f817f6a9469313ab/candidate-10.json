@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "fb801b1cdc569b19b17f72ea43491c9985d6dcbeb0c6d59ba69d74f6a078f82b",
+  "parent_sha256": "6a568a9a3b927a55ca6246cbf2b208268dda9df9324a6c551bf0239f4e99b965",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r2/mcts/f817f6a9469313ab/candidate-10.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r2/mcts/f817f6a9469313ab/candidate-10.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r2/mcts/f817f6a9469313ab/candidate-10.rs:74:53\n   |\n74 |         if bools.spec_index((bools_end - 1) as int).is_Some() {\n   |                                                     ^^^^^^^\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/dev18-search24-r2/mcts/f817f6a9469313ab/candidate-10.rs:40:1\n   |\n40 | / pub proof fn rids_match_add_rid(\n41 | |     bools: Seq<Option<ReqId>>,\n42 | |     rids: Seq<ReqId>,\n43 | |     bools_start: nat,\n...  |\n47 | |     rid: ReqId,\n48 | | )\n   | |_^\n\nerror: assertion failed\n  --> results/dev18-search24-r2/mcts/f817f6a9469313ab/candidate-10.rs:76:20\n   |\n76 |             assert(bools.spec_index((bools_end - 1) as int) == Option::Some(rid));\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/dev18-search24-r2/mcts/f817f6a9469313ab/candidate-10.rs:88:20\n   |\n88 |               assert(rids_match(\n   |  ____________________^\n89 | |                 bools.push(Option::Some(rid)),\n90 | |                 rids.push(rid),\n91 | |                 bools_start,\n...  |\n94 | |                 last_rid_idx,\n95 | |             ));\n   | |_____________^ assertion failed\n\nerror: aborting due to 2 previous errors; 3 warnings emitted\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors; 3 warnings emitted|assertion failed"
+}

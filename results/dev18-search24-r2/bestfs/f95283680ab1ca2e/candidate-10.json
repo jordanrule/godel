@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "88341fefde8b379cdf947caa62bfbe2c37d9838687731b2b7be378444ea9eb3c",
+  "parent_sha256": "f0b57fa86f75c51743274cd463e6c8c69fa62e7a04d0f269664300b89adf2c31",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `case_analysis` in this scope\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-10.rs:163:17\n    |\n163 |                 case_analysis(ex, next, p, q, i);\n    |                 ^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `case_analysis` in this scope"
+}

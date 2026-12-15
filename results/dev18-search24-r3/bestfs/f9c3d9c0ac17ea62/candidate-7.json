@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "d70a51a1befe62d04bb618955fe52d5d4948bd1a5d0a844581b2baba133e038b",
+  "parent_sha256": "c130c5e5e0bffe2d7c27d008b704d6585cfe0fa4b3e3d42be37a1a0fb71f9d50",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/dev18-search24-r3/bestfs/f9c3d9c0ac17ea62/candidate-7.rs:128:30\n    |\n128 |                 reveal(Seq::<u8>::exactly_one);\n    |                              ^^\n\nerror: `vstd::seq_lib::impl&%0::exactly_one` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`)\n   --> results/dev18-search24-r3/bestfs/f9c3d9c0ac17ea62/candidate-7.rs:128:17\n    |\n128 |                 reveal(Seq::<u8>::exactly_one);\n    |                 ^^^^^^\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:`vstd::seq_lib::impl&%0::exactly_one` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`)|aborting due to 1 previous error; 1 warning emitted"
+}

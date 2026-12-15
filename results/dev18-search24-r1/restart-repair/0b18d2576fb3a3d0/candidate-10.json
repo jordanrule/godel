@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "5ddc249cd5a6719764d8823b1b35050a1591f736dc15b451b82263cfc6a2ebc3",
+  "parent_sha256": "7a7c0c0620448719d183de7fcfe4be2c431f90011a63efd717eba574607801da",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/dev18-search24-r1/restart-repair/0b18d2576fb3a3d0/candidate-10.rs:505:31\n    |\n505 |             reveal(KeyRange::<CKey>::view);\n    |                               ^^^^\n\nwarning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/dev18-search24-r1/restart-repair/0b18d2576fb3a3d0/candidate-10.rs:508:36\n    |\n508 |             reveal(SingleMessage::<Message>::view);\n    |                                    ^^^^^^^\n\nerror: `view` not found\n   --> results/dev18-search24-r1/restart-repair/0b18d2576fb3a3d0/candidate-10.rs:505:13\n    |\n505 |             reveal(KeyRange::<CKey>::view);\n    |             ^^^^^^\n\nerror: aborting due to 1 previous error; 2 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:`view` not found|aborting due to 1 previous error; 2 warnings emitted"
+}

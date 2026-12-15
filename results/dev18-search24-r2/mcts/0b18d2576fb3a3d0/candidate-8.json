@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "8c848c81746859a808721f0e91a3b57a2df45e09c7695cb02216bd4e84cd6c58",
+  "parent_sha256": "665686f3a77c3ea3f8fcf0ca33bafc1c3b923320bf606b14a87b09919691706e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `lemma_serialize_tag_distinct` is defined multiple times\n   --> results/dev18-search24-r2/mcts/0b18d2576fb3a3d0/candidate-8.rs:525:1\n    |\n491 | / pub proof fn lemma_serialize_tag_distinct(a: &CSingleMessage, b: &CSingleMessage)\n492 | |     requires\n493 | |         a.is_marshalable(),\n494 | |         b.is_marshalable(),\n...   |\n523 | | }\n    | |_- previous definition of the value `lemma_serialize_tag_distinct` here\n524 |\n525 | / pub proof fn lemma_serialize_tag_distinct(a: &CSingleMessage, b: &CSingleMessage)\n526 | |     requires\n527 | |         a.is_marshalable(),\n528 | |         b.is_marshalable(),\n...   |\n557 | | }\n    | |_^ `lemma_serialize_tag_distinct` redefined here\n    |\n    = note: `lemma_serialize_tag_distinct` must be defined only once in the value namespace of this module\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|the name `lemma_serialize_tag_distinct` is defined multiple times"
+}

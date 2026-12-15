@@ -1,0 +1,77 @@
+{
+  "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of",
+  "family": "IronKV",
+  "method": "mcts",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 6052,
+  "verifier_calls": 4,
+  "seconds": 37.68264561699971,
+  "roles": {
+    "planner": {
+      "calls": 10,
+      "prompt_tokens": 24448,
+      "completion_tokens": 1041,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 14,
+      "prompt_tokens": 35209,
+      "completion_tokens": 5011,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 3,
+    "unsafe_edit": 2,
+    "syntax_failed": 5
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 3,
+    "unsafe_edit": 2,
+    "syntax_failed": 5
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_seq_take_len` in this scope": 1,
+    "unsafe_edit:": 2,
+    "syntax_failed:": 5,
+    "compiler_failed:Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls|aborting due to 1 previous error": 1,
+    "compiler_failed:aborting due to 1 previous error|reveal/fuel statement is not allowed here because the function `vstd::seq::Seq::subrange` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)": 1
+  },
+  "event_counts": {
+    "candidate": 11,
+    "iteration": 8,
+    "context": 8,
+    "model_call": 24,
+    "expansion": 10,
+    "proposal": 14,
+    "backpropagation": 7,
+    "duplicate": 4
+  },
+  "search": {
+    "iterations": 8,
+    "proposals": 14,
+    "expanded_states": 10,
+    "max_depth": 4,
+    "max_fanout": 4,
+    "sibling_proposals": 7,
+    "rollout_proposals": 6,
+    "first_solve": null
+  }
+}

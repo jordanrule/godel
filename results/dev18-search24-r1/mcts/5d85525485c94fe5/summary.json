@@ -1,0 +1,72 @@
+{
+  "id": "VeruSAGE-Bench/AL__tla_exists_equality",
+  "family": "Anvil",
+  "method": "mcts",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 5970,
+  "verifier_calls": 7,
+  "seconds": 49.74519698799986,
+  "roles": {
+    "planner": {
+      "calls": 11,
+      "prompt_tokens": 25345,
+      "completion_tokens": 1349,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 13,
+      "prompt_tokens": 29150,
+      "completion_tokens": 4621,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 7,
+    "syntax_failed": 3
+  },
+  "generated_candidate_statuses": {
+    "syntax_failed": 3,
+    "proof_failed": 6
+  },
+  "diagnostic_patterns": {
+    "syntax_failed:": 3,
+    "proof_failed:aborting due to 1 previous error|assertion failed": 5,
+    "proof_failed:aborting due to 1 previous error|precondition not satisfied": 1
+  },
+  "event_counts": {
+    "candidate": 10,
+    "iteration": 6,
+    "context": 9,
+    "model_call": 24,
+    "expansion": 11,
+    "proposal": 14,
+    "duplicate": 4,
+    "backpropagation": 5
+  },
+  "search": {
+    "iterations": 6,
+    "proposals": 14,
+    "expanded_states": 11,
+    "max_depth": 4,
+    "max_fanout": 4,
+    "sibling_proposals": 5,
+    "rollout_proposals": 8,
+    "first_solve": null
+  }
+}

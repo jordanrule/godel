@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "5b4126be06652a63f9cf7fb5d655ace11ed746a6ae6fa378ff7f4b2342404cbb",
+  "parent_sha256": "9bc16c878e5c69db369aa9c378976a30c811bb0f5383984a6941c179f1441fd3",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `left` in this scope\n  --> results/dev18-search24-r2/mcts/5d85525485c94fe5/candidate-10.rs:86:16\n   |\n86 |         assert(left <==> exists |a| #[trigger] f(a, ex.head()));\n   |                ^^^^ not found in this scope\n\nerror[E0425]: cannot find value `right` in this scope\n  --> results/dev18-search24-r2/mcts/5d85525485c94fe5/candidate-10.rs:87:16\n   |\n87 |         assert(right <==> exists |a| #[trigger] f(a, ex.head()));\n   |                ^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `left` in this scope\n  --> results/dev18-search24-r2/mcts/5d85525485c94fe5/candidate-10.rs:88:16\n   |\n88 |         assert(left <==> right);\n   |                ^^^^ not found in this scope\n\nerror[E0425]: cannot find value `right` in this scope\n  --> results/dev18-search24-r2/mcts/5d85525485c94fe5/candidate-10.rs:88:26\n   |\n88 |         assert(left <==> right);\n   |                          ^^^^^ not found in this scope\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|cannot find value `left` in this scope|cannot find value `right` in this scope"
+}

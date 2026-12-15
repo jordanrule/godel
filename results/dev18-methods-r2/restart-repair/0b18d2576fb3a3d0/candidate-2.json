@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "ade5014cd897decd966e70835af5226535a83ae91029f39348fe94206331a159",
+  "parent_sha256": "d4bb6de6970bd38be143142073c4d1aa136587aa7ffc5dee709ce6e531d5c87f",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: arguments to this function are incorrect\n   --> results/dev18-methods-r2/restart-repair/0b18d2576fb3a3d0/candidate-2.rs:543:17\n    |\n543 |                 sht_marshal_data_injective(&m_a, &m_b);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ ----  ---- expected `&CSingleMessage`, found `&&CMessage`\n    |                                            |\n    |                                            expected `&CSingleMessage`, found `&&CMessage`\n    |\n    = note: expected reference `&CSingleMessage`\n               found reference `&&CMessage`\n    = note: expected reference `&CSingleMessage`\n               found reference `&&CMessage`\nnote: function defined here\n   --> results/dev18-methods-r2/restart-repair/0b18d2576fb3a3d0/candidate-2.rs:491:14\n    |\n491 | pub proof fn sht_marshal_data_injective(a: &CSingleMessage, b: &CSingleMessage)\n    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^ ------------------  ------------------\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|arguments to this function are incorrect"
+}

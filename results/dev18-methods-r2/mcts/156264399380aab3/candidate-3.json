@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "343cab5b4fa093817f5083585a270522ef692a32a91240bcea6a476e9d7b230e",
+  "parent_sha256": "1ed3275733482f1486dcba36ad9f8a7b000220c10b693908ec30c7d0a16d2293",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/dev18-methods-r2/mcts/156264399380aab3/candidate-3.rs:144:47\n    |\n123 | proof fn concat_LogRangeNoNodeId_LogRangeMatchesQueue<DT: Dispatch>(\n    |                                                       -- type parameter from outer item\n...\n144 |                 reveal(LogRangeMatchesQueue::<DT>);\n    |                       -                       ^^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/dev18-methods-r2/mcts/156264399380aab3/candidate-3.rs:147:47\n    |\n123 | proof fn concat_LogRangeNoNodeId_LogRangeMatchesQueue<DT: Dispatch>(\n    |                                                       -- type parameter from outer item\n...\n147 |                 reveal(LogRangeMatchesQueue::<DT>);\n    |                       -                       ^^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/dev18-methods-r2/mcts/156264399380aab3/candidate-3.rs:158:43\n    |\n123 | proof fn concat_LogRangeNoNodeId_LogRangeMatchesQueue<DT: Dispatch>(\n    |                                                       -- type parameter from outer item\n...\n158 |             reveal(LogRangeMatchesQueue::<DT>);\n    |                   -                       ^^ use of generic parameter from outer item\n    |                   |\n    |                   help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/dev18-methods-r2/mcts/156264399380aab3/candidate-3.rs:173:43\n    |\n123 | proof fn concat_LogRangeNoNodeId_LogRangeMatchesQueue<DT: Dispatch>(\n    |                                                       -- type parameter from outer item\n...\n173 |             reveal(LogRangeMatchesQueue::<DT>);\n    |                   -                       ^^ use of generic parameter from outer item\n    |                   |\n    |                   help: try introducing a local generic parameter here: `<DT>`\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|can't use generic parameters from outer item"
+}

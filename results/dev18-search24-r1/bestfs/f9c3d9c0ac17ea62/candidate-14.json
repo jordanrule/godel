@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 14,
+  "source_sha256": "9b9db52ada5ac23ead888032019d3e1d3f013231e88a8510053f2d6745e2589a",
+  "parent_sha256": "345a6ff77a2cbd8d9072f991feacebaedc9213c1af0b380645da643d3e09b484",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0403]: the name `T` is already used for a generic parameter in this item's generic parameters\n   --> results/dev18-search24-r1/bestfs/f9c3d9c0ac17ea62/candidate-14.rs:114:33\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - first use of `T`\n...\n114 | proof fn lemma_concat_injective<T: Marshalable, U: Marshalable>(\n    |                                 ^ already used\n\nerror[E0403]: the name `U` is already used for a generic parameter in this item's generic parameters\n   --> results/dev18-search24-r1/bestfs/f9c3d9c0ac17ea62/candidate-14.rs:114:49\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - first use of `U`\n...\n114 | proof fn lemma_concat_injective<T: Marshalable, U: Marshalable>(\n    |                                                 ^ already used\n\nerror[E0407]: method `lemma_concat_injective` is not a member of trait `Marshalable`\n   --> results/dev18-search24-r1/bestfs/f9c3d9c0ac17ea62/candidate-14.rs:114:7\n    |\n114 |   proof fn lemma_concat_injective<T: Marshalable, U: Marshalable>(\n    |  _______^\n115 | |     left1: &T,\n116 | |     right1: &U,\n117 | |     left2: &T,\n...   |\n138 | |     right1.lemma_serialize_injective(right2);\n139 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0425]: cannot find function `lemma_concat_injective` in this scope\n   --> results/dev18-search24-r1/bestfs/f9c3d9c0ac17ea62/candidate-14.rs:146:9\n    |\n146 |         lemma_concat_injective(&self.0, &self.1, &other.0, &other.1);\n    |         ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 4 previous errors\n\nSome errors have detailed explanations: E0403, E0407, E0425.\nFor more information about an error, try `rustc --explain E0403`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|cannot find function `lemma_concat_injective` in this scope|method `lemma_concat_injective` is not a member of trait `Marshalable`|the name `T` is already used for a generic parameter in this item's generic parameters|the name `U` is already used for a generic parameter in this item's generic parameters"
+}

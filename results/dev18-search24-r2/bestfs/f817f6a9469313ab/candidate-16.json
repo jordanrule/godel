@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 16,
+  "source_sha256": "1dd242019357a6fb5fb8b5256475f0e4ec643616b661b01fb8f72b10f401bdf7",
+  "parent_sha256": "90277d2916d05f80de70300e13758fd1aeb0e581d1bcd6a1c22aea51a6ee4c05",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_filter_len_push_helper` in this scope\n  --> results/dev18-search24-r2/bestfs/f817f6a9469313ab/candidate-16.rs:82:13\n   |\n82 |             lemma_filter_len_push_helper(new_bools.take(new_last_idx), |x| x.is_Some(), Option::Some(rid));\n   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_filter_len_push_helper` in this scope\n  --> results/dev18-search24-r2/bestfs/f817f6a9469313ab/candidate-16.rs:83:13\n   |\n83 |             lemma_filter_len_push_helper(new_rids.take(new_last_idx), |x| true, rid);\n   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_filter_len_push_helper` in this scope"
+}

@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "fbd982790b56aad7a589fe3a862621374e241a4e12b39825c98a8bca59718513",
+  "parent_sha256": "451299212dd004f83d3a5d1e430f646d4c6cad40f910a51a117d7f8facba3fbe",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n  --> results/dev18-methods-r3/hierarchical/aecee4046f12d600/candidate-1.rs:88:27\n   |\n79 | proof fn godel_subgoal_0<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>)\n   |                          - type parameter from outer item\n...\n88 |         reveal(TempPred::<T>::entails);\n   |               -           ^ use of generic parameter from outer item\n   |               |\n   |               help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n  --> results/dev18-methods-r3/hierarchical/aecee4046f12d600/candidate-1.rs:89:27\n   |\n79 | proof fn godel_subgoal_0<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>)\n   |                          - type parameter from outer item\n...\n89 |         reveal(TempPred::<T>::implies);\n   |               -           ^ use of generic parameter from outer item\n   |               |\n   |               help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n  --> results/dev18-methods-r3/hierarchical/aecee4046f12d600/candidate-1.rs:95:27\n   |\n79 | proof fn godel_subgoal_0<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>)\n   |                          - type parameter from outer item\n...\n95 |         reveal(TempPred::<T>::leads_to);\n   |               -           ^ use of generic parameter from outer item\n   |               |\n   |               help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n  --> results/dev18-methods-r3/hierarchical/aecee4046f12d600/candidate-1.rs:96:27\n   |\n79 | proof fn godel_subgoal_0<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>)\n   |                          - type parameter from outer item\n...\n96 |         reveal(TempPred::<T>::always);\n   |               -           ^ use of generic parameter from outer item\n   |               |\n   |               help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n  --> results/dev18-methods-r3/hierarchical/aecee4046f12d600/candidate-1.rs:97:27\n   |\n79 | proof fn godel_subgoal_0<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>)\n   |                          - type parameter from outer item\n...\n97 |         reveal(TempPred::<T>::eventually);\n   |               -           ^ use of generic parameter from outer item\n   |               |\n   |               help: try introducing a local generic parameter here: `<T>`\n\nerror: aborting due to 5 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 5 previous errors|can't use generic parameters from outer item"
+}

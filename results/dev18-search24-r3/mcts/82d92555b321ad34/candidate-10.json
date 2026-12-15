@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "3cd77ea3e01959af1ad28ce7c5ed8f794797c4b3b9fcb4341d0d6a8d27127a53",
+  "parent_sha256": "3b0bddefd01b4db22761d77357b4ea6388a0bbc50e4bd45bd8a3450cfdf2fd1d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_seq_subrange_elements` in this scope\n   --> results/dev18-search24-r3/mcts/82d92555b321ad34/candidate-10.rs:149:21\n    |\n149 |                     lemma_seq_subrange_elements(other.ghost_serialize(), 0, self_len as int, self.ghost_serialize()[0]);\n    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n    |\nhelp: consider importing this function\n    |\n1   + use vstd::seq_lib::lemma_seq_subrange_elements;\n    |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_seq_subrange_elements` in this scope"
+}

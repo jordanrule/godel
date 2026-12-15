@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 14,
+  "source_sha256": "ca783aef84784624d276473125b599a0dc25a390f52d1d20e671da73f64dcbf4",
+  "parent_sha256": "4cee3c78f1e86a2328e6c7b480c5fe484c318737346d63c9add347d86f8a86e2",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-search24-r1/bestfs/abcbea2b55cc3e1c/candidate-14.rs:107:7\n    |\n107 |   proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |  _______^\n108 | |     queue: Seq<nat>,\n109 | |     log: Map<nat, LogEntry<DT>>,\n110 | |     queueIndex: nat,\n...   |\n115 | |     updates2: Map<ReqId, UpdateState<DT>>,\n116 | | )\n    | |_^\n\nnote: recommendation not met\n   --> results/dev18-search24-r1/bestfs/abcbea2b55cc3e1c/candidate-14.rs:120:9\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n120 | /         LogRangeMatchesQueue(\n121 | |             queue,\n122 | |             log,\n123 | |             queueIndex,\n...   |\n127 | |             updates1,\n128 | |         ),\n    | |_________^\n\nnote: recommendation not met\n   --> results/dev18-search24-r1/bestfs/abcbea2b55cc3e1c/candidate-14.rs:134:9\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n134 | /         LogRangeMatchesQueue(\n135 | |             queue,\n136 | |             log,\n137 | |             queueIndex,\n...   |\n141 | |             updates2,\n142 | |         ),\n    | |_________^\n\nerror: assertion failed\n   --> results/dev18-search24-r1/bestfs/abcbea2b55cc3e1c/candidate-14.rs:146:16\n    |\n146 |         assert(LogContainsEntriesUpToHere(log, logIndexUpper));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-search24-r1/bestfs/abcbea2b55cc3e1c/candidate-14.rs:164:20\n    |\n164 |               assert(LogRangeMatchesQueue(\n    |  ____________________^\n165 | |                 queue,\n166 | |                 log,\n167 | |                 queueIndex + 1,\n...   |\n171 | |                 updates2,\n172 | |             ));\n    | |_____________^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

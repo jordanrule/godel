@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "ebc7c4ef209e7675076fb48aeb99edbfb3a6efac300680220a7fdaa4585288ed",
+  "parent_sha256": "8a5efcc0d8a21581f2e535fafc562da58adb8121e3b4f6119108b65abfd7776e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-10.rs:116:13\n    |\n116 |             reveal(Self::is_marshalable);\n    |             ^^^^^^\n\nerror: Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-10.rs:117:13\n    |\n117 |             reveal(Self::ghost_serialize);\n    |             ^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls|aborting due to 2 previous errors"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "496d89918102dd5f88a87871a926293c56a9999a1c7d6e33672a65a7b91c5f5a",
+  "parent_sha256": "647775f92e33e9ca76fe27a95a2c5ac209809d6333e99159a8b1886b2eb7e023",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/dev18-methods-r2/bestfs/0b18d2576fb3a3d0/candidate-4.rs:508:93\n    |\n508 |                 sht_marshal_data_injective(&CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a }, \n    |                                                                                             ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/bestfs/0b18d2576fb3a3d0/candidate-4.rs:508:103\n    |\n508 |                 sht_marshal_data_injective(&CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a }, \n    |                                                                                                       ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/bestfs/0b18d2576fb3a3d0/candidate-4.rs:509:92\n    |\n509 | ...                   &CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b });\n    |                                                                        ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/bestfs/0b18d2576fb3a3d0/candidate-4.rs:509:102\n    |\n509 | ...                   &CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b });\n    |                                                                                  ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/bestfs/0b18d2576fb3a3d0/candidate-4.rs:514:93\n    |\n514 |                 sht_marshal_data_injective(&CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a }, \n    |                                                                                             ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/bestfs/0b18d2576fb3a3d0/candidate-4.rs:514:103\n    |\n514 |                 sht_marshal_data_injective(&CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a }, \n    |                                                                                                       ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/bestfs/0b18d2576fb3a3d0/candidate-4.rs:515:92\n    |\n515 | ...                   &CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b });\n    |                                                                        ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/bestfs/0b18d2576fb3a3d0/candidate-4.rs:515:102\n    |\n515 | ...                   &CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b });\n    |                                                                                  ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/bestfs/0b18d2576fb3a3d0/candidate-4.rs:520:93\n    |\n520 |                 sht_marshal_data_injective(&CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a }, \n    |                                                                                             ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/bestfs/0b18d2576fb3a3d0/candidate-4.rs:520:103\n    |\n520 |                 sht_marshal_data_injective(&CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a }, \n    |                                                                                                       ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/bestfs/0b18d2576fb3a3d0/candidate-4.rs:521:92\n    |\n521 | ...                   &CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b });\n    |                                                                        ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/bestfs/0b18d2576fb3a3d0/candidate-4.rs:521:102\n    |\n521 | ...                   &CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b });\n    |                                                                                  ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/bestfs/0b18d2576fb3a3d0/candidate-4.rs:529:78\n    |\n529 |                 sht_marshal_data_injective(&CSingleMessage::Ack { ack_seqno: ack_a }, \n    |                                                                              ^^^^^ expected `u64`, found `&u64`\n    |\nhelp: consider dereferencing the borrow\n    |\n529 |                 sht_marshal_data_injective(&CSingleMessage::Ack { ack_seqno: *ack_a }, \n    |                                                                              +\n\nerror[E0308]: mismatched types\n   --> results/dev18-methods-r2/bestfs/0b18d2576fb3a3d0/candidate-4.rs:530:77\n    |\n530 | ...                   &CSingleMessage::Ack { ack_seqno: ack_b });\n    |                                                         ^^^^^ expected `u64`, found `&u64`\n    |\nhelp: consider dereferencing the borrow\n    |\n530 |                                           &CSingleMessage::Ack { ack_seqno: *ack_b });\n    |                                                                             +\n\nerror: aborting due to 14 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 14 previous errors|mismatched types"
+}

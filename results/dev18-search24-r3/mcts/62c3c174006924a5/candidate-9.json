@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "0981f99468b210b167f0a9ac73d328e5d34d9ceb748db865dc22f5c667a6ec31",
+  "parent_sha256": "a2308655102959bf1d58b6248833564cefc05de9e86b2403c4225ce984950d11",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `reveal_spec_fn` in this scope\n  --> results/dev18-search24-r3/mcts/62c3c174006924a5/candidate-9.rs:26:9\n   |\n26 |         reveal_spec_fn(max_of_set);\n   |         ^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `reveal_spec_fn` in this scope"
+}

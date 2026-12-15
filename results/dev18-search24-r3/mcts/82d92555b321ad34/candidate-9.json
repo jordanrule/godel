@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "b9b487269bd01fca3c8a4fc9c700f11c09744611b6055cba00de33a4474b3e64",
+  "parent_sha256": "5add5be9b714626d3c3750000762b21140ce4195d7fc978b2adf9c2f34328196",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-search24-r3/mcts/82d92555b321ad34/candidate-9.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/dev18-search24-r3/mcts/82d92555b321ad34/candidate-9.rs:33:39\n    |\n33  |               self.ghost_serialize() != other.ghost_serialize().subrange(\n    |  _______________________________________^\n34  | |                 0,\n35  | |                 self.ghost_serialize().len() as int,\n36  | |             ),\n    | |_____________^\n    |\n   ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:116:13\n    |\n116 |               0 <= start_inclusive <= end_exclusive <= self.len(),\n    |               --------------------------------------------------- recommendation not met\n\nerror: assertion failed\n   --> results/dev18-search24-r3/mcts/82d92555b321ad34/candidate-9.rs:142:20\n    |\n142 |             assert(self.is_marshalable());\n    |                    ^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-search24-r3/mcts/82d92555b321ad34/candidate-9.rs:143:20\n    |\n143 |             assert(other.is_marshalable());\n    |                    ^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/dev18-search24-r3/mcts/82d92555b321ad34/candidate-9.rs:175:50\n    |\n175 |                 assert(self.ghost_serialize() != other.ghost_serialize().subrange(0, self_len as int));\n    |                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    |\n   ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:116:13\n    |\n116 |             0 <= start_inclusive <= end_exclusive <= self.len(),\n    |             --------------------------------------------------- recommendation not met\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

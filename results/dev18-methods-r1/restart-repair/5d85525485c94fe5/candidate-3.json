@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "25b10d64873f97402bf4a4e6393ba2eacd9f2170fb0f9787fc342934d9590ce7",
+  "parent_sha256": "c9f2aae5ba0dc753bf9cb10e6de106bc5c9f36f57f97b4cea2327565959a1cfd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n  --> results/dev18-methods-r1/restart-repair/5d85525485c94fe5/candidate-3.rs:82:27\n   |\n75 | proof fn tla_exists_equality<T, A>(f: spec_fn(A, T) -> bool)\n   |                              - type parameter from outer item\n...\n82 |         reveal(TempPred::<T>::new);\n   |               -           ^ use of generic parameter from outer item\n   |               |\n   |               help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n  --> results/dev18-methods-r1/restart-repair/5d85525485c94fe5/candidate-3.rs:94:35\n   |\n75 | proof fn tla_exists_equality<T, A>(f: spec_fn(A, T) -> bool)\n   |                              - type parameter from outer item\n...\n94 |                 reveal(TempPred::<T>::satisfied_by);\n   |                       -           ^ use of generic parameter from outer item\n   |                       |\n   |                       help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n  --> results/dev18-methods-r1/restart-repair/5d85525485c94fe5/candidate-3.rs:98:35\n   |\n75 | proof fn tla_exists_equality<T, A>(f: spec_fn(A, T) -> bool)\n   |                              - type parameter from outer item\n...\n98 |                 reveal(TempPred::<T>::satisfied_by);\n   |                       -           ^ use of generic parameter from outer item\n   |                       |\n   |                       help: try introducing a local generic parameter here: `<T>`\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|can't use generic parameters from outer item"
+}

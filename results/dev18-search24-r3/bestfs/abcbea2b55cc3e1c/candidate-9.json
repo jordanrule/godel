@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "89308a4c910a85ef312bbf659fd4b2096d3cb6bb2bac8827d889e2b5dca32f57",
+  "parent_sha256": "75b8ed10b86d635c4976972d991c1419ab6e8b7c125a3ef8de78751f87cc021f",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `reveal_helper` in this scope\n   --> results/dev18-search24-r3/bestfs/abcbea2b55cc3e1c/candidate-9.rs:145:9\n    |\n145 |         reveal_helper::<DT>();\n    |         ^^^^^^^^^^^^^ help: a function with a similar name exists: `reveal_hide_`\n    |\n   ::: /home/user/godel/.tools/verus-systems/source/builtin/src/lib.rs:178:1\n    |\n178 | pub const fn reveal_hide_(_f: fn(), _n: u32) {}\n    | -------------------------------------------- similarly named function `reveal_hide_` defined here\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `reveal_helper` in this scope"
+}

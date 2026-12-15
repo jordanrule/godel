@@ -1,0 +1,76 @@
+{
+  "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q",
+  "family": "Anvil",
+  "method": "mcts",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 12489,
+  "verifier_calls": 5,
+  "seconds": 73.65609176099952,
+  "roles": {
+    "planner": {
+      "calls": 11,
+      "prompt_tokens": 44900,
+      "completion_tokens": 1825,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 13,
+      "prompt_tokens": 49940,
+      "completion_tokens": 10664,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "compiler_failed": 3,
+    "syntax_failed": 5
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 3,
+    "syntax_failed": 5,
+    "proof_failed": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error; 4 warnings emitted|trigger must be a function call, a field access, or arithmetic operator": 1,
+    "syntax_failed:": 5,
+    "proof_failed:aborting due to 2 previous errors|assertion failed": 1,
+    "compiler_failed:aborting due to 1 previous error|trigger must be a function call, a field access, or arithmetic operator": 2
+  },
+  "event_counts": {
+    "candidate": 10,
+    "iteration": 6,
+    "context": 8,
+    "model_call": 24,
+    "expansion": 11,
+    "proposal": 14,
+    "duplicate": 3,
+    "backpropagation": 5,
+    "invalid_candidate": 1
+  },
+  "search": {
+    "iterations": 6,
+    "proposals": 14,
+    "expanded_states": 11,
+    "max_depth": 4,
+    "max_fanout": 4,
+    "sibling_proposals": 6,
+    "rollout_proposals": 8,
+    "first_solve": null
+  }
+}

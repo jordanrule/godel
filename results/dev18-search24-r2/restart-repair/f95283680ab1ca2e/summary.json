@@ -1,0 +1,70 @@
+{
+  "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q",
+  "family": "Anvil",
+  "method": "restart-repair",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 8,
+  "output_tokens": 7977,
+  "verifier_calls": 3,
+  "seconds": 33.139710424999976,
+  "roles": {
+    "coder": {
+      "calls": 8,
+      "prompt_tokens": 25898,
+      "completion_tokens": 7977,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "compiler_failed": 1,
+    "syntax_failed": 2,
+    "unsafe_edit": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 1,
+    "proof_failed": 1,
+    "syntax_failed": 2,
+    "unsafe_edit": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error|mismatched types": 1,
+    "proof_failed:aborting due to 2 previous errors; 1 warning emitted|assertion failed": 1,
+    "syntax_failed:": 2,
+    "unsafe_edit:": 1
+  },
+  "event_counts": {
+    "candidate": 6,
+    "iteration": 4,
+    "proposal": 8,
+    "context": 5,
+    "model_call": 8,
+    "duplicate": 2,
+    "invalid_candidate": 1
+  },
+  "search": {
+    "iterations": 4,
+    "proposals": 8,
+    "expanded_states": 0,
+    "max_depth": 4,
+    "max_fanout": 4,
+    "sibling_proposals": 3,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

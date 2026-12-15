@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 14,
+  "source_sha256": "6adeaf476ca9c41b89e3388282694417aad59deb95846bf4b18fd00f48d0b073",
+  "parent_sha256": "fbc12ea4964ba1264565ff0e179aa7e1d5c62701ee65627e6503db3bebf02c94",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 2 errors\n",
+    "stderr": "error: assertion failed\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-14.rs:532:20\n    |\n532 |             assert(false);\n    |                    ^^^^^ assertion failed\n\nerror: precondition not satisfied\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-14.rs:545:5\n    |\n495 |         a@ !== b@,\n    |         --------- failed precondition\n...\n545 |     lemma_serialize_tag_distinct(a, b);\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed|precondition not satisfied"
+}

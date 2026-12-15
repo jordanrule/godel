@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "f009ab0185c9d55de4767e36f2ac15f775a833d0028169f7f11c74dd072725a1",
+  "parent_sha256": "33979114d77b1b79e3020b13964bb38bf213b5bb9140dcb012248b7c5cd71616",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `left` in this scope\n  --> results/dev18-search24-r3/mcts/5d85525485c94fe5/candidate-7.rs:84:16\n   |\n84 |         assert(left <==> right);\n   |                ^^^^\n   |\nhelp: the binding `left` is available in a different scope in the same function\n  --> results/dev18-search24-r3/mcts/5d85525485c94fe5/candidate-7.rs:79:13\n   |\n79 |         let left = lift_state(|t| exists |a| #[trigger] f(a, t)).satisfied_by(ex);\n   |             ^^^^\n\nerror[E0425]: cannot find value `right` in this scope\n  --> results/dev18-search24-r3/mcts/5d85525485c94fe5/candidate-7.rs:84:26\n   |\n84 |         assert(left <==> right);\n   |                          ^^^^^\n   |\nhelp: the binding `right` is available in a different scope in the same function\n  --> results/dev18-search24-r3/mcts/5d85525485c94fe5/candidate-7.rs:80:13\n   |\n80 |         let right = tla_exists(|a| lift_state(|t| f(a, t))).satisfied_by(ex);\n   |             ^^^^^\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find value `left` in this scope|cannot find value `right` in this scope"
+}

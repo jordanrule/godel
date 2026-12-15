@@ -1,0 +1,74 @@
+{
+  "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set",
+  "family": "IronKV",
+  "method": "mcts",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 6233,
+  "verifier_calls": 4,
+  "seconds": 48.67102938700009,
+  "roles": {
+    "planner": {
+      "calls": 11,
+      "prompt_tokens": 53399,
+      "completion_tokens": 1650,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 13,
+      "prompt_tokens": 64911,
+      "completion_tokens": 4583,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "compiler_failed": 2,
+    "syntax_failed": 4
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 2,
+    "syntax_failed": 4,
+    "proof_failed": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 4 previous errors; 8 warnings emitted|mismatched types|type annotations needed": 2,
+    "syntax_failed:": 4,
+    "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|assertion failed": 1
+  },
+  "event_counts": {
+    "candidate": 8,
+    "iteration": 8,
+    "context": 7,
+    "model_call": 24,
+    "expansion": 11,
+    "proposal": 14,
+    "duplicate": 6,
+    "backpropagation": 7
+  },
+  "search": {
+    "iterations": 8,
+    "proposals": 14,
+    "expanded_states": 11,
+    "max_depth": 3,
+    "max_fanout": 4,
+    "sibling_proposals": 7,
+    "rollout_proposals": 6,
+    "first_solve": null
+  }
+}
