@@ -187,7 +187,7 @@ class Session:
         self.phase = phase
         self.event({"kind": "iteration", **details})
 
-    def ask(self, role, prompt):
+    def ask(self, role, prompt, reasoning=None):
         self.check()
         if self.verifier_calls >= self.limits.verifier_calls:
             raise Exhausted("verifier_budget")
@@ -208,9 +208,11 @@ class Session:
             "role": role, "prompt": prompt, "max_tokens": cap, "status": "started",
         })
         try:
+            extra = {} if reasoning is None else {"reasoning": reasoning}
             response = self.models[role].generate(
                 prompt, cap, (self.seed + call_id) % (2 ** 32),
                 min(self.remaining, self.config["request_timeout"]), self.limits.temperature,
+                **extra,
             )
         except (InferenceError, urllib.error.URLError, TimeoutError, OSError,
                 ValueError, KeyError) as error:
@@ -249,16 +251,32 @@ class Session:
         usage["reasoning_tokens"] += response.get("client", {}).get("reasoning_tokens", 0)
         self.event({"kind": "model_call", "call": call_id, "role": role,
                     "usage": response["usage"], "finish_reason": response["finish_reason"],
-                    "client": response.get("client", {})})
+                    "client": response.get("client", {}), "reasoning_override": reasoning})
         if used > cap:
             raise InferenceError("Server exceeded the requested token budget; actual usage recorded")
         self.check()
+        if response["finish_reason"] == "length" and self.recoverable(role, reasoning):
+            # The capped reply is kept and counted. One retry asks for an answer without
+            # extended reasoning (the only reasoning reduction providers were seen to honor).
+            self.event({"kind": "truncation_recovery", "role": role, "call": call_id,
+                        "reasoning_tokens": response.get("client", {}).get("reasoning_tokens", 0)})
+            return self.ask(role, prompt, reasoning={"enabled": False})
         if response["finish_reason"] != "stop":
             raise InvalidModelOutput(f"Nonfinal response: {response['finish_reason']}")
         try:
             return answer_text(response["content"])
         except ValueError as error:
             raise InvalidModelOutput(str(error)) from error
+
+    def recoverable(self, role, reasoning):
+        """Truncation recovery: once per prompt, only for reasoning profiles, within budget."""
+        if not self.features.get("truncation_recovery") or reasoning is not None:
+            return False
+        profile = getattr(self.models[role], "profile", {}) or {}
+        reasoning_on = profile.get("reasoning") not in (None, {"enabled": False})
+        per_call = self.limits.planner_tokens if role == "planner" else self.limits.tokens_per_call
+        return (reasoning_on and self.calls < self.limits.calls
+                and min(per_call, self.limits.output_tokens - self.output_tokens) > 0)
 
     def chunk_of(self, state):
         return state.chunk if state.chunk is not None else target_chunk(state.source, self.target)

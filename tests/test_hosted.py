@@ -106,6 +106,29 @@ class HostedTests(unittest.TestCase):
         with patch("verus_search.inference.time.sleep"), self.assertRaises(HostedHTTPError):
             model.generate("p", 50, 1, 30, 0.6)
 
+    def test_connection_resets_are_retried_and_logged(self):
+        import urllib.error
+        with patch("verus_search.inference.time.sleep"):
+            model, transport = self.model(ConnectionResetError(104, "reset"),
+                                          urllib.error.URLError(ConnectionResetError()),
+                                          completion())
+            result = model.generate("prompt", 50, 7, 30, 0.6)
+            self.assertEqual([r["status"] for r in result["client"]["retries"]],
+                             ["connection_reset", "connection_reset"])
+            model, _ = self.model(*[ConnectionResetError()] * 3)
+            with self.assertRaises(ConnectionResetError):
+                model.generate("prompt", 50, 7, 30, 0.6)
+
+    def test_reasoning_override_replaces_profile_request_for_one_call(self):
+        listing = {"data": {"endpoints": [dict(LISTING["data"]["endpoints"][0], supported_parameters=[
+            "max_tokens", "temperature", "top_p", "top_k", "reasoning"])]}}
+        with patch.dict(LISTING, listing):
+            model, transport = self.model(completion(), completion(), reasoning={"max_tokens": 10})
+        model.generate("prompt", 50, 7, 30, 0.6)
+        self.assertEqual(transport.calls[-1][1]["reasoning"], {"max_tokens": 10})
+        model.generate("prompt", 50, 7, 30, 0.6, reasoning={"enabled": False})
+        self.assertEqual(transport.calls[-1][1]["reasoning"], {"enabled": False})
+
     def test_roles_sharing_a_profile_share_one_client(self):
         import json
         import tempfile

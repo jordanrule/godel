@@ -7,30 +7,12 @@ Run: python3 docs/search-methods.py
 """
 from pathlib import Path
 
+import diagram
+from diagram import edge, node, note, plan
+
 W, H, PW, PH, GAP = 960, 600, 300, 262, 15
 STEPS, LOOP = 7, 11.0
-COL = {"task": "#3b3f45", "open": "#ffffff", "compile": "#a3a8ae", "proof": "#e9a53a",
-       "ok": "#2f9e5d", "plan": "#4c6ef5", "edge": "#8a9097", "sel": "#4c6ef5"}
-MARK = {"compile": "✗", "proof": "✗", "ok": "✓", "task": "T"}
 
-def node(x, y, kind, label=None, r=11):
-    out = [f'<circle cx="{x}" cy="{y}" r="{r}" fill="{COL[kind]}" stroke="#555" stroke-width="1"/>']
-    if kind in MARK:
-        out.append(f'<text x="{x}" y="{y + 4}" class="m">{MARK[kind]}</text>')
-    if label:
-        out.append(f'<text x="{x + 16}" y="{y + 4}" class="l" text-anchor="start">{label}</text>')
-    return "".join(out)
-
-def plan(x, y, text):
-    w = 9 + 6.2 * len(text)
-    return (f'<rect x="{x - w / 2}" y="{y - 11}" width="{w}" height="22" rx="6" fill="{COL["plan"]}"/>'
-            f'<text x="{x}" y="{y + 4}" class="p">{text}</text>')
-
-def edge(x1, y1, x2, y2, cls="e"):
-    return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" class="{cls}"/>'
-
-def note(x, y, text, anchor="middle", cls="l"):
-    return f'<text x="{x}" y="{y}" class="{cls}" text-anchor="{anchor}">{text}</text>'
 
 PANELS = [
     ("direct", "one proposal, no feedback", [
@@ -89,57 +71,9 @@ PANELS = [
     ]),
 ]
 
-def keyframes():
-    css = []
-    for s in range(1, STEPS):
-        p = s / LOOP * 100
-        css.append(f"@keyframes k{s}{{0%,{p:.1f}%{{opacity:0}}{p + 2.5:.1f}%,95%{{opacity:1}}100%{{opacity:0}}}}"
-                   f".s{s}{{animation:k{s} {LOOP}s linear infinite}}")
-    return "".join(css)
+LEGEND = diagram.legend(diagram.plan(745, 0, "planner call"))
 
-STYLE = f"""
-text{{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#24292f}}
-.t{{font-size:15px;font-weight:600;text-anchor:middle}} .u{{font-size:11.5px;fill:#57606a;text-anchor:middle}}
-.l{{font-size:11px;fill:#57606a}} .s{{font-size:10px;fill:#57606a}} .k{{font-size:10.5px;fill:{COL['sel']};font-weight:600}}
-.o{{font-size:13px;fill:#24292f}} .m{{font-size:12px;fill:#fff;font-weight:700;text-anchor:middle}}
-.p{{font-size:11px;fill:#fff;font-weight:600;text-anchor:middle}}
-.e{{stroke:{COL['edge']};stroke-width:1.6}} .r{{stroke-width:2.2}} .d{{stroke-dasharray:4 3}}
-.sel{{stroke:{COL['sel']};stroke-width:3}} .a{{stroke-dasharray:3 3;marker-end:url(#arr)}}
-.b{{fill:none;stroke:{COL['sel']};stroke-width:1.6;stroke-dasharray:5 3;marker-end:url(#arrb)}}
-{keyframes()}
-@media (prefers-reduced-motion:reduce){{g{{animation:none!important}}}}
-"""
-
-def legend(y):
-    items = [("task", "task (original file)"), ("compile", "rejected / does not compile"),
-             ("proof", "compiles, proof fails"), ("ok", "verified full file")]
-    out, x = [], 40
-    for kind, text in items:
-        out.append(node(x, y, kind, r=8) + f'<text x="{x + 14}" y="{y + 4}" class="l">{text}</text>')
-        x += 195
-    out.append(plan(x + 25, y, "planner call"))
-    return "".join(out)
-
-def build():
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
-             f'role="img" aria-label="How six proof-search methods spend their calls">',
-             f"<style>{STYLE}</style>",
-             '<defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">'
-             f'<path d="M0 0L8 4L0 8z" fill="{COL["edge"]}"/></marker>'
-             '<marker id="arrb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">'
-             f'<path d="M0 0L8 4L0 8z" fill="{COL["sel"]}"/></marker></defs>',
-             f'<rect width="{W}" height="{H}" fill="#ffffff"/>']
-    for i, (title, sub, elems) in enumerate(PANELS):
-        x = GAP + (i % 3) * (PW + GAP)
-        y = 10 + (i // 3) * (PH + 12)
-        parts.append(f'<g transform="translate({x},{y})">'
-                     f'<rect width="{PW}" height="{PH}" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>'
-                     f'<text x="{PW / 2}" y="24" class="t">{title}</text>'
-                     f'<text x="{PW / 2}" y="41" class="u">{sub}</text>')
-        for step, svg in elems:
-            parts.append(f'<g class="s{step}">{svg}</g>' if step else svg)
-        parts.append("</g>")
-    parts.append(f'<g transform="translate(0,{H - 22})">{legend(0)}</g></svg>')
-    return "\n".join(parts)
-
-Path(__file__).with_suffix(".svg").write_text(build() + "\n")
+Path(__file__).with_suffix(".svg").write_text(diagram.build(
+    PANELS, width=W, height=H, columns=3, panel_width=PW, panel_height=PH, gap=GAP,
+    legend=LEGEND, label="How six proof-search methods spend their calls",
+    steps=STEPS, loop=LOOP) + "\n")

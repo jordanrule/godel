@@ -38,6 +38,14 @@ def main():
     comparison = sub.add_parser("report", help="Compare compatible completed runs")
     comparison.add_argument("--runs", nargs="+", required=True)
     comparison.add_argument("--out", required=True)
+    comparison.add_argument("--labels", help="Obligation-type label directory (from `label`)")
+    labelling = sub.add_parser("label", help="Label a selection's tasks by obligation type")
+    labelling.add_argument("--selection", required=True)
+    labelling.add_argument("--out", required=True)
+    ledger = sub.add_parser("steps", help="Export a labeled ledger of checked proof steps")
+    ledger.add_argument("--runs", nargs="+", required=True)
+    ledger.add_argument("--labels")
+    ledger.add_argument("--out", required=True)
     doctor = sub.add_parser("doctor", help="Validate tools, library, and model serving without generating")
     doctor.add_argument("--config", default="configs/deepseek-v4.1-flash.json")
     ladder = sub.add_parser("experiment", help="Run a frozen one-component development ladder")
@@ -69,8 +77,14 @@ def main():
                               "provider": details["provider_endpoint"]["provider_name"],
                               "quantization": details["provider_endpoint"].get("quantization"),
                           } for role, details in models.items()}}, indent=2))
+    elif args.command == "label":
+        from .obligations import label
+        label(args.selection, args.out)
+    elif args.command == "steps":
+        from .steps import ledger
+        ledger(args.runs, args.out, args.labels)
     else:
-        report(args.runs, args.out)
+        report(args.runs, args.out, args.labels)
 
 
 if __name__ == "__main__":
