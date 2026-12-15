@@ -1,18 +1,22 @@
-# Inference-only Verus proof-search experiments
+# Verus proof-search method comparison
 
-Read `README.md`, `REPRODUCE.md`, `configs/qwen-iterate.json`, and `verus_search/`.
+Read `README.md`, `REPRODUCE.md`, `configs/qwen-openrouter.json`, and `verus_search/`.
 Run from the repository root with Python 3.11+. There is no fine-tuning pipeline.
 
-- Use local Qwen3-Coder for proof generation/repair and, where a search method
-  requires it, planning. Keep llama.cpp as inference runtime only.
-- Do not download models, start benchmark evaluations, or enlarge experimental
-  budgets without authorization. Local unit/synthetic Verus fixtures are not
-  benchmark experiments. Use existing tools and model files when authorized.
-- Keep inference loopback-only; ignore proxies and disallow redirects. Never
-  send repository source, diagnostics or model outputs to a hosted API.
-- Honor the server's model-specific chat template and context. Preserve raw
-  reasoning/final responses, count generated reasoning tokens, reject
-  truncation, and never silently truncate a task to fit context.
+- Use Qwen3-Coder for proof generation/repair and, where a search method
+  requires it, planning, served through the pinned OpenRouter backend
+  (`HostedModel`, `configs/profiles/`). There is no local model serving path.
+- Do not start benchmark evaluations or enlarge experimental budgets (calls,
+  tokens, tasks, seeds, spend) without authorization. Unit tests and synthetic
+  Verus fixtures are not benchmark experiments.
+- Hosted inference uses only the allowlisted HTTPS OpenRouter endpoint, one
+  pinned provider, no fallbacks, no prompt transforms, `data_collection: deny`,
+  and no redirects. The API key comes from the environment or the network
+  proxy, never the repository. Send nothing to any other hosted service.
+  A model, provider or quantization change defines a new comparison.
+- Never silently truncate a task to fit context: over-length prompts are
+  `context_limit`, and length-capped outputs are rejected. Preserve raw
+  responses (and any reasoning) and provider token/cost accounting.
 - Compare genuine distinct algorithms, not four labels for a repair loop.
   BestFS uses a global frontier; MCTS performs selection, expansion, simulation
   and backpropagation; best-of-N restarts; hierarchy proves and freezes helpers.
@@ -45,13 +49,12 @@ Run from the repository root with Python 3.11+. There is no fine-tuning pipeline
   Sequential search success is not independent-sampling pass@k.
 - Keep immutable named selection/index/run/report directories and durable raw
   artifacts. Fail on mismatched provenance or incomplete comparative reports.
-  Do not restore superseded historical results or fine-tuning artifacts.
+  Results started fresh in December 2026 with the hosted path; do not restore
+  pre-reset results (they remain only in git history) or fine-tuning artifacts.
 - Persist real per-task search events and distinguish policy iterations,
   model calls, proposals, sibling attempts, unique checked candidates and
   MCTS rollouts. Never invent iterations-to-solve for unsolved tasks.
-- Count generated candidates separately from original-input checks. Preserve
-  both measured R1 passes and their source snapshots; label the constrained
-  follow-up as development work, not an isolated decoder ablation.
+- Count generated candidates separately from original-input checks.
 - The guard is a conservative integrity filter, not a malicious-code sandbox.
   Do not weaken trust checks to increase benchmark scores.
 

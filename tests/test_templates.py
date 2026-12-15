@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 
 from verus_search.focus import ast_context, target_chunk
 from verus_search.templates import candidates, hint_sets
@@ -22,6 +23,7 @@ class TemplateTests(unittest.TestCase):
         self.assertEqual(hint_sets("proof fn p(x: u64)", 4), [])
         self.assertEqual(len(hint_sets("Seq<int> Set<int> Map<int,int>", 3)), 3)
 
+    @unittest.skipUnless(Path(GUARD).is_file(), "Build the pinned guard")
     def test_same_named_impl_methods_choose_the_chunk(self):
         source = ("verus! {\ntrait T { proof fn lemma(&self, o: &Self); }\n"
                   "impl T for u64 { #[verifier::external_body] proof fn lemma(&self, o: &Self) { unimplemented!() } }\n"

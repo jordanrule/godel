@@ -13,7 +13,7 @@ from test_strategies import FakeLibrary, QueueModel
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = json.loads((ROOT / "configs/local.json").read_text())
+CONFIG = json.loads((ROOT / "configs/qwen-openrouter.json").read_text())
 GUARD = ROOT / CONFIG["guard"]
 VERUS = ROOT / CONFIG["verifiers"]["VeruSAGE-Bench"]["binary"]
 

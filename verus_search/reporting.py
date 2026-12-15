@@ -154,15 +154,18 @@ def report(directories, out):
                      f"| {row['calls']} | {row['output_tokens']} | {row['verifier_calls']} "
                      f"| {row['seconds']:.1f} |")
     lines += ["", "## Model roles", "",
-              "| Run | Role | Model ID | GGUF SHA256 | Context |",
+              "| Run | Role | Model ID | Serving | Context |",
               "|---|---|---|---|---:|"]
     for name, meta in zip(names, metadata):
         if not meta["models"]:
             lines.append(f"| {name} | none | model-free baseline | n/a | n/a |")
         for role, details in meta["models"].items():
             profile = details["profile"]
+            weights = (f"{profile['backend']}: {profile['provider']} "
+                       f"(quantization {profile.get('quantization')}, seed honored "
+                       f"{details.get('seed_honored')})")
             lines.append(f"| {name} | {role} | {profile['id']} "
-                         f"| `{profile['sha256']}` | {profile['context_tokens']} |")
+                         f"| {weights} | {profile['context_tokens']} |")
     lines += ["", "## Per-role model work", "",
               "| Run / method | Role | Calls | Prompt tokens | Output tokens | Unknown-usage reservations |",
               "|---|---|---:|---:|---:|---:|"]
@@ -191,13 +194,13 @@ def report(directories, out):
     lines += ["", "Task wall-budget exhaustion (`wall_time`) is distinct from a request timeout "
               "before the task deadline (`request_timeout`) and other inference failures. "
               "Failed generations retain conservative token reservations when usage is unknown; "
-              "pre-generation admission/template/tokenization timeouts reserve zero generated tokens. "
+              "admission timeouts and provider context rejections reserve zero generated tokens. "
               "No timed-out generation is silently retried.", ""]
     lines += ["## Sampling and serving", ""]
     for name, meta in zip(names, metadata):
         sampling = meta["selection"].get("sampling", "seeded random within family")
         lines.append(f"- {name}: {sampling}; workers={meta['config'].get('workers', 1)}, "
-                     f"inference concurrency={meta['config'].get('inference_concurrency', 'server slots')}.")
+                     f"inference concurrency={meta['config'].get('inference_concurrency', 'profile default')}.")
     lines.append("Family-balanced samples describe this development selection, not the "
                  "task-weighted full-pool success rate. Context-limited tasks remain selected.")
     lines += ["", "## Coverage of the original distributed-system pool", ""]
