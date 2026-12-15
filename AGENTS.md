@@ -3,13 +3,21 @@
 Read `README.md`, `REPRODUCE.md`, `configs/qwen-iterate.json`, and `verus_search/`.
 Run from the repository root with Python 3.11+. There is no fine-tuning pipeline.
 
-- Use local Qwen3-Coder for proof generation/repair and, where a search method
-  requires it, planning. Keep llama.cpp as inference runtime only.
+- Use Qwen3-Coder for proof generation/repair and, where a search method
+  requires it, planning. Serve it either locally (llama.cpp, inference runtime
+  only) or through the owner-authorized hosted OpenRouter backend
+  (`HostedModel`, `configs/qwen-openrouter.json`).
 - Do not download models, start benchmark evaluations, or enlarge experimental
   budgets without authorization. Local unit/synthetic Verus fixtures are not
   benchmark experiments. Use existing tools and model files when authorized.
-- Keep inference loopback-only; ignore proxies and disallow redirects. Never
-  send repository source, diagnostics or model outputs to a hosted API.
+- Local inference stays loopback-only; ignore proxies and disallow redirects.
+  Hosted inference is authorized only via `HostedModel`: allowlisted HTTPS
+  OpenRouter endpoint, one pinned provider, no fallbacks, no prompt transforms,
+  `data_collection: deny`, no redirects, and the key from the environment or
+  network proxy, never in the repository. Send nothing to any other hosted
+  service. Never mix backends in a run or pool hosted with local results;
+  a provider/quantization change defines a new comparison. Hosted spend is a
+  budget: do not enlarge it without authorization.
 - Honor the server's model-specific chat template and context. Preserve raw
   reasoning/final responses, count generated reasoning tokens, reject
   truncation, and never silently truncate a task to fit context.

@@ -1,0 +1,16 @@
+{
+  "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+  "backend": "openrouter",
+  "endpoint": "https://openrouter.ai/api/v1",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "provider": "amazon-bedrock",
+  "quantization": "unknown",
+  "context_tokens": 262144,
+  "sampling": {"top_p": 0.95, "top_k": 40},
+  "send_seed": false,
+  "data_collection": "deny",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "proxy_credential": true,
+  "max_retries": 4,
+  "concurrency": 4
+}

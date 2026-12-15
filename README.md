@@ -151,6 +151,14 @@ changes did not help; improve proposal quality and recoverable failures first.**
 
 These are proposed, not demonstrated. [Setup and run instructions](REPRODUCE.md).
 
+## Hosted iteration
+
+A hosted OpenRouter backend for the same Qwen3-Coder-30B-A3B model (pinned to
+one provider, no fallbacks or prompt transforms) is available for faster,
+low-cost iteration; see [REPRODUCE.md](REPRODUCE.md#hosted-iteration-openrouter).
+Hosted runs form a separate comparison and are never pooled with the local
+llama.cpp results above. No hosted benchmark run has been reported yet.
+
 ## Search methods
 
 We compare the following methods under matched resource ceilings. Each searches

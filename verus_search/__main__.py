@@ -45,7 +45,7 @@ def main():
     comparison = sub.add_parser("report", help="Compare compatible completed runs")
     comparison.add_argument("--runs", nargs="+", required=True)
     comparison.add_argument("--out", required=True)
-    doctor = sub.add_parser("doctor", help="Validate local tools, library, and serving without generating")
+    doctor = sub.add_parser("doctor", help="Validate tools, library, and model serving without generating")
     doctor.add_argument("--config", default="configs/qwen-iterate.json")
     ladder = sub.add_parser("experiment", help="Run a frozen one-component development ladder")
     ladder.add_argument("--plan", default="configs/qwen-improvements.json")
@@ -73,6 +73,8 @@ def main():
                               "context_per_slot": details["profile"]["context_tokens"],
                               "slot_contexts": details["slot_contexts"],
                               "concurrency": details["concurrency"],
+                              "backend": details.get("backend", "llama.cpp"),
+                              "provider": details.get("provider_endpoint", {}).get("provider_name"),
                           } for role, details in models.items()}}, indent=2))
     else:
         report(args.runs, args.out)

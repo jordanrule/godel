@@ -257,6 +257,58 @@ seconds, and per-arm elapsed search time. Logical-check counts include verifier
 timeouts; they are pipeline-validity diagnostics, not partial proof credit or
 independent-sampling pass@k.
 
+## Hosted iteration (OpenRouter)
+
+**Status: backend implemented and unit-tested; no hosted benchmark run yet.**
+The project owner authorized hosted inference for faster, phone-driven
+iteration. `configs/qwen-openrouter.json` keeps every `qwen-iterate` limit and
+selection, and swaps only the model serving for
+`configs/profiles/qwen3-coder-30b-openrouter.json`:
+
+| Setting | Value |
+|---|---|
+| Model slug | `qwen/qwen3-coder-30b-a3b-instruct` |
+| Pinned provider | `amazon-bedrock` (the only provider listed in December 2026) |
+| Quantization reported by OpenRouter | `unknown` (pinned; a change fails startup) |
+| Context | 262,144 tokens (must equal the provider listing) |
+| Sampling sent | temperature from limits, `top_p` 0.95, `top_k` 40 |
+| Not sent (unsupported by the provider) | `seed`, `min_p`, repetition/presence/frequency penalties |
+| Routing | `only`/`order` = provider, `allow_fallbacks: false`, `require_parameters: true`, `data_collection: deny`, `transforms: []` |
+| Price at listing | $0.15 / $0.60 per million input / output tokens |
+
+What differs from local llama.cpp, and is recorded rather than hidden:
+
+- **A separate comparison.** Different weights precision, chat-template rendering
+  and sampler. Never pool hosted with local results or compare them as one ladder.
+- **No seeds.** The provider does not honor `seed`, so reruns are not
+  reproducible draws; `seed_honored: false` is recorded in run provenance.
+- **Context.** The provider applies the chat template and counts tokens. An
+  over-length prompt is rejected (zero generation) and becomes `context_limit`;
+  nothing is truncated. The character slice ceiling still binds first.
+- **Accounting.** Provider `prompt_tokens`/`completion_tokens` (and `cost`) are
+  recorded per call. Rate-limit/5xx retries are not model calls; they are
+  logged under `client.retries` and still consume the task's wall time.
+- **Provenance.** Startup records the provider's endpoint listing (quantization,
+  context, supported parameters) instead of a GGUF hash and server commit.
+  Any response served by another provider is an inference error.
+
+The API key is never stored in the repository. Set `OPENROUTER_API_KEY`, or in
+a Claude Code cloud environment save it as a network secret for `openrouter.ai`
+(the profile's `proxy_credential: true` sends a placeholder the proxy replaces).
+
+```bash
+python3 -m verus_search doctor --config configs/qwen-openrouter.json
+python3 -m verus_search index \
+  --config configs/qwen-openrouter.json --out data/library-qwen-iterate
+python3 -u -m verus_search run \
+  --config configs/qwen-openrouter.json \
+  --selection data/ds-qwen-stratified18-v2 \
+  --out results/<new-hosted-run-name> --methods direct restart-repair
+```
+
+A restart-repair arm on the 18-task sample is roughly 80 calls of about 10k
+input tokens, i.e. on the order of $0.15 at the listed price.
+
 ## Historical protocol pilots
 
 The remaining sections describe the archived protocol-development pilots.
