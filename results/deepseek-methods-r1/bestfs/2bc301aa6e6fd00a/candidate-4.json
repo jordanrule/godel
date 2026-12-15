@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "8280b13d80a7e38a677fe6d8c71b5ede90b4efe673283215d4c76d6022ad3906",
+  "parent_sha256": "d5ada55c32efa8ddbacc8445fec6ec0f4c3c3539f67dbaab9d0a921534e7e5d7",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-methods-r1/bestfs/2bc301aa6e6fd00a/candidate-4.rs:22:1\n   |\n22 | pub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-methods-r1/bestfs/2bc301aa6e6fd00a/candidate-4.rs:26:9\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-methods-r1/bestfs/2bc301aa6e6fd00a/candidate-4.rs:30:16\n   |\n30 |         assert(i == (i / b) * b + i % b);\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-methods-r1/bestfs/2bc301aa6e6fd00a/candidate-4.rs:32:16\n   |\n32 |         assert((i / b + 1) * b <= i + b < (i / b + 2) * b);\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/deepseek-methods-r1/bestfs/2bc301aa6e6fd00a/candidate-4.rs:36:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n36 |     assert(log_entry_alive_value(i, buffer_size) == (((i / buffer_size as int) % 2) == 0));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-methods-r1/bestfs/2bc301aa6e6fd00a/candidate-4.rs:37:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n37 |     assert(log_entry_alive_value(i + (buffer_size as int), buffer_size) == ((((i + buffer_size as int) / buffer_size as int) % 2) == 0));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

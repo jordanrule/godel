@@ -40,19 +40,39 @@ defines a different experiment.
 
 ## 2. Hosted model access
 
-The run config `configs/qwen-openrouter.json` points both roles (planner and
-coder) at `configs/profiles/qwen3-coder-30b-openrouter.json`:
+A run config points both roles (planner and coder) at one pinned provider
+profile in `configs/profiles/`. Each profile is its own comparison:
 
-| Setting | Value |
-|---|---|
-| Model ID / slug | `Qwen/Qwen3-Coder-30B-A3B-Instruct` / `qwen/qwen3-coder-30b-a3b-instruct` |
-| Pinned provider | `amazon-bedrock`, the only provider listed in December 2026 |
-| Quantization reported | `unknown` (pinned; a change fails startup) |
-| Context | 262,144 tokens (must equal the provider listing) |
-| Sampling sent | temperature from the config limits, `top_p` 0.95, `top_k` 40 |
-| Not sent (unsupported by the provider) | `seed`, `min_p`, repetition/presence/frequency penalties |
-| Routing | `only`/`order` = provider, `allow_fallbacks: false`, `require_parameters: true`, `data_collection: deny`, `transforms: []` |
-| Price at listing | $0.15 / $0.60 per million input / output tokens |
+| Profile | Model slug | Pinned endpoint | Context | Seeds | Reasoning | $/M in / out |
+|---|---|---|---:|---|---|---|
+| `deepseek-v4.1-flash-1214-deepinfra.json` (**default**) | `deepseek/deepseek-v4.1-flash-1214` | `deepinfra/fp8` | 1,048,576 | sent | `max_tokens` 4,000 requested | 0.098 / 0.294 |
+| `glm-5.3-flash-parasail.json` | `z-ai/glm-5.3-flash` | `parasail/fp8` | 1,048,576 | sent | 4,000 requested | 0.15 / 0.50 |
+| `qwen4-35b-a3b-featherless.json` | `qwen/qwen4-35b-a3b` | `featherless/bf16` | 1,048,576 | sent | 4,000 requested | 0.06 / 0.36 |
+| `qwen3-coder-30b-openrouter.json` (baseline) | `qwen/qwen3-coder-30b-a3b-instruct` | `amazon-bedrock`, quantization `unknown` | 262,144 | not supported | none | 0.15 / 0.60 |
+
+Run configs:
+
+| Config | Profile | Budget |
+|---|---|---|
+| `configs/deepseek-v4.1-flash.json` (default) | DeepSeek | 6 calls, 8,000 tokens per call, reasoning included |
+| `configs/deepseek-v4.1-flash-24.json` | DeepSeek | 24 calls |
+| `configs/screen/<model>-6.json` | the screened model | 6 calls, matched across models |
+| `configs/screen/<model>-24.json` | the screened model | 24 calls, matched across models |
+| `configs/qwen-openrouter.json` | Qwen3-Coder baseline | 6 calls, 2,000 tokens per call |
+| `configs/qwen-openrouter-24.json` | Qwen3-Coder baseline | 24 calls |
+
+Every request routes only to the pinned provider, with these settings:
+
+- `only`/`order` set to the pinned provider, `allow_fallbacks: false`
+- `require_parameters: true`, `data_collection: deny`, `transforms: []`
+- `quantizations` set to the profile's quantization when it is known
+
+When a profile has a `reasoning` budget, it is sent, and the provider's
+`reasoning_tokens` are recorded. **Reasoning tokens count as generated
+tokens**: they are part of `completion_tokens` and of the per-call cap. In
+December 2026, no screened provider actually enforced the requested 4,000-token
+reasoning budget. The effective limit is the per-call `max_tokens` (8,000),
+reasoning included, and replies cut off at that cap are rejected as invalid.
 
 Provide the API key in one of two ways, and never commit it:
 
@@ -68,8 +88,12 @@ provenance. A response served by any other provider is an inference error.
 
 What this means for measurements:
 
-- **No seeds.** Repeats are fresh samples, not reproducible draws. Provenance
-  records `seed_honored: false`. Use several repeats per task for comparisons.
+- **Seeds.** Profiles with `send_seed: true` send a per-call seed derived from
+  the frozen seed, task and `--repeat N`, so repeats are different seeded
+  samples. Providers do not guarantee deterministic sampling, so a rerun with
+  the same seed can still differ. The Qwen3-Coder endpoint does not accept
+  seeds, and its provenance records `seed_honored: false`. Use several
+  repeats per task for comparisons.
 - **No truncation.** The provider applies the chat template and counts tokens.
   Over-length prompts are rejected before generation and become
   `context_limit`. The character slice ceiling (`rag.slice_chars`) usually
@@ -100,7 +124,7 @@ index, always write to a **new** directory:
 ```bash
 python3 -m verus_search select --per-family 6 --stratify-length \
   --seed <new-seed> --out data/<new-selection>
-python3 -m verus_search index --config configs/qwen-openrouter.json \
+python3 -m verus_search index --config configs/deepseek-v4.1-flash.json \
   --out data/<new-library>
 ```
 
@@ -110,10 +134,10 @@ not a held-out set.
 ## 4. Running methods
 
 ```bash
-python3 -m verus_search doctor --config configs/qwen-openrouter.json
+python3 -m verus_search doctor --config configs/deepseek-v4.1-flash.json
 python3 -m unittest discover -s tests -v
-python3 -u -m verus_search run --config configs/qwen-openrouter.json \
-  --selection data/dev18 --out results/<new-run-name> \
+python3 -u -m verus_search run --config configs/deepseek-v4.1-flash.json \
+  --selection data/dev18 --out results/<new-run-name>-r1 --repeat 1 \
   --methods direct restart-repair best-of-n bestfs mcts hierarchical template-search
 ```
 
@@ -121,7 +145,13 @@ python3 -u -m verus_search run --config configs/qwen-openrouter.json \
 provider without generating anything. Output directories are immutable: a run
 refuses to start if its directory exists.
 
-Per-task, per-method ceilings in `configs/qwen-openrouter.json`:
+`--repeat N` (default 0) shifts every per-call sampling seed while keeping the frozen
+selection and schedule; reports combine several repeat directories with
+`report --runs a b c`.
+
+Per-task, per-method ceilings in the Qwen3-Coder baseline config
+`configs/qwen-openrouter.json`. The DeepSeek and screen configs differ only as
+noted below:
 
 | Ceiling | Value |
 |---|---:|
@@ -139,6 +169,12 @@ These budgets are small: at 6 calls, `bestfs` and `mcts` get about one
 expansion and one rollout. `configs/qwen-openrouter-24.json` is the larger
 matched budget used for `dev18-search24`: 24 calls, 48,000 tokens, 32 verifier calls,
 600 s, and branches / depth / repairs / rollout depth of 4 / 6 / 5 / 2.
+The DeepSeek and screen 6-call configs keep 6 calls, 8 verifier calls and
+branches / depth / repairs / rollout depth of 3 / 3 / 1 / 1. They raise the
+token budget to 8,000 tokens per call, planner calls included, and 48,000 per
+task. The wall time is 1,800 s, the request timeout 600 s, and workers and
+concurrency are 6, because reasoning calls take 20–50 s. Their 24-call
+versions use 192,000 tokens, 32 verifier calls, 5,400 s and 4 / 6 / 5 / 2.
 Raising budgets requires authorization and starts a new comparison.
 
 ### One-component ladder
