@@ -154,15 +154,19 @@ def report(directories, out):
                      f"| {row['calls']} | {row['output_tokens']} | {row['verifier_calls']} "
                      f"| {row['seconds']:.1f} |")
     lines += ["", "## Model roles", "",
-              "| Run | Role | Model ID | GGUF SHA256 | Context |",
+              "| Run | Role | Model ID | Weights (GGUF SHA256 or hosted provider) | Context |",
               "|---|---|---|---|---:|"]
     for name, meta in zip(names, metadata):
         if not meta["models"]:
             lines.append(f"| {name} | none | model-free baseline | n/a | n/a |")
         for role, details in meta["models"].items():
             profile = details["profile"]
+            weights = (f"`{profile['sha256']}`" if profile.get("backend", "llama.cpp") == "llama.cpp"
+                       else f"{profile['backend']}: {profile['provider']} "
+                            f"(quantization {profile.get('quantization')}, seed honored "
+                            f"{details.get('seed_honored')})")
             lines.append(f"| {name} | {role} | {profile['id']} "
-                         f"| `{profile['sha256']}` | {profile['context_tokens']} |")
+                         f"| {weights} | {profile['context_tokens']} |")
     lines += ["", "## Per-role model work", "",
               "| Run / method | Role | Calls | Prompt tokens | Output tokens | Unknown-usage reservations |",
               "|---|---|---:|---:|---:|---:|"]
