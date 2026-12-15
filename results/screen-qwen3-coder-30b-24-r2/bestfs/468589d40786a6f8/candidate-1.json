@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "ee27832977ff532645d0b320fdfdd267ce1ec5c99b37f26e02ef135529aba72e",
+  "parent_sha256": "bd039efc145a73e33a10b8b48b25d88410315637345c97657b3ce454b9de643d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0282]: type annotations needed\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/468589d40786a6f8/candidate-1.rs:25:35\n   |\n25 |                 assert(m.len() == Multiset::empty().len());\n   |                                   ^^^^^^^^^^^^^^^ cannot infer type of the type parameter `V` declared on the struct `Multiset`\n   |\nhelp: consider specifying the generic argument\n   |\n25 |                 assert(m.len() == Multiset::<V>::empty().len());\n   |                                           +++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|type annotations needed"
+}

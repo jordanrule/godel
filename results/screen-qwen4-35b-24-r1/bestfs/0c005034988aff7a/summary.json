@@ -1,0 +1,73 @@
+{
+  "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert",
+  "family": "IronKV",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 136659,
+  "verifier_calls": 4,
+  "seconds": 707.1681030040002,
+  "roles": {
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 7520,
+      "completion_tokens": 22216,
+      "reasoning_tokens": 20666,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 19,
+      "prompt_tokens": 29668,
+      "completion_tokens": 114443,
+      "reasoning_tokens": 113004,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 3,
+    "syntax_failed": 3
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 3,
+    "syntax_failed": 3
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`": 3,
+    "syntax_failed:": 3
+  },
+  "event_counts": {
+    "candidate": 7,
+    "iteration": 5,
+    "context": 5,
+    "model_call": 24,
+    "expansion": 5,
+    "proposal": 20,
+    "invalid_candidate": 13
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 20,
+    "expanded_states": 5,
+    "max_depth": 3,
+    "max_fanout": 4,
+    "sibling_proposals": 15,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

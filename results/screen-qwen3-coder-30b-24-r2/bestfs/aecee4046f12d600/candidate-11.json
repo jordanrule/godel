@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "c4af2480d94454ee9bba3243dd5f3f9c9da371fa5f53cd0f264a5d5bbfcae3f3",
+  "parent_sha256": "28098faaf4b61cd37f87f168812cde4315a63a70dfd389a5af166224ad9e7b84",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `entails_reflexivity` in this scope\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/aecee4046f12d600/candidate-11.rs:88:13\n   |\n88 |             entails_reflexivity(spec, p(0));\n   |             ^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `entails_reflexivity` in this scope"
+}

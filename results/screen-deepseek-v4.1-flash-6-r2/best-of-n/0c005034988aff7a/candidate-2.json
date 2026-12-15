@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "9e378b843819659155b8a39fe801ceec2c8aaeaa51910d60674ec82285aced11",
+  "parent_sha256": "d4aa4e2894c10877530124161923bf61d52f993eccc1bd314934ffc8647edf91",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/0c005034988aff7a/candidate-2.rs:9:1\n  |\n9 | assert forall|y: B|\n  | ^^^^^^\n  |\n  = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/0c005034988aff7a/candidate-2.rs:22:1\n   |\n22 | assert forall|y: B|\n   | ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/0c005034988aff7a/candidate-2.rs:5:1\n  |\n5 | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met: cannot prove that there exists values that satisfy the condition of the choose expression\n  --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/0c005034988aff7a/candidate-2.rs:12:29\n   |\n12 |     let a: A = choose|a: A| s.insert(x).contains(a) && f(a) == y;\n   |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/0c005034988aff7a/candidate-2.rs:14:16\n   |\n14 |         assert(f(x) == y);\n   |                ^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/screen-deepseek-v4.1-flash-6-r2/best-of-n/0c005034988aff7a/candidate-2.rs:17:16\n   |\n17 |         assert(s.contains(a));\n   |                ^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors; 2 warnings emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors; 2 warnings emitted|assertion failed"
+}

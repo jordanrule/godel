@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "b0bd7e8754e7da1fece2bacfb635f8423cb067f6a06c6179db069aacd74fdf1f",
+  "parent_sha256": "bd039efc145a73e33a10b8b48b25d88410315637345c97657b3ce454b9de643d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n  --> results/screen-qwen3-coder-30b-6-r3/direct/468589d40786a6f8/candidate-1.rs:18:57\n   |\n7  | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n   |                                                             - type parameter from outer item\n...\n18 |             reveal(multiset::lemma_multiset_empty_len::<V>);\n   |                   -                                     ^ use of generic parameter from outer item\n   |                   |\n   |                   help: try introducing a local generic parameter here: `<V>`\n\nerror[E0401]: can't use generic parameters from outer item\n  --> results/screen-qwen3-coder-30b-6-r3/direct/468589d40786a6f8/candidate-1.rs:30:53\n   |\n7  | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n   |                                                             - type parameter from outer item\n...\n30 |         reveal(multiset::lemma_multiset_empty_len::<V>);\n   |               -                                     ^ use of generic parameter from outer item\n   |               |\n   |               help: try introducing a local generic parameter here: `<V>`\n\nerror[E0433]: failed to resolve: use of unresolved module or unlinked crate `multiset`\n  --> results/screen-qwen3-coder-30b-6-r3/direct/468589d40786a6f8/candidate-1.rs:18:20\n   |\n18 |             reveal(multiset::lemma_multiset_empty_len::<V>);\n   |                    ^^^^^^^^ use of unresolved module or unlinked crate `multiset`\n   |\n   = help: you might be missing a crate named `multiset`\nhelp: a struct with a similar name exists\n   |\n18 -             reveal(multiset::lemma_multiset_empty_len::<V>);\n18 +             reveal(Multiset::lemma_multiset_empty_len::<V>);\n   |\nhelp: consider importing this module\n   |\n1  + use vstd::multiset;\n   |\n\nerror[E0433]: failed to resolve: use of unresolved module or unlinked crate `multiset`\n  --> results/screen-qwen3-coder-30b-6-r3/direct/468589d40786a6f8/candidate-1.rs:30:16\n   |\n30 |         reveal(multiset::lemma_multiset_empty_len::<V>);\n   |                ^^^^^^^^ use of unresolved module or unlinked crate `multiset`\n   |\n   = help: you might be missing a crate named `multiset`\nhelp: a struct with a similar name exists\n   |\n30 -         reveal(multiset::lemma_multiset_empty_len::<V>);\n30 +         reveal(Multiset::lemma_multiset_empty_len::<V>);\n   |\nhelp: consider importing this module\n   |\n1  + use vstd::multiset;\n   |\n\nerror: aborting due to 4 previous errors\n\nSome errors have detailed explanations: E0401, E0433.\nFor more information about an error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|can't use generic parameters from outer item|failed to resolve: use of unresolved module or unlinked crate `multiset`"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "84c46c6f5d5a87c4970b8e0bd999031d17dd7257a16881ae9186a63c2cbb0b77",
+  "parent_sha256": "ffd1aac80d527d15f6d5a8bdb02962d206e80f7ce228edbc1f79c94a4dbf6cb2",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `sht_marshal_message_injective` in this scope\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/0b18d2576fb3a3d0/candidate-5.rs:501:13\n    |\n501 |             sht_marshal_message_injective(&a, &b);\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `sht_marshal_ack_injective` in this scope\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/0b18d2576fb3a3d0/candidate-5.rs:505:13\n    |\n505 |             sht_marshal_ack_injective(&a, &b);\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `sht_marshal_ack_injective` in this scope|cannot find function `sht_marshal_message_injective` in this scope"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "19d2b4080a5f92a12d11907d53ff4b9378ebf32c418b7aacf6fe196f4467a4e9",
+  "parent_sha256": "e8f97e5e049bb10d5a85ae0995db8bdf94a6c75a95cf87aaea6deb653b013469",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 2 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/468589d40786a6f8/candidate-12.rs:34:7\n   |\n34 | proof fn helper_all_counts_zero_implies_empty<V>(m: Multiset<V>)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/468589d40786a6f8/candidate-12.rs:45:16\n   |\n45 |         assert(m.len() == 0);\n   |                ^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/468589d40786a6f8/candidate-12.rs:47:12\n   |\n47 |     assert(m =~= Multiset::empty()) by {\n   |            ^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/screen-qwen3-coder-30b-24-r2/bestfs/468589d40786a6f8/candidate-12.rs:7:1\n  |\n7 | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/468589d40786a6f8/candidate-12.rs:11:9\n   |\n11 | /         forall |v: V| m.count(v) == 0\n12 | |             ==>\n13 | |             m.len() == 0\n   | |________________________^ assertion failed\n\nerror: assertion failed\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/468589d40786a6f8/candidate-12.rs:28:16\n   |\n28 |         assert(m =~= Multiset::empty());\n   |                ^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 4 previous errors\n\n",
+    "verified": 0,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 4 previous errors|assertion failed"
+}

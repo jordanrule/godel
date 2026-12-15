@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "c5522a99a4afb69112199e2ebdeba7dd8492fd142d4a96e251c22be4ed350917",
+  "parent_sha256": "fc2211ac50f7b6f5c4f8de5410e7052cc723cfb17dd7bfa8b0a74936453ff81d",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 2 verified, 1 errors\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-glm-5.3-flash-6-r1/best-of-n/ade5b8616dd50703/candidate-4.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-glm-5.3-flash-6-r1/best-of-n/ade5b8616dd50703/candidate-4.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-glm-5.3-flash-6-r1/best-of-n/ade5b8616dd50703/candidate-4.rs:65:36\n   |\n65 |     } else if bools[bools_end - 1].is_Some() {\n   |                                    ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-glm-5.3-flash-6-r1/best-of-n/ade5b8616dd50703/candidate-4.rs:66:38\n   |\n66 |         assert(pushed[bools_end - 1].is_Some());\n   |                                      ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-glm-5.3-flash-6-r1/best-of-n/ade5b8616dd50703/candidate-4.rs:67:60\n   |\n67 |         assert(rids[rids_end - 1] == pushed[bools_end - 1].get_Some_0());\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-glm-5.3-flash-6-r1/best-of-n/ade5b8616dd50703/candidate-4.rs:77:39\n   |\n77 |         assert(!pushed[bools_end - 1].is_Some());\n   |                                       ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/screen-glm-5.3-flash-6-r1/best-of-n/ade5b8616dd50703/candidate-4.rs:114:33\n    |\n114 |         if bools[bools_end - 1].is_Some() {\n    |                                 ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/screen-glm-5.3-flash-6-r1/best-of-n/ade5b8616dd50703/candidate-4.rs:115:42\n    |\n115 |             assert(pushed[bools_end - 1].is_Some());\n    |                                          ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/screen-glm-5.3-flash-6-r1/best-of-n/ade5b8616dd50703/candidate-4.rs:116:64\n    |\n116 |             assert(rids[rids_end - 1] == pushed[bools_end - 1].get_Some_0());\n    |                                                                ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/screen-glm-5.3-flash-6-r1/best-of-n/ade5b8616dd50703/candidate-4.rs:126:43\n    |\n126 |             assert(!pushed[bools_end - 1].is_Some());\n    |                                           ^^^^^^^\n\nnote: recommendation not met\n  --> results/screen-glm-5.3-flash-6-r1/best-of-n/ade5b8616dd50703/candidate-4.rs:59:12\n   |\n59 |     assert(pushed[bools_end - 1] == bools[bools_end - 1]) by {\n   |            ^^^^^^^^^^^^^^^^^^^^^\n   |\n  ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:62:13\n   |\n62 |             0 <= i < self.len(),\n   |             ------------------- recommendation not met\n\nerror: assertion failed\n  --> results/screen-glm-5.3-flash-6-r1/best-of-n/ade5b8616dd50703/candidate-4.rs:59:12\n   |\n59 |     assert(pushed[bools_end - 1] == bools[bools_end - 1]) by {\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/screen-glm-5.3-flash-6-r1/best-of-n/ade5b8616dd50703/candidate-4.rs:59:37\n   |\n59 |     assert(pushed[bools_end - 1] == bools[bools_end - 1]) by {\n   |                                     ^^^^^^^^^^^^^^^^^^^^\n   |\n  ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:62:13\n   |\n62 |             0 <= i < self.len(),\n   |             ------------------- recommendation not met\n\nerror: aborting due to 1 previous error; 10 warnings emitted\n\n",
+    "verified": 2,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error; 10 warnings emitted|assertion failed"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 13,
+  "source_sha256": "7bd7eaf04995b2a681e9b28ad9b4d2eaf88fd48264aa120345dc42dc9bbfb4f6",
+  "parent_sha256": "21863d2aba9a3c814d736adc698138d8ff7949729334ea5570d100172e2d8d30",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `proof_fn_q_never_satisfied_implies_always_p` in this scope\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f95283680ab1ca2e/candidate-13.rs:160:9\n    |\n160 |         proof_fn_q_never_satisfied_implies_always_p(ex.suffix(i), next, p, q);\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `proof_fn_q_never_satisfied_implies_always_p` in this scope"
+}

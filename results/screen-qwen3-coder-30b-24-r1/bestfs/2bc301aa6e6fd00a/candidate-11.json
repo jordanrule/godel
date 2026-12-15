@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "257dcc1ae97482d35fa4bc28eb91ccdccf9488a0e905a798c7caf141d3328d9a",
+  "parent_sha256": "b877c2167f6ef1a5b701431c330abd52f515aa80c7441f0a1e51934887f457fd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_mod_adds` in this scope\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/2bc301aa6e6fd00a/candidate-11.rs:37:5\n   |\n37 |     lemma_mod_adds(logical1, buffer_size as int, buffer_size as int);\n   |     ^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_mod_adds;\n   |\n\nerror[E0425]: cannot find function `lemma_mod_adds` in this scope\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/2bc301aa6e6fd00a/candidate-11.rs:40:9\n   |\n40 |         lemma_mod_adds(logical1, buffer_size as int, buffer_size as int);\n   |         ^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_mod_adds;\n   |\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_mod_adds` in this scope"
+}

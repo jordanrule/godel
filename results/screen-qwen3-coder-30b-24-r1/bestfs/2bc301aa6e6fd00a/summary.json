@@ -1,0 +1,81 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+  "family": "NodeReplication",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 8770,
+  "verifier_calls": 13,
+  "seconds": 83.79746088799993,
+  "roles": {
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 10442,
+      "completion_tokens": 721,
+      "reasoning_tokens": 0,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 19,
+      "prompt_tokens": 40050,
+      "completion_tokens": 8049,
+      "reasoning_tokens": 0,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 4,
+    "unsafe_edit": 7,
+    "compiler_failed": 9
+  },
+  "generated_candidate_statuses": {
+    "unsafe_edit": 7,
+    "proof_failed": 3,
+    "compiler_failed": 9
+  },
+  "diagnostic_patterns": {
+    "unsafe_edit:": 7,
+    "proof_failed:aborting due to 1 previous error|assertion failed": 3,
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_mod_adds` in this scope": 1,
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_mod_is_mod_recursive` in this scope": 1,
+    "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_mod_adds` in this scope": 2,
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_small_mod` in this scope": 1,
+    "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_fundamental_div_mod` in this scope|cannot find function `lemma_mod_adds` in this scope": 1,
+    "compiler_failed:aborting due to 1 previous error|cannot find value `lemma_mod_is_mod_recursive` in this scope": 1,
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_fundamental_div_mod` in this scope": 1,
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_remainder_addition` in this scope": 1
+  },
+  "event_counts": {
+    "candidate": 20,
+    "iteration": 5,
+    "context": 5,
+    "model_call": 24,
+    "expansion": 5,
+    "proposal": 20
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 20,
+    "expanded_states": 5,
+    "max_depth": 3,
+    "max_fanout": 4,
+    "sibling_proposals": 15,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

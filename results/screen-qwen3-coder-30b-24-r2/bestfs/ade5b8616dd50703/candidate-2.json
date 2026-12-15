@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "26985db1efa74c2f97dacea1c2d4d8c4d10c2463d1471eb9822939a68c8289cd",
+  "parent_sha256": "eabe3799bea18b91aed2f098066fab83a551b1a29ccaa66ead628e144695cd7f",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: in expressions, `_` can only be used on the left-hand side of an assignment\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/ade5b8616dd50703/candidate-2.rs:64:63\n   |\n64 |         assert(bools.push(Option::None).contains(Option::Some(_)) == bools.contains(Option::Some(_)));\n   |                                                               ^ `_` not allowed here\n\nerror: in expressions, `_` can only be used on the left-hand side of an assignment\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/ade5b8616dd50703/candidate-2.rs:64:98\n   |\n64 |         assert(bools.push(Option::None).contains(Option::Some(_)) == bools.contains(Option::Some(_)));\n   |                                                                                                  ^ `_` not allowed here\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/ade5b8616dd50703/candidate-2.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/ade5b8616dd50703/candidate-2.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-24-r2/bestfs/ade5b8616dd50703/candidate-2.rs:60:46\n    |\n60  |         assert(bools.push(Option::None).take(bools_end).len() == bools.take(bools_end).len());\n    |                                         ---- ^^^^^^^^^ expected `int`, found `nat`\n    |                                         |\n    |                                         arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:121:22\n    |\n121 |     pub open spec fn take(self, n: int) -> Seq<A> {\n    |                      ^^^^\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-24-r2/bestfs/ade5b8616dd50703/candidate-2.rs:60:77\n    |\n60  |         assert(bools.push(Option::None).take(bools_end).len() == bools.take(bools_end).len());\n    |                                                                        ---- ^^^^^^^^^ expected `int`, found `nat`\n    |                                                                        |\n    |                                                                        arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:121:22\n    |\n121 |     pub open spec fn take(self, n: int) -> Seq<A> {\n    |                      ^^^^\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-24-r2/bestfs/ade5b8616dd50703/candidate-2.rs:61:46\n    |\n61  |         assert(bools.push(Option::None).skip(bools_start).len() == bools.skip(bools_start).len());\n    |                                         ---- ^^^^^^^^^^^ expected `int`, found `nat`\n    |                                         |\n    |                                         arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:127:22\n    |\n127 |     pub open spec fn skip(self, n: int) -> Seq<A> {\n    |                      ^^^^\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-24-r2/bestfs/ade5b8616dd50703/candidate-2.rs:61:79\n    |\n61  |         assert(bools.push(Option::None).skip(bools_start).len() == bools.skip(bools_start).len());\n    |                                                                          ---- ^^^^^^^^^^^ expected `int`, found `nat`\n    |                                                                          |\n    |                                                                          arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:127:22\n    |\n127 |     pub open spec fn skip(self, n: int) -> Seq<A> {\n    |                      ^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/ade5b8616dd50703/candidate-2.rs:79:22\n   |\n79 |         if last_bool.is_Some() {\n   |                      ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/ade5b8616dd50703/candidate-2.rs:82:49\n   |\n82 |             assert(bools_new[bools_end_new - 1].is_Some() == false);\n   |                                                 ^^^^^^^\n\nerror[E0308]: arguments to this function are incorrect\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/ade5b8616dd50703/candidate-2.rs:87:13\n   |\n87 |             rids_match_add_none(\n   |             ^^^^^^^^^^^^^^^^^^^\n...\n91 |                 bools_end - 1,\n   |                 ------------- expected `nat`, found `int`\n92 |                 rids_start,\n93 |                 rids_end - 1,\n   |                 ------------ expected `nat`, found `int`\n   |\nnote: function defined here\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/ade5b8616dd50703/candidate-2.rs:41:14\n   |\n41 | pub proof fn rids_match_add_none(\n   |              ^^^^^^^^^^^^^^^^^^^\n...\n45 |     bools_end: nat,\n   |     --------------\n46 |     rids_start: nat,\n47 |     rids_end: nat,\n   |     -------------\n\nerror: aborting due to 7 previous errors; 4 warnings emitted\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 7 previous errors; 4 warnings emitted|arguments to this function are incorrect|in expressions, `_` can only be used on the left-hand side of an assignment|mismatched types"
+}

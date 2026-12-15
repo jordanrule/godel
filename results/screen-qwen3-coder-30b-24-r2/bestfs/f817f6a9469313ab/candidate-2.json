@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "e1925c1c5c95fb437a4c7731b0d710261caa4061b6163c1423b76dbb318b09e8",
+  "parent_sha256": "7d971f6557bdb106b2ee7059d024a2a512d60886ef9b3ba37f6bfe4698e2ecec",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/f817f6a9469313ab/candidate-2.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/f817f6a9469313ab/candidate-2.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/f817f6a9469313ab/candidate-2.rs:76:18\n   |\n76 |         if bools[bools_end_pred].is_some() {\n   |            ------^^^^^^^^^^^^^^-\n   |            |     |\n   |            |     expected `int`, found `nat`\n   |            arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/f817f6a9469313ab/candidate-2.rs:78:30\n   |\n78 |             assert(bools_new[bools_end_pred] == Option::Some(rid));\n   |                    ----------^^^^^^^^^^^^^^-\n   |                    |         |\n   |                    |         expected `int`, found `nat`\n   |                    arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/f817f6a9469313ab/candidate-2.rs:79:29\n   |\n79 |             assert(rids_new[rids_end_pred] == rid);\n   |                    ---------^^^^^^^^^^^^^-\n   |                    |        |\n   |                    |        expected `int`, found `nat`\n   |                    arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/f817f6a9469313ab/candidate-2.rs:80:30\n   |\n80 |             assert(bools_new[bools_end_pred].get_some_0() == rid);\n   |                    ----------^^^^^^^^^^^^^^-\n   |                    |         |\n   |                    |         expected `int`, found `nat`\n   |                    arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0599]: no method named `get_some_0` found for enum `std::option::Option` in the current scope\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/f817f6a9469313ab/candidate-2.rs:80:46\n   |\n80 |             assert(bools_new[bools_end_pred].get_some_0() == rid);\n   |                                              ^^^^^^^^^^\n   |\nhelp: there is a method `get_Some_0` with a similar name (notice the capitalization difference)\n   |\n80 -             assert(bools_new[bools_end_pred].get_some_0() == rid);\n80 +             assert(bools_new[bools_end_pred].get_Some_0() == rid);\n   |\n\nerror[E0308]: mismatched types\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/f817f6a9469313ab/candidate-2.rs:81:29\n   |\n81 |             assert(rids_new[rids_end_pred] == bools_new[bools_end_pred].get_some_0());\n   |                    ---------^^^^^^^^^^^^^-\n   |                    |        |\n   |                    |        expected `int`, found `nat`\n   |                    arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/f817f6a9469313ab/candidate-2.rs:81:57\n   |\n81 |             assert(rids_new[rids_end_pred] == bools_new[bools_end_pred].get_some_0());\n   |                                               ----------^^^^^^^^^^^^^^-\n   |                                               |         |\n   |                                               |         expected `int`, found `nat`\n   |                                               arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0599]: no method named `get_some_0` found for enum `std::option::Option` in the current scope\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/f817f6a9469313ab/candidate-2.rs:81:73\n   |\n81 |             assert(rids_new[rids_end_pred] == bools_new[bools_end_pred].get_some_0());\n   |                                                                         ^^^^^^^^^^\n   |\nhelp: there is a method `get_Some_0` with a similar name (notice the capitalization difference)\n   |\n81 -             assert(rids_new[rids_end_pred] == bools_new[bools_end_pred].get_some_0());\n81 +             assert(rids_new[rids_end_pred] == bools_new[bools_end_pred].get_Some_0());\n   |\n\nerror[E0308]: mismatched types\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/f817f6a9469313ab/candidate-2.rs:95:30\n   |\n95 |             assert(bools_new[bools_end_pred] == Option::None);\n   |                    ----------^^^^^^^^^^^^^^-\n   |                    |         |\n   |                    |         expected `int`, found `nat`\n   |                    arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror: aborting due to 9 previous errors; 2 warnings emitted\n\nSome errors have detailed explanations: E0308, E0599.\nFor more information about an error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 9 previous errors; 2 warnings emitted|mismatched types|no method named `get_some_0` found for enum `std::option::Option` in the current scope"
+}

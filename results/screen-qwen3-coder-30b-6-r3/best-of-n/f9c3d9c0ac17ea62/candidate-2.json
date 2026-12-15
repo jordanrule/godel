@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "abb92b8a37cb0534e408e6a9f36991ca4e49b0ef98d1cbf4f83ad0e5d32a2084",
+  "parent_sha256": "bbdbf6c8e402b13cb519b84099c71e7e3b4221e0fd7bbf7922bd5096a978a3a5",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/f9c3d9c0ac17ea62/candidate-2.rs:118:17\n    |\n118 |                 reveal(Self::ghost_serialize);\n    |                 ^^^^^^\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/f9c3d9c0ac17ea62/candidate-2.rs:119:24\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - type parameter from outer item\n...\n119 |                 reveal(T::ghost_serialize);\n    |                       -^^^^^^^^^^^^^^^^^^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/f9c3d9c0ac17ea62/candidate-2.rs:120:24\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - type parameter from outer item\n...\n120 |                 reveal(U::ghost_serialize);\n    |                       -^^^^^^^^^^^^^^^^^^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<U>`\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls|aborting due to 3 previous errors|can't use generic parameters from outer item"
+}

@@ -1,0 +1,76 @@
+{
+  "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize",
+  "family": "Anvil",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 80372,
+  "verifier_calls": 13,
+  "seconds": 444.58554880600013,
+  "roles": {
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 24054,
+      "completion_tokens": 3193,
+      "reasoning_tokens": 1448,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 19,
+      "prompt_tokens": 93777,
+      "completion_tokens": 77179,
+      "reasoning_tokens": 62625,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 5,
+    "compiler_failed": 8
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 4,
+    "compiler_failed": 8
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 2 previous errors|assertion failed": 3,
+    "compiler_failed:aborting due to 22 previous errors|cannot find value `n` in this scope": 2,
+    "compiler_failed:aborting due to 19 previous errors|cannot find value `n` in this scope": 1,
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 3,
+    "compiler_failed:aborting due to 1 previous error|the name `lemma_rank_ind` is defined multiple times": 2,
+    "proof_failed:aborting due to 3 previous errors|assertion failed|postcondition not satisfied": 1
+  },
+  "event_counts": {
+    "candidate": 13,
+    "iteration": 5,
+    "context": 5,
+    "model_call": 24,
+    "expansion": 5,
+    "proposal": 20,
+    "invalid_candidate": 7
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 20,
+    "expanded_states": 5,
+    "max_depth": 4,
+    "max_fanout": 4,
+    "sibling_proposals": 15,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "861d0c37102af3d60744eb0d63f250c0c8b4b9f45abbdbea80f9811f03a480a7",
+  "parent_sha256": "9c92ac5fa06633a6fd6f2558ba67adf71f3421eaf25336687639a8fdf846f404",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/a3a07d328c2876b3/candidate-9.rs:238:37\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n238 |         reveal(StrictlyOrderedVec::<K>::valid);\n    |               -                     ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<K>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/a3a07d328c2876b3/candidate-9.rs:239:37\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n239 |         reveal(StrictlyOrderedMap::<K>::map_valid);\n    |               -                     ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<K>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/a3a07d328c2876b3/candidate-9.rs:240:37\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n240 |         reveal(StrictlyOrderedMap::<K>::valid);\n    |               -                     ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<K>`\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|can't use generic parameters from outer item"
+}

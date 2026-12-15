@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "17fee56abb03f9087935fd018f7be141183a5590e31c74ffe699a25a46ebcaff",
+  "parent_sha256": "500b7e3740d33d694256cac70499416f14f6c5846049c18a27cd6d036947d2d6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0423]: expected value, found enum `CSingleMessage`\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-1.rs:574:24\n    |\n574 |                 reveal(CSingleMessage);\n    |                        ^^^^^^^^^^^^^^\n    |\nnote: the enum is defined here\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-1.rs:263:5\n    |\n263 | /     $pub enum $newenum $(< $($poly : Marshalable),+ >)? { $($variant $({ $($member :\n264 | |     $memberty),* })?),+ } } derive_marshalable_for_enum! { $(#[$attr])* $pub enum\n    | |_________________________^\n...\n403 | / define_enum_and_derive_marshalable! { pub enum CSingleMessage { #[tag = 0] Message {\n404 | |     #[o = o0] seqno : u64, #[o = o1] dst : EndPoint, #[o = o2] m : CMessage }, #[tag = 1]\n405 | |     Ack { #[o = o0] ack_seqno : u64 }, #[tag = 2] InvalidMessage, } [rlimit attr =\n406 | |     verifier::rlimit(25)] }\n    | |___________________________- in this macro invocation\n    = note: this error originates in the macro `define_enum_and_derive_marshalable` (in Nightly builds, run with -Z macro-backtrace for more info)\nhelp: you might have meant to use the following enum variant\n    |\n574 |                 reveal(CSingleMessage::InvalidMessage);\n    |                                      ++++++++++++++++\n\nerror[E0423]: expected value, found enum `CSingleMessage`\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-1.rs:575:24\n    |\n575 |                 reveal(CSingleMessage);\n    |                        ^^^^^^^^^^^^^^\n    |\nnote: the enum is defined here\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-1.rs:263:5\n    |\n263 | /     $pub enum $newenum $(< $($poly : Marshalable),+ >)? { $($variant $({ $($member :\n264 | |     $memberty),* })?),+ } } derive_marshalable_for_enum! { $(#[$attr])* $pub enum\n    | |_________________________^\n...\n403 | / define_enum_and_derive_marshalable! { pub enum CSingleMessage { #[tag = 0] Message {\n404 | |     #[o = o0] seqno : u64, #[o = o1] dst : EndPoint, #[o = o2] m : CMessage }, #[tag = 1]\n405 | |     Ack { #[o = o0] ack_seqno : u64 }, #[tag = 2] InvalidMessage, } [rlimit attr =\n406 | |     verifier::rlimit(25)] }\n    | |___________________________- in this macro invocation\n    = note: this error originates in the macro `define_enum_and_derive_marshalable` (in Nightly builds, run with -Z macro-backtrace for more info)\nhelp: you might have meant to use the following enum variant\n    |\n575 |                 reveal(CSingleMessage::InvalidMessage);\n    |                                      ++++++++++++++++\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0423`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|expected value, found enum `CSingleMessage`"
+}

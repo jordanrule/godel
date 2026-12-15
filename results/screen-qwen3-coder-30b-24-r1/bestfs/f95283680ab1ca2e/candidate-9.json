@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "c2cda41c276d9084d7946a5474690f2e6e35b1c51454fbd2b0ca2986be1caf4f",
+  "parent_sha256": "59114bc9796e789bfe5be810f70c90737ebc89747f0d396646e1e160db160ba7",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:171:57\n    |\n171 | ...   assert(p.satisfied_by(ex.suffix(j + k2 - 1)) && next.satisfied_by(ex.suffix(j + k2 - 1)) ==> p.satisfied_by(ex.suffix(j + k2)) || q...\n    |                                ------ ^^^^^^^^^^ expected `nat`, found `int`\n    |                                |\n    |                                arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:171:101\n    |\n171 | ...   assert(p.satisfied_by(ex.suffix(j + k2 - 1)) && next.satisfied_by(ex.suffix(j + k2 - 1)) ==> p.satisfied_by(ex.suffix(j + k2)) || q...\n    |                                                                            ------ ^^^^^^^^^^ expected `nat`, found `int`\n    |                                                                            |\n    |                                                                            arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:174:57\n    |\n174 |                         assert(p.satisfied_by(ex.suffix(j + k2 - 1)) && next.satisfied_by(ex.suffix(j + k2 - 1)));\n    |                                                  ------ ^^^^^^^^^^ expected `nat`, found `int`\n    |                                                  |\n    |                                                  arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:174:101\n    |\n174 |                         assert(p.satisfied_by(ex.suffix(j + k2 - 1)) && next.satisfied_by(ex.suffix(j + k2 - 1)));\n    |                                                                                              ------ ^^^^^^^^^^ expected `nat`, found `int`\n    |                                                                                              |\n    |                                                                                              arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|mismatched types"
+}

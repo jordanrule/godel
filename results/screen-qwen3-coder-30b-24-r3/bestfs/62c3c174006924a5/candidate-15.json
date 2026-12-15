@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 15,
+  "source_sha256": "162e56a7ef5676765f86f29aa2576b72503d8b79afa9b9f21517f2e409d8293a",
+  "parent_sha256": "16113faca35dbe19743c417ecfe27f4d2b6db977c943430462dc77e33f69249e",
+  "status": "unsafe_edit",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Changed or removed original function signature: ::max_of_set\n",
+        "status": "rejected"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Changed or removed original function signature: ::max_of_set\n",
+    "status": "rejected"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "unsafe_edit:"
+}

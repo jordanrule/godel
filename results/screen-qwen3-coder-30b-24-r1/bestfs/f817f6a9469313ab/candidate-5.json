@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "a2cca8c4484714df3d96a98812abbdfec430a8d2a1750175313a0cab1a982064",
+  "parent_sha256": "15a8fdc259327f8219ff017cb9d025e4687cb90722b1444fc492e3cb7a636efb",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/f817f6a9469313ab/candidate-5.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/f817f6a9469313ab/candidate-5.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror: recursive function must have a decreases clause\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/f817f6a9469313ab/candidate-5.rs:40:1\n   |\n40 | / pub proof fn rids_match_add_rid(\n41 | |     bools: Seq<Option<ReqId>>,\n42 | |     rids: Seq<ReqId>,\n43 | |     bools_start: nat,\n...  |\n47 | |     rid: ReqId,\n48 | | )\n   | |_^\n\nerror: aborting due to 1 previous error; 2 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 2 warnings emitted|recursive function must have a decreases clause"
+}

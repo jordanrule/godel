@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 18,
+  "source_sha256": "227e3d0c73869b674e4c9174bb65c20b83e01e460450309f2f9be46b63bf8b5b",
+  "parent_sha256": "d73fe280571cb41e2f0da994a6ca9729d4093d19010e3107683e5a937c5c86d2",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n  --> results/screen-glm-5.3-flash-24-r2/bestfs/5d85525485c94fe5/candidate-18.rs:86:17\n   |\n86 |         let a = choose|a: A| f(a, t0);\n   |                 ^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "c981205908b01108b4031b8b1a2c47e1ca4146c24cd5478fc5d9a478a3c00712",
+  "parent_sha256": "b18a85019b6e504aaf8400ff63980bf92200293dd0bff392f7301e987f0dba5b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `v` in this scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/468589d40786a6f8/candidate-9.rs:20:28\n   |\n20 |             assert(m.count(v) == 0) by {\n   |                            ^ help: a local variable with a similar name exists: `m`\n\nerror[E0425]: cannot find value `v` in this scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/468589d40786a6f8/candidate-9.rs:25:36\n   |\n25 |                 assert(empty.count(v) == 0);\n   |                                    ^ help: a local variable with a similar name exists: `m`\n\nerror[E0425]: cannot find value `v` in this scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/468589d40786a6f8/candidate-9.rs:26:32\n   |\n26 |                 assert(m.count(v) == empty.count(v));\n   |                                ^ help: a local variable with a similar name exists: `m`\n\nerror[E0425]: cannot find value `v` in this scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/468589d40786a6f8/candidate-9.rs:26:50\n   |\n26 |                 assert(m.count(v) == empty.count(v));\n   |                                                  ^ help: a local variable with a similar name exists: `m`\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|cannot find value `v` in this scope"
+}

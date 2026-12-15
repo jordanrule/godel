@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "12bdf735a09f129a0b5073af9314d2d281edb35e7e5e71faf1bd195a9b365cb4",
+  "parent_sha256": "341fdb71a813770b381f443fa39f896e80326249fe03abc96998e8a7ecd9739d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:506:93\n    |\n506 | ...   sht_marshal_data_injective(&CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a }, &CSingleMessage::Message { seqno: *seq...\n    |                                                                                   ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:506:103\n    |\n506 | ...   sht_marshal_data_injective(&CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a }, &CSingleMessage::Message { seqno: *seq...\n    |                                                                                             ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:506:159\n    |\n506 | ...ngleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b });\n    |                                                 ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:506:169\n    |\n506 | ...ge::Message { seqno: *seqno_b, dst: dst_b, m: m_b });\n    |                                                  ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:513:93\n    |\n513 | ...   sht_marshal_data_injective(&CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a }, &CSingleMessage::Message { seqno: *seq...\n    |                                                                                   ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:513:103\n    |\n513 | ...   sht_marshal_data_injective(&CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a }, &CSingleMessage::Message { seqno: *seq...\n    |                                                                                             ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:513:159\n    |\n513 | ...ngleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b });\n    |                                                 ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:513:169\n    |\n513 | ...ge::Message { seqno: *seqno_b, dst: dst_b, m: m_b });\n    |                                                  ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:520:93\n    |\n520 | ...   sht_marshal_data_injective(&CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a }, &CSingleMessage::Message { seqno: *seq...\n    |                                                                                   ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:520:103\n    |\n520 | ...   sht_marshal_data_injective(&CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a }, &CSingleMessage::Message { seqno: *seq...\n    |                                                                                             ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:520:159\n    |\n520 | ...ngleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b });\n    |                                                 ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:520:169\n    |\n520 | ...ge::Message { seqno: *seqno_b, dst: dst_b, m: m_b });\n    |                                                  ^^^ expected `CMessage`, found `&CMessage`\n\nerror: aborting due to 12 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 12 previous errors|mismatched types"
+}

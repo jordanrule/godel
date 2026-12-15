@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "af63bb770bf28e699c4b6137bb65216be4201daa424535b1f6668b2a51cfce23",
+  "parent_sha256": "eabe3799bea18b91aed2f098066fab83a551b1a29ccaa66ead628e144695cd7f",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 3 verified, 0 errors\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-deepseek-v4.1-flash-6-r3/best-of-n/ade5b8616dd50703/candidate-3.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-deepseek-v4.1-flash-6-r3/best-of-n/ade5b8616dd50703/candidate-3.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-deepseek-v4.1-flash-6-r3/best-of-n/ade5b8616dd50703/candidate-3.rs:79:33\n   |\n79 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-deepseek-v4.1-flash-6-r3/best-of-n/ade5b8616dd50703/candidate-3.rs:81:63\n   |\n81 |             assert(rids[rids_end - 1] == bools[bools_end - 1].get_Some_0());\n   |                                                               ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/screen-deepseek-v4.1-flash-6-r3/best-of-n/ade5b8616dd50703/candidate-3.rs:101:52\n    |\n101 |             assert((bools + suffix)[bools_end - 1].is_Some());\n    |                                                    ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/screen-deepseek-v4.1-flash-6-r3/best-of-n/ade5b8616dd50703/candidate-3.rs:103:49\n    |\n103 |                 (bools + suffix)[bools_end - 1].get_Some_0()\n    |                                                 ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/screen-deepseek-v4.1-flash-6-r3/best-of-n/ade5b8616dd50703/candidate-3.rs:104:45\n    |\n104 |                     == bools[bools_end - 1].get_Some_0()\n    |                                             ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/screen-deepseek-v4.1-flash-6-r3/best-of-n/ade5b8616dd50703/candidate-3.rs:134:53\n    |\n134 |             assert(!(bools + suffix)[bools_end - 1].is_Some());\n    |                                                     ^^^^^^^\n\nwarning: 8 warnings emitted\n\n",
+    "verified": 3,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

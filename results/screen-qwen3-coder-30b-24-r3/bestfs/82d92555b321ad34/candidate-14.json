@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 14,
+  "source_sha256": "4d4453eae25092a15a21a89db33ca39682cefcba51b8fc659fe33a23916abadd",
+  "parent_sha256": "ec0761da4e2c74d6573964ef1c4c349658b4409d54a38a82b2ce147acf36ff68",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/82d92555b321ad34/candidate-14.rs:137:14\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - type parameter from outer item\n...\n137 |     reveal(<(T, U) as Marshalable>::ghost_serialize);\n    |           -  ^ use of generic parameter from outer item\n    |           |\n    |           help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/82d92555b321ad34/candidate-14.rs:137:17\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - type parameter from outer item\n...\n137 |     reveal(<(T, U) as Marshalable>::ghost_serialize);\n    |           -     ^ use of generic parameter from outer item\n    |           |\n    |           help: try introducing a local generic parameter here: `<U>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/82d92555b321ad34/candidate-14.rs:144:18\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - type parameter from outer item\n...\n144 |         reveal(<(T, U) as Marshalable>::is_marshalable);\n    |               -  ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/82d92555b321ad34/candidate-14.rs:144:21\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - type parameter from outer item\n...\n144 |         reveal(<(T, U) as Marshalable>::is_marshalable);\n    |               -     ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<U>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/82d92555b321ad34/candidate-14.rs:159:18\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - type parameter from outer item\n...\n159 |         reveal(<(T, U) as Marshalable>::view_equal);\n    |               -  ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/82d92555b321ad34/candidate-14.rs:159:21\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - type parameter from outer item\n...\n159 |         reveal(<(T, U) as Marshalable>::view_equal);\n    |               -     ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<U>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/82d92555b321ad34/candidate-14.rs:166:26\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - type parameter from outer item\n...\n166 |                 reveal(<(T, U) as Marshalable>::view_equal);\n    |                       -  ^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/82d92555b321ad34/candidate-14.rs:166:29\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - type parameter from outer item\n...\n166 |                 reveal(<(T, U) as Marshalable>::view_equal);\n    |                       -     ^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<U>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/82d92555b321ad34/candidate-14.rs:172:33\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - type parameter from outer item\n...\n172 |                         reveal(<U as Marshalable>::lemma_serialization_is_not_a_prefix_of);\n    |                               - ^ use of generic parameter from outer item\n    |                               |\n    |                               help: try introducing a local generic parameter here: `<U>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/82d92555b321ad34/candidate-14.rs:178:33\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - type parameter from outer item\n...\n178 |                         reveal(<T as Marshalable>::lemma_serialization_is_not_a_prefix_of);\n    |                               - ^ use of generic parameter from outer item\n    |                               |\n    |                               help: try introducing a local generic parameter here: `<T>`\n\nerror: aborting due to 10 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 10 previous errors|can't use generic parameters from outer item"
+}

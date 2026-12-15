@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "3db8da276f736155f844bc3d27b64272d1cad5a8af2ea5aaecd5fba6ca0f41ad",
+  "parent_sha256": "7d971f6557bdb106b2ee7059d024a2a512d60886ef9b3ba37f6bfe4698e2ecec",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `new_bools_start` in this scope\n  --> results/screen-qwen3-coder-30b-6-r3/best-of-n/f817f6a9469313ab/candidate-5.rs:73:16\n   |\n73 |         assert(new_bools_start == bools_start);\n   |                ^^^^^^^^^^^^^^^ help: a local variable with a similar name exists: `bools_start`\n\nerror[E0425]: cannot find value `new_rids_start` in this scope\n  --> results/screen-qwen3-coder-30b-6-r3/best-of-n/f817f6a9469313ab/candidate-5.rs:74:16\n   |\n74 |         assert(new_rids_start == rids_start);\n   |                ^^^^^^^^^^^^^^ help: a local variable with a similar name exists: `rids_start`\n\nerror[E0425]: cannot find value `new_bools_end` in this scope\n  --> results/screen-qwen3-coder-30b-6-r3/best-of-n/f817f6a9469313ab/candidate-5.rs:75:16\n   |\n75 |         assert(new_bools_end == bools_end);\n   |                ^^^^^^^^^^^^^ help: a local variable with a similar name exists: `bools_end`\n\nerror[E0425]: cannot find value `new_rids_end` in this scope\n  --> results/screen-qwen3-coder-30b-6-r3/best-of-n/f817f6a9469313ab/candidate-5.rs:76:16\n   |\n76 |         assert(new_rids_end == rids_end);\n   |                ^^^^^^^^^^^^ help: a local variable with a similar name exists: `new_rids`\n\nerror[E0425]: cannot find value `new_bools_end` in this scope\n  --> results/screen-qwen3-coder-30b-6-r3/best-of-n/f817f6a9469313ab/candidate-5.rs:77:16\n   |\n77 |         assert(new_bools_end == new_bools_start);\n   |                ^^^^^^^^^^^^^ help: a local variable with a similar name exists: `bools_end`\n\nerror[E0425]: cannot find value `new_bools_start` in this scope\n  --> results/screen-qwen3-coder-30b-6-r3/best-of-n/f817f6a9469313ab/candidate-5.rs:77:33\n   |\n77 |         assert(new_bools_end == new_bools_start);\n   |                                 ^^^^^^^^^^^^^^^ help: a local variable with a similar name exists: `bools_start`\n\nerror[E0425]: cannot find value `new_rids_end` in this scope\n  --> results/screen-qwen3-coder-30b-6-r3/best-of-n/f817f6a9469313ab/candidate-5.rs:78:16\n   |\n78 |         assert(new_rids_end == new_rids_start);\n   |                ^^^^^^^^^^^^ help: a local variable with a similar name exists: `new_rids`\n\nerror[E0425]: cannot find value `new_rids_start` in this scope\n  --> results/screen-qwen3-coder-30b-6-r3/best-of-n/f817f6a9469313ab/candidate-5.rs:78:32\n   |\n78 |         assert(new_rids_end == new_rids_start);\n   |                                ^^^^^^^^^^^^^^ help: a local variable with a similar name exists: `rids_start`\n\nerror: aborting due to 8 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 8 previous errors|cannot find value `new_bools_end` in this scope|cannot find value `new_bools_start` in this scope|cannot find value `new_rids_end` in this scope|cannot find value `new_rids_start` in this scope"
+}

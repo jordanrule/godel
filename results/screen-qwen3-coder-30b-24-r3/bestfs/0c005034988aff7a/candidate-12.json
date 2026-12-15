@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "ba9155a09b0706b0db71ee5739b3e0d529dd07000ca192904de8cdf4d54d02c3",
+  "parent_sha256": "d2880649ff52e662fae1453487ee193ce694b8469a68b1d134eed59777712617",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `in_set` found for type parameter `A` in the current scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/0c005034988aff7a/candidate-12.rs:10:67\n   |\n5  | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n   |                                   - method `in_set` not found for this type parameter\n...\n10 |         assert(s.insert(x).map(f).contains(y) <==> exists|a: A| a.in_set(s.insert(x)) && f(a) == y) by {\n   |                                                                   ^^^^^^ method not found in `A`\n\nerror[E0599]: no method named `in_set` found for type parameter `A` in the current scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/0c005034988aff7a/candidate-12.rs:13:70\n   |\n5  | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n   |                                   - method `in_set` not found for this type parameter\n...\n13 |         assert(s.map(f).insert(f(x)).contains(y) <==> exists|a: A| a.in_set(s) && f(a) == y || f(x) == y) by {\n   |                                                                      ^^^^^^ method not found in `A`\n\nerror[E0599]: no method named `in_set` found for type parameter `A` in the current scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/0c005034988aff7a/candidate-12.rs:18:31\n   |\n5  | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n   |                                   - method `in_set` not found for this type parameter\n...\n18 |             if exists|a: A| a.in_set(s) && f(a) == y {\n   |                               ^^^^^^ method not found in `A`\n\nerror[E0599]: no method named `in_set` found for type parameter `B` in the current scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/0c005034988aff7a/candidate-12.rs:19:26\n   |\n5  | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n   |                                      - method `in_set` not found for this type parameter\n...\n19 |                 assert(y.in_set(s.map(f).insert(f(x))));\n   |                          ^^^^^^ method not found in `B`\n\nerror[E0599]: no method named `in_set` found for type parameter `B` in the current scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/0c005034988aff7a/candidate-12.rs:22:26\n   |\n5  | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n   |                                      - method `in_set` not found for this type parameter\n...\n22 |                 assert(y.in_set(s.map(f).insert(f(x))));\n   |                          ^^^^^^ method not found in `B`\n\nerror[E0599]: no method named `in_set` found for type parameter `A` in the current scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/0c005034988aff7a/candidate-12.rs:25:31\n   |\n5  | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n   |                                   - method `in_set` not found for this type parameter\n...\n25 |             if exists|a: A| a.in_set(s) && f(a) == y {\n   |                               ^^^^^^ method not found in `A`\n\nerror[E0599]: no method named `in_set` found for type parameter `B` in the current scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/0c005034988aff7a/candidate-12.rs:26:26\n   |\n5  | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n   |                                      - method `in_set` not found for this type parameter\n...\n26 |                 assert(y.in_set(s.map(f)));\n   |                          ^^^^^^ method not found in `B`\n\nerror[E0599]: no method named `in_set` found for type parameter `B` in the current scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/0c005034988aff7a/candidate-12.rs:27:27\n   |\n5  | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n   |                                      - method `in_set` not found for this type parameter\n...\n27 |                 assert(!y.in_set(s.map(f).insert(f(x))));\n   |                           ^^^^^^ method not found in `B`\n\nerror[E0599]: no method named `in_set` found for type parameter `B` in the current scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/0c005034988aff7a/candidate-12.rs:30:27\n   |\n5  | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n   |                                      - method `in_set` not found for this type parameter\n...\n30 |                 assert(!y.in_set(s.map(f).insert(f(x))));\n   |                           ^^^^^^ method not found in `B`\n\nerror: aborting due to 9 previous errors\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 9 previous errors|no method named `in_set` found for type parameter `A` in the current scope|no method named `in_set` found for type parameter `B` in the current scope"
+}

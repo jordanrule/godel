@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "58162515718c0bc8d3fcd4e456028e7c6992fa276f4c5e6fb1a3ec50d16bdcdb",
+  "parent_sha256": "17fee56abb03f9087935fd018f7be141183a5590e31c74ffe699a25a46ebcaff",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: `Message` not found\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:502:17\n    |\n502 |                 reveal(CSingleMessage::Message);\n    |                 ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:`Message` not found|aborting due to 1 previous error"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "d2fb8a39aa2ddfbf9cc0ff509bee1261d3c3d5a11d5623b7690568b36f83b197",
+  "parent_sha256": "de61a34265947013a6641ea0f65ce9244c355bfe89723e09a3813671bd2e2ea6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/screen-deepseek-v4.1-flash-6-r3/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:159:9\n    |\n159 |         assert forall|rid| #[trigger] updates1.contains_key(rid) implies (\n    |         ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nerror: recursive function must have a decreases clause\n   --> results/screen-deepseek-v4.1-flash-6-r3/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:107:7\n    |\n107 |   proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |  _______^\n108 | |     queue: Seq<nat>,\n109 | |     log: Map<nat, LogEntry<DT>>,\n110 | |     queueIndex: nat,\n...   |\n115 | |     updates2: Map<ReqId, UpdateState<DT>>,\n116 | | )\n    | |_^\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 1 warning emitted|recursive function must have a decreases clause"
+}

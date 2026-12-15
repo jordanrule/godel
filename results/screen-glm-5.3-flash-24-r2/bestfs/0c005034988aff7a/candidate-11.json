@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "c78074e071e791e7173c89740868ec46eed903acf83af871544093d4be74df8e",
+  "parent_sha256": "b5f9e69561bca40fb5a64aa36f0215986637e549d5c90673502e84281c2178eb",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 2 verified, 0 errors\n",
+    "stderr": "note: automatically chose triggers for this expression:\n  --> results/screen-glm-5.3-flash-24-r2/bestfs/0c005034988aff7a/candidate-11.rs:26:13\n   |\n26 |             assert forall|a: A|\n   |             ^^^^^^\n\nnote:   trigger 1 of 1:\n  --> results/screen-glm-5.3-flash-24-r2/bestfs/0c005034988aff7a/candidate-11.rs:27:60\n   |\n27 |                 s.insert(x).contains(a) && f(a) =~= y <==> s.contains(a) && f(a) =~= y by {\n   |                                                            ^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n  --> results/screen-glm-5.3-flash-24-r2/bestfs/0c005034988aff7a/candidate-11.rs:26:13\n   |\n26 |             assert forall|a: A|\n   |             ^^^^^^\n\n",
+    "verified": 2,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

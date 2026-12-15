@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "e38758948916ca9c14f4dc4867abdbed1d0f351cd722607327793b58e2f70eb0",
+  "parent_sha256": "db433d2379f60104a74eac594425a3a6d25db192c8acf254a2590017aacc46a0",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r2/bestfs/abcbea2b55cc3e1c/candidate-8.rs:144:35\n    |\n107 | proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |                                             -- type parameter from outer item\n...\n144 |     reveal(LogRangeMatchesQueue::<DT>);\n    |           -                       ^^ use of generic parameter from outer item\n    |           |\n    |           help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0425]: cannot find function `lemma_local_case` in this scope\n   --> results/screen-qwen3-coder-30b-24-r2/bestfs/abcbea2b55cc3e1c/candidate-8.rs:149:13\n    |\n149 |             lemma_local_case::<DT>(\n    |             ^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nSome errors have detailed explanations: E0401, E0425.\nFor more information about an error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic",
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|can't use generic parameters from outer item|cannot find function `lemma_local_case` in this scope"
+}

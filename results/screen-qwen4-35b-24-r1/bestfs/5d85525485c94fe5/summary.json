@@ -1,0 +1,76 @@
+{
+  "id": "VeruSAGE-Bench/AL__tla_exists_equality",
+  "family": "Anvil",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 107015,
+  "verifier_calls": 9,
+  "seconds": 589.9974421030001,
+  "roles": {
+    "planner": {
+      "calls": 6,
+      "prompt_tokens": 14052,
+      "completion_tokens": 20129,
+      "reasoning_tokens": 18327,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 18,
+      "prompt_tokens": 42072,
+      "completion_tokens": 86886,
+      "reasoning_tokens": 83574,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 5,
+    "syntax_failed": 2,
+    "compiler_failed": 4
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 4,
+    "syntax_failed": 2,
+    "compiler_failed": 4
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 1 previous error|assertion failed": 4,
+    "syntax_failed:": 2,
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 4
+  },
+  "event_counts": {
+    "candidate": 11,
+    "iteration": 6,
+    "context": 6,
+    "model_call": 24,
+    "expansion": 5,
+    "proposal": 19,
+    "invalid_candidate": 8,
+    "invalid_plan": 1
+  },
+  "search": {
+    "iterations": 6,
+    "proposals": 19,
+    "expanded_states": 5,
+    "max_depth": 3,
+    "max_fanout": 4,
+    "sibling_proposals": 14,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

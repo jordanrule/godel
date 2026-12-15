@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "32b4bce522bff65568e5eca6cc1320dde2c39bb636f3d418d5117f649940f7c8",
+  "parent_sha256": "081c4933a6591ef305e59be48293b9c0e66089878402a507cd22ad334241d869",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `ex` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/5d85525485c94fe5/candidate-11.rs:124:23\n    |\n124 |     if p.satisfied_by(ex) {\n    |                       ^^ not found in this scope\n\nerror[E0425]: cannot find value `ex` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/5d85525485c94fe5/candidate-11.rs:125:46\n    |\n125 |         let w = choose|a: A| #[trigger] f(a, ex.head());\n    |                                              ^^ not found in this scope\n\nerror[E0425]: cannot find value `ex` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/5d85525485c94fe5/candidate-11.rs:126:21\n    |\n126 |         assert(f(w, ex.head()));\n    |                     ^^ not found in this scope\n\nerror[E0425]: cannot find value `ex` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/5d85525485c94fe5/candidate-11.rs:127:56\n    |\n127 |         assert(lift_state(|t: T| f(w, t)).satisfied_by(ex));\n    |                                                        ^^ not found in this scope\n\nerror[E0425]: cannot find value `ex` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/5d85525485c94fe5/candidate-11.rs:128:31\n    |\n128 |         assert(q.satisfied_by(ex));\n    |                               ^^ not found in this scope\n\nerror: aborting due to 5 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 5 previous errors|cannot find value `ex` in this scope"
+}

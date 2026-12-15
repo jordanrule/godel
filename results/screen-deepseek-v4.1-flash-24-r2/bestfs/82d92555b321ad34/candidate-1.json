@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "90481d2a2525a9e23788b5b4322882ca5ee994958f1850a9059705ccd6733df6",
+  "parent_sha256": "16518c04fdddd6cd7d15edef83b52623c7765169346f5f64d2b0fbefdb87b355",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/82d92555b321ad34/candidate-1.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/82d92555b321ad34/candidate-1.rs:139:12\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n139 |     assert(self.0.ghost_serialize() == other.0.ghost_serialize());\n    |            ^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/82d92555b321ad34/candidate-1.rs:147:16\n    |\n147 |           assert(self.1.ghost_serialize() =~= other.1.ghost_serialize().subrange(\n    |  ________________^\n148 | |             0,\n149 | |             self.1.ghost_serialize().len() as int,\n150 | |         ));\n    | |_________^ assertion failed\n\nnote: recommendation not met\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/82d92555b321ad34/candidate-1.rs:154:8\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n154 |     if self.0.ghost_serialize().len() <= other.0.ghost_serialize().len() {\n    |        ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/82d92555b321ad34/candidate-1.rs:154:42\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n154 |     if self.0.ghost_serialize().len() <= other.0.ghost_serialize().len() {\n    |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/82d92555b321ad34/candidate-1.rs:160:20\n    |\n160 |               assert(self.0.ghost_serialize() =~= other.0.ghost_serialize().subrange(\n    |  ____________________^\n161 | |                 0,\n162 | |                 self.0.ghost_serialize().len() as int,\n163 | |             ));\n    | |_____________^ assertion failed\n\nerror: assertion failed\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/82d92555b321ad34/candidate-1.rs:175:20\n    |\n175 |               assert(other.0.ghost_serialize() =~= self.0.ghost_serialize().subrange(\n    |  ____________________^\n176 | |                 0,\n177 | |                 other.0.ghost_serialize().len() as int,\n178 | |             ));\n    | |_____________^ assertion failed\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed"
+}

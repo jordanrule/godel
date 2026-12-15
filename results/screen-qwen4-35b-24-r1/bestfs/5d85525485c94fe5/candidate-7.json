@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "78f520ee1f1b2694a182696c0da3d19765a08561b3bedce0ba8c4d16a37d8574",
+  "parent_sha256": "07f5beac5f4ba4ca8c346f1145bdae31377272b4cfba7a3ca05e70fb9ff09cde",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n  --> results/screen-qwen4-35b-24-r1/bestfs/5d85525485c94fe5/candidate-7.rs:78:8\n   |\n78 |   assert(lift_state(|t| exists |a| #[trigger] f(a, t))\n   |  ________^\n79 | |     .entails(tla_exists(|a| lift_state(|t| f(a, t)))));\n   | |_____________________________________________________^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

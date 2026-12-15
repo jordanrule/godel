@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 13,
+  "source_sha256": "1a25de067bf07a36d04b25a417dc837d33f40e7f0b9945b243d551ed151022be",
+  "parent_sha256": "ccde315bfc1a46bb214dd3a7c9f070296946521a49a1b1c6f064c9a9bdc35446",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/ade5b8616dd50703/candidate-13.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/ade5b8616dd50703/candidate-13.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/ade5b8616dd50703/candidate-13.rs:69:22\n   |\n69 |         if last_bool.is_Some() {\n   |                      ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/ade5b8616dd50703/candidate-13.rs:71:30\n   |\n71 |             assert(last_bool.get_Some_0() == rids[rids_end - 1]);\n   |                              ^^^^^^^^^^\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/ade5b8616dd50703/candidate-13.rs:41:1\n   |\n41 | / pub proof fn rids_match_add_none(\n42 | |     bools: Seq<Option<ReqId>>,\n43 | |     rids: Seq<ReqId>,\n44 | |     bools_start: nat,\n...  |\n47 | |     rids_end: nat,\n48 | | )\n   | |_^\n\nerror: assertion failed\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/ade5b8616dd50703/candidate-13.rs:77:20\n   |\n77 |               assert(rids_match(\n   |  ____________________^\n78 | |                 bools_new,\n79 | |                 rids_new,\n80 | |                 bools_start,\n...  |\n83 | |                 (rids_end - 1) as nat,\n84 | |             ));\n   | |_____________^ assertion failed\n\nerror: assertion failed\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/ade5b8616dd50703/candidate-13.rs:95:20\n    |\n95  |               assert(rids_match(\n    |  ____________________^\n96  | |                 bools_new,\n97  | |                 rids,\n98  | |                 bools_start,\n...   |\n101 | |                 rids_end,\n102 | |             ));\n    | |_____________^ assertion failed\n\nerror: aborting due to 2 previous errors; 4 warnings emitted\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors; 4 warnings emitted|assertion failed"
+}

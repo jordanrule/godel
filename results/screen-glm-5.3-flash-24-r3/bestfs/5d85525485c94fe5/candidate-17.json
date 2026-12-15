@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 17,
+  "source_sha256": "2269a349ef4555008dc6cd1d72eaa798a3018b7949cbf35070684b1123148f36",
+  "parent_sha256": "fc6cfb96dfe72f4c1d65da2629aa58e70dadf4a7cfa626442524451edb912980",
+  "status": "unsafe_edit",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Only new proof functions are permitted: ::lifted\n",
+        "status": "rejected"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Only new proof functions are permitted: ::lifted\n",
+    "status": "rejected"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "unsafe_edit:"
+}

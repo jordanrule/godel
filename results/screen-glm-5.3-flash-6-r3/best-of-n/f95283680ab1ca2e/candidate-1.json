@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "9ef391885b4074597803d788d4e96c236b0c40c37e83da261c551d7a62927d63",
+  "parent_sha256": "e58d6615fc1910d1276a0ff5dd8dcbe731374603d6cef30749e0d440653a5f73",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0061]: this function takes 2 arguments but 3 arguments were supplied\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-1.rs:157:9\n    |\n157 |         always_unfold(ex, p.and(next).implies(later(p).or(later(q))), i);\n    |         ^^^^^^^^^^^^^                                                 - unexpected argument #3 of type `vstd::prelude::nat`\n    |\nnote: function defined here\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-1.rs:81:10\n    |\n81  | proof fn always_unfold<T>(ex: Execution<T>, p: TempPred<T>)\n    |          ^^^^^^^^^^^^^\nhelp: remove the extra argument\n    |\n157 -         always_unfold(ex, p.and(next).implies(later(p).or(later(q))), i);\n157 +         always_unfold(ex, p.and(next).implies(later(p).or(later(q))));\n    |\n\nerror[E0061]: this function takes 2 arguments but 3 arguments were supplied\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-1.rs:159:9\n    |\n159 |         always_unfold(ex, next, i);\n    |         ^^^^^^^^^^^^^           - unexpected argument #3 of type `vstd::prelude::nat`\n    |\nnote: function defined here\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/f95283680ab1ca2e/candidate-1.rs:81:10\n    |\n81  | proof fn always_unfold<T>(ex: Execution<T>, p: TempPred<T>)\n    |          ^^^^^^^^^^^^^\nhelp: remove the extra argument\n    |\n159 -         always_unfold(ex, next, i);\n159 +         always_unfold(ex, next);\n    |\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0061`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|this function takes 2 arguments but 3 arguments were supplied"
+}

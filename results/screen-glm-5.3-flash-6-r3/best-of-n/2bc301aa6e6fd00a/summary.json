@@ -1,0 +1,77 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+  "family": "NodeReplication",
+  "method": "best-of-n",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 6,
+  "output_tokens": 8494,
+  "verifier_calls": 3,
+  "seconds": 52.429588304999925,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 1779,
+      "completion_tokens": 1102,
+      "reasoning_tokens": 784,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 5,
+      "prompt_tokens": 10032,
+      "completion_tokens": 7392,
+      "reasoning_tokens": 5548,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 48000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 8,
+    "seconds": 1800,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "syntax_failed": 1,
+    "compiler_failed": 1,
+    "unsafe_edit": 2
+  },
+  "generated_candidate_statuses": {
+    "syntax_failed": 1,
+    "compiler_failed": 1,
+    "proof_failed": 1,
+    "unsafe_edit": 2
+  },
+  "diagnostic_patterns": {
+    "syntax_failed:": 1,
+    "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_fundamental_div_mod_converse` in module `vstd::arithmetic`|cannot find function `lemma_fundamental_div_mod` in module `vstd::arithmetic`": 1,
+    "proof_failed:aborting due to 2 previous errors|assertion failed": 1,
+    "unsafe_edit:": 2
+  },
+  "event_counts": {
+    "candidate": 6,
+    "context": 3,
+    "model_call": 6,
+    "expansion": 1,
+    "iteration": 3,
+    "proposal": 5
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 5,
+    "expanded_states": 1,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

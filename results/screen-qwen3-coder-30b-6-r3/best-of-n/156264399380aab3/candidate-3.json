@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "abaca6366e65852f9da053d2b816fe811778c4c69c47bf7aea1bd460be1566ab",
+  "parent_sha256": "12182ec59731274cb8a94bd3ac3908c4298ff1657bcd8c3e88a1fbd8bb14356e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/156264399380aab3/candidate-3.rs:153:39\n    |\n123 | proof fn concat_LogRangeNoNodeId_LogRangeMatchesQueue<DT: Dispatch>(\n    |                                                       -- type parameter from outer item\n...\n153 |         reveal(LogRangeMatchesQueue::<DT>);\n    |               -                       ^^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0425]: cannot find function `lemma_LogContainsEntriesUpToHere_from_ranges` in this scope\n   --> results/screen-qwen3-coder-30b-6-r3/best-of-n/156264399380aab3/candidate-3.rs:149:9\n    |\n149 |         lemma_LogContainsEntriesUpToHere_from_ranges::<DT>(log, a, b, c);\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nSome errors have detailed explanations: E0401, E0425.\nFor more information about an error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic",
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|can't use generic parameters from outer item|cannot find function `lemma_LogContainsEntriesUpToHere_from_ranges` in this scope"
+}

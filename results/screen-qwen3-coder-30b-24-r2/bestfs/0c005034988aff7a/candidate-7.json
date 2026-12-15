@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "a0447007feaa5892947ab8538c6a77c05c04ba0fb88c0023f5d4002d7d353ccd",
+  "parent_sha256": "a591fdc9ed6ea87e98ac0dbf57a25f69ecda12afc5820c600d8b87c78baa0fbb",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 1 verified, 0 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/0c005034988aff7a/candidate-7.rs:10:5\n   |\n10 |     assert forall|y: A| #[trigger] s.insert(x).contains(y) ==> s.map(f).insert(f(x)).contains(f(y))\n   |     ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/0c005034988aff7a/candidate-7.rs:23:5\n   |\n23 |     assert forall|z: B| #[trigger] s.map(f).insert(f(x)).contains(z) ==> s.insert(x).map(f).contains(z)\n   |     ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: 2 warnings emitted\n\n",
+    "verified": 1,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

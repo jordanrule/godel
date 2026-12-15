@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "f831d2301c356e32d08f8b4b57b6632847cc3124e1110e116a2e10421961f66e",
+  "parent_sha256": "41de2698ae6e459ad86849a8e30aaca8502ab66381f84b99f2dba7950802d9a4",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/5d85525485c94fe5/candidate-8.rs:81:1\n   |\n81 | assert forall |ex: Execution<T>| lhs.satisfied_by(ex) ==> rhs.satisfied_by(ex) by {\n   | ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/5d85525485c94fe5/candidate-8.rs:92:1\n   |\n92 | assert forall |ex: Execution<T>| rhs.satisfied_by(ex) ==> lhs.satisfied_by(ex) by {\n   | ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nerror: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n  --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/5d85525485c94fe5/candidate-8.rs:85:20\n   |\n85 |         let a: A = choose |a: A| f(a, ex.head());\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error; 2 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error; 2 warnings emitted"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "8bc659d92955a18f6a200fdab18e1e24635cb9388ed8ddc4477ec3c193535486",
+  "parent_sha256": "500b7e3740d33d694256cac70499416f14f6c5846049c18a27cd6d036947d2d6",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/0b18d2576fb3a3d0/candidate-2.rs:491:1\n    |\n491 | pub proof fn sht_marshal_data_injective(a: &CSingleMessage, b: &CSingleMessage)\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: precondition not satisfied\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/0b18d2576fb3a3d0/candidate-2.rs:502:17\n    |\n83  |             self.ghost_serialize() == other.ghost_serialize(),\n    |             ------------------------------------------------- failed precondition\n...\n502 |                 u64::lemma_serialize_injective(&seqno_a, &seqno_b);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: precondition not satisfied\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/0b18d2576fb3a3d0/candidate-2.rs:514:17\n    |\n83  |             self.ghost_serialize() == other.ghost_serialize(),\n    |             ------------------------------------------------- failed precondition\n...\n514 |                 u64::lemma_serialize_injective(&ack_a, &ack_b);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/0b18d2576fb3a3d0/candidate-2.rs:525:20\n    |\n525 |             assert(false);\n    |                    ^^^^^ assertion failed\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed|precondition not satisfied"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "ef59e63de5f518cd861be4702e675988dff24b6c880fec0f91f6d9d7c270a45a",
+  "parent_sha256": "5845a986315468f15202e87ac56692e4367a095b2d174f67d7d2f3240ff7c0cc",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-6.rs:114:11\n    |\n114 |     proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-6.rs:115:27\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n115 |     let self_serialized = self.ghost_serialize();\n    |                           ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-6.rs:116:28\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n116 |     let other_serialized = other.ghost_serialize();\n    |                            ^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-6.rs:117:12\n    |\n117 |     assert(self_serialized == other_serialized ==> self.view_equal(other));\n    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-6.rs:119:16\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n119 |         assert(self.0.ghost_serialize() == other.0.ghost_serialize());\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-6.rs:119:16\n    |\n119 |         assert(self.0.ghost_serialize() == other.0.ghost_serialize());\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

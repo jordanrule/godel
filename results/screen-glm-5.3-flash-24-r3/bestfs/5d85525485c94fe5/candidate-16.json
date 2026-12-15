@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 16,
+  "source_sha256": "67d74c8ba78b31be6be1f0554505bd6f452b1f1a28078c6080c7278d5a4bd307",
+  "parent_sha256": "fc6cfb96dfe72f4c1d65da2629aa58e70dadf4a7cfa626442524451edb912980",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `pointwise` is defined multiple times\n  --> results/screen-glm-5.3-flash-24-r3/bestfs/5d85525485c94fe5/candidate-16.rs:84:7\n   |\n75 |   proof fn pointwise<T, A>(f: spec_fn(A, T) -> bool, ex: Execution<T>)\n   |  _______-\n76 | |     ensures (exists|a: A| #[trigger] f(a, ex.head()))\n77 | |         ==> (exists|a: A| lift_state(|t| f(a, t)).satisfied_by(ex)),\n78 | |         (exists|a: A| lift_state(|t| f(a, t)).satisfied_by(ex))\n...  |\n81 | |     assert forall|a: A| lift_state(|t| f(a, t)).satisfied_by(ex) == f(a, ex.head()) by {};\n82 | | }\n   | |_- previous definition of the value `pointwise` here\n83 |\n84 |   proof fn pointwise<T, A>(f: spec_fn(A, T) -> bool, ex: Execution<T>)\n   |  _______^\n85 | |     ensures (exists|a: A| #[trigger] f(a, ex.head()))\n86 | |         <==> (exists|a: A| #[trigger] lift_state(|t| f(a, t)).satisfied_by(ex))\n...  |\n89 | | }\n   | |_^ `pointwise` redefined here\n   |\n   = note: `pointwise` must be defined only once in the value namespace of this module\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|the name `pointwise` is defined multiple times"
+}

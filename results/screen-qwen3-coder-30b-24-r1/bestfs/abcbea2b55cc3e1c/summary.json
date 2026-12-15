@@ -1,0 +1,79 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+  "family": "NodeReplication",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 16133,
+  "verifier_calls": 9,
+  "seconds": 73.13100086899999,
+  "roles": {
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 19556,
+      "completion_tokens": 785,
+      "reasoning_tokens": 0,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 19,
+      "prompt_tokens": 73530,
+      "completion_tokens": 15348,
+      "reasoning_tokens": 0,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 4,
+    "compiler_failed": 5,
+    "syntax_failed": 6
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 5,
+    "proof_failed": 3,
+    "syntax_failed": 6
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error|can't use generic parameters from outer item": 2,
+    "proof_failed:aborting due to 2 previous errors; 1 warning emitted|assertion failed": 2,
+    "compiler_failed:aborting due to 7 previous errors|can't use generic parameters from outer item": 1,
+    "syntax_failed:": 6,
+    "proof_failed:aborting due to 2 previous errors|assertion failed": 1,
+    "compiler_failed:aborting due to 3 previous errors|can't use generic parameters from outer item|cannot find function, tuple struct or tuple variant `LogRangeMatchesQueue_helper` in this scope": 1,
+    "compiler_failed:aborting due to 8 previous errors|can't use generic parameters from outer item": 1
+  },
+  "event_counts": {
+    "candidate": 15,
+    "iteration": 5,
+    "context": 5,
+    "model_call": 24,
+    "expansion": 5,
+    "proposal": 20,
+    "duplicate": 5
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 20,
+    "expanded_states": 5,
+    "max_depth": 2,
+    "max_fanout": 4,
+    "sibling_proposals": 15,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

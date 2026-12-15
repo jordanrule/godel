@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "533271dc883d6675903b43bb06b474f736fb00bee29c756ce62213556051423d",
+  "parent_sha256": "01b18204e65e4e17855e4387075a936a74a2b8a46ed4fbb85ecd0c8409862daf",
+  "status": "unsafe_edit",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Changed or removed original function signature: ::tla_exists_equality\n",
+        "status": "rejected"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Changed or removed original function signature: ::tla_exists_equality\n",
+    "status": "rejected"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "unsafe_edit:"
+}

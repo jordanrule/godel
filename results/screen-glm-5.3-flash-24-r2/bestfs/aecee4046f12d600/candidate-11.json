@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "ede2ca57e53ce915ead16e17508c7401e453e9c1c327ebb1cd1deafb9310ce7f",
+  "parent_sha256": "5f2d9ba2c5c4a2b704fa07dc97d46baf3f143e7d701eedee294c4942e29a9c6e",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 2 errors\n",
+    "stderr": "error: postcondition not satisfied\n  --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-11.rs:81:9\n   |\n81 |         ex.suffix(i).suffix(k) =~= ex.suffix((i + k) as nat),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n82 | {\n83 |     assert forall |j: nat| #[trigger]\n   |     ------ at the end of the function body\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-11.rs:90:7\n   |\n90 | proof fn lemma_rank_ind<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>, n: usize)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-11.rs:115:29\n    |\n115 | ...                   p(n).implies(eventually(p((n - 1) as usize))).satisfied_by(exi.suffix(j)) by {\n    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-11.rs:120:28\n    |\n120 |                     assert(exi.suffix(0) =~= exi);\n    |                            ^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 1,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed|postcondition not satisfied"
+}

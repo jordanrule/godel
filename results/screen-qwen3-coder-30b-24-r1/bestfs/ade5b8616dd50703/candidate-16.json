@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 16,
+  "source_sha256": "b06688ef336a50c6205ec8b47ed43b56cbba3a8ccddf4b9d9f07dccb7d2d37d6",
+  "parent_sha256": "8c393e80f666a86e1c25087da46c2cc52f9a779ce8e206a70af8247ef430c941",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_filter_len_push` in this scope\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/ade5b8616dd50703/candidate-16.rs:61:13\n   |\n61 |             lemma_filter_len_push(bools, |x| x.is_Some(), Option::None);\n   |             ^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_filter_len_push` in this scope"
+}

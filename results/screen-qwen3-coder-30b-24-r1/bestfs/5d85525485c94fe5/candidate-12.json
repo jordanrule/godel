@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "62c48439e82d211ef07b5bed2cf15b7e80c36545267b183dfc9d607b8d13edf0",
+  "parent_sha256": "24e70af84a998f42442d682318be846c52ef4d2815f121bf02283d7d197f493a",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: triggers cannot contain let/forall/exists/lambda/choose\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/5d85525485c94fe5/candidate-12.rs:78:60\n   |\n78 |     assert forall |ex: Execution<T>| #[trigger] lift_state(|t| exists |a| #[trigger] f(a, t)).satisfied_by(ex) == tla_exists(|a| lift_sta...\n   |                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "invalid_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose"
+}

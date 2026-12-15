@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "383f0a6d02fce7d2e5fb29fe9027ca790adaeda4254039dcbbbfd7bdf2357bfd",
+  "parent_sha256": "081c4933a6591ef305e59be48293b9c0e66089878402a507cd22ad334241d869",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `forward` is defined multiple times\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/5d85525485c94fe5/candidate-12.rs:126:7\n    |\n83  |   proof fn forward<T, A>(f: spec_fn(A, T) -> bool)\n    |  _______-\n84  | |     ensures lift_state(|t: T| exists |a: A| #[trigger] f(a, t))\n85  | |                 .entails(tla_exists(|a: A| lift_state(|t: T| f(a, t)))),\n...   |\n102 | |         .implies(tla_exists(|a: A| lift_state(|t: T| f(a, t))))));\n103 | | }\n    | |_- previous definition of the value `forward` here\n...\n126 |   proof fn forward<T, A>(f: spec_fn(A, T) -> bool)\n    |  _______^\n127 | |     ensures lift_state(|t: T| exists |a: A| #[trigger] f(a, t))\n128 | |                 .entails(tla_exists(|a: A| lift_state(|t: T| f(a, t)))),\n...   |\n145 | |         .implies(tla_exists(|a: A| lift_state(|t: T| f(a, t))))));\n146 | | }\n    | |_^ `forward` redefined here\n    |\n    = note: `forward` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `backward` is defined multiple times\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/5d85525485c94fe5/candidate-12.rs:148:7\n    |\n105 |   proof fn backward<T, A>(f: spec_fn(A, T) -> bool)\n    |  _______-\n106 | |     ensures tla_exists(|a: A| lift_state(|t: T| f(a, t)))\n107 | |                 .entails(lift_state(|t: T| exists |a: A| #[trigger] f(a, t))),\n...   |\n123 | |         .implies(lift_state(|t: T| exists |a: A| #[trigger] f(a, t)))));\n124 | | }\n    | |_- previous definition of the value `backward` here\n...\n148 |   proof fn backward<T, A>(f: spec_fn(A, T) -> bool)\n    |  _______^\n149 | |     ensures tla_exists(|a: A| lift_state(|t: T| f(a, t)))\n150 | |                 .entails(lift_state(|t: T| exists |a: A| #[trigger] f(a, t))),\n...   |\n166 | |         .implies(lift_state(|t: T| exists |a: A| #[trigger] f(a, t)))));\n167 | | }\n    | |_^ `backward` redefined here\n    |\n    = note: `backward` must be defined only once in the value namespace of this module\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|the name `backward` is defined multiple times|the name `forward` is defined multiple times"
+}

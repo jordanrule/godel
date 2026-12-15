@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "74c7bc65742ff97f62b849f391a5bfe0e5846b0d412dbbb43d7c20c9b152163d",
+  "parent_sha256": "3c8a22230f11074be1033aef5aa3dd828580169cc1c2f8d62fef332bddb4448e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `leads_to_rank_step_one_usize_base_case` in this scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/aecee4046f12d600/candidate-9.rs:86:9\n   |\n70 |   proof fn leads_to_rank_step_one_usize_help<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>, n: usize)\n   |  _______-\n71 | |     requires\n72 | |         forall |n: usize| #![trigger p(n)] (n > 0 ==> spec.entails(p(n).leads_to(p((n - 1) as usize)))),\n73 | |     ensures\n...  |\n76 | |         unimplemented!()\n77 | |     }\n   | |_____- similarly named function `leads_to_rank_step_one_usize_help` defined here\n...\n86 |           leads_to_rank_step_one_usize_base_case(spec, p, n);\n   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: a function with a similar name exists: `leads_to_rank_step_one_usize_help`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `leads_to_rank_step_one_usize_base_case` in this scope"
+}

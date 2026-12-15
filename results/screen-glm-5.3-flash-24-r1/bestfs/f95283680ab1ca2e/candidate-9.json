@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "461d767b4d5f61eb17021e1268c87b7d90eaa6fa57776dd8e87ca6c006168b4e",
+  "parent_sha256": "1c131b7ca6fdda1080884e25937347d3ccfbfeec366b086d22003c38ad7f3e94",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:153:23\n    |\n153 |     let a = ex.suffix(i).suffix(j);\n    |                       ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:153:33\n    |\n153 |     let a = ex.suffix(i).suffix(j);\n    |                                 ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:154:23\n    |\n154 |     let b = ex.suffix(i + j);\n    |                       ^ help: a local variable with a similar name exists: `a`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:154:27\n    |\n154 |     let b = ex.suffix(i + j);\n    |                           ^ help: a local variable with a similar name exists: `a`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:156:28\n    |\n156 |         let s1 = ex.suffix(i);\n    |                            ^ help: a local variable with a similar name exists: `a`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:157:62\n    |\n157 |         assert((s1.nat_to_state)(n) == (ex.nat_to_state)(n + i));\n    |                                                              ^ help: a local variable with a similar name exists: `a`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:158:61\n    |\n158 |         assert((a.nat_to_state)(n) == (s1.nat_to_state)(n + j));\n    |                                                             ^ help: a local variable with a similar name exists: `a`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:159:61\n    |\n159 |         assert((a.nat_to_state)(n) == (ex.nat_to_state)(n + j + i));\n    |                                                             ^ help: a local variable with a similar name exists: `a`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:159:65\n    |\n159 |         assert((a.nat_to_state)(n) == (ex.nat_to_state)(n + j + i));\n    |                                                                 ^ help: a local variable with a similar name exists: `a`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:160:61\n    |\n160 |         assert((b.nat_to_state)(n) == (ex.nat_to_state)(n + i + j));\n    |                                                             ^ help: a local variable with a similar name exists: `a`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/screen-glm-5.3-flash-24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:160:65\n    |\n160 |         assert((b.nat_to_state)(n) == (ex.nat_to_state)(n + i + j));\n    |                                                                 ^ help: a local variable with a similar name exists: `a`\n\nerror: aborting due to 11 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 11 previous errors|cannot find value `i` in this scope|cannot find value `j` in this scope"
+}

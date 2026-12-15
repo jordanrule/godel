@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "d8ae9dcfe69d889eacac86af720ed8b51b5805c227714777743bd6a60eb34f30",
+  "parent_sha256": "c992007b7e7792f87ded853812ffa553e966ec8cd097dc8f110ff4f3b199383b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0403]: the name `T` is already used for a generic parameter in this item's generic parameters\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-5.rs:114:42\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - first use of `T`\n...\n114 | proof fn lemma_tuple_serialize_injective<T, U>(self_: &(T, U), other: &(T, U))\n    |                                          ^ already used\n\nerror[E0403]: the name `U` is already used for a generic parameter in this item's generic parameters\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-5.rs:114:45\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - first use of `U`\n...\n114 | proof fn lemma_tuple_serialize_injective<T, U>(self_: &(T, U), other: &(T, U))\n    |                                             ^ already used\n\nerror[E0407]: method `lemma_tuple_serialize_injective` is not a member of trait `Marshalable`\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-5.rs:114:7\n    |\n114 |   proof fn lemma_tuple_serialize_injective<T, U>(self_: &(T, U), other: &(T, U))\n    |         ^  ------------------------------- help: there is an associated function with a similar name: `lemma_serialize_injective`\n    |  _______|\n    | |\n115 | |     requires\n116 | |         self_.0.is_marshalable(),\n117 | |         self_.1.is_marshalable(),\n...   |\n129 | |     assert(self_.view_equal(other));\n130 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0425]: cannot find function `lemma_tuple_serialize_injective` in this scope\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/f9c3d9c0ac17ea62/candidate-5.rs:138:13\n    |\n138 |             lemma_tuple_serialize_injective(self, other);\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-------------\n    |             |\n    |             help: try calling `lemma_tuple_serialize_injective` as a method: `self.lemma_tuple_serialize_injective(other)`\n\nerror: aborting due to 4 previous errors\n\nSome errors have detailed explanations: E0403, E0407, E0425.\nFor more information about an error, try `rustc --explain E0403`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|cannot find function `lemma_tuple_serialize_injective` in this scope|method `lemma_tuple_serialize_injective` is not a member of trait `Marshalable`|the name `T` is already used for a generic parameter in this item's generic parameters|the name `U` is already used for a generic parameter in this item's generic parameters"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 13,
+  "source_sha256": "a11e9bec84c939c16187410495b63d2b58a2917b0e011192d1641f0380f98424",
+  "parent_sha256": "cbbf6610375e15c1a6b37d499d4a36a8cea6d6deb9e137d5e336594ace12f345",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/abcbea2b55cc3e1c/candidate-13.rs:144:45\n    |\n107 | proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |                                             -- type parameter from outer item\n...\n144 |     reveal_with_fuel(LogRangeMatchesQueue::<DT>, 1);\n    |                     -                       ^^ use of generic parameter from outer item\n    |                     |\n    |                     help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/abcbea2b55cc3e1c/candidate-13.rs:148:43\n    |\n107 | proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |                                             -- type parameter from outer item\n...\n148 |             reveal(LogRangeMatchesQueue::<DT>);\n    |                   -                       ^^ use of generic parameter from outer item\n    |                   |\n    |                   help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/abcbea2b55cc3e1c/candidate-13.rs:152:43\n    |\n107 | proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |                                             -- type parameter from outer item\n...\n152 |             reveal(LogRangeMatchesQueue::<DT>);\n    |                   -                       ^^ use of generic parameter from outer item\n    |                   |\n    |                   help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/abcbea2b55cc3e1c/candidate-13.rs:157:43\n    |\n107 | proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |                                             -- type parameter from outer item\n...\n157 |             reveal(LogRangeMatchesQueue::<DT>);\n    |                   -                       ^^ use of generic parameter from outer item\n    |                   |\n    |                   help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/abcbea2b55cc3e1c/candidate-13.rs:164:47\n    |\n107 | proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |                                             -- type parameter from outer item\n...\n164 |                 reveal(LogRangeMatchesQueue::<DT>);\n    |                       -                       ^^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/abcbea2b55cc3e1c/candidate-13.rs:169:47\n    |\n107 | proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |                                             -- type parameter from outer item\n...\n169 |                 reveal(LogRangeMatchesQueue::<DT>);\n    |                       -                       ^^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/abcbea2b55cc3e1c/candidate-13.rs:173:47\n    |\n107 | proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |                                             -- type parameter from outer item\n...\n173 |                 reveal(LogRangeMatchesQueue::<DT>);\n    |                       -                       ^^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/abcbea2b55cc3e1c/candidate-13.rs:177:47\n    |\n107 | proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |                                             -- type parameter from outer item\n...\n177 |                 reveal(LogRangeMatchesQueue::<DT>);\n    |                       -                       ^^ use of generic parameter from outer item\n    |                       |\n    |                       help: try introducing a local generic parameter here: `<DT>`\n\nerror: aborting due to 8 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 8 previous errors|can't use generic parameters from outer item"
+}

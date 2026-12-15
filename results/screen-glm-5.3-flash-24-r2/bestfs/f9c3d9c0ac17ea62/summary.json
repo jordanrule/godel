@@ -1,0 +1,81 @@
+{
+  "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective",
+  "family": "IronKV",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 47728,
+  "verifier_calls": 12,
+  "seconds": 269.23751213000014,
+  "roles": {
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 14917,
+      "completion_tokens": 1775,
+      "reasoning_tokens": 81,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 19,
+      "prompt_tokens": 56727,
+      "completion_tokens": 45953,
+      "reasoning_tokens": 40547,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "unsafe_edit": 3,
+    "compiler_failed": 10,
+    "syntax_failed": 1
+  },
+  "generated_candidate_statuses": {
+    "unsafe_edit": 3,
+    "compiler_failed": 10,
+    "syntax_failed": 1,
+    "proof_failed": 1
+  },
+  "diagnostic_patterns": {
+    "unsafe_edit:": 3,
+    "compiler_failed:aborting due to 1 previous error|method `lemma_split_concat` is not a member of trait `Marshalable`": 4,
+    "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_split_concat` in this scope|method `lemma_split_concat` is not a member of trait `Marshalable`": 3,
+    "compiler_failed:aborting due to 31 previous errors|cannot find value `a` in this scope|cannot find value `b` in this scope|cannot find value `c` in this scope|cannot find value `d` in this scope|method `lemma_split_concat` is not a member of trait `Marshalable`": 1,
+    "syntax_failed:": 1,
+    "proof_failed:aborting due to 2 previous errors|assertion failed": 1,
+    "compiler_failed:aborting due to 2 previous errors|method `lemma_split_concat` is not a member of trait `Marshalable`": 2
+  },
+  "event_counts": {
+    "candidate": 16,
+    "iteration": 5,
+    "context": 5,
+    "model_call": 24,
+    "expansion": 5,
+    "proposal": 20,
+    "invalid_candidate": 4
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 20,
+    "expanded_states": 5,
+    "max_depth": 3,
+    "max_fanout": 4,
+    "sibling_proposals": 15,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

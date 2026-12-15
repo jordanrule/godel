@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "44242179efc613a01f02d525d4a69d5a9c92705a7e4c7ddb41e6743207b6df2e",
+  "parent_sha256": "8e3f5709dda19d86487ece707612b224a6d691192801f8f277cad6536d80846b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/abcbea2b55cc3e1c/candidate-11.rs:144:35\n    |\n107 | proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |                                             -- type parameter from outer item\n...\n144 |     reveal(LogRangeMatchesQueue::<DT>);\n    |           -                       ^^ use of generic parameter from outer item\n    |           |\n    |           help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0425]: cannot find function, tuple struct or tuple variant `LogRangeMatchesQueue_helper` in this scope\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/abcbea2b55cc3e1c/candidate-11.rs:158:13\n    |\n54  | / pub open spec fn LogRangeMatchesQueue<DT: Dispatch>(\n55  | |     queue: Seq<ReqId>,\n56  | |     log: Map<LogIdx, LogEntry<DT>>,\n57  | |     queueIndex: nat,\n...   |\n104 | |     })\n105 | | }\n    | |_- similarly named function `LogRangeMatchesQueue` defined here\n...\n158 |               LogRangeMatchesQueue_helper(\n    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: a function with a similar name exists: `LogRangeMatchesQueue`\n\nerror[E0425]: cannot find function, tuple struct or tuple variant `LogRangeMatchesQueue_helper` in this scope\n   --> results/screen-qwen3-coder-30b-24-r1/bestfs/abcbea2b55cc3e1c/candidate-11.rs:169:13\n    |\n54  | / pub open spec fn LogRangeMatchesQueue<DT: Dispatch>(\n55  | |     queue: Seq<ReqId>,\n56  | |     log: Map<LogIdx, LogEntry<DT>>,\n57  | |     queueIndex: nat,\n...   |\n104 | |     })\n105 | | }\n    | |_- similarly named function `LogRangeMatchesQueue` defined here\n...\n169 |               LogRangeMatchesQueue_helper(\n    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: a function with a similar name exists: `LogRangeMatchesQueue`\n\nerror: aborting due to 3 previous errors\n\nSome errors have detailed explanations: E0401, E0425.\nFor more information about an error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic",
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|can't use generic parameters from outer item|cannot find function, tuple struct or tuple variant `LogRangeMatchesQueue_helper` in this scope"
+}

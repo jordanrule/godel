@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "706971a9834fdb68afa7cf358a9ff43015bab31958e6aad01f2084e5658dcbc4",
+  "parent_sha256": "ea3f2d68d3bfb416aedb709e1623a0f7f2c3658d5195cd734a200452d184e4b3",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0407]: method `lemma_split_concat` is not a member of trait `Marshalable`\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/f9c3d9c0ac17ea62/candidate-3.rs:114:7\n    |\n114 |   proof fn lemma_split_concat(a: Seq<u8>, b: Seq<u8>, c: Seq<u8>, d: Seq<u8>)\n    |  _______^\n115 | |         requires\n116 | |             a.len() == c.len(),\n117 | |             a + b == c + d,\n...   |\n124 | |         assert(b =~= d);\n125 | |     }\n    | |_____^ not a member of trait `Marshalable`\n\nerror[E0407]: method `lemma_split_concat` is not a member of trait `Marshalable`\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/f9c3d9c0ac17ea62/candidate-3.rs:127:7\n    |\n127 |   proof fn lemma_split_concat(a: Seq<u8>, b: Seq<u8>, c: Seq<u8>, d: Seq<u8>)\n    |  _______^\n128 | |         requires\n129 | |             a.len() == c.len(),\n130 | |             a + b == c + d,\n...   |\n137 | |         assert(b =~= d);\n138 | |     }\n    | |_____^ not a member of trait `Marshalable`\n\nerror[E0425]: cannot find function `lemma_split_concat` in this scope\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/f9c3d9c0ac17ea62/candidate-3.rs:145:9\n    |\n145 |         lemma_split_concat(a, b, c, d);\n    |         ^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 3 previous errors\n\nSome errors have detailed explanations: E0407, E0425.\nFor more information about an error, try `rustc --explain E0407`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_split_concat` in this scope|method `lemma_split_concat` is not a member of trait `Marshalable`"
+}

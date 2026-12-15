@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 13,
+  "source_sha256": "2d485004db67f826834adf48b7baa39c3e0d2bf7492cbf8284e1d8b8c6ba48d9",
+  "parent_sha256": "b9f8e1c0decce875ac1b337fbf759d521a2599e71218972bafe35cfe6ef8ce41",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_leads_to_rank_step_one_usize_induction` in this scope\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/aecee4046f12d600/candidate-13.rs:85:5\n   |\n85 |     lemma_leads_to_rank_step_one_usize_induction(spec, p);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_leads_to_rank_step_one_usize_induction` in this scope\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/aecee4046f12d600/candidate-13.rs:87:9\n   |\n87 |         lemma_leads_to_rank_step_one_usize_induction(spec, p);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_leads_to_rank_step_one_usize_induction` in this scope"
+}

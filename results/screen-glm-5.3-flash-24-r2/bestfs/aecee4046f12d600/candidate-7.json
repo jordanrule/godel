@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "2265d2b42f3773b7145a4eb471ffac226c053f8324b95bcd7970b3678adcfcfc",
+  "parent_sha256": "40c7fee1313e4b6486e33b7e7d84c0a0c7ea7d2482dcaa71c72756c8ec5eceeb",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `lemma_rank_ind` is defined multiple times\n   --> results/screen-glm-5.3-flash-24-r2/bestfs/aecee4046f12d600/candidate-7.rs:150:7\n    |\n92  |   proof fn lemma_rank_ind<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>, n: usize)\n    |  _______-\n93  | |     requires\n94  | |         forall |m: usize| #![trigger p(m)] (m > 0 ==> spec.entails(p(m).leads_to(p((m - 1) as usize)))),\n95  | |     ensures\n...   |\n148 | | }\n    | |_- previous definition of the value `lemma_rank_ind` here\n149 |\n150 |   proof fn lemma_rank_ind<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>, n: usize)\n    |  _______^\n151 | |     requires\n152 | |         forall |m: usize| #![trigger p(m)] (m > 0 ==> spec.entails(p(m).leads_to(p((m - 1) as usize)))),\n153 | |     ensures\n...   |\n200 | | }\n    | |_^ `lemma_rank_ind` redefined here\n    |\n    = note: `lemma_rank_ind` must be defined only once in the value namespace of this module\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|the name `lemma_rank_ind` is defined multiple times"
+}

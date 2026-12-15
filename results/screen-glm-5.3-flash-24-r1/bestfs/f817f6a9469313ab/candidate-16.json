@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 16,
+  "source_sha256": "9777d4c455e224f0748d64bc1c6ccd78753dfc9d39caf0c6a5f7431ab988ff31",
+  "parent_sha256": "8663941a5784f6894d024df32819d55ae67fc260dab1476ff7cc953bc112810f",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-glm-5.3-flash-24-r1/bestfs/f817f6a9469313ab/candidate-16.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-glm-5.3-flash-24-r1/bestfs/f817f6a9469313ab/candidate-16.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-glm-5.3-flash-24-r1/bestfs/f817f6a9469313ab/candidate-16.rs:76:19\n   |\n76 |         if b_last.is_Some() {\n   |                   ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-glm-5.3-flash-24-r1/bestfs/f817f6a9469313ab/candidate-16.rs:78:49\n   |\n78 |             assert(rids[rids_end - 1] == b_last.get_Some_0());\n   |                                                 ^^^^^^^^^^\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/screen-glm-5.3-flash-24-r1/bestfs/f817f6a9469313ab/candidate-16.rs:63:1\n   |\n63 | assert forall|i: int| 0 <= i < bools.len() ==> #[trigger] bools.push(Option::Some(rid))[i] == bools[i] by {\n   | ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/screen-glm-5.3-flash-24-r1/bestfs/f817f6a9469313ab/candidate-16.rs:66:5\n   |\n66 |     assert forall|i: int| 0 <= i < rids.len() ==> #[trigger] rids.push(rid)[i] == rids[i] by {\n   |     ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nerror: recursive function must have a decreases clause\n  --> results/screen-glm-5.3-flash-24-r1/bestfs/f817f6a9469313ab/candidate-16.rs:40:1\n   |\n40 | / pub proof fn rids_match_add_rid(\n41 | |     bools: Seq<Option<ReqId>>,\n42 | |     rids: Seq<ReqId>,\n43 | |     bools_start: nat,\n...  |\n47 | |     rid: ReqId,\n48 | | )\n   | |_^\n\nerror: aborting due to 1 previous error; 6 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 6 warnings emitted|recursive function must have a decreases clause"
+}

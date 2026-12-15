@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 13,
+  "source_sha256": "67762c9dcb08d3165d4f25eed78be5b6d1ea520b8c8178cc2d4ab680e179c827",
+  "parent_sha256": "61dc48607869a2a7322449573c04e075476778411e8fc164333ae38361d330a1",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_tla_exists_helper` in this scope\n  --> results/screen-qwen3-coder-30b-24-r2/bestfs/5d85525485c94fe5/candidate-13.rs:87:9\n   |\n87 |         lemma_tla_exists_helper::<T, A>(f, ex);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_tla_exists_helper` in this scope"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 14,
+  "source_sha256": "21be3a8b3ac994040244f73778d0542a59a237afd175efbfee6aa2652925d430",
+  "parent_sha256": "5c18f73d3d5180b8391939d77b068711d708f8bf58bc107639faf4862f3290f0",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 2 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/screen-glm-5.3-flash-24-r2/bestfs/2bc301aa6e6fd00a/candidate-14.rs:22:1\n   |\n22 | pub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/screen-glm-5.3-flash-24-r2/bestfs/2bc301aa6e6fd00a/candidate-14.rs:36:16\n   |\n36 |         assert(i == d * (i / d) + i % d);\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/screen-glm-5.3-flash-24-r2/bestfs/2bc301aa6e6fd00a/candidate-14.rs:37:16\n   |\n37 |         assert((i + d) == d * (i / d + 1) + i % d);\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/screen-glm-5.3-flash-24-r2/bestfs/2bc301aa6e6fd00a/candidate-14.rs:39:16\n   |\n39 |         assert((i + d) / d == i / d + 1) by (nonlinear_arith)\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/screen-glm-5.3-flash-24-r2/bestfs/2bc301aa6e6fd00a/candidate-14.rs:42:16\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n42 |         assert(log_entry_alive_value(i, buffer_size) == ((i / d) % 2 == 0));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/screen-glm-5.3-flash-24-r2/bestfs/2bc301aa6e6fd00a/candidate-14.rs:43:16\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n43 |         assert(log_entry_alive_value(i + d, buffer_size)\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/screen-glm-5.3-flash-24-r2/bestfs/2bc301aa6e6fd00a/candidate-14.rs:46:16\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n46 |         assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + d, buffer_size));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 1,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "0e4e33519bb6eabb23fb782fdbf9220441767befc764e7decca3440763ffccdb",
+  "parent_sha256": "dacdbc5c4fa87b160cab224752a71a0b695f10647e06377427ae199b4ea5e29d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-2.rs:250:53\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n250 |                         reveal(StrictlyOrderedVec::<K>::valid);\n    |                               -                     ^ use of generic parameter from outer item\n    |                               |\n    |                               help: try introducing a local generic parameter here: `<K>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-2.rs:255:53\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n255 |                         reveal(StrictlyOrderedVec::<K>::valid);\n    |                               -                     ^ use of generic parameter from outer item\n    |                               |\n    |                               help: try introducing a local generic parameter here: `<K>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-2.rs:259:53\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n259 |                         reveal(StrictlyOrderedVec::<K>::valid);\n    |                               -                     ^ use of generic parameter from outer item\n    |                               |\n    |                               help: try introducing a local generic parameter here: `<K>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-2.rs:263:53\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n263 |                         reveal(StrictlyOrderedVec::<K>::valid);\n    |                               -                     ^ use of generic parameter from outer item\n    |                               |\n    |                               help: try introducing a local generic parameter here: `<K>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-2.rs:268:53\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n268 |                         reveal(StrictlyOrderedVec::<K>::valid);\n    |                               -                     ^ use of generic parameter from outer item\n    |                               |\n    |                               help: try introducing a local generic parameter here: `<K>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-2.rs:272:53\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n272 |                         reveal(StrictlyOrderedMap::<K>::map_valid);\n    |                               -                     ^ use of generic parameter from outer item\n    |                               |\n    |                               help: try introducing a local generic parameter here: `<K>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-2.rs:276:53\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n276 |                         reveal(StrictlyOrderedMap::<K>::map_valid);\n    |                               -                     ^ use of generic parameter from outer item\n    |                               |\n    |                               help: try introducing a local generic parameter here: `<K>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-2.rs:280:53\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - type parameter from outer item\n...\n280 |                         reveal(StrictlyOrderedMap::<K>::map_valid);\n    |                               -                     ^ use of generic parameter from outer item\n    |                               |\n    |                               help: try introducing a local generic parameter here: `<K>`\n\nerror: aborting due to 8 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 8 previous errors|can't use generic parameters from outer item"
+}

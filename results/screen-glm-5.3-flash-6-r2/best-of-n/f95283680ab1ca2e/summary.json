@@ -1,0 +1,82 @@
+{
+  "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q",
+  "family": "Anvil",
+  "method": "best-of-n",
+  "solved": true,
+  "status": "solved",
+  "calls": 5,
+  "output_tokens": 20750,
+  "verifier_calls": 3,
+  "seconds": 104.64456465300009,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 2565,
+      "completion_tokens": 686,
+      "reasoning_tokens": 182,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 4,
+      "prompt_tokens": 11940,
+      "completion_tokens": 20064,
+      "reasoning_tokens": 17317,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 48000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 8,
+    "seconds": 1800,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "syntax_failed": 1,
+    "compiler_failed": 1,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "syntax_failed": 1,
+    "compiler_failed": 1,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "syntax_failed:": 1,
+    "compiler_failed:aborting due to 1 previous error|the name `suffix_compose` is defined multiple times": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 4,
+    "context": 2,
+    "model_call": 5,
+    "expansion": 1,
+    "iteration": 3,
+    "proposal": 4,
+    "invalid_candidate": 1
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 4,
+    "expanded_states": 1,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 3,
+      "calls": 5,
+      "verifier_calls": 3,
+      "candidate_index": 3,
+      "seconds": 104.64440115499997
+    }
+  }
+}

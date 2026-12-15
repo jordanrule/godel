@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "abae11f23994f0e9ab878b124ef9b8e7243a56f1c5da8720d833e384200a8148",
+  "parent_sha256": "c9f2aae5ba0dc753bf9cb10e6de106bc5c9f36f57f97b4cea2327565959a1cfd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `a` in this scope\n  --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-4.rs:94:34\n   |\n94 |         assert((lift_state(|t| f(a, t))).satisfied_by(ex) == f(a, (ex.nat_to_state)(0)));\n   |                                  ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n  --> results/screen-glm-5.3-flash-24-r1/bestfs/5d85525485c94fe5/candidate-4.rs:94:64\n   |\n94 |         assert((lift_state(|t| f(a, t))).satisfied_by(ex) == f(a, (ex.nat_to_state)(0)));\n   |                                                                ^ help: a local variable with a similar name exists: `f`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find value `a` in this scope"
+}

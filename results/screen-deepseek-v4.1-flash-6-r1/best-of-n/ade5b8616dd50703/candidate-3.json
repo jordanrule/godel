@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "85c1ca9a7caf599e6d489a4e1f5858e5fde5e47f8b5640a418fdcf3f22d42c9e",
+  "parent_sha256": "96785c07d69e39baa50f240e8e5ca8dcdfd8f9a7e8b8c2cf2415b92f0af4bb5d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `rids_match_prefix_eq` is defined multiple times\n   --> results/screen-deepseek-v4.1-flash-6-r1/best-of-n/ade5b8616dd50703/candidate-3.rs:128:7\n    |\n41  |   proof fn rids_match_prefix_eq(\n    |  _______-\n42  | |     b1: Seq<Option<ReqId>>,\n43  | |     b2: Seq<Option<ReqId>>,\n44  | |     rids: Seq<ReqId>,\n...   |\n126 | | }\n    | |_- previous definition of the value `rids_match_prefix_eq` here\n127 |\n128 |   proof fn rids_match_prefix_eq(\n    |  _______^\n129 | |     b1: Seq<Option<ReqId>>,\n130 | |     b2: Seq<Option<ReqId>>,\n131 | |     rids: Seq<ReqId>,\n...   |\n212 | | }\n    | |_^ `rids_match_prefix_eq` redefined here\n    |\n    = note: `rids_match_prefix_eq` must be defined only once in the value namespace of this module\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|the name `rids_match_prefix_eq` is defined multiple times"
+}

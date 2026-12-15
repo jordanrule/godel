@@ -1,0 +1,94 @@
+{
+  "role": "planner",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nSystems-proof guidance: supplied spec definitions and lemma contracts are authoritative. Do not invent library functions or import paths. Library contracts are not automatic facts: a proof-function call requires proving its preconditions.\n\nAvailable vstd library contracts:\nvstd::arithmetic::logarithm: proof fn lemma_log_pow (base : int , n : nat) requires base > 1 , ensures log (base , pow (base , n)) == n , decreases n ,\nvstd::arithmetic::logarithm: proof fn lemma_log_s (base : int , pow : int) requires base > 1 , pow >= base , ensures pow / base >= 0 , log (base , pow) == 1 + log (base , pow / base) ,\nvstd::arithmetic::logarithm: proof fn lemma_log_nonnegative (base : int , pow : int) requires base > 1 , 0 <= pow , ensures log (base , pow) >= 0 , decreases pow ,\nvstd::arithmetic::logarithm: proof fn lemma_log_is_ordered (base : int , pow1 : int , pow2 : int) requires base > 1 , 0 <= pow1 <= pow2 , ensures log (base , pow1) <= log (base , pow2) , decreases pow1 ,\nvstd::set_lib: proof fn lemma_map_size < A , B > (x : Set < A > , y : Set < B > , f : spec_fn (A) -> B) requires injective (f) , forall | a : A | x . contains (a) ==> y . contains (# [trigger] f (a)) , forall | b : B | (# [trigger] y . contains (b)) ==> exists | a : A | x . contains (a) && f (a) == b , x . finite () , ensures y . finite () , x . len () == y . len () , decreases x . len () ,\n\nFILE (complete target and transitive local dependencies; unrelated items may be explicitly omitted):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\npub type NodeId = nat;\npub type LogicalLogIdx = int;\n\nverus!{\n\n// File: constants.rs\npub open const LOG_SIZE: usize = 512 * 1024;\n\n// File: spec/cyclicbuffer.rs\n/// the value the alive but must have for the entry to be alive, this flips on wrap around\npub open spec fn log_entry_alive_value(logical: LogicalLogIdx, buffer_size: nat) -> bool\n    recommends\n        buffer_size == LOG_SIZE,\n{\n    ((logical / buffer_size as int) % 2) == 0\n}\n\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\n}\n\n\n}\n\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 1 verified, 1 errors\nnote: recommendation not met\n  --> results/screen-glm-5.3-flash-6-r2/best-of-n/2bc301aa6e6fd00a/candidate-0.rs:26:9\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n  --> results/screen-glm-5.3-flash-6-r2/best-of-n/2bc301aa6e6fd00a/candidate-0.rs:26:9\n   |\n22 | pub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n   | ---------------------------------------------------------------------------------- at the end of the function body\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nnote: recommendation not met\n  --> results/screen-glm-5.3-flash-6-r2/best-of-n/2bc301aa6e6fd00a/candidate-0.rs:26:50\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n\n\nPlan 3 distinct whole-proof approaches.\nThink about invariants, induction, quantified facts, witnesses and applicable lemmas.\nAnswer with exactly one line per approach, most promising first, in the form\n`0.6 | one concrete instruction` where the number in (0,1] is your confidence. No other text.",
+  "response": {
+    "content": "0.9 | Unfold the definition via asserts and prove `(i + buffer_size)/buffer_size == i/buffer_size + 1` (assert by nonlinears/`vstd::arithmetic::div_mod::lemma_div_denominator`-style fact), then conclude `(q % 2 == 0) != ((q+1) % 2 == 0)` by `assert(... ) by { assert(q % 2 == 0 <==> (q+1) % 2 == 1); }` with bit-free integer arithmetic.\n0.6 | Prove a helper `proof fn parity_flips(q: int) ensures (q % 2 == 0) != ((q+1) % 2 == 0)` by case analysis `if q % 2 == 0 { assert((q+1) % 2 == 1); } else { assert((q+1) % 2 == 0); }`, then call it with `q = i / buffer_size` after asserting the division split.\n0.4 | Do induction-free direct computation: `reveal(log_entry_alive_value);` then `assert(log_entry_alive_value(i, buffer_size) == ((i / buffer_size as int) % 2) == 0)` for both terms and let Z3 close the goal after `assert(i / (buffer_size as int) + 1 == (i + buffer_size as int) / (buffer_size as int)) by(nonlinear_arith)`.",
+    "reasoning_content": "The spec: ((logical / buffer_size) % 2) == 0. Adding buffer_size increments logical/buffer_size by 1, so parity flips. Need to prove: (q % 2 == 0) != ((q+1) % 2 == 0). Give assert with lemma about integer division: (i + b)/b == i/b + 1. Could use vstd::arithmetic::div_mod or just assert by nonlinear/linear arithmetic.",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1779,
+      "completion_tokens": 414,
+      "total_tokens": 2193,
+      "cost": 0.00047385,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00047385,
+        "upstream_inference_prompt_cost": 0.00026685,
+        "upstream_inference_completions_cost": 0.000207
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 99,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "raw": {
+      "id": "gen-1797364995-SvmmwFFttH5scEgP5MQF",
+      "object": "chat.completion",
+      "created": 1797364995,
+      "model": "z-ai/glm-5.3-flash",
+      "provider": "Parasail",
+      "system_fingerprint": null,
+      "service_tier": null,
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "0.9 | Unfold the definition via asserts and prove `(i + buffer_size)/buffer_size == i/buffer_size + 1` (assert by nonlinears/`vstd::arithmetic::div_mod::lemma_div_denominator`-style fact), then conclude `(q % 2 == 0) != ((q+1) % 2 == 0)` by `assert(... ) by { assert(q % 2 == 0 <==> (q+1) % 2 == 1); }` with bit-free integer arithmetic.\n0.6 | Prove a helper `proof fn parity_flips(q: int) ensures (q % 2 == 0) != ((q+1) % 2 == 0)` by case analysis `if q % 2 == 0 { assert((q+1) % 2 == 1); } else { assert((q+1) % 2 == 0); }`, then call it with `q = i / buffer_size` after asserting the division split.\n0.4 | Do induction-free direct computation: `reveal(log_entry_alive_value);` then `assert(log_entry_alive_value(i, buffer_size) == ((i / buffer_size as int) % 2) == 0)` for both terms and let Z3 close the goal after `assert(i / (buffer_size as int) + 1 == (i + buffer_size as int) / (buffer_size as int)) by(nonlinear_arith)`.",
+            "refusal": null,
+            "reasoning": "The spec: ((logical / buffer_size) % 2) == 0. Adding buffer_size increments logical/buffer_size by 1, so parity flips. Need to prove: (q % 2 == 0) != ((q+1) % 2 == 0). Give assert with lemma about integer division: (i + b)/b == i/b + 1. Could use vstd::arithmetic::div_mod or just assert by nonlinear/linear arithmetic.",
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "The spec: ((logical / buffer_size) % 2) == 0. Adding buffer_size increments logical/buffer_size by 1, so parity flips. Need to prove: (q % 2 == 0) != ((q+1) % 2 == 0). Give assert with lemma about integer division: (i + b)/b == i/b + 1. Could use vstd::arithmetic::div_mod or just assert by nonlinear/linear arithmetic.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1779,
+        "completion_tokens": 414,
+        "total_tokens": 2193,
+        "cost": 0.00047385,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00047385,
+          "upstream_inference_prompt_cost": 0.00026685,
+          "upstream_inference_completions_cost": 0.000207
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 99,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    "client": {
+      "queue_seconds": 1.3115999990986893e-05,
+      "seconds": 4.569234404000099,
+      "prompt_tokens": 1779,
+      "provider": "Parasail",
+      "reasoning_tokens": 99,
+      "retries": []
+    }
+  }
+}

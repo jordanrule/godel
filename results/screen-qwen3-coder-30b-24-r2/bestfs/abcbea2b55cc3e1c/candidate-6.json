@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "a3530a64bcd3918e3c4185fc9cdeebf4610574217ca0d17b5ff0603f2c860b47",
+  "parent_sha256": "843c74734c40e50d38c0778d87bac9ae323edff7442fd55797477b84ebd09586",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/screen-qwen3-coder-30b-24-r2/bestfs/abcbea2b55cc3e1c/candidate-6.rs:144:35\n    |\n107 | proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |                                             -- type parameter from outer item\n...\n144 |     reveal(LogRangeMatchesQueue::<DT>);\n    |           -                       ^^ use of generic parameter from outer item\n    |           |\n    |           help: try introducing a local generic parameter here: `<DT>`\n\nerror[E0425]: cannot find function `lemma_seq_contains` in this scope\n   --> results/screen-qwen3-coder-30b-24-r2/bestfs/abcbea2b55cc3e1c/candidate-6.rs:149:17\n    |\n149 |                 lemma_seq_contains(queue, queue.index(queueIndex as int));\n    |                 ^^^^^^^^^^^^^^^^^^ not found in this scope\n    |\nhelp: consider importing this function\n    |\n1   + use vstd::seq_lib::lemma_seq_contains;\n    |\n\nerror: aborting due to 2 previous errors\n\nSome errors have detailed explanations: E0401, E0425.\nFor more information about an error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic",
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|can't use generic parameters from outer item|cannot find function `lemma_seq_contains` in this scope"
+}

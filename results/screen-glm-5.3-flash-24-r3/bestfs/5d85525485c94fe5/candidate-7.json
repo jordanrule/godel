@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "885c8c9d0bfc87790b6b3d5e974f2379f490ab28bde8f688737d7f1342d5ccdb",
+  "parent_sha256": "8ddc6e233238a3b226e4320f35cebdccb7cd70483f925499bacfb608876aeea6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: triggers cannot contain let/forall/exists/lambda/choose\n  --> results/screen-glm-5.3-flash-24-r3/bestfs/5d85525485c94fe5/candidate-7.rs:86:61\n   |\n86 |                 implies exists|a2: A| #[trigger] lift_state(|t: T| f(a2, t)).satisfied_by(ex) by {\n   |                                                             ^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "invalid_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose"
+}

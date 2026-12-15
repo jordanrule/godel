@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "bc7e9f4991fb89151a5c7a8f25fc4455702b1d3bcf16707bc2f4dce1eca77aac",
+  "parent_sha256": "0b6d2073c319f2955e44e2a993db76fcdf4f9e5624554df234588efc3f25e6c1",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/5d85525485c94fe5/candidate-10.rs:100:5\n    |\n100 |     assert forall |ex: Execution<T>| lhs.satisfied_by(ex) ==> rhs.satisfied_by(ex) by {\n    |     ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/5d85525485c94fe5/candidate-10.rs:103:5\n    |\n103 |     assert forall |ex: Execution<T>| rhs.satisfied_by(ex) ==> lhs.satisfied_by(ex) by {\n    |     ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nerror: triggers cannot contain let/forall/exists/lambda/choose\n  --> results/screen-deepseek-v4.1-flash-24-r2/bestfs/5d85525485c94fe5/candidate-10.rs:87:56\n   |\n87 |             assert(exists |a: A| #[trigger] lift_state(|t: T| f(a, t)).satisfied_by(ex));\n   |                                                        ^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error; 2 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "invalid_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 2 warnings emitted|triggers cannot contain let/forall/exists/lambda/choose"
+}

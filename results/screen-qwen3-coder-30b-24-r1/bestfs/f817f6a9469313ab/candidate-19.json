@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 19,
+  "source_sha256": "61841d899172926d7c1981e402fd91adeb9a2dce5feca8c532c74d56268439b7",
+  "parent_sha256": "e92dae5450b728386c4b1e132a49671c49e6877b38eb271437a8455df411492e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/f817f6a9469313ab/candidate-19.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/f817f6a9469313ab/candidate-19.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror[E0282]: type annotations needed\n  --> results/screen-qwen3-coder-30b-24-r1/bestfs/f817f6a9469313ab/candidate-19.rs:87:57\n   |\n87 |             assert(bools_new[(bools_end - 1) as int] == Option::None);\n   |                                                         ^^^^^^^^^^^^ cannot infer type of the type parameter `T` declared on the enum `Option`\n   |\nhelp: consider specifying the generic argument\n   |\n87 |             assert(bools_new[(bools_end - 1) as int] == Option::<T>::None);\n   |                                                               +++++\n\nerror: aborting due to 1 previous error; 2 warnings emitted\n\nFor more information about this error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 2 warnings emitted|type annotations needed"
+}

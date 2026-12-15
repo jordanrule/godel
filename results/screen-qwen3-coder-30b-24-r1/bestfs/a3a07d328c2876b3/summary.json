@@ -1,0 +1,77 @@
+{
+  "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set",
+  "family": "IronKV",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 7426,
+  "verifier_calls": 7,
+  "seconds": 54.74024793000001,
+  "roles": {
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 26359,
+      "completion_tokens": 721,
+      "reasoning_tokens": 0,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 19,
+      "prompt_tokens": 100540,
+      "completion_tokens": 6705,
+      "reasoning_tokens": 0,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 4,
+    "compiler_failed": 3,
+    "unsafe_edit": 4
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 3,
+    "compiler_failed": 3,
+    "unsafe_edit": 4
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|postcondition not satisfied": 2,
+    "compiler_failed:aborting due to 4 previous errors; 8 warnings emitted|mismatched types|type annotations needed": 2,
+    "unsafe_edit:": 4,
+    "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|assertion failed|postcondition not satisfied": 1,
+    "compiler_failed:aborting due to 3 previous errors|can't use generic parameters from outer item": 1
+  },
+  "event_counts": {
+    "candidate": 11,
+    "iteration": 5,
+    "context": 5,
+    "model_call": 24,
+    "expansion": 5,
+    "proposal": 20,
+    "duplicate": 9
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 20,
+    "expanded_states": 5,
+    "max_depth": 3,
+    "max_fanout": 4,
+    "sibling_proposals": 15,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

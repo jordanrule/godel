@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "80c9f0c70b7d62e7f71217296fc6c578e0d94ef54a7b7aae64e733a88eac3b28",
+  "parent_sha256": "750e2004e4a2c9953c21e9e157f7a68e1fe975b3faec40c8fb8555db68d36898",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 3 verified, 0 errors\n",
+    "stderr": "note: automatically chose triggers for this expression:\n   --> results/screen-glm-5.3-flash-6-r2/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:160:13\n    |\n160 |             assert forall|rid2: ReqId|\n    |             ^^^^^^\n\nnote:   trigger 1 of 2:\n   --> results/screen-glm-5.3-flash-6-r2/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:161:48\n    |\n161 |                 updates1.contains_key(rid2) && updates1[rid2] is Placed\n    |                                                ^^^^^^^^^^^^^^\n\nnote:   trigger 2 of 2:\n   --> results/screen-glm-5.3-flash-6-r2/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:163:56\n    |\n163 |                 implies updates2.contains_key(rid2) && updates2[rid2] === updates1[rid2] by {\n    |                                                        ^^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/screen-glm-5.3-flash-6-r2/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:181:13\n    |\n181 |             assert forall|rid2: ReqId|\n    |             ^^^^^^\n\nnote:   trigger 1 of 2:\n   --> results/screen-glm-5.3-flash-6-r2/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:182:48\n    |\n182 |                 updates1.contains_key(rid2) && updates1[rid2] is Placed\n    |                                                ^^^^^^^^^^^^^^\n\nnote:   trigger 2 of 2:\n   --> results/screen-glm-5.3-flash-6-r2/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:184:56\n    |\n184 |                 implies updates2.contains_key(rid2) && updates2[rid2] === updates1[rid2] by {\n    |                                                        ^^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/screen-glm-5.3-flash-6-r2/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:181:13\n    |\n181 |             assert forall|rid2: ReqId|\n    |             ^^^^^^\n\n",
+    "verified": 3,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

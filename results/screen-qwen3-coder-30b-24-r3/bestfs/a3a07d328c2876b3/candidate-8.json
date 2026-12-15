@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "b4189c17fad9c450345b7f06d43bd7baae423aec15fc595b99c0cb2ba40742cc",
+  "parent_sha256": "0e4e33519bb6eabb23fb782fdbf9220441767befc764e7decca3440763ffccdb",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_reveal_strictly_ordered_vec_valid` in this scope\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-8.rs:249:21\n    |\n249 |                     lemma_reveal_strictly_ordered_vec_valid::<K>(self.keys);\n    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_reveal_strictly_ordered_map_map_valid` in this scope\n   --> results/screen-qwen3-coder-30b-24-r3/bestfs/a3a07d328c2876b3/candidate-8.rs:250:21\n    |\n250 |                     lemma_reveal_strictly_ordered_map_map_valid::<K>(self);\n    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-----------\n    |                     |\n    |                     help: try calling `lemma_reveal_strictly_ordered_map_map_valid` as a method: `self.lemma_reveal_strictly_ordered_map_map_valid()`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_reveal_strictly_ordered_map_map_valid` in this scope|cannot find function `lemma_reveal_strictly_ordered_vec_valid` in this scope"
+}

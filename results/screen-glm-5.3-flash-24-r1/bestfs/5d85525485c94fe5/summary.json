@@ -1,0 +1,74 @@
+{
+  "id": "VeruSAGE-Bench/AL__tla_exists_equality",
+  "family": "Anvil",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 15003,
+  "verifier_calls": 19,
+  "seconds": 75.0983676830001,
+  "roles": {
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 12276,
+      "completion_tokens": 1836,
+      "reasoning_tokens": 202,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 19,
+      "prompt_tokens": 47636,
+      "completion_tokens": 13167,
+      "reasoning_tokens": 4900,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 18
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 18
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 4,
+    "compiler_failed:aborting due to 2 previous errors|cannot find value `a` in this scope": 1,
+    "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose": 11,
+    "compiler_failed:aborting due to 1 previous error|cannot call function `candidate_11::a_witness` with mode proof": 1,
+    "compiler_failed:aborting due to 21 previous errors|cannot find value `p` in this scope|cannot find value `q` in this scope": 1
+  },
+  "event_counts": {
+    "candidate": 19,
+    "iteration": 5,
+    "context": 5,
+    "model_call": 24,
+    "expansion": 5,
+    "proposal": 20,
+    "invalid_candidate": 1
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 20,
+    "expanded_states": 5,
+    "max_depth": 2,
+    "max_fanout": 4,
+    "sibling_proposals": 15,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "a07ef5bee4e88c360985059a661d35992088330a2bdfc69ed9298b2b35b7004b",
+  "parent_sha256": "c6670706068924cb57295baffc1e981a942855916d4c1c85871d6837a6a2cf63",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 2 verified, 1 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:154:13\n    |\n154 |             assert forall|rid2| #[trigger]\n    |             ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:173:13\n    |\n173 |             assert forall|rid2| #[trigger]\n    |             ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:271:13\n    |\n271 |             assert forall|rid2| #[trigger]\n    |             ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:296:13\n    |\n296 |             assert forall|rid2| #[trigger]\n    |             ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:107:7\n    |\n107 |   proof fn LogRangeMatchesQueue_subrange_helper<DT: Dispatch>(\n    |  _______^\n108 | |     queue: Seq<nat>,\n109 | |     log: Map<nat, LogEntry<DT>>,\n110 | |     queueIndex: nat,\n...   |\n115 | |     updates2: Map<ReqId, UpdateState<DT>>,\n116 | | )\n    | |_^\n\nnote: recommendation not met\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:120:9\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n120 | /         LogRangeMatchesQueue(\n121 | |             queue,\n122 | |             log,\n123 | |             queueIndex,\n...   |\n127 | |             updates1,\n128 | |         ),\n    | |_________^\n\nnote: recommendation not met\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:134:9\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n134 | /         LogRangeMatchesQueue(\n135 | |             queue,\n136 | |             log,\n137 | |             queueIndex,\n...   |\n141 | |             updates2,\n142 | |         ),\n    | |_________^\n\nerror: assertion failed\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:159:24\n    |\n159 |                   assert(logIndexLower <= updates1[rid2].arrow_Placed_idx()\n    |  ________________________^\n160 | |                     < logIndexUpper);\n    | |___________________________________^ assertion failed\n\nerror: assertion failed\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:178:24\n    |\n178 |                   assert(logIndexLower <= updates1[rid2].arrow_Placed_idx()\n    |  ________________________^\n179 | |                     < logIndexUpper);\n    | |___________________________________^ assertion failed\n\nnote: recommendation not met\n   --> results/screen-glm-5.3-flash-6-r3/best-of-n/abcbea2b55cc3e1c/candidate-2.rs:200:16\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n200 |           assert(LogRangeMatchesQueue(\n    |  ________________^\n201 | |             queue,\n202 | |             log,\n203 | |             queueIndex,\n...   |\n207 | |             updates2,\n208 | |         ));\n    | |_________^\n\nerror: aborting due to 2 previous errors; 4 warnings emitted\n\n",
+    "verified": 2,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors; 4 warnings emitted|assertion failed"
+}

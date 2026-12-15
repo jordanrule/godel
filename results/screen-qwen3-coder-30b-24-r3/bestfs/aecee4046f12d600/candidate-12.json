@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "cfb72c308d2ed7a3f80a6e7152c56835d2e4c2a5198b4532669acd810d4f1ac0",
+  "parent_sha256": "a302e65e84bc6ca797831b643d2996e0325b0205df30f0e6c47fabf9834ac7a5",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_leads_to_rank_step_one_usize_helper` in this scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/aecee4046f12d600/candidate-12.rs:85:5\n   |\n70 |   proof fn leads_to_rank_step_one_usize_help<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>, n: usize)\n   |  _______-\n71 | |     requires\n72 | |         forall |n: usize| #![trigger p(n)] (n > 0 ==> spec.entails(p(n).leads_to(p((n - 1) as usize)))),\n73 | |     ensures\n...  |\n76 | |         unimplemented!()\n77 | |     }\n   | |_____- similarly named function `leads_to_rank_step_one_usize_help` defined here\n...\n85 |       lemma_leads_to_rank_step_one_usize_helper(spec, p);\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: a function with a similar name exists: `leads_to_rank_step_one_usize_help`\n\nerror[E0425]: cannot find function `lemma_leads_to_rank_step_one_usize_helper` in this scope\n  --> results/screen-qwen3-coder-30b-24-r3/bestfs/aecee4046f12d600/candidate-12.rs:87:9\n   |\n70 |   proof fn leads_to_rank_step_one_usize_help<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>, n: usize)\n   |  _______-\n71 | |     requires\n72 | |         forall |n: usize| #![trigger p(n)] (n > 0 ==> spec.entails(p(n).leads_to(p((n - 1) as usize)))),\n73 | |     ensures\n...  |\n76 | |         unimplemented!()\n77 | |     }\n   | |_____- similarly named function `leads_to_rank_step_one_usize_help` defined here\n...\n87 |           lemma_leads_to_rank_step_one_usize_helper(spec, p);\n   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: a function with a similar name exists: `leads_to_rank_step_one_usize_help`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_leads_to_rank_step_one_usize_helper` in this scope"
+}

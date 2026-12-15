@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "90b817e61ed295c0a645e58959e4ab413063eda5e65424293fb678c8029bcf90",
+  "parent_sha256": "2d1e53d0d767b18bb2889e77127b9a57cd0f214daaac9f2778bdc42b41585451",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 4 verified, 0 errors\n",
+    "stderr": "note: automatically chose triggers for this expression:\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:139:13\n    |\n139 |     ensures forall |i: nat| (p.implies(always(p).or(eventually(q)))).satisfied_by(ex.suffix(i)),\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:139:83\n    |\n139 |     ensures forall |i: nat| (p.implies(always(p).or(eventually(q)))).satisfied_by(ex.suffix(i)),\n    |                                                                                   ^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:157:16\n    |\n157 |             if exists |k: nat| q.satisfied_by(ex.suffix(i).suffix(k)) {\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:157:47\n    |\n157 |             if exists |k: nat| q.satisfied_by(ex.suffix(i).suffix(k)) {\n    |                                               ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:158:25\n    |\n158 |                 let k = choose |k: nat| q.satisfied_by(ex.suffix(i).suffix(k));\n    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:158:56\n    |\n158 |                 let k = choose |k: nat| q.satisfied_by(ex.suffix(i).suffix(k));\n    |                                                        ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:141:5\n    |\n141 |     assert forall |i: nat| (p.implies(always(p).or(eventually(q)))).satisfied_by(ex.suffix(i)) by {\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:141:82\n    |\n141 |     assert forall |i: nat| (p.implies(always(p).or(eventually(q)))).satisfied_by(ex.suffix(i)) by {\n    |                                                                                  ^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:182:9\n    |\n182 |         forall |j: nat| (p.implies(always(p).or(eventually(q)))).satisfied_by(ex.suffix(j)),\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:182:79\n    |\n182 |         forall |j: nat| (p.implies(always(p).or(eventually(q)))).satisfied_by(ex.suffix(j)),\n    |                                                                               ^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/screen-glm-5.3-flash-24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:182:9\n    |\n182 |         forall |j: nat| (p.implies(always(p).or(eventually(q)))).satisfied_by(ex.suffix(j)),\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n",
+    "verified": 4,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}
