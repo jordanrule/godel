@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "1107291bdcac19c3d121f981b95dc6560f81a4674daceec7719c928d5688e2f0",
+  "parent_sha256": "045457b4f528aae9a8e0d30e638b2b7ce8b8d18453f1c4f9c482357bf174141b",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n   --> results/dev18-methods-r3/restart-repair/f9c3d9c0ac17ea62/candidate-3.rs:119:20\n    |\n119 |             assert(self.0.ghost_serialize() == other.0.ghost_serialize() && self.1.ghost_serialize() == other.1.ghost_serialize());\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

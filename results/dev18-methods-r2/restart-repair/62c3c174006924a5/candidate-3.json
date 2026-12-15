@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "70d32e4ba476acc415a677d67741b4ba682f0a8cd82f00f802ca41d3ea329535",
+  "parent_sha256": "57f692ded79253f4062a3ebb85ff65b1d284c56a94bac15c5a538e440b9d50fd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: reveal/fuel statements require a spec-mode function, got proof-mode function\n  --> results/dev18-methods-r2/restart-repair/62c3c174006924a5/candidate-3.rs:26:9\n   |\n26 |         reveal(max_of_set);\n   |         ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "proof_reveal"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|reveal/fuel statements require a spec-mode function, got proof-mode function"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "c130c5e5e0bffe2d7c27d008b704d6585cfe0fa4b3e3d42be37a1a0fb71f9d50",
+  "parent_sha256": "8023feffb8e1b5d8eb242603734e1b71a49d5e69bc57f9921551e8bf9781843b",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-methods-r2/direct/f9c3d9c0ac17ea62/candidate-1.rs:114:11\n    |\n114 |     proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/dev18-methods-r2/direct/f9c3d9c0ac17ea62/candidate-1.rs:117:24\n    |\n117 |                 assert(self.0.ghost_serialize() == other.0.ghost_serialize());\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-methods-r2/direct/f9c3d9c0ac17ea62/candidate-1.rs:118:24\n    |\n118 |                 assert(self.1.ghost_serialize() == other.1.ghost_serialize());\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

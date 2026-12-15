@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "8ea75104cf7eebf085c5b8c5622784569e1714ca8397a5a349930881995f1419",
+  "parent_sha256": "bc278c1212ca8fac9cc9e30a26106a401927bf3e0f35cd6522d80c4abf1e2ad4",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/dev18-methods-r3/bestfs/82d92555b321ad34/candidate-4.rs:137:18\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - type parameter from outer item\n...\n137 |         reveal(<(T, U) as Marshalable>::is_marshalable);\n    |               -  ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/dev18-methods-r3/bestfs/82d92555b321ad34/candidate-4.rs:137:21\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - type parameter from outer item\n...\n137 |         reveal(<(T, U) as Marshalable>::is_marshalable);\n    |               -     ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<U>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/dev18-methods-r3/bestfs/82d92555b321ad34/candidate-4.rs:138:18\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - type parameter from outer item\n...\n138 |         reveal(<(T, U) as Marshalable>::ghost_serialize);\n    |               -  ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/dev18-methods-r3/bestfs/82d92555b321ad34/candidate-4.rs:138:21\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - type parameter from outer item\n...\n138 |         reveal(<(T, U) as Marshalable>::ghost_serialize);\n    |               -     ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<U>`\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|can't use generic parameters from outer item"
+}

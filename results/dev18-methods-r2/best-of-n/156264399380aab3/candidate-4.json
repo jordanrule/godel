@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "f8300c4dc4686da236ebfcb4410d36d6da8867a76ca3d6ed87b628f32d5846ab",
+  "parent_sha256": "607cd4b0b3feddb99c438b29b2f06b550689bf84572a56b68b65a7a180ccd210",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_log_contains_entries_up_to_here_induction` in this scope\n   --> results/dev18-methods-r2/best-of-n/156264399380aab3/candidate-4.rs:154:13\n    |\n154 |             lemma_log_contains_entries_up_to_here_induction::<DT>(log, a, b, c);\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_log_contains_entries_up_to_here_induction` in this scope"
+}

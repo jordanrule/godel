@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "663a5fb0f22ae3039b15b717cad56ca98a4cb3d31a704be0aa64932dc905dcde",
+  "parent_sha256": "500b7e3740d33d694256cac70499416f14f6c5846049c18a27cd6d036947d2d6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_concat_injective` in this scope\n   --> results/dev18-methods-r1/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:514:17\n    |\n514 | ...   lemma_concat_injective(seqno_a.ghost_serialize(), dst_a.ghost_serialize() + m_a.ghost_serialize(), seqno_b.ghost_serialize() + dst_...\n    |       ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_serialize_injective` in this scope\n   --> results/dev18-methods-r1/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:516:17\n    |\n516 |                 lemma_serialize_injective(&seqno_a, &seqno_b);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_concat_injective` in this scope\n   --> results/dev18-methods-r1/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:527:17\n    |\n527 | ...   lemma_concat_injective(seqno_a.ghost_serialize(), dst_a.ghost_serialize() + m_a.ghost_serialize(), seqno_b.ghost_serialize() + dst_...\n    |       ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_concat_injective` in this scope\n   --> results/dev18-methods-r1/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:529:17\n    |\n529 |                 lemma_concat_injective(dst_a.ghost_serialize(), m_a.ghost_serialize(), dst_b.ghost_serialize() + m_b.ghost_serialize());\n    |                 ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_serialize_injective` in this scope\n   --> results/dev18-methods-r1/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:530:17\n    |\n530 |                 lemma_serialize_injective(&dst_a, &dst_b);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_concat_injective` in this scope\n   --> results/dev18-methods-r1/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:541:17\n    |\n541 | ...   lemma_concat_injective(seqno_a.ghost_serialize(), dst_a.ghost_serialize() + m_a.ghost_serialize(), seqno_b.ghost_serialize() + dst_...\n    |       ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_concat_injective` in this scope\n   --> results/dev18-methods-r1/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:543:17\n    |\n543 |                 lemma_concat_injective(dst_a.ghost_serialize(), m_a.ghost_serialize(), dst_b.ghost_serialize() + m_b.ghost_serialize());\n    |                 ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_serialize_injective` in this scope\n   --> results/dev18-methods-r1/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:544:17\n    |\n544 |                 lemma_serialize_injective(&m_a, &m_b);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_concat_injective` in this scope\n   --> results/dev18-methods-r1/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:556:17\n    |\n556 |                 lemma_concat_injective(seq![0u8], ack_a.ghost_serialize(), seq![0u8] + ack_b.ghost_serialize());\n    |                 ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_serialize_injective` in this scope\n   --> results/dev18-methods-r1/best-of-n/0b18d2576fb3a3d0/candidate-4.rs:557:17\n    |\n557 |                 lemma_serialize_injective(&ack_a, &ack_b);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 10 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 10 previous errors|cannot find function `lemma_concat_injective` in this scope|cannot find function `lemma_serialize_injective` in this scope"
+}

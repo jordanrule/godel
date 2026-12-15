@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "ab56f63fa3f56dec9e2a9adca30d231121aa9f1b45f201eda17df445190418cd",
+  "parent_sha256": "c9f2aae5ba0dc753bf9cb10e6de106bc5c9f36f57f97b4cea2327565959a1cfd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `pred` found for struct `TempPred` in the current scope\n   --> results/dev18-methods-r1/best-of-n/5d85525485c94fe5/candidate-3.rs:103:48\n    |\n24  | pub struct TempPred<T> {\n    | ---------------------- method `pred` not found for this struct\n...\n103 |             assert forall |ex| #[trigger] left.pred(ex) <==> right.pred(ex) by {\n    |                                                ^^^^---- help: remove the arguments\n    |                                                |\n    |                                                field, not a method\n\nerror[E0599]: no method named `pred` found for struct `TempPred` in the current scope\n   --> results/dev18-methods-r1/best-of-n/5d85525485c94fe5/candidate-3.rs:103:68\n    |\n24  | pub struct TempPred<T> {\n    | ---------------------- method `pred` not found for this struct\n...\n103 |             assert forall |ex| #[trigger] left.pred(ex) <==> right.pred(ex) by {\n    |                                                                    ^^^^---- help: remove the arguments\n    |                                                                    |\n    |                                                                    field, not a method\n\nerror[E0599]: no method named `pred` found for struct `TempPred` in the current scope\n   --> results/dev18-methods-r1/best-of-n/5d85525485c94fe5/candidate-3.rs:104:29\n    |\n24  | pub struct TempPred<T> {\n    | ---------------------- method `pred` not found for this struct\n...\n104 |                 assert(left.pred(ex) <==> (exists |a| #[trigger] f(a, ex.head())));\n    |                             ^^^^---- help: remove the arguments\n    |                             |\n    |                             field, not a method\n\nerror[E0599]: no method named `pred` found for struct `TempPred` in the current scope\n   --> results/dev18-methods-r1/best-of-n/5d85525485c94fe5/candidate-3.rs:105:30\n    |\n24  | pub struct TempPred<T> {\n    | ---------------------- method `pred` not found for this struct\n...\n105 |                 assert(right.pred(ex) <==> (exists |a| #[trigger] f(a, ex.head())));\n    |                              ^^^^---- help: remove the arguments\n    |                              |\n    |                              field, not a method\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|no method named `pred` found for struct `TempPred` in the current scope"
+}

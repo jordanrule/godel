@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "a9914a87fe2413503a40ee32e1f9210ca536a7feabdda29c9f9ba87e0b23755f",
+  "parent_sha256": "54c4de706f16475e852026ca15388cf7615421dfcf729a6c7dedd7a42bee5c38",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-methods-r1/restart-repair/82d92555b321ad34/candidate-5.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: precondition not satisfied\n   --> results/dev18-methods-r1/restart-repair/82d92555b321ad34/candidate-5.rs:142:13\n    |\n44  |             self.view_equal(other),\n    |             ---------------------- failed precondition\n...\n142 |             Self::lemma_same_views_serialize_the_same(self, other);\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/dev18-methods-r1/restart-repair/82d92555b321ad34/candidate-5.rs:144:20\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n144 |             assert(self.ghost_serialize() == other.ghost_serialize());\n    |                    ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/dev18-methods-r1/restart-repair/82d92555b321ad34/candidate-5.rs:144:46\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n144 |             assert(self.ghost_serialize() == other.ghost_serialize());\n    |                                              ^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/dev18-methods-r1/restart-repair/82d92555b321ad34/candidate-5.rs:145:20\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n145 |             assert(self.ghost_serialize() != other.ghost_serialize().subrange(0, self.ghost_serialize().len() as int));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/dev18-methods-r1/restart-repair/82d92555b321ad34/candidate-5.rs:145:20\n    |\n145 |             assert(self.ghost_serialize() != other.ghost_serialize().subrange(0, self.ghost_serialize().len() as int));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed|precondition not satisfied"
+}

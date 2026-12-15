@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "cf46bc5780e04e80e659ffe61651b5d21f8d4314e04e44bd9f4f38747c89bc72",
+  "parent_sha256": "500b7e3740d33d694256cac70499416f14f6c5846049c18a27cd6d036947d2d6",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-methods-r3/mcts/0b18d2576fb3a3d0/candidate-3.rs:491:1\n    |\n491 | pub proof fn sht_marshal_data_injective(a: &CSingleMessage, b: &CSingleMessage)\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n   --> results/dev18-methods-r3/mcts/0b18d2576fb3a3d0/candidate-3.rs:497:9\n    |\n497 |           a@ == b@,\n    |           ^^^^^^^^ failed this postcondition\n498 |   {\n499 | /     match (a, b) {\n500 | |         (CSingleMessage::Message { seqno: seqno_a, dst: dst_a, m: m_a },\n501 | |          CSingleMessage::Message { seqno: seqno_b, dst: dst_b, m: m_b }) => {\n502 | |             assert(seqno_a@ === seqno_b@) by {\n...   |\n565 | |     }\n    | |_____- at the end of the function body\n\nerror: assertion failed\n   --> results/dev18-methods-r3/mcts/0b18d2576fb3a3d0/candidate-3.rs:506:24\n    |\n506 |                 assert(a_marshal === seqno_a.ghost_serialize() + dst_a.ghost_serialize() + m_a.ghost_serialize());\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: precondition not satisfied\n   --> results/dev18-methods-r3/mcts/0b18d2576fb3a3d0/candidate-3.rs:549:17\n    |\n83  |             self.ghost_serialize() == other.ghost_serialize(),\n    |             ------------------------------------------------- failed precondition\n...\n549 |                 ack_a.lemma_serialize_injective(&ack_b);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed|postcondition not satisfied|precondition not satisfied"
+}

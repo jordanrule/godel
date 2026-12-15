@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "24eba3882e8d1ceff717590f3ba2b48deaad60d2e843ae9cd2fbedb3dcae593c",
+  "parent_sha256": "a3ab8d8f9225b2d74975fcb8d14e333e9c5a8e1bf5c1ecb1d5c0ce198c461650",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: function cannot return without recursing\n   --> results/dev18-methods-r3/restart-repair/82d92555b321ad34/candidate-2.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot return without recursing\n...\n149 |             <Self as Marshalable>::lemma_serialization_is_not_a_prefix_of(self, other);\n    |             -------------------------------------------------------------------------- recursive call site\n...\n152 |             <Self as Marshalable>::lemma_serialization_is_not_a_prefix_of(other, self);\n    |             -------------------------------------------------------------------------- recursive call site\n    |\n    = help: a `loop` may express intention better if this is on purpose\n    = note: `#[warn(unconditional_recursion)]` on by default\n\nerror: recursive function must have a decreases clause\n   --> results/dev18-methods-r3/restart-repair/82d92555b321ad34/candidate-2.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 1 warning emitted|recursive function must have a decreases clause"
+}

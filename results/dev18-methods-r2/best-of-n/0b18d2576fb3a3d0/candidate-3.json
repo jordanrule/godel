@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "a016d4ba9ab1e8f9d81fabbbb6999b37799a1d7c8e1fb819ffbc6be5c3186b34",
+  "parent_sha256": "500b7e3740d33d694256cac70499416f14f6c5846049c18a27cd6d036947d2d6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: arguments to this function are incorrect\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-3.rs:517:17\n    |\n517 |                 u64::lemma_serialize_injective(&seqno_a_m, &seqno_b_m);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ----------  ---------- expected `&u64`, found `&usize`\n    |                                                |\n    |                                                expected `&u64`, found `&usize`\n    |\n    = note: expected reference `&u64`\n               found reference `&usize`\n    = note: expected reference `&u64`\n               found reference `&usize`\nnote: method defined here\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-3.rs:79:14\n    |\n79  |     proof fn lemma_serialize_injective(&self, other: &Self)\n    |              ^^^^^^^^^^^^^^^^^^^^^^^^^ -----  ------------\n\nerror[E0308]: arguments to this function are incorrect\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-3.rs:543:17\n    |\n543 |                 u64::lemma_serialize_injective(&ack_seqno_a_m, &ack_seqno_b_m);\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ --------------  -------------- expected `&u64`, found `&usize`\n    |                                                |\n    |                                                expected `&u64`, found `&usize`\n    |\n    = note: expected reference `&u64`\n               found reference `&usize`\n    = note: expected reference `&u64`\n               found reference `&usize`\nnote: method defined here\n   --> results/dev18-methods-r2/best-of-n/0b18d2576fb3a3d0/candidate-3.rs:79:14\n    |\n79  |     proof fn lemma_serialize_injective(&self, other: &Self)\n    |              ^^^^^^^^^^^^^^^^^^^^^^^^^ -----  ------------\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|arguments to this function are incorrect"
+}

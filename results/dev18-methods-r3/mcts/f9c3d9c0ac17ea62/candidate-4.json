@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "3f9f9cd2c6ec6dc3e58008bd2431f148cfefee7d48e062881cbfb57749303d7a",
+  "parent_sha256": "07a5b44e1c1f2c301d5e03a653091fcc6f33c41f5ecae01083295e1475e7c3cb",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0407]: method `lemma_seq_add_cancel` is not a member of trait `Marshalable`\n   --> results/dev18-methods-r3/mcts/f9c3d9c0ac17ea62/candidate-4.rs:114:7\n    |\n114 |   proof fn lemma_seq_add_cancel(a: Seq<u8>, b: Seq<u8>, c: Seq<u8>, d: Seq<u8>)\n    |  _______^\n115 | |     requires\n116 | |         a + b == c + d,\n117 | |         a == c,\n...   |\n139 | |     };\n140 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0425]: cannot find function `lemma_seq_add_cancel` in this scope\n   --> results/dev18-methods-r3/mcts/f9c3d9c0ac17ea62/candidate-4.rs:145:9\n    |\n145 |         lemma_seq_add_cancel(self.0.ghost_serialize(), self.1.ghost_serialize(), other.0.ghost_serialize(), other.1.ghost_serialize());\n    |         ^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nSome errors have detailed explanations: E0407, E0425.\nFor more information about an error, try `rustc --explain E0407`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_seq_add_cancel` in this scope|method `lemma_seq_add_cancel` is not a member of trait `Marshalable`"
+}

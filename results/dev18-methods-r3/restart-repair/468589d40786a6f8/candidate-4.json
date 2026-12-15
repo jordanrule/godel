@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "7b24dfd950011c25060376aee1c7fe2cec7d8cc7f1b1135a4b2acd6448064a18",
+  "parent_sha256": "72056a5b8832231788ca37380a4c3293924b6efe2e0e850eaf204a5b9b2f005e",
+  "status": "unsafe_edit",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Changed or removed original function signature: ::len_is_zero_means_count_for_each_value_is_zero\n",
+        "status": "rejected"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Changed or removed original function signature: ::len_is_zero_means_count_for_each_value_is_zero\n",
+    "status": "rejected"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "unsafe_edit:"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "debb59eb5c27e80c8387d5118c65c8e8c6e333e2e170ae16674b578f163f8015",
+  "parent_sha256": "13e9c27921cf5a6e2a9b19cafd97deadb5bb95dd1bb002a12ba1bf381a5d1e92",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: mismatched types; types must be compatible to use == or !=\n  --> results/dev18-methods-r1/restart-repair/2bc301aa6e6fd00a/candidate-2.rs:34:5\n   |\n34 |     assert(left == 0) != (right == 0);\n   |     ------^^^^^^^^^^^^^^^------------\n   |     |                    |\n   |     this is `()`         this is `bool`\n   |\n   = help: decorations (like &,&mut,Ghost,Tracked,Box,Rc,...) are transparent for == or != in spec code\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|mismatched types; types must be compatible to use == or !="
+}

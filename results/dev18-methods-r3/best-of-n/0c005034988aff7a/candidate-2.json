@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "e69f2f35d4945d4c10adf73506b4b409d2a067880decee42581fb222728c0959",
+  "parent_sha256": "ff5fa98c668cf7c2d1f4ecf26cc8b01cb54a813ec55819e542f763663e5bb955",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n  --> results/dev18-methods-r3/best-of-n/0c005034988aff7a/candidate-2.rs:32:67\n   |\n5  | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n   |                                   -  - expected type parameter\n   |                                   |\n   |                                   found type parameter\n...\n32 |     assert forall|y: A| #[trigger] s.map(f).insert(f(x)).contains(y) ==> s.insert(x).contains(y) by {\n   |                                                          -------- ^ expected type parameter `B`, found type parameter `A`\n   |                                                          |\n   |                                                          arguments to this method are incorrect\n   |\n   = note: expected type parameter `B`\n              found type parameter `A`\n   = note: a type parameter was expected, but a different one was found; you might be missing a type parameter or trait bound\n   = note: for more information, visit https://doc.rust-lang.org/book/ch10-02-traits.html#traits-as-parameters\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/set.rs:84:24\n   |\n84 |     pub closed spec fn contains(self, a: A) -> bool {\n   |                        ^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/dev18-methods-r3/best-of-n/0c005034988aff7a/candidate-2.rs:33:30\n   |\n5  | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n   |                                   -  - expected type parameter\n   |                                   |\n   |                                   found type parameter\n...\n33 |         if s.map(f).contains(y) {\n   |                     -------- ^ expected type parameter `B`, found type parameter `A`\n   |                     |\n   |                     arguments to this method are incorrect\n   |\n   = note: expected type parameter `B`\n              found type parameter `A`\n   = note: a type parameter was expected, but a different one was found; you might be missing a type parameter or trait bound\n   = note: for more information, visit https://doc.rust-lang.org/book/ch10-02-traits.html#traits-as-parameters\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/set.rs:84:24\n   |\n84 |     pub closed spec fn contains(self, a: A) -> bool {\n   |                        ^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/dev18-methods-r3/best-of-n/0c005034988aff7a/candidate-2.rs:47:94\n   |\n5  | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n   |                                   -  - expected type parameter\n   |                                   |\n   |                                   found type parameter\n...\n47 |     assert forall|y: A| #[trigger] s.insert(x).contains(y) && s.map(f).insert(f(x)).contains(y) ==> f(y) == f(y) by {\n   |                                                                                     -------- ^ expected type parameter `B`, found type parameter `A`\n   |                                                                                     |\n   |                                                                                     arguments to this method are incorrect\n   |\n   = note: expected type parameter `B`\n              found type parameter `A`\n   = note: a type parameter was expected, but a different one was found; you might be missing a type parameter or trait bound\n   = note: for more information, visit https://doc.rust-lang.org/book/ch10-02-traits.html#traits-as-parameters\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/set.rs:84:24\n   |\n84 |     pub closed spec fn contains(self, a: A) -> bool {\n   |                        ^^^^^^^^\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|mismatched types"
+}

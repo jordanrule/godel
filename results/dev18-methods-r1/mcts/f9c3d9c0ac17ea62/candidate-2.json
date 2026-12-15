@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "aaacdef6476e2293fd8cefcb0d9c44a241fe30b69c9cfed3208d361201f7cc9f",
+  "parent_sha256": "2b22643a630f0643816f40334553a3f8affbb8696b5efcd4d055b1ef2386508c",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n   --> results/dev18-methods-r1/mcts/f9c3d9c0ac17ea62/candidate-2.rs:115:18\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - type parameter from outer item\n...\n115 |         reveal(<(T, U) as Marshalable>::is_marshalable);\n    |               -  ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/dev18-methods-r1/mcts/f9c3d9c0ac17ea62/candidate-2.rs:115:21\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - type parameter from outer item\n...\n115 |         reveal(<(T, U) as Marshalable>::is_marshalable);\n    |               -     ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<U>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/dev18-methods-r1/mcts/f9c3d9c0ac17ea62/candidate-2.rs:116:18\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - type parameter from outer item\n...\n116 |         reveal(<(T, U) as Marshalable>::ghost_serialize);\n    |               -  ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/dev18-methods-r1/mcts/f9c3d9c0ac17ea62/candidate-2.rs:116:21\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - type parameter from outer item\n...\n116 |         reveal(<(T, U) as Marshalable>::ghost_serialize);\n    |               -     ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<U>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/dev18-methods-r1/mcts/f9c3d9c0ac17ea62/candidate-2.rs:117:18\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - type parameter from outer item\n...\n117 |         reveal(<(T, U) as Marshalable>::view_equal);\n    |               -  ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/dev18-methods-r1/mcts/f9c3d9c0ac17ea62/candidate-2.rs:117:21\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - type parameter from outer item\n...\n117 |         reveal(<(T, U) as Marshalable>::view_equal);\n    |               -     ^ use of generic parameter from outer item\n    |               |\n    |               help: try introducing a local generic parameter here: `<U>`\n\nerror: aborting due to 6 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 6 previous errors|can't use generic parameters from outer item"
+}

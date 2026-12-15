@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "efcb7b075ebaa74e5abf343d048f67646e468bf925eccfdb3234c170e88a6062",
+  "parent_sha256": "59251d88f0a284555b7954a785a089a7ad82a73df9e9c965981bb88f5f0b53d3",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `lemma_filter_len_push` in module `vstd::seq_lib`\n   --> results/dev18-methods-r3/best-of-n/f817f6a9469313ab/candidate-2.rs:106:27\n    |\n106 |     reveal(vstd::seq_lib::lemma_filter_len_push);\n    |                           ^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::seq_lib`\n    |\nhelp: consider importing this function\n    |\n1   + use crate::lemma_filter_len_push;\n    |\nhelp: if you import `lemma_filter_len_push`, refer to it directly\n    |\n106 -     reveal(vstd::seq_lib::lemma_filter_len_push);\n106 +     reveal(lemma_filter_len_push);\n    |\n\nerror[E0425]: cannot find function `lemma_filter_len_push` in module `vstd::seq_lib`\n   --> results/dev18-methods-r3/best-of-n/f817f6a9469313ab/candidate-2.rs:107:20\n    |\n107 |     vstd::seq_lib::lemma_filter_len_push(self_, p, elem);\n    |                    ^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::seq_lib`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_filter_len_push` in module `vstd::seq_lib`|cannot find value `lemma_filter_len_push` in module `vstd::seq_lib`"
+}

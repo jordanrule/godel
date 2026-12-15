@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "b58606f8b0de4f5460bb6382c2f94144a2da8d7b16f39f46360b702f568bfb3f",
+  "parent_sha256": "eabe3799bea18b91aed2f098066fab83a551b1a29ccaa66ead628e144695cd7f",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0404]: expected trait, found struct `Seq`\n  --> results/dev18-methods-r2/hierarchical/ade5b8616dd50703/candidate-1.rs:41:37\n   |\n41 | pub proof fn godel_subgoal_0<bools: Seq<Option<ReqId>>, rids: Seq<ReqId>, elem: Option<ReqId> >(\n   |                                     ^^^^^^^^^^^^^^^^^^ not a trait\n\nerror[E0404]: expected trait, found struct `Seq`\n  --> results/dev18-methods-r2/hierarchical/ade5b8616dd50703/candidate-1.rs:41:63\n   |\n41 | pub proof fn godel_subgoal_0<bools: Seq<Option<ReqId>>, rids: Seq<ReqId>, elem: Option<ReqId> >(\n   |                                                               ^^^^^^^^^^ not a trait\n\nerror[E0404]: expected trait, found enum `Option`\n  --> results/dev18-methods-r2/hierarchical/ade5b8616dd50703/candidate-1.rs:41:81\n   |\n41 | pub proof fn godel_subgoal_0<bools: Seq<Option<ReqId>>, rids: Seq<ReqId>, elem: Option<ReqId> >(\n   |                                                                                 ^^^^^^^^^^^^^ not a trait\n\nerror[E0425]: cannot find value `lemma_filter_len_push` in module `vstd::seq_lib`\n  --> results/dev18-methods-r2/hierarchical/ade5b8616dd50703/candidate-1.rs:48:27\n   |\n48 |     reveal(vstd::seq_lib::lemma_filter_len_push);\n   |                           ^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::seq_lib`\n\nerror: aborting due to 4 previous errors\n\nSome errors have detailed explanations: E0404, E0425.\nFor more information about an error, try `rustc --explain E0404`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|cannot find value `lemma_filter_len_push` in module `vstd::seq_lib`|expected trait, found enum `Option`|expected trait, found struct `Seq`"
+}

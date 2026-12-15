@@ -1,0 +1,68 @@
+{
+  "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize",
+  "family": "Anvil",
+  "method": "hierarchical",
+  "solved": false,
+  "status": "unproved_subgoal",
+  "calls": 3,
+  "output_tokens": 1045,
+  "verifier_calls": 2,
+  "seconds": 8.241278495999723,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 2099,
+      "completion_tokens": 399,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 2,
+      "prompt_tokens": 5391,
+      "completion_tokens": 646,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 12000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 8,
+    "seconds": 180,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 5 previous errors|can't use generic parameters from outer item": 1
+  },
+  "event_counts": {
+    "candidate": 2,
+    "context": 2,
+    "model_call": 3,
+    "iteration": 3,
+    "proposal": 2,
+    "duplicate": 1,
+    "unproved_subgoal": 1
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 2,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 1,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

@@ -17,8 +17,8 @@ Tasks come from the three distributed-systems projects in
 |---|---|
 | Pipeline | Working end to end: hosted inference, AST edit guard, full-file Verus checks, per-task event logs, automatic reports. 85 unit and real-Verus fixture tests pass. |
 | Methods | Eight implemented (table below); counterexample-guided synthesis is proposed. |
-| Results | **None yet.** Results were reset in December 2026; new runs start from the hosted path and the frozen `data/dev18` sample. |
-| Expected bottleneck | Proposal quality: in earlier exploratory work most generated candidates failed to compile and never reached a logical check. |
+| Results | **First run done:** seven methods × 18 tasks × 3 repeats; 14 verified task-runs, 4 distinct tasks, $0.81. The search methods are statistically tied; direct, hierarchical and template search solved nothing. |
+| Main bottleneck | Proposal quality: only 5–20% of generated candidates reach a logical check, and the 6-call budget ends most searches. |
 
 ## Benchmark families
 
@@ -49,27 +49,45 @@ pretraining contamination is unknown.
 
 ## Results
 
-No runs yet under the current setup. Runs go in `results/` (see the
-[catalog](results/README.md)), and this section will hold the method ×
-family matrix as it fills in.
+### Method × family (run `dev18-methods`, December 2026)
 
-### Starting hypotheses
+Task-runs solved out of 18 per family (6 tasks × 3 repeats), hosted
+Qwen3-Coder-30B-A3B, 6 calls per task. Details, costs and the independent
+recheck are in [`results/dev18-methods-combined`](results/dev18-methods-combined/README.md).
 
-Earlier exploratory runs used a different serving setup. They were removed in
-the reset but remain in git history at commit `b643932`, and they suggest what to test first:
+| Method | Anvil | IronKV | Node Repl. | Total /54 | Reached logical check |
+|---|---:|---:|---:|---:|---:|
+| best-of-n | 1 | 2 | 2 | **5** | 17% |
+| restart-repair | 0 | 1 | 2 | 3 | 20% |
+| bestfs | 0 | 1 | 2 | 3 | 13% |
+| mcts | 0 | 0 | 3 | 3 | 19% |
+| direct | 0 | 0 | 0 | 0 | 14% |
+| hierarchical | 0 | 0 | 0 | 0 | 5% |
+| template-search (no model) | 0 | 0 | 0 | 0 | n/a |
 
-1. **Search may only help on short collection and data-structure lemmas.** The
-   five tasks ever solved were seq/set/map lemmas or a simple constructor
-   invariant (IronKV and Node Replication). Planner-based best-of-n, bestfs and
-   mcts solved the same tasks, so the planner rather than the search policy
-   may have done the work.
-2. **Anvil's temporal and liveness proofs are the open domain.** No method
-   solved a `leads_to`/`always` proof, and two Anvil inputs exceed the context
-   ceiling.
-3. **Hierarchical decomposition has not paid off yet.** Most plans stalled on
-   unprovable or invalid helper lemmas.
-4. **More prompt context alone did not add solves.** This covers compiler guidance, AST
-   context, typed retrieval and adaptive restarts.
+Solved tasks: Node Replication `element_outside_set` (every search method,
+2–3 of 3 repeats; direct 0 of 3), IronKV `lemma_set_map_insert` and
+`sht_marshal_data_injective`, and Anvil `len_is_zero_means_count_for_each_value_is_zero`,
+which is a generic multiset lemma rather than a temporal proof.
+
+### What this tells us
+
+1. **Search helps, but only on short collection lemmas so far.** Every solve
+   is a set, map or multiset lemma, or a one-line call to an existing lemma. Iterating
+   with verifier feedback beats one-shot generation on `element_outside_set`.
+2. **The search policy matters less than search itself.** Planner-free
+   restart-repair matched planner-based bestfs and mcts. With 6 calls the
+   tree searches barely branch, so they have not been tested on their own terms.
+3. **Anvil's temporal and liveness proofs remain the open domain.** No
+   `leads_to`/`always` proof was solved, and two Anvil inputs exceed the
+   context ceiling for every model method.
+4. **Decomposition and templates do not work yet.** Hierarchical plans stall
+   on unprovable or invalid helpers, and broadcast-hint templates alone close nothing.
+5. **Single runs mislead.** The same config solved 1, 5 and 8 task-runs in
+   three repeats, so method comparisons need repeats and per-task pairing.
+
+Earlier exploratory runs used a different serving setup and were removed in the
+reset; they remain in git history at commit `b643932`, and they pointed the same way.
 
 ## Workflow
 
@@ -97,9 +115,11 @@ Aimed at producing a method × obligation-type matrix that can be trusted:
       synthetic fixtures, and pre-screen candidates with a scoped
       `--verify-function` check before the full-file check. Track the
       compile rate per call as the main development metric.
-- [ ] **Run every method on the same sample with the hosted backend.** Use matched
-      budgets and several repeats per task, since the provider does not honor seeds,
-      and use paired per-task comparisons instead of single totals.
+- [x] **Run every method on the same sample with the hosted backend**, with
+      three repeats (`dev18-methods`).
+- [ ] **Give the tree searches room.** Rerun bestfs and mcts against
+      restart-repair at larger matched budgets (for example 24 calls), with paired per-task
+      comparisons, to test whether branching search beats repair once it can branch.
 - [ ] **Label tasks by obligation type** (collection lemma, arithmetic,
       marshalling, invariant preservation, temporal/liveness) and report
       method × type, not only method × family.
