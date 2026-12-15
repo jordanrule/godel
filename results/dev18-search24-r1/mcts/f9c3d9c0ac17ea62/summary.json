@@ -1,0 +1,81 @@
+{
+  "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective",
+  "family": "IronKV",
+  "method": "mcts",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 6832,
+  "verifier_calls": 8,
+  "seconds": 48.17928968800015,
+  "roles": {
+    "planner": {
+      "calls": 10,
+      "prompt_tokens": 28126,
+      "completion_tokens": 1171,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 14,
+      "prompt_tokens": 38218,
+      "completion_tokens": 5661,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "unsafe_edit": 5,
+    "syntax_failed": 1,
+    "compiler_failed": 6
+  },
+  "generated_candidate_statuses": {
+    "unsafe_edit": 5,
+    "syntax_failed": 1,
+    "compiler_failed": 6,
+    "proof_failed": 1
+  },
+  "diagnostic_patterns": {
+    "unsafe_edit:": 5,
+    "syntax_failed:": 1,
+    "compiler_failed:": 2,
+    "proof_failed:aborting due to 2 previous errors|assertion failed|precondition not satisfied": 1,
+    "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_lengths_determine_split` in this scope|method `lemma_lengths_determine_split` is not a member of trait `Marshalable`": 1,
+    "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_lengths_determine_split` in this scope|method `lemma_lengths_determine_split` is not a member of trait `Marshalable`": 1,
+    "compiler_failed:aborting due to 4 previous errors|cannot find function `lemma_lengths_determine_split` in this scope|method `lemma_lengths_determine_split` is not a member of trait `Marshalable`": 1,
+    "compiler_failed:`vstd::seq::Seq::empty` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`)|aborting due to 1 previous error; 1 warning emitted": 1
+  },
+  "event_counts": {
+    "candidate": 14,
+    "iteration": 8,
+    "context": 8,
+    "model_call": 24,
+    "expansion": 10,
+    "proposal": 14,
+    "backpropagation": 7,
+    "duplicate": 1
+  },
+  "search": {
+    "iterations": 8,
+    "proposals": 14,
+    "expanded_states": 10,
+    "max_depth": 4,
+    "max_fanout": 4,
+    "sibling_proposals": 7,
+    "rollout_proposals": 6,
+    "first_solve": null
+  }
+}

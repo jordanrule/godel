@@ -1,0 +1,75 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+  "family": "NodeReplication",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 13669,
+  "verifier_calls": 12,
+  "seconds": 58.21193266099999,
+  "roles": {
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 16924,
+      "completion_tokens": 719,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 19,
+      "prompt_tokens": 64466,
+      "completion_tokens": 12950,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 3,
+    "compiler_failed": 9,
+    "syntax_failed": 4
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 9,
+    "syntax_failed": 4,
+    "proof_failed": 2
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error|can't use generic parameters from outer item": 6,
+    "syntax_failed:": 4,
+    "proof_failed:aborting due to 2 previous errors|assertion failed": 2,
+    "compiler_failed:aborting due to 1 previous error|cannot find function `reveal_helper` in this scope": 1,
+    "compiler_failed:aborting due to 1 previous error|recursive function must have a decreases clause": 2
+  },
+  "event_counts": {
+    "candidate": 16,
+    "iteration": 5,
+    "context": 5,
+    "model_call": 24,
+    "expansion": 5,
+    "proposal": 20,
+    "duplicate": 4
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 20,
+    "expanded_states": 5,
+    "max_depth": 2,
+    "max_fanout": 4,
+    "sibling_proposals": 15,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

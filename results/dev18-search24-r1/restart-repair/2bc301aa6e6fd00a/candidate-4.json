@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "81a7bb4937450508b97412101abf7bbb2f9c9a1a229bcd0f3bc89eb2a16347b4",
+  "parent_sha256": "7337653eab838326cc8f98f92a11d7a58e1490762dcc1b031bf451f8975c1490",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n  --> results/dev18-search24-r1/restart-repair/2bc301aa6e6fd00a/candidate-4.rs:45:16\n   |\n45 |         assert((logical1 + buffer_size as int) / buffer_size as int == logical1 / buffer_size as int + 1);\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/dev18-search24-r1/restart-repair/2bc301aa6e6fd00a/candidate-4.rs:62:16\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n62 |         assert(log_entry_alive_value(logical1, buffer_size) == true) by {\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/dev18-search24-r1/restart-repair/2bc301aa6e6fd00a/candidate-4.rs:76:16\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n76 |         assert(log_entry_alive_value(logical1, buffer_size) == false) by {\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/dev18-search24-r1/restart-repair/2bc301aa6e6fd00a/candidate-4.rs:82:16\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n82 |         assert(log_entry_alive_value(logical2, buffer_size) == true) by {\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

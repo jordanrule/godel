@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "dd4a3fc5dacc04ec9a449817c6a14b3c5bd1eade15800d1d99d9e6a5e8e84ebf",
+  "parent_sha256": "993f3877ad1bcf2d073f321695cef977e8eb3b681ce4702614643e6cad2ed03e",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/dev18-search24-r2/restart-repair/2bc301aa6e6fd00a/candidate-6.rs:22:1\n   |\n22 | pub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/dev18-search24-r2/restart-repair/2bc301aa6e6fd00a/candidate-6.rs:63:16\n   |\n63 |         assert(q1 * (buffer_size as int) + r1 == logical1) by {\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: precondition not satisfied\n    --> results/dev18-search24-r2/restart-repair/2bc301aa6e6fd00a/candidate-6.rs:64:13\n     |\n64   | /             vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse(\n65   | |                 logical1, \n66   | |                 buffer_size as int, \n67   | |                 q1, \n68   | |                 r1\n69   | |             );\n     | |_____________^\n     |\n    ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/arithmetic/div_mod.rs:1342:9\n     |\n1342 |           x == q * d + r,\n     |           -------------- failed precondition\n\nnote: recommendation not met\n   --> results/dev18-search24-r2/restart-repair/2bc301aa6e6fd00a/candidate-6.rs:106:12\n    |\n17  |         buffer_size == LOG_SIZE,\n    |         ----------------------- recommendation not met\n...\n106 |     assert(log_entry_alive_value(logical1, buffer_size) != log_entry_alive_value(logical2, buffer_size));\n    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/dev18-search24-r2/restart-repair/2bc301aa6e6fd00a/candidate-6.rs:106:60\n    |\n17  |         buffer_size == LOG_SIZE,\n    |         ----------------------- recommendation not met\n...\n106 |     assert(log_entry_alive_value(logical1, buffer_size) != log_entry_alive_value(logical2, buffer_size));\n    |                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed|precondition not satisfied"
+}

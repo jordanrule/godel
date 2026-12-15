@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 15,
+  "source_sha256": "e31a3ffa01d1f445ed9f1ebf24c14df6c93b92c7f75616f913386f4cf0c883b4",
+  "parent_sha256": "ed6cebc695745261098c167ceeac5d749be99e94506a92069b1478d2cf7c2d88",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r3/bestfs/f817f6a9469313ab/candidate-15.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r3/bestfs/f817f6a9469313ab/candidate-15.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r3/bestfs/f817f6a9469313ab/candidate-15.rs:68:29\n   |\n68 |     if bools[bools_end - 1].is_Some() {\n   |                             ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r3/bestfs/f817f6a9469313ab/candidate-15.rs:71:59\n   |\n71 |         assert(rids[rids_end - 1] == bools[bools_end - 1].get_Some_0());\n   |                                                           ^^^^^^^^^^\n\nwarning: function cannot return without recursing\n   --> results/dev18-search24-r3/bestfs/f817f6a9469313ab/candidate-15.rs:40:1\n    |\n40  | / pub proof fn rids_match_add_rid(\n41  | |     bools: Seq<Option<ReqId>>,\n42  | |     rids: Seq<ReqId>,\n43  | |     bools_start: nat,\n...   |\n47  | |     rid: ReqId,\n48  | | )\n    | |_^ cannot return without recursing\n...\n76  | /         rids_match_add_rid(\n77  | |             bools.drop_last(),\n78  | |             rids.drop_last(),\n79  | |             bools_start,\n...   |\n83  | |             rid,\n84  | |         );\n    | |_________- recursive call site\n...\n96  | /         rids_match_add_rid(\n97  | |             bools.drop_last(),\n98  | |             rids.drop_last(),\n99  | |             bools_start,\n...   |\n103 | |             rid,\n104 | |         );\n    | |_________- recursive call site\n    |\n    = help: a `loop` may express intention better if this is on purpose\n    = note: `#[warn(unconditional_recursion)]` on by default\n\nerror: recursive function must have a decreases clause\n  --> results/dev18-search24-r3/bestfs/f817f6a9469313ab/candidate-15.rs:40:1\n   |\n40 | / pub proof fn rids_match_add_rid(\n41 | |     bools: Seq<Option<ReqId>>,\n42 | |     rids: Seq<ReqId>,\n43 | |     bools_start: nat,\n...  |\n47 | |     rid: ReqId,\n48 | | )\n   | |_^\n\nerror: aborting due to 1 previous error; 5 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 5 warnings emitted|recursive function must have a decreases clause"
+}

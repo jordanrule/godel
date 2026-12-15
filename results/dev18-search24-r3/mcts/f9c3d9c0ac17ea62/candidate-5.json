@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "483664f678b186a23ca79c45d5fb1c65275102d832cdfe0dcebb969ea94745b9",
+  "parent_sha256": "8023feffb8e1b5d8eb242603734e1b71a49d5e69bc57f9921551e8bf9781843b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls\n   --> results/dev18-search24-r3/mcts/f9c3d9c0ac17ea62/candidate-5.rs:116:13\n    |\n116 |             reveal(Self::is_marshalable);\n    |             ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls|aborting due to 1 previous error"
+}

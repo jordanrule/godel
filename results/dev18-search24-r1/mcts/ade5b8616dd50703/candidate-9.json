@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "f9ca54acb1ddcf4959c30b32ef3b6812fa491225243cbd78003be0560bc7cac6",
+  "parent_sha256": "a19c09c4d099398f2b31f8859d24ffdca442ca5a1c61524f66f6e34207845c9a",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r1/mcts/ade5b8616dd50703/candidate-9.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r1/mcts/ade5b8616dd50703/candidate-9.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r1/mcts/ade5b8616dd50703/candidate-9.rs:65:22\n   |\n65 |         if last_bool.is_Some() {\n   |                      ^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/dev18-search24-r1/mcts/ade5b8616dd50703/candidate-9.rs:71:86\n   |\n71 |             assert(rids_match(bools, rids, bools_start, last_idx as nat, rids_start, rids_end - 1));\n   |                    ---------- arguments to this function are incorrect               ^^^^^^^^^^^^ expected `nat`, found `int`\n   |\nnote: function defined here\n  --> results/dev18-search24-r1/mcts/ade5b8616dd50703/candidate-9.rs:10:18\n   |\n10 | pub open spec fn rids_match(\n   |                  ^^^^^^^^^^\n...\n16 |     rids_end: nat,\n   |     -------------\n\nerror: aborting due to 1 previous error; 3 warnings emitted\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 3 warnings emitted|mismatched types"
+}

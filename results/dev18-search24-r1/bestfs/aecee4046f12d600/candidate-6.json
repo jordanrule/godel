@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "5d7f09ccab423bda799995ce3102dedf5e0382d99bcbdcb72bfc590b4a551588",
+  "parent_sha256": "1bb2a83f18c799adb74868b873b3aee3db595c79ebbffbe7816b13eca433d95a",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n  --> results/dev18-search24-r1/bestfs/aecee4046f12d600/candidate-6.rs:89:31\n   |\n79 | pub proof fn leads_to_rank_step_one_usize<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>)\n   |                                           - type parameter from outer item\n...\n89 |             reveal(TempPred::<T>::entails);\n   |                   -           ^ use of generic parameter from outer item\n   |                   |\n   |                   help: try introducing a local generic parameter here: `<T>`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|can't use generic parameters from outer item"
+}

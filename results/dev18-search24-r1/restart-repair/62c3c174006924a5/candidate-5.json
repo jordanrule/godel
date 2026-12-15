@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "35ffc793703177b66b701e20b0ca9f8a54918d3e5cec38fc152d859345e64ae0",
+  "parent_sha256": "57f692ded79253f4062a3ebb85ff65b1d284c56a94bac15c5a538e440b9d50fd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/dev18-search24-r1/restart-repair/62c3c174006924a5/candidate-5.rs:25:5\n   |\n25 |     assert forall|x: nat| #[trigger] s.contains(x) ==> x <= max_val by {\n   |     ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nerror: reveal/fuel statements require a spec-mode function, got proof-mode function\n  --> results/dev18-search24-r1/restart-repair/62c3c174006924a5/candidate-5.rs:26:9\n   |\n26 |         reveal(max_of_set);\n   |         ^^^^^^\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "proof_reveal"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 1 warning emitted|reveal/fuel statements require a spec-mode function, got proof-mode function"
+}

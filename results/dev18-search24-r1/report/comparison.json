@@ -1,0 +1,4752 @@
+{
+  "runs": [
+    {
+      "config": {
+        "seed": 20261207,
+        "guard": "proof-guard/target/release/proof-guard",
+        "library": "data/vstd-index",
+        "rag": {
+          "cheatsheet": true,
+          "examples": false,
+          "contracts": true,
+          "slice_chars": 32000
+        },
+        "z3_version": "4.12.5",
+        "verifiers": {
+          "VeruSAGE-Bench": {
+            "binary": ".tools/verus-systems/source/target-verus/release/verus",
+            "args": [],
+            "expected_commit": "ddc66116aa7a844a9e19cc50922fe85c84b8b4a5"
+          }
+        },
+        "request_timeout": 120,
+        "verify_timeout": 15,
+        "models": {
+          "planner": "configs/profiles/qwen3-coder-30b-openrouter.json",
+          "coder": null
+        },
+        "limits": {
+          "calls": 24,
+          "output_tokens": 48000,
+          "tokens_per_call": 2000,
+          "planner_tokens": 600,
+          "verifier_calls": 32,
+          "seconds": 600,
+          "branches": 4,
+          "depth": 6,
+          "repairs": 5,
+          "rollout_depth": 2,
+          "exploration": 1.41421356237,
+          "temperature": 0.6
+        },
+        "workers": 4,
+        "inference_concurrency": 4
+      },
+      "verifiers": {
+        "VeruSAGE-Bench": {
+          "version": "Verus\n  Version: 0.2025.09.11.ddc6611\n  Profile: release\n  Platform: linux_x86_64\n  Toolchain: 1.88.0-x86_64-unknown-linux-gnu",
+          "binary_sha256": "b40c7b79918ce91cf92002bc6f4d37b562bb4ab3049e76d8446f1e0f52d77635",
+          "z3_version": "Z3 version 4.12.5 - 64 bit",
+          "z3_sha256": "260a93f9ad37363d880d251c79e3af07888ef3b2171eb8ec8d4d3808678a3e84"
+        }
+      },
+      "guard_sha256": "08680f5d29f023a498c10a135595107801963fd497b0ad32a4eb16a770f6765b",
+      "application_sha256": {
+        "verus_search/__init__.py": "99a125731c394dd4bfdc22f23766d768eb99cd8c17ed02fb1b93767b8542e975",
+        "verus_search/__main__.py": "1c477104f8e471c105ef254a0cc357ffed0087b278e5f30b0c4c5b8b59b710c5",
+        "verus_search/core.py": "998dd8c239295a9047b580c8e9cb155957a99ba4b5d0f76745a00e1d2d28b9a3",
+        "verus_search/engine.py": "e23404cb28cd543b0d9406d4684b997eb72668b4286859f1ba964a442a204353",
+        "verus_search/experiment.py": "0f46771390b533cf66263758c10ca1885ec38c6c69686fc7ac57eed34ab9bcdb",
+        "verus_search/feedback.py": "e4127e4d7b91c0a54cf62a8c1471550b7c4e4fb6fc40bae9b0f42caadc3a9df5",
+        "verus_search/focus.py": "000c2b6df7dec4bd7110060e936b9e83a91b3fae9de1abea73038029165ddefb",
+        "verus_search/inference.py": "a0d5c0f1964bac068285fe4e3c990ad44f3202daed55c1438fb83bd6e35bfb42",
+        "verus_search/knowledge.py": "12b963b96a2a4e39dc7305a32535a2f6b3856ff98721931543e9bc7ebfb866c4",
+        "verus_search/library.py": "e824d94c0fe5cc809e4ed97876fea464eebe87fac8880043c4904607df582f36",
+        "verus_search/library_search.py": "f600e5499dcdb1bce8aa81bf27d2119a23e07682fbce0cca269c0a744bc31ff0",
+        "verus_search/reporting.py": "0d367b1d0a8db7f0e95ccc2041aba8c759b4c53824d91d2c952cd6fd1855deb5",
+        "verus_search/runner.py": "8a16f85878f53cdd016236c372d2c9ddc5f1894b242dc6457a3500897e6bcdbc",
+        "verus_search/strategies.py": "c9c4ced6912666969bfc6f278c50d2959fa4e110f2741d00d445a16c237e0d19",
+        "verus_search/tasks.py": "4aa413e6256047ff344f5385a5249f748a3e2e02b0bf99cd5ab219a8d1883c9f",
+        "verus_search/templates.py": "ca7e291919e66a58248f5cc3db10f6f422f148f913b6ecbf138377ebbfbf630c",
+        "verus_search/trajectories.py": "c1999eb72e68814f7cf4f181547f7c79946d4558decea60081ec33d83727a0a1",
+        "proof-guard/src/main.rs": "075c2ed85ee39ffe5bbf0771a753cdd5d3452092d0cea7610bd57cc4f55be257",
+        "proof-guard/Cargo.lock": "eb374d892972212d695f80dc1df3da524a72fec3b056ffd746ee9c07c68849ed"
+      },
+      "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "schema": 1,
+      "status": "completed",
+      "selection": {
+        "schema": 1,
+        "benchmark_commit": "cbf9c0c6337b224fd8e5b7cb4e01ae65c0f98bc1",
+        "input_files_sha256": "8ca99ccf50f6eb5fa12be47a0b6dc5a7b1e8d2b87efee8aee5c6b30435c03d3d",
+        "seed": 20261207,
+        "tasks_sha256": "8bf668a83ee196b2fea27a80e732837f39bf4d04c86e8f8930525e1b6b327be5",
+        "per_family": 6,
+        "available": {
+          "Anvil": 167,
+          "IronKV": 118,
+          "NodeReplication": 29
+        },
+        "max_chars": null,
+        "eligible": {
+          "Anvil": 167,
+          "IronKV": 118,
+          "NodeReplication": 29
+        },
+        "selected": {
+          "Anvil": 6,
+          "IronKV": 6,
+          "NodeReplication": 6
+        },
+        "sampling": "equal-family, equal-length-tertile development sample",
+        "length_strata": {
+          "Anvil": [
+            {
+              "available": 55,
+              "selected": 2,
+              "min_chars": 171,
+              "max_chars": 1893
+            },
+            {
+              "available": 56,
+              "selected": 2,
+              "min_chars": 1895,
+              "max_chars": 23760
+            },
+            {
+              "available": 56,
+              "selected": 2,
+              "min_chars": 24053,
+              "max_chars": 223425
+            }
+          ],
+          "IronKV": [
+            {
+              "available": 39,
+              "selected": 2,
+              "min_chars": 171,
+              "max_chars": 1536
+            },
+            {
+              "available": 39,
+              "selected": 2,
+              "min_chars": 1644,
+              "max_chars": 6383
+            },
+            {
+              "available": 40,
+              "selected": 2,
+              "min_chars": 6894,
+              "max_chars": 64580
+            }
+          ],
+          "NodeReplication": [
+            {
+              "available": 9,
+              "selected": 2,
+              "min_chars": 219,
+              "max_chars": 884
+            },
+            {
+              "available": 10,
+              "selected": 2,
+              "min_chars": 965,
+              "max_chars": 2536
+            },
+            {
+              "available": 10,
+              "selected": 2,
+              "min_chars": 2702,
+              "max_chars": 4846
+            }
+          ]
+        },
+        "excluded": "Other domains and overlapping no-lemma variants",
+        "exposure": "All selections are development: this repository has used this benchmark before. AL/AC are one family. Pretraining contamination is unknown. No new held-out claim."
+      },
+      "models": {
+        "planner": {
+          "profile": {
+            "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+            "backend": "openrouter",
+            "endpoint": "https://openrouter.ai/api/v1",
+            "model": "qwen/qwen3-coder-30b-a3b-instruct",
+            "provider": "amazon-bedrock",
+            "quantization": "unknown",
+            "context_tokens": 262144,
+            "sampling": {
+              "top_p": 0.95,
+              "top_k": 40
+            },
+            "send_seed": false,
+            "data_collection": "deny",
+            "api_key_env": "OPENROUTER_API_KEY",
+            "proxy_credential": true,
+            "max_retries": 4,
+            "concurrency": 4
+          },
+          "backend": "openrouter",
+          "provider_endpoint": {
+            "name": "Amazon Bedrock | qwen/qwen3-coder-30b-a3b-instruct",
+            "model_id": "qwen/qwen3-coder-30b-a3b-instruct",
+            "model_name": "Qwen: Qwen3 Coder 30B A3B Instruct",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.00000015",
+              "completion": "0.0000006",
+              "discount": 0
+            },
+            "provider_name": "Amazon Bedrock",
+            "tag": "amazon-bedrock/us-west-2",
+            "service_tier": null,
+            "quantization": "unknown",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "top_k",
+              "stop",
+              "tool_choice",
+              "tools"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": false,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 690,
+              "p75": 792,
+              "p90": 952.4000000000001,
+              "p99": 3321.8799999999983
+            },
+            "throughput_last_30m": {
+              "p50": 184,
+              "p75": 121.25,
+              "p90": 83.30000000000001,
+              "p99": 32
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 690,
+                  "p75": 792,
+                  "p90": 952.4000000000001,
+                  "p99": 3321.8799999999983
+                },
+                "throughput": {
+                  "p50": 184,
+                  "p75": 121.25,
+                  "p90": 83.30000000000001,
+                  "p99": 32
+                },
+                "request_count": 1749
+              }
+            }
+          },
+          "listed_at": "2026-12-15T17:40:13Z",
+          "seed_honored": false,
+          "concurrency": 4
+        },
+        "coder": {
+          "profile": {
+            "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+            "backend": "openrouter",
+            "endpoint": "https://openrouter.ai/api/v1",
+            "model": "qwen/qwen3-coder-30b-a3b-instruct",
+            "provider": "amazon-bedrock",
+            "quantization": "unknown",
+            "context_tokens": 262144,
+            "sampling": {
+              "top_p": 0.95,
+              "top_k": 40
+            },
+            "send_seed": false,
+            "data_collection": "deny",
+            "api_key_env": "OPENROUTER_API_KEY",
+            "proxy_credential": true,
+            "max_retries": 4,
+            "concurrency": 4
+          },
+          "backend": "openrouter",
+          "provider_endpoint": {
+            "name": "Amazon Bedrock | qwen/qwen3-coder-30b-a3b-instruct",
+            "model_id": "qwen/qwen3-coder-30b-a3b-instruct",
+            "model_name": "Qwen: Qwen3 Coder 30B A3B Instruct",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.00000015",
+              "completion": "0.0000006",
+              "discount": 0
+            },
+            "provider_name": "Amazon Bedrock",
+            "tag": "amazon-bedrock/us-west-2",
+            "service_tier": null,
+            "quantization": "unknown",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "top_k",
+              "stop",
+              "tool_choice",
+              "tools"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": false,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 690,
+              "p75": 792,
+              "p90": 952.4000000000001,
+              "p99": 3321.8799999999983
+            },
+            "throughput_last_30m": {
+              "p50": 184,
+              "p75": 121.25,
+              "p90": 83.30000000000001,
+              "p99": 32
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 690,
+                  "p75": 792,
+                  "p90": 952.4000000000001,
+                  "p99": 3321.8799999999983
+                },
+                "throughput": {
+                  "p50": 184,
+                  "p75": 121.25,
+                  "p90": 83.30000000000001,
+                  "p99": 32
+                },
+                "request_count": 1749
+              }
+            }
+          },
+          "listed_at": "2026-12-15T17:40:13Z",
+          "seed_honored": false,
+          "concurrency": 4
+        }
+      },
+      "library": {
+        "files": {
+          "/home/user/godel/.tools/verus-systems/source/vstd/seq_lib.rs": "50d2d63e15868fa1404ee945d06b0ed298c0e978e35ef8c9ddb2fe49a3af81ca",
+          "/home/user/godel/.tools/verus-systems/source/vstd/set_lib.rs": "aafde9e8441be778fb26d970678c7d937c08b0e221926f8349498f053ec43a8b",
+          "/home/user/godel/.tools/verus-systems/source/vstd/map_lib.rs": "1832f96fb40012d7087b5b409eb8c2b8acb5f1e2b71bc60d5d9b1557d6834e12",
+          "/home/user/godel/.tools/verus-systems/source/vstd/multiset.rs": "bd6fa95066a3af0fbddc97528fced26c34d78af4dbde4194c675b74b866fb0cc",
+          "/home/user/godel/.tools/verus-systems/source/vstd/seq.rs": "cac4355a0b80d831d08986dffc96003a0e8deae3950ecf720eac946047426642",
+          "/home/user/godel/.tools/verus-systems/source/vstd/set.rs": "d01e32977672ed20d081ded975c3c4f6bc8a9cb9488828610c79d38c2434e71b",
+          "/home/user/godel/.tools/verus-systems/source/vstd/map.rs": "1d418797ff9d50d2202a4f6de087060c49ca72858e355f37003c140bef5de5d1",
+          "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/div_mod.rs": "be1e17174cf7b8eb083caa512a1f1e1903bafa0a47151627e3c79fee17e37f50",
+          "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/logarithm.rs": "b27f12aba5351402ae458793912887a966a882eb6943439ce1dd57d20646fdc4",
+          "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/mod.rs": "2a2fe9b694880a4a43753a6c520899e2786f39388ca7c2e9166969f681e66e48",
+          "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/mul.rs": "5e70abd01449b207f358ec69e6f83760ccfc2fa32aa08d32ca168db53ec5ca04",
+          "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/overflow.rs": "f5316a606c7bc5e756b7883cc0833066a0b39288e597b25d787c5725b202efeb",
+          "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/power.rs": "cd00b1318597a0d60685f714ac4eb0c24ce9cf7bcf65520fb756de6a2dc259f7",
+          "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/power2.rs": "8bfd1c23bccbeb7a6225911935a0183dd54ed66809f0df24f1e3c3b7a15a3b62"
+        },
+        "entries_sha256": "fe0d02708ed6c30b25dd9636a045dfd6838d896a855fe52ea9911cac90fddbd0",
+        "guard_sha256": "08680f5d29f023a498c10a135595107801963fd497b0ad32a4eb16a770f6765b",
+        "verifiers": {
+          "VeruSAGE-Bench": {
+            "version": "Verus\n  Version: 0.2025.09.11.ddc6611\n  Profile: release\n  Platform: linux_x86_64\n  Toolchain: 1.88.0-x86_64-unknown-linux-gnu",
+            "binary_sha256": "b40c7b79918ce91cf92002bc6f4d37b562bb4ab3049e76d8446f1e0f52d77635",
+            "z3_version": "Z3 version 4.12.5 - 64 bit",
+            "z3_sha256": "260a93f9ad37363d880d251c79e3af07888ef3b2171eb8ec8d4d3808678a3e84"
+          }
+        },
+        "policy": "Exported pinned vstd signatures/contracts only; no proof bodies"
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "methods": [
+        "restart-repair",
+        "bestfs",
+        "mcts"
+      ],
+      "seed": 20261207,
+      "knowledge": {
+        "rag": {
+          "cheatsheet": true,
+          "examples": false,
+          "contracts": true,
+          "slice_chars": 32000
+        }
+      },
+      "schedule": [
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/AL__tla_exists_equality"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__helper_invariants__proof__lemma_always_every_msg_from_vrs_controller_carries_vrs_key"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__helper_invariants__proof__lemma_always_every_msg_from_vrs_controller_carries_vrs_key"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__helper_invariants__proof__lemma_always_every_msg_from_vrs_controller_carries_vrs_key"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__liveness__proof__spec_before_phase_n_entails_true_leads_to_current_state_matches"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__liveness__proof__spec_before_phase_n_entails_true_leads_to_current_state_matches"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/AL__tla_exists_equality"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__liveness__proof__spec_before_phase_n_entails_true_leads_to_current_state_matches"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/AL__tla_exists_equality"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set"
+        },
+        {
+          "method": "bestfs",
+          "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q"
+        },
+        {
+          "method": "mcts",
+          "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue"
+        },
+        {
+          "method": "restart-repair",
+          "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize"
+        }
+      ],
+      "runtime": {
+        "role": "hosted OpenRouter inference pinned to one provider; no fallbacks, no prompt transforms; the provider listing is recorded per model",
+        "backend": "openrouter"
+      },
+      "workers": 4,
+      "search_elapsed_seconds": 509.2183071659997
+    }
+  ],
+  "summary": [
+    {
+      "run": "dev18-search24-r1",
+      "method": "restart-repair",
+      "selected": 18,
+      "solved": 1,
+      "calls": 161,
+      "output_tokens": 96660,
+      "verifier_calls": 111,
+      "seconds": 480.2654104560006,
+      "statuses": {
+        "unsolved": 15,
+        "solved": 1,
+        "context_limit": 2
+      },
+      "candidate_statuses": {
+        "proof_failed": 47,
+        "compiler_failed": 63,
+        "unsafe_edit": 20,
+        "syntax_failed": 10,
+        "verified": 1
+      },
+      "roles": {
+        "planner": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 161,
+          "prompt_tokens": 530355,
+          "completion_tokens": 96660,
+          "reserved_tokens": 0
+        }
+      },
+      "families": {
+        "Anvil": {
+          "solved": 0,
+          "selected": 6
+        },
+        "IronKV": {
+          "solved": 0,
+          "selected": 6
+        },
+        "NodeReplication": {
+          "solved": 1,
+          "selected": 6
+        }
+      },
+      "solved_percent": 5.555555555555555,
+      "generated_candidate_statuses": {
+        "compiler_failed": 62,
+        "unsafe_edit": 20,
+        "syntax_failed": 10,
+        "proof_failed": 30,
+        "verified": 1
+      },
+      "generated_checked": 123,
+      "generated_logical_checks": 31,
+      "generated_logical_percent": 25.203252032520325,
+      "duplicates": 34,
+      "iterations": 64,
+      "proposals": 163,
+      "expanded_states": 0,
+      "sibling_proposals": 46,
+      "rollout_proposals": 0,
+      "max_depth": 6,
+      "max_fanout": 4,
+      "planner_calls": 0,
+      "planner_prompt_tokens": 0,
+      "planner_completion_tokens": 0,
+      "planner_reserved_tokens": 0,
+      "coder_calls": 161,
+      "coder_prompt_tokens": 530355,
+      "coder_completion_tokens": 96660,
+      "coder_reserved_tokens": 0
+    },
+    {
+      "run": "dev18-search24-r1",
+      "method": "bestfs",
+      "selected": 18,
+      "solved": 1,
+      "calls": 355,
+      "output_tokens": 143466,
+      "verifier_calls": 141,
+      "seconds": 787.9934213970005,
+      "statuses": {
+        "model_budget": 14,
+        "context_limit": 2,
+        "solved": 1,
+        "unsolved": 1
+      },
+      "candidate_statuses": {
+        "proof_failed": 38,
+        "compiler_failed": 102,
+        "syntax_failed": 51,
+        "unsafe_edit": 47,
+        "verified": 1
+      },
+      "roles": {
+        "planner": {
+          "calls": 74,
+          "prompt_tokens": 223608,
+          "completion_tokens": 10740,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 281,
+          "prompt_tokens": 853060,
+          "completion_tokens": 132726,
+          "reserved_tokens": 0
+        }
+      },
+      "families": {
+        "Anvil": {
+          "solved": 1,
+          "selected": 6
+        },
+        "IronKV": {
+          "solved": 0,
+          "selected": 6
+        },
+        "NodeReplication": {
+          "solved": 0,
+          "selected": 6
+        }
+      },
+      "solved_percent": 5.555555555555555,
+      "generated_candidate_statuses": {
+        "proof_failed": 21,
+        "compiler_failed": 101,
+        "syntax_failed": 51,
+        "unsafe_edit": 47,
+        "verified": 1
+      },
+      "generated_checked": 221,
+      "generated_logical_checks": 22,
+      "generated_logical_percent": 9.95475113122172,
+      "duplicates": 56,
+      "iterations": 76,
+      "proposals": 295,
+      "expanded_states": 74,
+      "sibling_proposals": 221,
+      "rollout_proposals": 0,
+      "max_depth": 3,
+      "max_fanout": 4,
+      "planner_calls": 74,
+      "planner_prompt_tokens": 223608,
+      "planner_completion_tokens": 10740,
+      "planner_reserved_tokens": 0,
+      "coder_calls": 281,
+      "coder_prompt_tokens": 853060,
+      "coder_completion_tokens": 132726,
+      "coder_reserved_tokens": 0
+    },
+    {
+      "run": "dev18-search24-r1",
+      "method": "mcts",
+      "selected": 18,
+      "solved": 0,
+      "calls": 365,
+      "output_tokens": 116501,
+      "verifier_calls": 94,
+      "seconds": 716.7680948049992,
+      "statuses": {
+        "model_budget": 15,
+        "context_limit": 2,
+        "unsolved": 1
+      },
+      "candidate_statuses": {
+        "proof_failed": 43,
+        "syntax_failed": 43,
+        "compiler_failed": 51,
+        "unsafe_edit": 33
+      },
+      "roles": {
+        "planner": {
+          "calls": 158,
+          "prompt_tokens": 497285,
+          "completion_tokens": 22844,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 207,
+          "prompt_tokens": 626219,
+          "completion_tokens": 93657,
+          "reserved_tokens": 0
+        }
+      },
+      "families": {
+        "Anvil": {
+          "solved": 0,
+          "selected": 6
+        },
+        "IronKV": {
+          "solved": 0,
+          "selected": 6
+        },
+        "NodeReplication": {
+          "solved": 0,
+          "selected": 6
+        }
+      },
+      "solved_percent": 0.0,
+      "generated_candidate_statuses": {
+        "syntax_failed": 43,
+        "proof_failed": 26,
+        "compiler_failed": 50,
+        "unsafe_edit": 33
+      },
+      "generated_checked": 152,
+      "generated_logical_checks": 26,
+      "generated_logical_percent": 17.105263157894736,
+      "duplicates": 51,
+      "iterations": 114,
+      "proposals": 217,
+      "expanded_states": 158,
+      "sibling_proposals": 101,
+      "rollout_proposals": 105,
+      "max_depth": 4,
+      "max_fanout": 4,
+      "planner_calls": 158,
+      "planner_prompt_tokens": 497285,
+      "planner_completion_tokens": 22844,
+      "planner_reserved_tokens": 0,
+      "coder_calls": 207,
+      "coder_prompt_tokens": 626219,
+      "coder_completion_tokens": 93657,
+      "coder_reserved_tokens": 0
+    }
+  ],
+  "per_task": [
+    {
+      "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero",
+      "family": "Anvil",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 10,
+      "output_tokens": 4094,
+      "verifier_calls": 6,
+      "seconds": 22.867384933000267,
+      "roles": {
+        "coder": {
+          "calls": 10,
+          "prompt_tokens": 18480,
+          "completion_tokens": 4094,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "compiler_failed": 5,
+        "unsafe_edit": 1,
+        "syntax_failed": 1
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 5,
+        "unsafe_edit": 1,
+        "syntax_failed": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 2 previous errors|can't capture dynamic environment in a fn item": 2,
+        "unsafe_edit:": 1,
+        "syntax_failed:": 1,
+        "compiler_failed:aborting due to 1 previous error|reveal/fuel statement is not allowed here because the function `vstd::multiset::impl&%0::empty` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)": 1,
+        "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 1,
+        "compiler_failed:aborting due to 1 previous error|cannot find attribute `trigger` in this scope": 1
+      },
+      "event_counts": {
+        "candidate": 8,
+        "iteration": 4,
+        "proposal": 10,
+        "context": 7,
+        "model_call": 10,
+        "duplicate": 3
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 10,
+        "expanded_states": 0,
+        "max_depth": 4,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of",
+      "family": "IronKV",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 8,
+      "output_tokens": 3949,
+      "verifier_calls": 5,
+      "seconds": 26.552857681000205,
+      "roles": {
+        "coder": {
+          "calls": 8,
+          "prompt_tokens": 21139,
+          "completion_tokens": 3949,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 2,
+        "compiler_failed": 3,
+        "unsafe_edit": 4
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 3,
+        "unsafe_edit": 4,
+        "proof_failed": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:": 3,
+        "unsafe_edit:": 4,
+        "proof_failed:aborting due to 1 previous error|assertion failed": 1
+      },
+      "event_counts": {
+        "candidate": 9,
+        "iteration": 4,
+        "proposal": 8,
+        "context": 5,
+        "model_call": 8
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 8,
+        "expanded_states": 0,
+        "max_depth": 4,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__tla_exists_equality",
+      "family": "Anvil",
+      "method": "mcts",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 5970,
+      "verifier_calls": 7,
+      "seconds": 49.74519698799986,
+      "roles": {
+        "planner": {
+          "calls": 11,
+          "prompt_tokens": 25345,
+          "completion_tokens": 1349,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 13,
+          "prompt_tokens": 29150,
+          "completion_tokens": 4621,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 7,
+        "syntax_failed": 3
+      },
+      "generated_candidate_statuses": {
+        "syntax_failed": 3,
+        "proof_failed": 6
+      },
+      "diagnostic_patterns": {
+        "syntax_failed:": 3,
+        "proof_failed:aborting due to 1 previous error|assertion failed": 5,
+        "proof_failed:aborting due to 1 previous error|precondition not satisfied": 1
+      },
+      "event_counts": {
+        "candidate": 10,
+        "iteration": 6,
+        "context": 9,
+        "model_call": 24,
+        "expansion": 11,
+        "proposal": 14,
+        "duplicate": 4,
+        "backpropagation": 5
+      },
+      "search": {
+        "iterations": 6,
+        "proposals": 14,
+        "expanded_states": 11,
+        "max_depth": 4,
+        "max_fanout": 4,
+        "sibling_proposals": 5,
+        "rollout_proposals": 8,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid",
+      "family": "NodeReplication",
+      "method": "mcts",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 12196,
+      "verifier_calls": 7,
+      "seconds": 56.22927645499976,
+      "roles": {
+        "planner": {
+          "calls": 11,
+          "prompt_tokens": 43551,
+          "completion_tokens": 1668,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 13,
+          "prompt_tokens": 46629,
+          "completion_tokens": 10528,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 3,
+        "compiler_failed": 4,
+        "unsafe_edit": 5
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 4,
+        "proof_failed": 2,
+        "unsafe_edit": 5
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 19 previous errors; 2 warnings emitted|arguments to this function are incorrect|mismatched types|no method named `get_some` found for enum `std::option::Option` in the current scope": 1,
+        "proof_failed:aborting due to 2 previous errors; 3 warnings emitted|assertion failed": 1,
+        "unsafe_edit:": 5,
+        "compiler_failed:aborting due to 3 previous errors; 4 warnings emitted|arguments to this function are incorrect|mismatched types|type annotations needed": 1,
+        "compiler_failed:aborting due to 9 previous errors; 4 warnings emitted|mismatched types": 2,
+        "proof_failed:aborting due to 3 previous errors; 4 warnings emitted|assertion failed": 1
+      },
+      "event_counts": {
+        "candidate": 12,
+        "iteration": 7,
+        "context": 7,
+        "model_call": 24,
+        "expansion": 11,
+        "proposal": 14,
+        "backpropagation": 6,
+        "duplicate": 2
+      },
+      "search": {
+        "iterations": 7,
+        "proposals": 14,
+        "expanded_states": 11,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 7,
+        "rollout_proposals": 7,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set",
+      "family": "IronKV",
+      "method": "mcts",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 6233,
+      "verifier_calls": 4,
+      "seconds": 48.67102938700009,
+      "roles": {
+        "planner": {
+          "calls": 11,
+          "prompt_tokens": 53399,
+          "completion_tokens": 1650,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 13,
+          "prompt_tokens": 64911,
+          "completion_tokens": 4583,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 2,
+        "compiler_failed": 2,
+        "syntax_failed": 4
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 2,
+        "syntax_failed": 4,
+        "proof_failed": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 4 previous errors; 8 warnings emitted|mismatched types|type annotations needed": 2,
+        "syntax_failed:": 4,
+        "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|assertion failed": 1
+      },
+      "event_counts": {
+        "candidate": 8,
+        "iteration": 8,
+        "context": 7,
+        "model_call": 24,
+        "expansion": 11,
+        "proposal": 14,
+        "duplicate": 6,
+        "backpropagation": 7
+      },
+      "search": {
+        "iterations": 8,
+        "proposals": 14,
+        "expanded_states": 11,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 7,
+        "rollout_proposals": 6,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective",
+      "family": "IronKV",
+      "method": "mcts",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 6832,
+      "verifier_calls": 8,
+      "seconds": 48.17928968800015,
+      "roles": {
+        "planner": {
+          "calls": 10,
+          "prompt_tokens": 28126,
+          "completion_tokens": 1171,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 14,
+          "prompt_tokens": 38218,
+          "completion_tokens": 5661,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 2,
+        "unsafe_edit": 5,
+        "syntax_failed": 1,
+        "compiler_failed": 6
+      },
+      "generated_candidate_statuses": {
+        "unsafe_edit": 5,
+        "syntax_failed": 1,
+        "compiler_failed": 6,
+        "proof_failed": 1
+      },
+      "diagnostic_patterns": {
+        "unsafe_edit:": 5,
+        "syntax_failed:": 1,
+        "compiler_failed:": 2,
+        "proof_failed:aborting due to 2 previous errors|assertion failed|precondition not satisfied": 1,
+        "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_lengths_determine_split` in this scope|method `lemma_lengths_determine_split` is not a member of trait `Marshalable`": 1,
+        "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_lengths_determine_split` in this scope|method `lemma_lengths_determine_split` is not a member of trait `Marshalable`": 1,
+        "compiler_failed:aborting due to 4 previous errors|cannot find function `lemma_lengths_determine_split` in this scope|method `lemma_lengths_determine_split` is not a member of trait `Marshalable`": 1,
+        "compiler_failed:`vstd::seq::Seq::empty` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`)|aborting due to 1 previous error; 1 warning emitted": 1
+      },
+      "event_counts": {
+        "candidate": 14,
+        "iteration": 8,
+        "context": 8,
+        "model_call": 24,
+        "expansion": 10,
+        "proposal": 14,
+        "backpropagation": 7,
+        "duplicate": 1
+      },
+      "search": {
+        "iterations": 8,
+        "proposals": 14,
+        "expanded_states": 10,
+        "max_depth": 4,
+        "max_fanout": 4,
+        "sibling_proposals": 7,
+        "rollout_proposals": 6,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert",
+      "family": "IronKV",
+      "method": "bestfs",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 5026,
+      "verifier_calls": 11,
+      "seconds": 37.8503674210001,
+      "roles": {
+        "planner": {
+          "calls": 5,
+          "prompt_tokens": 7708,
+          "completion_tokens": 637,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 29263,
+          "completion_tokens": 4389,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 4,
+        "compiler_failed": 7,
+        "syntax_failed": 7
+      },
+      "generated_candidate_statuses": {
+        "proof_failed": 3,
+        "compiler_failed": 7,
+        "syntax_failed": 7
+      },
+      "diagnostic_patterns": {
+        "proof_failed:aborting due to 1 previous error|assertion failed": 2,
+        "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_set_map_insert_commute` in this scope": 4,
+        "syntax_failed:": 7,
+        "compiler_failed:aborting due to 4 previous errors|mismatched types": 1,
+        "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_filter_map_insert` in this scope": 2,
+        "proof_failed:aborting due to 2 previous errors|assertion failed": 1
+      },
+      "event_counts": {
+        "candidate": 18,
+        "iteration": 5,
+        "context": 5,
+        "model_call": 24,
+        "expansion": 5,
+        "proposal": 20,
+        "duplicate": 2
+      },
+      "search": {
+        "iterations": 5,
+        "proposals": 20,
+        "expanded_states": 5,
+        "max_depth": 2,
+        "max_fanout": 4,
+        "sibling_proposals": 15,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__helper_invariants__proof__lemma_always_every_msg_from_vrs_controller_carries_vrs_key",
+      "family": "Anvil",
+      "method": "mcts",
+      "solved": false,
+      "status": "context_limit",
+      "calls": 0,
+      "output_tokens": 0,
+      "verifier_calls": 1,
+      "seconds": 1.7069337790003374,
+      "roles": {},
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1
+      },
+      "generated_candidate_statuses": {},
+      "diagnostic_patterns": {},
+      "event_counts": {
+        "candidate": 1,
+        "iteration": 1,
+        "task_error": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 0,
+        "expanded_states": 0,
+        "max_depth": 0,
+        "max_fanout": 0,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize",
+      "family": "Anvil",
+      "method": "mcts",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 8923,
+      "verifier_calls": 6,
+      "seconds": 46.061730002999866,
+      "roles": {
+        "planner": {
+          "calls": 10,
+          "prompt_tokens": 22565,
+          "completion_tokens": 1394,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 14,
+          "prompt_tokens": 31333,
+          "completion_tokens": 7529,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 3,
+        "compiler_failed": 3,
+        "syntax_failed": 3
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 3,
+        "proof_failed": 2,
+        "syntax_failed": 3
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 2,
+        "proof_failed:aborting due to 1 previous error|assertion failed": 2,
+        "syntax_failed:": 3,
+        "compiler_failed:aborting due to 1 previous error|cannot find value `ex` in this scope": 1
+      },
+      "event_counts": {
+        "candidate": 9,
+        "iteration": 8,
+        "context": 8,
+        "model_call": 24,
+        "expansion": 10,
+        "proposal": 14,
+        "invalid_candidate": 2,
+        "backpropagation": 7,
+        "duplicate": 4
+      },
+      "search": {
+        "iterations": 8,
+        "proposals": 14,
+        "expanded_states": 10,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 7,
+        "rollout_proposals": 6,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set",
+      "family": "IronKV",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 9,
+      "output_tokens": 4897,
+      "verifier_calls": 6,
+      "seconds": 28.031187404999855,
+      "roles": {
+        "coder": {
+          "calls": 9,
+          "prompt_tokens": 48605,
+          "completion_tokens": 4897,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 5,
+        "compiler_failed": 1
+      },
+      "generated_candidate_statuses": {
+        "proof_failed": 4,
+        "compiler_failed": 1
+      },
+      "diagnostic_patterns": {
+        "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|assertion failed": 4,
+        "compiler_failed:aborting due to 2 previous errors|can't use generic parameters from outer item": 1
+      },
+      "event_counts": {
+        "candidate": 6,
+        "iteration": 4,
+        "proposal": 9,
+        "context": 6,
+        "model_call": 9,
+        "duplicate": 4
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 9,
+        "expanded_states": 0,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__helper_invariants__proof__lemma_always_every_msg_from_vrs_controller_carries_vrs_key",
+      "family": "Anvil",
+      "method": "bestfs",
+      "solved": false,
+      "status": "context_limit",
+      "calls": 0,
+      "output_tokens": 0,
+      "verifier_calls": 1,
+      "seconds": 1.666668110000046,
+      "roles": {},
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1
+      },
+      "generated_candidate_statuses": {},
+      "diagnostic_patterns": {},
+      "event_counts": {
+        "candidate": 1,
+        "iteration": 1,
+        "task_error": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 0,
+        "expanded_states": 0,
+        "max_depth": 0,
+        "max_fanout": 0,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set",
+      "family": "NodeReplication",
+      "method": "restart-repair",
+      "solved": true,
+      "status": "solved",
+      "calls": 6,
+      "output_tokens": 1046,
+      "verifier_calls": 6,
+      "seconds": 10.464521652000258,
+      "roles": {
+        "coder": {
+          "calls": 6,
+          "prompt_tokens": 9283,
+          "completion_tokens": 1046,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 2,
+        "compiler_failed": 3,
+        "unsafe_edit": 1,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 3,
+        "proof_failed": 1,
+        "unsafe_edit": 1,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 1 previous error|mismatched types": 1,
+        "proof_failed:aborting due to 1 previous error|postcondition not satisfied": 1,
+        "compiler_failed:aborting due to 1 previous error|reveal/fuel statements require a spec-mode function, got proof-mode function": 1,
+        "unsafe_edit:": 1,
+        "compiler_failed:aborting due to 1 previous error; 1 warning emitted|reveal/fuel statements require a spec-mode function, got proof-mode function": 1,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 7,
+        "iteration": 2,
+        "proposal": 6,
+        "context": 5,
+        "model_call": 6
+      },
+      "search": {
+        "iterations": 2,
+        "proposals": 6,
+        "expanded_states": 0,
+        "max_depth": 4,
+        "max_fanout": 2,
+        "sibling_proposals": 1,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 2,
+          "calls": 6,
+          "verifier_calls": 6,
+          "candidate_index": 6,
+          "seconds": 10.464390619999904
+        }
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique",
+      "family": "IronKV",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 4,
+      "output_tokens": 1657,
+      "verifier_calls": 1,
+      "seconds": 12.04750758199998,
+      "roles": {
+        "coder": {
+          "calls": 4,
+          "prompt_tokens": 7115,
+          "completion_tokens": 1657,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "compiler_failed": 1,
+        "unsafe_edit": 3
+      },
+      "generated_candidate_statuses": {
+        "unsafe_edit": 3
+      },
+      "diagnostic_patterns": {
+        "unsafe_edit:": 3
+      },
+      "event_counts": {
+        "candidate": 4,
+        "iteration": 4,
+        "proposal": 4,
+        "context": 1,
+        "model_call": 4,
+        "duplicate": 1
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 4,
+        "expanded_states": 0,
+        "max_depth": 1,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none",
+      "family": "NodeReplication",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 18,
+      "output_tokens": 14401,
+      "verifier_calls": 16,
+      "seconds": 61.64560680700015,
+      "roles": {
+        "coder": {
+          "calls": 18,
+          "prompt_tokens": 67142,
+          "completion_tokens": 14401,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "unsafe_edit": 2,
+        "compiler_failed": 15
+      },
+      "generated_candidate_statuses": {
+        "unsafe_edit": 2,
+        "compiler_failed": 15
+      },
+      "diagnostic_patterns": {
+        "unsafe_edit:": 2,
+        "compiler_failed:aborting due to 3 previous errors; 9 warnings emitted|mismatched types": 2,
+        "compiler_failed:aborting due to 1 previous error; 9 warnings emitted|mismatched types": 1,
+        "compiler_failed:aborting due to 3 previous errors; 6 warnings emitted|mismatched types": 2,
+        "compiler_failed:aborting due to 1 previous error; 6 warnings emitted|mismatched types": 1,
+        "compiler_failed:aborting due to 4 previous errors; 4 warnings emitted|mismatched types": 2,
+        "compiler_failed:aborting due to 2 previous errors; 4 warnings emitted|mismatched types": 1,
+        "compiler_failed:aborting due to 4 previous errors; 2 warnings emitted|mismatched types": 1,
+        "compiler_failed:aborting due to 3 previous errors; 2 warnings emitted|mismatched types": 1,
+        "compiler_failed:aborting due to 4 previous errors; 6 warnings emitted|arguments to this function are incorrect|mismatched types": 1,
+        "compiler_failed:aborting due to 11 previous errors; 6 warnings emitted|mismatched types": 1,
+        "compiler_failed:aborting due to 7 previous errors; 6 warnings emitted|mismatched types": 1,
+        "compiler_failed:aborting due to 4 previous errors; 4 warnings emitted|arguments to this function are incorrect|mismatched types": 1
+      },
+      "event_counts": {
+        "candidate": 18,
+        "iteration": 4,
+        "proposal": 18,
+        "context": 15,
+        "model_call": 18,
+        "duplicate": 1
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 18,
+        "expanded_states": 0,
+        "max_depth": 6,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize",
+      "family": "Anvil",
+      "method": "bestfs",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 6137,
+      "verifier_calls": 11,
+      "seconds": 45.40260475000014,
+      "roles": {
+        "planner": {
+          "calls": 5,
+          "prompt_tokens": 11453,
+          "completion_tokens": 852,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 44000,
+          "completion_tokens": 5285,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 3,
+        "compiler_failed": 8,
+        "syntax_failed": 4
+      },
+      "generated_candidate_statuses": {
+        "proof_failed": 2,
+        "compiler_failed": 8,
+        "syntax_failed": 4
+      },
+      "diagnostic_patterns": {
+        "proof_failed:aborting due to 1 previous error|assertion failed": 2,
+        "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 4,
+        "compiler_failed:aborting due to 1 previous error|mismatched types": 3,
+        "syntax_failed:": 4,
+        "compiler_failed:aborting due to 1 previous error|can't use generic parameters from outer item": 1
+      },
+      "event_counts": {
+        "candidate": 15,
+        "iteration": 5,
+        "context": 5,
+        "model_call": 24,
+        "expansion": 5,
+        "proposal": 20,
+        "duplicate": 5
+      },
+      "search": {
+        "iterations": 5,
+        "proposals": 20,
+        "expanded_states": 5,
+        "max_depth": 2,
+        "max_fanout": 4,
+        "sibling_proposals": 15,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective",
+      "family": "IronKV",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 15,
+      "output_tokens": 10875,
+      "verifier_calls": 12,
+      "seconds": 49.604565807999734,
+      "roles": {
+        "coder": {
+          "calls": 15,
+          "prompt_tokens": 103897,
+          "completion_tokens": 10875,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 3,
+        "syntax_failed": 1,
+        "compiler_failed": 9
+      },
+      "generated_candidate_statuses": {
+        "syntax_failed": 1,
+        "proof_failed": 2,
+        "compiler_failed": 9
+      },
+      "diagnostic_patterns": {
+        "syntax_failed:": 1,
+        "proof_failed:aborting due to 4 previous errors|assertion failed": 1,
+        "compiler_failed:aborting due to 1 previous error|cannot find value `dst_a_serialized` in this scope": 1,
+        "compiler_failed:aborting due to 2 previous errors|mismatched types": 1,
+        "compiler_failed:`Message` not found|aborting due to 1 previous error": 4,
+        "proof_failed:aborting due to 2 previous errors|assertion failed": 1,
+        "compiler_failed:`view` not found|aborting due to 1 previous error; 2 warnings emitted": 1,
+        "compiler_failed:`_view` not found|aborting due to 1 previous error": 1,
+        "compiler_failed:`view` not found|aborting due to 1 previous error": 1
+      },
+      "event_counts": {
+        "candidate": 13,
+        "iteration": 4,
+        "proposal": 15,
+        "context": 12,
+        "model_call": 15,
+        "duplicate": 2,
+        "invalid_candidate": 1
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 15,
+        "expanded_states": 0,
+        "max_depth": 6,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of",
+      "family": "IronKV",
+      "method": "mcts",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 6052,
+      "verifier_calls": 4,
+      "seconds": 37.68264561699971,
+      "roles": {
+        "planner": {
+          "calls": 10,
+          "prompt_tokens": 24448,
+          "completion_tokens": 1041,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 14,
+          "prompt_tokens": 35209,
+          "completion_tokens": 5011,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "compiler_failed": 3,
+        "unsafe_edit": 2,
+        "syntax_failed": 5
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 3,
+        "unsafe_edit": 2,
+        "syntax_failed": 5
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_seq_take_len` in this scope": 1,
+        "unsafe_edit:": 2,
+        "syntax_failed:": 5,
+        "compiler_failed:Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls|aborting due to 1 previous error": 1,
+        "compiler_failed:aborting due to 1 previous error|reveal/fuel statement is not allowed here because the function `vstd::seq::Seq::subrange` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)": 1
+      },
+      "event_counts": {
+        "candidate": 11,
+        "iteration": 8,
+        "context": 8,
+        "model_call": 24,
+        "expansion": 10,
+        "proposal": 14,
+        "backpropagation": 7,
+        "duplicate": 4
+      },
+      "search": {
+        "iterations": 8,
+        "proposals": 14,
+        "expanded_states": 10,
+        "max_depth": 4,
+        "max_fanout": 4,
+        "sibling_proposals": 7,
+        "rollout_proposals": 6,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective",
+      "family": "IronKV",
+      "method": "bestfs",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 12611,
+      "verifier_calls": 14,
+      "seconds": 63.80221167499985,
+      "roles": {
+        "planner": {
+          "calls": 5,
+          "prompt_tokens": 34142,
+          "completion_tokens": 708,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 130462,
+          "completion_tokens": 11903,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 4,
+        "compiler_failed": 10,
+        "unsafe_edit": 2
+      },
+      "generated_candidate_statuses": {
+        "proof_failed": 3,
+        "compiler_failed": 10,
+        "unsafe_edit": 2
+      },
+      "diagnostic_patterns": {
+        "proof_failed:aborting due to 3 previous errors|assertion failed": 2,
+        "compiler_failed:aborting due to 20 previous errors|mismatched types": 1,
+        "compiler_failed:`Message` not found|aborting due to 1 previous error": 2,
+        "unsafe_edit:": 2,
+        "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_serialize_tag_distinct` in this scope": 1,
+        "compiler_failed:`ghost_serialize` not found|aborting due to 1 previous error": 2,
+        "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_different_tags_differ` in this scope": 1,
+        "compiler_failed:aborting due to 12 previous errors|mismatched types": 2,
+        "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_variant_equality` in this scope": 1,
+        "proof_failed:aborting due to 2 previous errors|assertion failed|precondition not satisfied": 1
+      },
+      "event_counts": {
+        "candidate": 16,
+        "iteration": 5,
+        "context": 5,
+        "model_call": 24,
+        "expansion": 5,
+        "proposal": 20,
+        "duplicate": 4
+      },
+      "search": {
+        "iterations": 5,
+        "proposals": 20,
+        "expanded_states": 5,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 15,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__helper_invariants__proof__lemma_always_every_msg_from_vrs_controller_carries_vrs_key",
+      "family": "Anvil",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "context_limit",
+      "calls": 0,
+      "output_tokens": 0,
+      "verifier_calls": 1,
+      "seconds": 1.8224447390002751,
+      "roles": {},
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1
+      },
+      "generated_candidate_statuses": {},
+      "diagnostic_patterns": {},
+      "event_counts": {
+        "candidate": 1,
+        "iteration": 1,
+        "proposal": 1,
+        "task_error": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 1,
+        "expanded_states": 0,
+        "max_depth": 1,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert",
+      "family": "IronKV",
+      "method": "mcts",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 5899,
+      "verifier_calls": 6,
+      "seconds": 41.33804787200006,
+      "roles": {
+        "planner": {
+          "calls": 11,
+          "prompt_tokens": 23516,
+          "completion_tokens": 1670,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 13,
+          "prompt_tokens": 26587,
+          "completion_tokens": 4229,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 3,
+        "compiler_failed": 3,
+        "unsafe_edit": 1,
+        "syntax_failed": 5
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 3,
+        "unsafe_edit": 1,
+        "syntax_failed": 5,
+        "proof_failed": 2
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_set_map_insert_commute` in this scope": 1,
+        "unsafe_edit:": 1,
+        "syntax_failed:": 5,
+        "compiler_failed:aborting due to 4 previous errors|mismatched types": 1,
+        "proof_failed:aborting due to 1 previous error; 2 warnings emitted|assertion failed": 1,
+        "proof_failed:aborting due to 1 previous error|assertion failed": 1,
+        "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`": 1
+      },
+      "event_counts": {
+        "candidate": 12,
+        "iteration": 6,
+        "context": 9,
+        "model_call": 24,
+        "expansion": 11,
+        "proposal": 14,
+        "backpropagation": 5,
+        "duplicate": 2
+      },
+      "search": {
+        "iterations": 6,
+        "proposals": 14,
+        "expanded_states": 11,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 5,
+        "rollout_proposals": 8,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q",
+      "family": "Anvil",
+      "method": "mcts",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 10017,
+      "verifier_calls": 9,
+      "seconds": 67.303404365,
+      "roles": {
+        "planner": {
+          "calls": 10,
+          "prompt_tokens": 37770,
+          "completion_tokens": 1674,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 14,
+          "prompt_tokens": 49795,
+          "completion_tokens": 8343,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 6,
+        "unsafe_edit": 1,
+        "compiler_failed": 3
+      },
+      "generated_candidate_statuses": {
+        "proof_failed": 5,
+        "unsafe_edit": 1,
+        "compiler_failed": 3
+      },
+      "diagnostic_patterns": {
+        "proof_failed:aborting due to 2 previous errors; 1 warning emitted|assertion failed": 1,
+        "proof_failed:aborting due to 2 previous errors|assertion failed": 4,
+        "unsafe_edit:": 1,
+        "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error; 2 warnings emitted": 1,
+        "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 2
+      },
+      "event_counts": {
+        "candidate": 10,
+        "iteration": 7,
+        "context": 8,
+        "model_call": 24,
+        "expansion": 10,
+        "proposal": 14,
+        "duplicate": 4,
+        "backpropagation": 6,
+        "invalid_candidate": 1
+      },
+      "search": {
+        "iterations": 7,
+        "proposals": 14,
+        "expanded_states": 10,
+        "max_depth": 4,
+        "max_fanout": 4,
+        "sibling_proposals": 6,
+        "rollout_proposals": 7,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid",
+      "family": "NodeReplication",
+      "method": "bestfs",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 13851,
+      "verifier_calls": 15,
+      "seconds": 65.7329926299999,
+      "roles": {
+        "planner": {
+          "calls": 5,
+          "prompt_tokens": 16089,
+          "completion_tokens": 676,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 60881,
+          "completion_tokens": 13175,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 5,
+        "compiler_failed": 10,
+        "unsafe_edit": 4
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 10,
+        "unsafe_edit": 4,
+        "proof_failed": 4
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 4 previous errors; 4 warnings emitted|mismatched types": 1,
+        "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_seq_contains_after_push` in this scope": 2,
+        "compiler_failed:aborting due to 4 previous errors|cannot find function `lemma_filter_len_push` in this scope": 1,
+        "compiler_failed:aborting due to 5 previous errors; 2 warnings emitted|arguments to this function are incorrect|mismatched types|no method named `get_some_0` found for enum `std::option::Option` in the current scope": 1,
+        "unsafe_edit:": 4,
+        "proof_failed:aborting due to 2 previous errors; 4 warnings emitted|assertion failed": 1,
+        "proof_failed:aborting due to 2 previous errors; 5 warnings emitted|assertion failed": 1,
+        "compiler_failed:aborting due to 1 previous error|cannot find function `int_of_nat` in this scope": 1,
+        "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_seq_contains_after_push` in this scope|cannot find function `lemma_seq_contains` in this scope": 1,
+        "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_seq_contains_after_push` in this scope": 1,
+        "compiler_failed:aborting due to 4 previous errors|cannot find function `lemma_filter_push` in this scope": 1,
+        "proof_failed:aborting due to 2 previous errors; 9 warnings emitted|assertion failed": 1,
+        "proof_failed:aborting due to 2 previous errors; 13 warnings emitted|assertion failed": 1,
+        "compiler_failed:aborting due to 1 previous error; 5 warnings emitted|recursive function must have a decreases clause": 1
+      },
+      "event_counts": {
+        "candidate": 19,
+        "iteration": 5,
+        "context": 5,
+        "model_call": 24,
+        "expansion": 5,
+        "proposal": 20,
+        "duplicate": 1
+      },
+      "search": {
+        "iterations": 5,
+        "proposals": 20,
+        "expanded_states": 5,
+        "max_depth": 2,
+        "max_fanout": 4,
+        "sibling_proposals": 15,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective",
+      "family": "IronKV",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 15,
+      "output_tokens": 6945,
+      "verifier_calls": 11,
+      "seconds": 36.78202394800019,
+      "roles": {
+        "coder": {
+          "calls": 15,
+          "prompt_tokens": 42488,
+          "completion_tokens": 6945,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 5,
+        "syntax_failed": 2,
+        "compiler_failed": 6,
+        "unsafe_edit": 2
+      },
+      "generated_candidate_statuses": {
+        "syntax_failed": 2,
+        "compiler_failed": 6,
+        "proof_failed": 4,
+        "unsafe_edit": 2
+      },
+      "diagnostic_patterns": {
+        "syntax_failed:": 2,
+        "compiler_failed:Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls|aborting due to 1 previous error": 1,
+        "proof_failed:aborting due to 2 previous errors|assertion failed": 3,
+        "compiler_failed:Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls|aborting due to 3 previous errors|can't use generic parameters from outer item": 1,
+        "compiler_failed:aborting due to 4 previous errors|mismatched types": 1,
+        "compiler_failed:aborting due to 1 previous error; 4 warnings emitted|reveal/fuel statement is not allowed here because the function `vstd::seq::Seq::len` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)": 1,
+        "compiler_failed:Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls|aborting due to 2 previous errors": 1,
+        "unsafe_edit:": 2,
+        "proof_failed:aborting due to 1 previous error|assertion failed": 1,
+        "compiler_failed:Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls|aborting due to 6 previous errors|can't use generic parameters from outer item": 1
+      },
+      "event_counts": {
+        "candidate": 15,
+        "iteration": 4,
+        "proposal": 15,
+        "context": 12,
+        "model_call": 15,
+        "duplicate": 1
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 15,
+        "expanded_states": 0,
+        "max_depth": 6,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set",
+      "family": "NodeReplication",
+      "method": "bestfs",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 6798,
+      "verifier_calls": 13,
+      "seconds": 40.420548702999895,
+      "roles": {
+        "planner": {
+          "calls": 5,
+          "prompt_tokens": 9082,
+          "completion_tokens": 746,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 35073,
+          "completion_tokens": 6052,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "compiler_failed": 12,
+        "unsafe_edit": 3
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 12,
+        "unsafe_edit": 3
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_finite_set_induct` in this scope": 1,
+        "compiler_failed:aborting due to 4 previous errors|mismatched types": 2,
+        "compiler_failed:aborting due to 1 previous error|mismatched types": 7,
+        "unsafe_edit:": 3,
+        "compiler_failed:aborting due to 5 previous errors|mismatched types": 1,
+        "compiler_failed:aborting due to 1 previous error; 1 warning emitted|reveal/fuel statements require a spec-mode function, got proof-mode function": 1
+      },
+      "event_counts": {
+        "candidate": 16,
+        "iteration": 5,
+        "context": 5,
+        "model_call": 24,
+        "expansion": 5,
+        "proposal": 20,
+        "invalid_candidate": 1,
+        "duplicate": 3
+      },
+      "search": {
+        "iterations": 5,
+        "proposals": 20,
+        "expanded_states": 5,
+        "max_depth": 2,
+        "max_fanout": 4,
+        "sibling_proposals": 15,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+      "family": "NodeReplication",
+      "method": "bestfs",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 11148,
+      "verifier_calls": 12,
+      "seconds": 60.6239687289999,
+      "roles": {
+        "planner": {
+          "calls": 5,
+          "prompt_tokens": 16211,
+          "completion_tokens": 673,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 62028,
+          "completion_tokens": 10475,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 2,
+        "compiler_failed": 10,
+        "syntax_failed": 5,
+        "unsafe_edit": 1
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 10,
+        "syntax_failed": 5,
+        "proof_failed": 1,
+        "unsafe_edit": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 1 previous error|can't use generic parameters from outer item": 5,
+        "syntax_failed:": 5,
+        "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_LogRangeMatchesQueue_reveal` in this scope": 1,
+        "compiler_failed:aborting due to 1 previous error|recursive function must have a decreases clause": 3,
+        "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_reveal_LogRangeMatchesQueue` in this scope": 1,
+        "proof_failed:aborting due to 2 previous errors|assertion failed": 1,
+        "unsafe_edit:": 1
+      },
+      "event_counts": {
+        "candidate": 18,
+        "iteration": 5,
+        "context": 5,
+        "model_call": 24,
+        "expansion": 5,
+        "proposal": 20,
+        "duplicate": 2
+      },
+      "search": {
+        "iterations": 5,
+        "proposals": 20,
+        "expanded_states": 5,
+        "max_depth": 2,
+        "max_fanout": 4,
+        "sibling_proposals": 15,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective",
+      "family": "IronKV",
+      "method": "mcts",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 10088,
+      "verifier_calls": 8,
+      "seconds": 64.96603758699985,
+      "roles": {
+        "planner": {
+          "calls": 11,
+          "prompt_tokens": 82454,
+          "completion_tokens": 1496,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 13,
+          "prompt_tokens": 93103,
+          "completion_tokens": 8592,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 3,
+        "compiler_failed": 5,
+        "unsafe_edit": 1
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 5,
+        "unsafe_edit": 1,
+        "proof_failed": 2
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 20 previous errors|mismatched types": 1,
+        "compiler_failed:aborting due to 14 previous errors|mismatched types": 1,
+        "compiler_failed:aborting due to 12 previous errors|mismatched types": 1,
+        "unsafe_edit:": 1,
+        "proof_failed:aborting due to 3 previous errors|assertion failed": 1,
+        "proof_failed:aborting due to 3 previous errors|assertion failed|precondition not satisfied": 1,
+        "compiler_failed:`ghost_serialize` not found|aborting due to 1 previous error": 2
+      },
+      "event_counts": {
+        "candidate": 9,
+        "iteration": 6,
+        "context": 8,
+        "model_call": 24,
+        "expansion": 11,
+        "proposal": 14,
+        "backpropagation": 5,
+        "invalid_candidate": 1,
+        "duplicate": 4
+      },
+      "search": {
+        "iterations": 6,
+        "proposals": 14,
+        "expanded_states": 11,
+        "max_depth": 4,
+        "max_fanout": 4,
+        "sibling_proposals": 6,
+        "rollout_proposals": 8,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of",
+      "family": "IronKV",
+      "method": "bestfs",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 4394,
+      "verifier_calls": 6,
+      "seconds": 34.69309854099993,
+      "roles": {
+        "planner": {
+          "calls": 5,
+          "prompt_tokens": 12408,
+          "completion_tokens": 551,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 47554,
+          "completion_tokens": 3843,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "syntax_failed": 3,
+        "compiler_failed": 5,
+        "unsafe_edit": 5
+      },
+      "generated_candidate_statuses": {
+        "syntax_failed": 3,
+        "compiler_failed": 5,
+        "unsafe_edit": 5
+      },
+      "diagnostic_patterns": {
+        "syntax_failed:": 3,
+        "compiler_failed:": 1,
+        "unsafe_edit:": 5,
+        "compiler_failed:aborting due to 1 previous error; 1 warning emitted|reveal/fuel statement is not allowed here because the function `vstd::seq::Seq::subrange` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)": 4
+      },
+      "event_counts": {
+        "candidate": 14,
+        "iteration": 5,
+        "context": 5,
+        "model_call": 24,
+        "expansion": 5,
+        "proposal": 20,
+        "duplicate": 6
+      },
+      "search": {
+        "iterations": 5,
+        "proposals": 20,
+        "expanded_states": 5,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 15,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__liveness__proof__spec_before_phase_n_entails_true_leads_to_current_state_matches",
+      "family": "Anvil",
+      "method": "bestfs",
+      "solved": false,
+      "status": "context_limit",
+      "calls": 0,
+      "output_tokens": 0,
+      "verifier_calls": 1,
+      "seconds": 2.2506943250000404,
+      "roles": {},
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1
+      },
+      "generated_candidate_statuses": {},
+      "diagnostic_patterns": {},
+      "event_counts": {
+        "candidate": 1,
+        "iteration": 1,
+        "task_error": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 0,
+        "expanded_states": 0,
+        "max_depth": 0,
+        "max_fanout": 0,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+      "family": "NodeReplication",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 8,
+      "output_tokens": 4066,
+      "verifier_calls": 4,
+      "seconds": 22.650931090000086,
+      "roles": {
+        "coder": {
+          "calls": 8,
+          "prompt_tokens": 25407,
+          "completion_tokens": 4066,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "compiler_failed": 3,
+        "syntax_failed": 1
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 3,
+        "syntax_failed": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 1 previous error|can't use generic parameters from outer item": 3,
+        "syntax_failed:": 1
+      },
+      "event_counts": {
+        "candidate": 5,
+        "iteration": 4,
+        "proposal": 8,
+        "context": 5,
+        "model_call": 8,
+        "duplicate": 4
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 8,
+        "expanded_states": 0,
+        "max_depth": 2,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__liveness__proof__spec_before_phase_n_entails_true_leads_to_current_state_matches",
+      "family": "Anvil",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "context_limit",
+      "calls": 0,
+      "output_tokens": 0,
+      "verifier_calls": 1,
+      "seconds": 2.2037826569999197,
+      "roles": {},
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1
+      },
+      "generated_candidate_statuses": {},
+      "diagnostic_patterns": {},
+      "event_counts": {
+        "candidate": 1,
+        "iteration": 1,
+        "proposal": 1,
+        "task_error": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 1,
+        "expanded_states": 0,
+        "max_depth": 1,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero",
+      "family": "Anvil",
+      "method": "bestfs",
+      "solved": true,
+      "status": "solved",
+      "calls": 14,
+      "output_tokens": 3789,
+      "verifier_calls": 5,
+      "seconds": 23.28864470999997,
+      "roles": {
+        "planner": {
+          "calls": 3,
+          "prompt_tokens": 5486,
+          "completion_tokens": 403,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 11,
+          "prompt_tokens": 20044,
+          "completion_tokens": 3386,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "syntax_failed": 3,
+        "unsafe_edit": 1,
+        "compiler_failed": 3,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "syntax_failed": 3,
+        "unsafe_edit": 1,
+        "compiler_failed": 3,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "syntax_failed:": 3,
+        "unsafe_edit:": 1,
+        "compiler_failed:aborting due to 2 previous errors|can't use generic parameters from outer item": 1,
+        "compiler_failed:aborting due to 1 previous error|can't capture dynamic environment in a fn item": 1,
+        "compiler_failed:aborting due to 2 previous errors|mismatched types": 1,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 9,
+        "iteration": 3,
+        "context": 3,
+        "model_call": 14,
+        "expansion": 3,
+        "proposal": 11,
+        "duplicate": 3
+      },
+      "search": {
+        "iterations": 3,
+        "proposals": 11,
+        "expanded_states": 3,
+        "max_depth": 2,
+        "max_fanout": 4,
+        "sibling_proposals": 8,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 3,
+          "calls": 14,
+          "verifier_calls": 5,
+          "candidate_index": 8,
+          "seconds": 23.28852299099981
+        }
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__liveness__proof__spec_before_phase_n_entails_true_leads_to_current_state_matches",
+      "family": "Anvil",
+      "method": "mcts",
+      "solved": false,
+      "status": "context_limit",
+      "calls": 0,
+      "output_tokens": 0,
+      "verifier_calls": 1,
+      "seconds": 2.2745775629996388,
+      "roles": {},
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1
+      },
+      "generated_candidate_statuses": {},
+      "diagnostic_patterns": {},
+      "event_counts": {
+        "candidate": 1,
+        "iteration": 1,
+        "task_error": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 0,
+        "expanded_states": 0,
+        "max_depth": 0,
+        "max_fanout": 0,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__tla_exists_equality",
+      "family": "Anvil",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 9,
+      "output_tokens": 4671,
+      "verifier_calls": 6,
+      "seconds": 24.503563756999938,
+      "roles": {
+        "coder": {
+          "calls": 9,
+          "prompt_tokens": 22189,
+          "completion_tokens": 4671,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 2,
+        "compiler_failed": 4
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 4,
+        "proof_failed": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 2 previous errors|expected value, found struct `Execution`|expected value, found struct `TempPred`": 1,
+        "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose": 2,
+        "proof_failed:aborting due to 1 previous error|assertion failed": 1,
+        "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 1
+      },
+      "event_counts": {
+        "candidate": 6,
+        "iteration": 4,
+        "proposal": 9,
+        "context": 6,
+        "model_call": 9,
+        "duplicate": 4
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 9,
+        "expanded_states": 0,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+      "family": "NodeReplication",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 8,
+      "output_tokens": 6575,
+      "verifier_calls": 5,
+      "seconds": 24.218461382999976,
+      "roles": {
+        "coder": {
+          "calls": 8,
+          "prompt_tokens": 22339,
+          "completion_tokens": 6575,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 5,
+        "unsafe_edit": 3
+      },
+      "generated_candidate_statuses": {
+        "unsafe_edit": 3,
+        "proof_failed": 4
+      },
+      "diagnostic_patterns": {
+        "unsafe_edit:": 3,
+        "proof_failed:aborting due to 1 previous error|assertion failed": 2,
+        "proof_failed:aborting due to 2 previous errors|assertion failed": 2
+      },
+      "event_counts": {
+        "candidate": 8,
+        "iteration": 4,
+        "proposal": 8,
+        "context": 5,
+        "model_call": 8,
+        "duplicate": 1
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 8,
+        "expanded_states": 0,
+        "max_depth": 5,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q",
+      "family": "Anvil",
+      "method": "bestfs",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 18168,
+      "verifier_calls": 4,
+      "seconds": 97.02056329900006,
+      "roles": {
+        "planner": {
+          "calls": 5,
+          "prompt_tokens": 18536,
+          "completion_tokens": 869,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 70512,
+          "completion_tokens": 17299,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "syntax_failed": 10,
+        "compiler_failed": 3,
+        "unsafe_edit": 3
+      },
+      "generated_candidate_statuses": {
+        "syntax_failed": 10,
+        "compiler_failed": 3,
+        "unsafe_edit": 3
+      },
+      "diagnostic_patterns": {
+        "syntax_failed:": 10,
+        "compiler_failed:aborting due to 2 previous errors|can't use generic parameters from outer item": 1,
+        "unsafe_edit:": 3,
+        "compiler_failed:aborting due to 2 previous errors|cannot find function `reveal_temp_pred_and` in this scope|cannot find function `reveal_temp_pred_suffix` in this scope": 1,
+        "compiler_failed:`suffix` not found|aborting due to 1 previous error": 1
+      },
+      "event_counts": {
+        "candidate": 17,
+        "iteration": 5,
+        "context": 5,
+        "model_call": 24,
+        "expansion": 5,
+        "proposal": 20,
+        "invalid_candidate": 1,
+        "duplicate": 2
+      },
+      "search": {
+        "iterations": 5,
+        "proposals": 20,
+        "expanded_states": 5,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 15,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective",
+      "family": "IronKV",
+      "method": "bestfs",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 10395,
+      "verifier_calls": 11,
+      "seconds": 56.678526229,
+      "roles": {
+        "planner": {
+          "calls": 5,
+          "prompt_tokens": 12061,
+          "completion_tokens": 725,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 46367,
+          "completion_tokens": 9670,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 5,
+        "unsafe_edit": 4,
+        "compiler_failed": 6,
+        "syntax_failed": 1
+      },
+      "generated_candidate_statuses": {
+        "proof_failed": 4,
+        "unsafe_edit": 4,
+        "compiler_failed": 6,
+        "syntax_failed": 1
+      },
+      "diagnostic_patterns": {
+        "proof_failed:aborting due to 2 previous errors|assertion failed": 3,
+        "proof_failed:aborting due to 2 previous errors|precondition not satisfied": 1,
+        "unsafe_edit:": 4,
+        "compiler_failed:": 2,
+        "syntax_failed:": 1,
+        "compiler_failed:aborting due to 1 previous error|no function or associated item named `lemma_equal_serializations_imply_equal_components` found for tuple `(T, U)` in the current scope": 1,
+        "compiler_failed:Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls|aborting due to 4 previous errors|can't use generic parameters from outer item": 1,
+        "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_add_seq_eq` in this scope": 1,
+        "compiler_failed:aborting due to 4 previous errors|cannot find function `lemma_concat_injective` in this scope|method `lemma_concat_injective` is not a member of trait `Marshalable`|the name `T` is already used for a generic parameter in this item's generic parameters|the name `U` is already used for a generic parameter in this item's generic parameters": 1
+      },
+      "event_counts": {
+        "candidate": 16,
+        "iteration": 5,
+        "context": 5,
+        "model_call": 24,
+        "expansion": 5,
+        "proposal": 20,
+        "invalid_candidate": 1,
+        "duplicate": 3
+      },
+      "search": {
+        "iterations": 5,
+        "proposals": 20,
+        "expanded_states": 5,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 15,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+      "family": "NodeReplication",
+      "method": "bestfs",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 5,
+      "output_tokens": 1490,
+      "verifier_calls": 1,
+      "seconds": 8.305815502000314,
+      "roles": {
+        "planner": {
+          "calls": 1,
+          "prompt_tokens": 1785,
+          "completion_tokens": 159,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 4,
+          "prompt_tokens": 7246,
+          "completion_tokens": 1331,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "unsafe_edit": 4
+      },
+      "generated_candidate_statuses": {
+        "unsafe_edit": 4
+      },
+      "diagnostic_patterns": {
+        "unsafe_edit:": 4
+      },
+      "event_counts": {
+        "candidate": 5,
+        "iteration": 1,
+        "context": 1,
+        "model_call": 5,
+        "expansion": 1,
+        "proposal": 4
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 4,
+        "expanded_states": 1,
+        "max_depth": 1,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue",
+      "family": "NodeReplication",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 9,
+      "output_tokens": 5969,
+      "verifier_calls": 6,
+      "seconds": 29.47010073299998,
+      "roles": {
+        "coder": {
+          "calls": 9,
+          "prompt_tokens": 30336,
+          "completion_tokens": 5969,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 4,
+        "compiler_failed": 2,
+        "unsafe_edit": 1
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 2,
+        "unsafe_edit": 1,
+        "proof_failed": 3
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 2 previous errors|can't use generic parameters from outer item": 2,
+        "unsafe_edit:": 1,
+        "proof_failed:aborting due to 1 previous error|assertion failed": 2,
+        "proof_failed:aborting due to 2 previous errors|assertion failed": 1
+      },
+      "event_counts": {
+        "candidate": 7,
+        "iteration": 4,
+        "proposal": 9,
+        "context": 6,
+        "model_call": 9,
+        "duplicate": 3
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 9,
+        "expanded_states": 0,
+        "max_depth": 4,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+      "family": "NodeReplication",
+      "method": "mcts",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 5,
+      "output_tokens": 2394,
+      "verifier_calls": 1,
+      "seconds": 11.00567344000001,
+      "roles": {
+        "planner": {
+          "calls": 1,
+          "prompt_tokens": 1782,
+          "completion_tokens": 143,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 4,
+          "prompt_tokens": 7219,
+          "completion_tokens": 2251,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "unsafe_edit": 4
+      },
+      "generated_candidate_statuses": {
+        "unsafe_edit": 4
+      },
+      "diagnostic_patterns": {
+        "unsafe_edit:": 4
+      },
+      "event_counts": {
+        "candidate": 5,
+        "iteration": 4,
+        "context": 1,
+        "model_call": 5,
+        "expansion": 1,
+        "proposal": 4,
+        "backpropagation": 4
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 4,
+        "expanded_states": 1,
+        "max_depth": 1,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique",
+      "family": "IronKV",
+      "method": "mcts",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 7364,
+      "verifier_calls": 1,
+      "seconds": 44.838768573999914,
+      "roles": {
+        "planner": {
+          "calls": 10,
+          "prompt_tokens": 18329,
+          "completion_tokens": 1847,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 14,
+          "prompt_tokens": 25650,
+          "completion_tokens": 5517,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "compiler_failed": 1,
+        "syntax_failed": 8,
+        "unsafe_edit": 5
+      },
+      "generated_candidate_statuses": {
+        "syntax_failed": 8,
+        "unsafe_edit": 5
+      },
+      "diagnostic_patterns": {
+        "syntax_failed:": 8,
+        "unsafe_edit:": 5
+      },
+      "event_counts": {
+        "candidate": 14,
+        "iteration": 8,
+        "context": 7,
+        "model_call": 24,
+        "expansion": 10,
+        "proposal": 14,
+        "backpropagation": 7,
+        "duplicate": 1
+      },
+      "search": {
+        "iterations": 8,
+        "proposals": 14,
+        "expanded_states": 10,
+        "max_depth": 4,
+        "max_fanout": 4,
+        "sibling_proposals": 8,
+        "rollout_proposals": 6,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set",
+      "family": "IronKV",
+      "method": "bestfs",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 13423,
+      "verifier_calls": 5,
+      "seconds": 71.05911995899987,
+      "roles": {
+        "planner": {
+          "calls": 5,
+          "prompt_tokens": 25989,
+          "completion_tokens": 798,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 98164,
+          "completion_tokens": 12625,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 2,
+        "compiler_failed": 3,
+        "syntax_failed": 6,
+        "unsafe_edit": 1
+      },
+      "generated_candidate_statuses": {
+        "proof_failed": 1,
+        "compiler_failed": 3,
+        "syntax_failed": 6,
+        "unsafe_edit": 1
+      },
+      "diagnostic_patterns": {
+        "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|postcondition not satisfied": 1,
+        "compiler_failed:aborting due to 4 previous errors; 8 warnings emitted|mismatched types|type annotations needed": 2,
+        "syntax_failed:": 6,
+        "compiler_failed:aborting due to 1 previous error|the name `K` is already used for a generic parameter in this item's generic parameters": 1,
+        "unsafe_edit:": 1
+      },
+      "event_counts": {
+        "candidate": 12,
+        "iteration": 5,
+        "context": 5,
+        "model_call": 24,
+        "expansion": 5,
+        "proposal": 20,
+        "duplicate": 7,
+        "invalid_candidate": 1
+      },
+      "search": {
+        "iterations": 5,
+        "proposals": 20,
+        "expanded_states": 5,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 15,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__tla_exists_equality",
+      "family": "Anvil",
+      "method": "bestfs",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 8374,
+      "verifier_calls": 11,
+      "seconds": 41.759480661,
+      "roles": {
+        "planner": {
+          "calls": 5,
+          "prompt_tokens": 11776,
+          "completion_tokens": 622,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 45366,
+          "completion_tokens": 7752,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 3,
+        "compiler_failed": 8,
+        "syntax_failed": 3
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 8,
+        "syntax_failed": 3,
+        "proof_failed": 2
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose": 2,
+        "syntax_failed:": 3,
+        "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 4,
+        "compiler_failed:aborting due to 2 previous errors|cannot find value `implies` in this scope": 1,
+        "compiler_failed:aborting due to 1 previous error|this function takes 2 arguments but 4 arguments were supplied": 1,
+        "proof_failed:aborting due to 1 previous error|precondition not satisfied": 1,
+        "proof_failed:aborting due to 1 previous error|assertion failed": 1
+      },
+      "event_counts": {
+        "candidate": 14,
+        "iteration": 5,
+        "context": 5,
+        "model_call": 24,
+        "expansion": 5,
+        "proposal": 20,
+        "duplicate": 6
+      },
+      "search": {
+        "iterations": 5,
+        "proposals": 20,
+        "expanded_states": 5,
+        "max_depth": 2,
+        "max_fanout": 4,
+        "sibling_proposals": 15,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none",
+      "family": "NodeReplication",
+      "method": "bestfs",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 11963,
+      "verifier_calls": 12,
+      "seconds": 55.62148317200035,
+      "roles": {
+        "planner": {
+          "calls": 5,
+          "prompt_tokens": 16741,
+          "completion_tokens": 782,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 64050,
+          "completion_tokens": 11181,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 2,
+        "compiler_failed": 10,
+        "unsafe_edit": 7
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 10,
+        "unsafe_edit": 7,
+        "proof_failed": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 3 previous errors; 4 warnings emitted|mismatched types": 2,
+        "compiler_failed:aborting due to 2 previous errors; 4 warnings emitted|mismatched types": 2,
+        "compiler_failed:aborting due to 2 previous errors; 4 warnings emitted|no function or associated item named `singleton` found for struct `vstd::seq::Seq` in the current scope": 1,
+        "unsafe_edit:": 7,
+        "proof_failed:aborting due to 2 previous errors; 4 warnings emitted|assertion failed": 1,
+        "compiler_failed:aborting due to 2 previous errors; 2 warnings emitted|mismatched types": 1,
+        "compiler_failed:aborting due to 1 previous error; 4 warnings emitted|mismatched types": 1,
+        "compiler_failed:aborting due to 1 previous error; 3 warnings emitted|recursive function must have a decreases clause": 1,
+        "compiler_failed:aborting due to 2 previous errors; 3 warnings emitted|arguments to this function are incorrect|mismatched types": 1,
+        "compiler_failed:aborting due to 2 previous errors; 3 warnings emitted|mismatched types": 1
+      },
+      "event_counts": {
+        "candidate": 19,
+        "iteration": 5,
+        "context": 5,
+        "model_call": 24,
+        "expansion": 5,
+        "proposal": 20,
+        "duplicate": 1
+      },
+      "search": {
+        "iterations": 5,
+        "proposals": 20,
+        "expanded_states": 5,
+        "max_depth": 2,
+        "max_fanout": 4,
+        "sibling_proposals": 15,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero",
+      "family": "Anvil",
+      "method": "mcts",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 5852,
+      "verifier_calls": 6,
+      "seconds": 36.446828560000085,
+      "roles": {
+        "planner": {
+          "calls": 11,
+          "prompt_tokens": 22412,
+          "completion_tokens": 1722,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 13,
+          "prompt_tokens": 24845,
+          "completion_tokens": 4130,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 5,
+        "syntax_failed": 6,
+        "compiler_failed": 1
+      },
+      "generated_candidate_statuses": {
+        "syntax_failed": 6,
+        "compiler_failed": 1,
+        "proof_failed": 4
+      },
+      "diagnostic_patterns": {
+        "syntax_failed:": 6,
+        "compiler_failed:aborting due to 1 previous error|reveal/fuel statement is not allowed here because the function `vstd::multiset::impl&%0::empty` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)": 1,
+        "proof_failed:aborting due to 2 previous errors|assertion failed": 4
+      },
+      "event_counts": {
+        "candidate": 12,
+        "iteration": 5,
+        "context": 10,
+        "model_call": 24,
+        "expansion": 11,
+        "proposal": 14,
+        "duplicate": 2,
+        "backpropagation": 4
+      },
+      "search": {
+        "iterations": 5,
+        "proposals": 14,
+        "expanded_states": 11,
+        "max_depth": 4,
+        "max_fanout": 4,
+        "sibling_proposals": 4,
+        "rollout_proposals": 9,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid",
+      "family": "NodeReplication",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 9,
+      "output_tokens": 9270,
+      "verifier_calls": 6,
+      "seconds": 34.54365990699989,
+      "roles": {
+        "coder": {
+          "calls": 9,
+          "prompt_tokens": 29192,
+          "completion_tokens": 9270,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 2,
+        "compiler_failed": 4,
+        "unsafe_edit": 2
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 4,
+        "proof_failed": 1,
+        "unsafe_edit": 2
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 16 previous errors; 3 warnings emitted|mismatched types": 1,
+        "proof_failed:aborting due to 2 previous errors; 3 warnings emitted|assertion failed": 1,
+        "compiler_failed:aborting due to 3 previous errors; 3 warnings emitted|mismatched types": 1,
+        "unsafe_edit:": 2,
+        "compiler_failed:aborting due to 2 previous errors; 4 warnings emitted|arguments to this function are incorrect|mismatched types": 1,
+        "compiler_failed:aborting due to 2 previous errors; 2 warnings emitted|arguments to this function are incorrect|mismatched types": 1
+      },
+      "event_counts": {
+        "candidate": 8,
+        "iteration": 4,
+        "proposal": 9,
+        "context": 6,
+        "model_call": 9,
+        "invalid_candidate": 1,
+        "duplicate": 1
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 9,
+        "expanded_states": 0,
+        "max_depth": 4,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique",
+      "family": "IronKV",
+      "method": "bestfs",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 7025,
+      "verifier_calls": 1,
+      "seconds": 38.18593579800017,
+      "roles": {
+        "planner": {
+          "calls": 5,
+          "prompt_tokens": 8428,
+          "completion_tokens": 927,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 32613,
+          "completion_tokens": 6098,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "compiler_failed": 1,
+        "syntax_failed": 7,
+        "unsafe_edit": 10
+      },
+      "generated_candidate_statuses": {
+        "syntax_failed": 7,
+        "unsafe_edit": 10
+      },
+      "diagnostic_patterns": {
+        "syntax_failed:": 7,
+        "unsafe_edit:": 10
+      },
+      "event_counts": {
+        "candidate": 18,
+        "iteration": 5,
+        "context": 5,
+        "model_call": 24,
+        "expansion": 5,
+        "proposal": 20,
+        "duplicate": 2
+      },
+      "search": {
+        "iterations": 5,
+        "proposals": 20,
+        "expanded_states": 5,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 15,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert",
+      "family": "IronKV",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 12,
+      "output_tokens": 6060,
+      "verifier_calls": 6,
+      "seconds": 31.54175151399977,
+      "roles": {
+        "coder": {
+          "calls": 12,
+          "prompt_tokens": 25622,
+          "completion_tokens": 6060,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 5,
+        "compiler_failed": 1,
+        "syntax_failed": 3
+      },
+      "generated_candidate_statuses": {
+        "proof_failed": 4,
+        "compiler_failed": 1,
+        "syntax_failed": 3
+      },
+      "diagnostic_patterns": {
+        "proof_failed:aborting due to 1 previous error|assertion failed": 1,
+        "compiler_failed:aborting due to 1 previous error|reveal/fuel statement is not allowed here because the function `vstd::set::Set::insert` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)": 1,
+        "proof_failed:aborting due to 2 previous errors|assertion failed": 3,
+        "syntax_failed:": 3
+      },
+      "event_counts": {
+        "candidate": 9,
+        "iteration": 4,
+        "proposal": 12,
+        "context": 9,
+        "model_call": 12,
+        "duplicate": 4
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 12,
+        "expanded_states": 0,
+        "max_depth": 6,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set",
+      "family": "NodeReplication",
+      "method": "mcts",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 4080,
+      "verifier_calls": 9,
+      "seconds": 33.97856672900025,
+      "roles": {
+        "planner": {
+          "calls": 11,
+          "prompt_tokens": 18198,
+          "completion_tokens": 1563,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 13,
+          "prompt_tokens": 21066,
+          "completion_tokens": 2517,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "syntax_failed": 1,
+        "compiler_failed": 8,
+        "unsafe_edit": 1
+      },
+      "generated_candidate_statuses": {
+        "syntax_failed": 1,
+        "compiler_failed": 8,
+        "unsafe_edit": 1
+      },
+      "diagnostic_patterns": {
+        "syntax_failed:": 1,
+        "compiler_failed:aborting due to 1 previous error|mismatched types": 7,
+        "unsafe_edit:": 1,
+        "compiler_failed:aborting due to 1 previous error; 1 warning emitted|reveal/fuel statements require a spec-mode function, got proof-mode function": 1
+      },
+      "event_counts": {
+        "candidate": 11,
+        "iteration": 6,
+        "context": 9,
+        "model_call": 24,
+        "expansion": 11,
+        "proposal": 14,
+        "duplicate": 3,
+        "backpropagation": 5
+      },
+      "search": {
+        "iterations": 6,
+        "proposals": 14,
+        "expanded_states": 11,
+        "max_depth": 4,
+        "max_fanout": 4,
+        "sibling_proposals": 5,
+        "rollout_proposals": 8,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue",
+      "family": "NodeReplication",
+      "method": "bestfs",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 8874,
+      "verifier_calls": 7,
+      "seconds": 43.63069718299994,
+      "roles": {
+        "planner": {
+          "calls": 5,
+          "prompt_tokens": 15713,
+          "completion_tokens": 612,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 59437,
+          "completion_tokens": 8262,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "compiler_failed": 6,
+        "unsafe_edit": 2,
+        "syntax_failed": 2
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 6,
+        "unsafe_edit": 2,
+        "syntax_failed": 2
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 1 previous error|recursive function must have a decreases clause": 3,
+        "compiler_failed:aborting due to 2 previous errors|can't use generic parameters from outer item": 2,
+        "unsafe_edit:": 2,
+        "syntax_failed:": 2,
+        "compiler_failed:aborting due to 1 previous error|can't use generic parameters from outer item": 1
+      },
+      "event_counts": {
+        "candidate": 11,
+        "iteration": 5,
+        "context": 5,
+        "model_call": 24,
+        "expansion": 5,
+        "proposal": 20,
+        "duplicate": 9
+      },
+      "search": {
+        "iterations": 5,
+        "proposals": 20,
+        "expanded_states": 5,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 15,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q",
+      "family": "Anvil",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 7,
+      "output_tokens": 7357,
+      "verifier_calls": 3,
+      "seconds": 34.00621930399984,
+      "roles": {
+        "coder": {
+          "calls": 7,
+          "prompt_tokens": 22609,
+          "completion_tokens": 7357,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 2,
+        "compiler_failed": 1,
+        "syntax_failed": 1,
+        "unsafe_edit": 1
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 1,
+        "syntax_failed": 1,
+        "proof_failed": 1,
+        "unsafe_edit": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 1 previous error; 2 warnings emitted|trigger must be a function call, a field access, or arithmetic operator": 1,
+        "syntax_failed:": 1,
+        "proof_failed:aborting due to 2 previous errors; 1 warning emitted|assertion failed": 1,
+        "unsafe_edit:": 1
+      },
+      "event_counts": {
+        "candidate": 5,
+        "iteration": 4,
+        "proposal": 7,
+        "context": 4,
+        "model_call": 7,
+        "duplicate": 1,
+        "invalid_candidate": 2
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 7,
+        "expanded_states": 0,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+      "family": "NodeReplication",
+      "method": "mcts",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 7769,
+      "verifier_calls": 5,
+      "seconds": 43.50219231999972,
+      "roles": {
+        "planner": {
+          "calls": 11,
+          "prompt_tokens": 33126,
+          "completion_tokens": 1621,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 13,
+          "prompt_tokens": 39611,
+          "completion_tokens": 6148,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "compiler_failed": 4,
+        "syntax_failed": 6
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 4,
+        "syntax_failed": 6
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 1 previous error|can't use generic parameters from outer item": 4,
+        "syntax_failed:": 6
+      },
+      "event_counts": {
+        "candidate": 11,
+        "iteration": 5,
+        "context": 9,
+        "model_call": 24,
+        "expansion": 11,
+        "proposal": 14,
+        "duplicate": 3,
+        "backpropagation": 4
+      },
+      "search": {
+        "iterations": 5,
+        "proposals": 14,
+        "expanded_states": 11,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 5,
+        "rollout_proposals": 9,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none",
+      "family": "NodeReplication",
+      "method": "mcts",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 10633,
+      "verifier_calls": 6,
+      "seconds": 46.820982533999995,
+      "roles": {
+        "planner": {
+          "calls": 9,
+          "prompt_tokens": 32236,
+          "completion_tokens": 1468,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 15,
+          "prompt_tokens": 51009,
+          "completion_tokens": 9165,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "compiler_failed": 5,
+        "unsafe_edit": 7
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 5,
+        "unsafe_edit": 7
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 4 previous errors; 3 warnings emitted|mismatched types": 1,
+        "unsafe_edit:": 7,
+        "compiler_failed:aborting due to 2 previous errors; 5 warnings emitted|mismatched types": 2,
+        "compiler_failed:aborting due to 8 previous errors; 6 warnings emitted|mismatched types": 1,
+        "compiler_failed:aborting due to 1 previous error; 3 warnings emitted|mismatched types": 1
+      },
+      "event_counts": {
+        "candidate": 13,
+        "iteration": 11,
+        "context": 6,
+        "model_call": 24,
+        "expansion": 9,
+        "proposal": 16,
+        "backpropagation": 10,
+        "duplicate": 3
+      },
+      "search": {
+        "iterations": 11,
+        "proposals": 16,
+        "expanded_states": 9,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 10,
+        "rollout_proposals": 5,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue",
+      "family": "NodeReplication",
+      "method": "mcts",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 6199,
+      "verifier_calls": 5,
+      "seconds": 36.01691334399993,
+      "roles": {
+        "planner": {
+          "calls": 10,
+          "prompt_tokens": 30028,
+          "completion_tokens": 1367,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 14,
+          "prompt_tokens": 41884,
+          "completion_tokens": 4832,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 2,
+        "compiler_failed": 3,
+        "syntax_failed": 1,
+        "unsafe_edit": 1
+      },
+      "generated_candidate_statuses": {
+        "proof_failed": 1,
+        "compiler_failed": 3,
+        "syntax_failed": 1,
+        "unsafe_edit": 1
+      },
+      "diagnostic_patterns": {
+        "proof_failed:aborting due to 1 previous error|assertion failed": 1,
+        "compiler_failed:aborting due to 2 previous errors|can't use generic parameters from outer item": 1,
+        "syntax_failed:": 1,
+        "compiler_failed:aborting due to 1 previous error|recursive function must have a decreases clause": 1,
+        "unsafe_edit:": 1,
+        "compiler_failed:aborting due to 2 previous errors|cannot find function `reveal_spec_fn` in this scope": 1
+      },
+      "event_counts": {
+        "candidate": 7,
+        "iteration": 9,
+        "context": 6,
+        "model_call": 24,
+        "expansion": 10,
+        "proposal": 15,
+        "duplicate": 8,
+        "backpropagation": 8
+      },
+      "search": {
+        "iterations": 9,
+        "proposals": 15,
+        "expanded_states": 10,
+        "max_depth": 3,
+        "max_fanout": 4,
+        "sibling_proposals": 9,
+        "rollout_proposals": 6,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize",
+      "family": "Anvil",
+      "method": "restart-repair",
+      "solved": false,
+      "status": "unsolved",
+      "calls": 14,
+      "output_tokens": 4828,
+      "verifier_calls": 10,
+      "seconds": 27.308839556000294,
+      "roles": {
+        "coder": {
+          "calls": 14,
+          "prompt_tokens": 34512,
+          "completion_tokens": 4828,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 48000,
+        "tokens_per_call": 2000,
+        "planner_tokens": 600,
+        "verifier_calls": 32,
+        "seconds": 600,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 5,
+        "compiler_failed": 5,
+        "syntax_failed": 1
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 5,
+        "proof_failed": 4,
+        "syntax_failed": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 1,
+        "proof_failed:aborting due to 1 previous error|assertion failed": 4,
+        "compiler_failed:aborting due to 1 previous error|mismatched types": 2,
+        "compiler_failed:aborting due to 2 previous errors|can't capture dynamic environment in a fn item": 1,
+        "compiler_failed:aborting due to 3 previous errors|can't capture dynamic environment in a fn item": 1,
+        "syntax_failed:": 1
+      },
+      "event_counts": {
+        "candidate": 11,
+        "iteration": 4,
+        "proposal": 14,
+        "context": 11,
+        "model_call": 14,
+        "duplicate": 4
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 14,
+        "expanded_states": 0,
+        "max_depth": 6,
+        "max_fanout": 4,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "dev18-search24-r1"
+    }
+  ]
+}

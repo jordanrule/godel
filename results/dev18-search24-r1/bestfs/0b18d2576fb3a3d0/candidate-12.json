@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "e62bcb0b57e56766c43cdc418bbe3803fe9b490f019dde935aba62d1a1467eb4",
+  "parent_sha256": "a7a9764382dd6b7a5e3124922a1b8f97099ef59443f466e349a78fbb255e3c66",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_variant_equality` in this scope\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-12.rs:501:13\n    |\n501 |             lemma_variant_equality(a, b);\n    |             ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_variant_equality` in this scope\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-12.rs:507:13\n    |\n507 |             lemma_variant_equality(a, b);\n    |             ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_variant_equality` in this scope\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-12.rs:511:13\n    |\n511 |             lemma_variant_equality(a, b);\n    |             ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_variant_equality` in this scope"
+}

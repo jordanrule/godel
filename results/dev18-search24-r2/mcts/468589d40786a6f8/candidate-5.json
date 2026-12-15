@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "8fc3b4ac52312989076c6f9cdcc32b98092d1a09c6d33e506c841c952e422ff4",
+  "parent_sha256": "bd039efc145a73e33a10b8b48b25d88410315637345c97657b3ce454b9de643d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0282]: type annotations needed\n  --> results/dev18-search24-r2/mcts/468589d40786a6f8/candidate-5.rs:13:13\n   |\n13 |         let mut n = 0;\n   |             ^^^^^\n...\n17 |                 n >= 0,\n   |                 - type must be known at this point\n   |\nhelp: consider giving `n` an explicit type\n   |\n13 |         let mut n: /* Type */ = 0;\n   |                  ++++++++++++\n\nerror[E0599]: no method named `view` found for struct `vstd::multiset::Multiset` in the current scope\n  --> results/dev18-search24-r2/mcts/468589d40786a6f8/candidate-5.rs:18:33\n   |\n18 |                 m.len() + n == m@.len(),\n   |                                 ^ method not found in `Multiset<V>`\n\nerror[E0599]: no method named `view` found for struct `vstd::multiset::Multiset` in the current scope\n  --> results/dev18-search24-r2/mcts/468589d40786a6f8/candidate-5.rs:38:22\n   |\n38 |         assert(n == m@.len());\n   |                      ^ method not found in `Multiset<V>`\n\nerror: aborting due to 3 previous errors\n\nSome errors have detailed explanations: E0282, E0599.\nFor more information about an error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|no method named `view` found for struct `vstd::multiset::Multiset` in the current scope|type annotations needed"
+}

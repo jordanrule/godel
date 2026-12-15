@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "68ed97288209d607d4f55dc4d440aa4031e9bd1346761f615558b224244e0a43",
+  "parent_sha256": "a702ea5e2865f0d8e9ccdc83ee5cd59dd434ed605161ebf4c2e76163bc762a64",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0434]: can't capture dynamic environment in a fn item\n  --> results/dev18-search24-r1/restart-repair/468589d40786a6f8/candidate-2.rs:13:24\n   |\n13 |                 reveal(m);\n   |                        ^\n   |\n   = help: use the `|| { ... }` closure form instead\n\nerror[E0434]: can't capture dynamic environment in a fn item\n  --> results/dev18-search24-r1/restart-repair/468589d40786a6f8/candidate-2.rs:24:20\n   |\n24 |             reveal(m);\n   |                    ^\n   |\n   = help: use the `|| { ... }` closure form instead\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0434`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|can't capture dynamic environment in a fn item"
+}

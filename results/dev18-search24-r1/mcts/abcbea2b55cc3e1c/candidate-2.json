@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "8ad42b1dd2c226c8f3031b0377c61b73f92f586ad3646db05413e0ad53f95c51",
+  "parent_sha256": "6e3a36c812d2bc79d2659e16740eb458e800d59da3841adf5aa33693827c133b",
+  "status": "syntax_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Parse error: expected parentheses\n",
+        "status": "parse_error"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Parse error: expected parentheses\n",
+    "status": "parse_error"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "syntax_failed:"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "d20b3c756ef9b7a2540c9a2d0aeb345fb2c70dcb5807be05e7412827ce9a3aff",
+  "parent_sha256": "7430f8627a8a78777c74cda6c1c0b0e94ae7f895e6df8907b9063d088033291f",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n  --> results/dev18-search24-r1/bestfs/5d85525485c94fe5/candidate-10.rs:81:35\n   |\n81 |         let left = lift_state(|t| exists |a| f(a, t)).satisfied_by(ex);\n   |                                   ^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error"
+}

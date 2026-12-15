@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "1dfaa1407abad4e0d7549604bc199f9d33f0fdbe058b46ced38abaab4d2712e5",
+  "parent_sha256": "ca59a11432fe4bebb37755903d31915808890e0a0bf752235e6460180ebab28d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0403]: the name `T` is already used for a generic parameter in this item's generic parameters\n   --> results/dev18-search24-r3/bestfs/82d92555b321ad34/candidate-6.rs:136:56\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - first use of `T`\n...\n136 | proof fn lemma_serialization_is_not_a_prefix_of_helper<T, U>(&self, other: &Self)\n    |                                                        ^ already used\n\nerror[E0403]: the name `U` is already used for a generic parameter in this item's generic parameters\n   --> results/dev18-search24-r3/bestfs/82d92555b321ad34/candidate-6.rs:136:59\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - first use of `U`\n...\n136 | proof fn lemma_serialization_is_not_a_prefix_of_helper<T, U>(&self, other: &Self)\n    |                                                           ^ already used\n\nerror[E0407]: method `lemma_serialization_is_not_a_prefix_of_helper` is not a member of trait `Marshalable`\n   --> results/dev18-search24-r3/bestfs/82d92555b321ad34/candidate-6.rs:136:7\n    |\n136 |   proof fn lemma_serialization_is_not_a_prefix_of_helper<T, U>(&self, other: &Self)\n    |         ^  --------------------------------------------- help: there is an associated function with a similar name: `lemma_serialization_is_not_a_prefix_of`\n    |  _______|\n    | |\n137 | |     requires\n138 | |         self.is_marshalable(),\n139 | |         other.is_marshalable(),\n...   |\n148 | |     self.lemma_serialization_is_not_a_prefix_of(self, other);\n149 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0425]: cannot find function `lemma_serialization_is_not_a_prefix_of_helper` in this scope\n   --> results/dev18-search24-r3/bestfs/82d92555b321ad34/candidate-6.rs:160:9\n    |\n160 |         lemma_serialization_is_not_a_prefix_of_helper(self, other);\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-------------\n    |         |\n    |         help: try calling `lemma_serialization_is_not_a_prefix_of_helper` as a method: `self.lemma_serialization_is_not_a_prefix_of_helper(other)`\n\nerror: aborting due to 4 previous errors\n\nSome errors have detailed explanations: E0403, E0407, E0425.\nFor more information about an error, try `rustc --explain E0403`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|cannot find function `lemma_serialization_is_not_a_prefix_of_helper` in this scope|method `lemma_serialization_is_not_a_prefix_of_helper` is not a member of trait `Marshalable`|the name `T` is already used for a generic parameter in this item's generic parameters|the name `U` is already used for a generic parameter in this item's generic parameters"
+}

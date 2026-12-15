@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "b286aea41f0933e48bdb9ffab7942d2ce945a09dd488975d694d9c7189936067",
+  "parent_sha256": "fbd820ff47c1474179435dd99c6a0c68397727f6e3a15e8d4446921bc400858c",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: `ghost_serialize` not found\n   --> results/dev18-search24-r1/mcts/0b18d2576fb3a3d0/candidate-7.rs:508:21\n    |\n508 |                     reveal(CSingleMessage::ghost_serialize);\n    |                     ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:`ghost_serialize` not found|aborting due to 1 previous error"
+}

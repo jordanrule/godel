@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "a9b402067c7fc6043e53f373c0ebc21797c00739d40723abb57ae953f5c4225f",
+  "parent_sha256": "1a7b5f2fea84018e9be2590a13f6fc57d50324a380ac8ff16f977bc117df625d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `satisfied_by` found for struct `Execution` in the current scope\n   --> results/dev18-search24-r3/restart-repair/aecee4046f12d600/candidate-7.rs:108:41\n    |\n8   | pub struct Execution<T> {\n    | ----------------------- method `satisfied_by` not found for this struct\n...\n108 |                     assert(ex.suffix(0).satisfied_by(ex) == p(0).satisfied_by(ex));\n    |                                         ^^^^^^^^^^^^ method not found in `Execution<T>`\n\nerror[E0599]: no method named `satisfied_by` found for struct `Execution` in the current scope\n   --> results/dev18-search24-r3/restart-repair/aecee4046f12d600/candidate-7.rs:109:41\n    |\n8   | pub struct Execution<T> {\n    | ----------------------- method `satisfied_by` not found for this struct\n...\n109 |                     assert(ex.suffix(0).satisfied_by(ex) == p(0).satisfied_by(ex));\n    |                                         ^^^^^^^^^^^^ method not found in `Execution<T>`\n\nerror[E0599]: no method named `satisfied_by` found for struct `Execution` in the current scope\n   --> results/dev18-search24-r3/restart-repair/aecee4046f12d600/candidate-7.rs:110:41\n    |\n8   | pub struct Execution<T> {\n    | ----------------------- method `satisfied_by` not found for this struct\n...\n110 |                     assert(ex.suffix(0).satisfied_by(ex) == p(0).satisfied_by(ex));\n    |                                         ^^^^^^^^^^^^ method not found in `Execution<T>`\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|no method named `satisfied_by` found for struct `Execution` in the current scope"
+}

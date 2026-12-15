@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "bbd71c6c651c3119cd1c29330468303703ec243c0afb6468b07e575a7fd98402",
+  "parent_sha256": "77f2d017c44bdf9a937cc30812e72d4fe2f3775f14bd026c94ad884dee166831",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-search24-r3/bestfs/82d92555b321ad34/candidate-11.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/dev18-search24-r3/bestfs/82d92555b321ad34/candidate-11.rs:139:16\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n139 |         assert(self.ghost_serialize() == Self::ghost_serialize(self));\n    |                ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/dev18-search24-r3/bestfs/82d92555b321ad34/candidate-11.rs:139:42\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n139 |         assert(self.ghost_serialize() == Self::ghost_serialize(self));\n    |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/dev18-search24-r3/bestfs/82d92555b321ad34/candidate-11.rs:140:16\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n140 |         assert(other.ghost_serialize() == Self::ghost_serialize(other));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/dev18-search24-r3/bestfs/82d92555b321ad34/candidate-11.rs:141:16\n    |\n141 |         assert(self.is_marshalable());\n    |                ^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-search24-r3/bestfs/82d92555b321ad34/candidate-11.rs:142:16\n    |\n142 |         assert(other.is_marshalable());\n    |                ^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

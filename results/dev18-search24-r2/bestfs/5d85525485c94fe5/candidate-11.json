@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "e0060d75d77e25c135aaaab7611e6a41be1ca68bff33fc3b921673796a9f0e14",
+  "parent_sha256": "65c47aeabb074eeaf9c559d365665773c4cc93ed148015618940af089f4ab842",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `reveal_with_proof` in this scope\n  --> results/dev18-search24-r2/bestfs/5d85525485c94fe5/candidate-11.rs:86:13\n   |\n86 |             reveal_with_proof(left);\n   |             ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `reveal_with_proof` in this scope\n  --> results/dev18-search24-r2/bestfs/5d85525485c94fe5/candidate-11.rs:91:13\n   |\n91 |             reveal_with_proof(right);\n   |             ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `reveal_with_proof` in this scope\n  --> results/dev18-search24-r2/bestfs/5d85525485c94fe5/candidate-11.rs:92:13\n   |\n92 |             reveal_with_proof(tla_exists);\n   |             ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|cannot find function `reveal_with_proof` in this scope"
+}

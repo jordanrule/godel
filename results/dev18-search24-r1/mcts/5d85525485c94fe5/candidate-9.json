@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "802f1b458b5c80b3c71e708d16dc7751d7a110cee2e43e1c4df32679ccc71f55",
+  "parent_sha256": "b7643bdad400fb16544957e84a5d1a3f240e4b20178d845ef67c9d96d0c63789",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n  --> results/dev18-search24-r1/mcts/5d85525485c94fe5/candidate-9.rs:98:24\n   |\n98 |                 assert(rhs.satisfied_by(ex) <==> (exists |a| #[trigger] f(a, ex_head)));\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

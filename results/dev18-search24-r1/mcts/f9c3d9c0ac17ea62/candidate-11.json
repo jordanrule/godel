@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "ba3f76550f568b59a7ae054fe749ec5a2ba075b6d58119315c47db3f871627ec",
+  "parent_sha256": "fe8f23e8c4dd97250a0d7eb539a948a3bf63ce9dea9372754f43b2eadc7785de",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0407]: method `lemma_lengths_determine_split` is not a member of trait `Marshalable`\n   --> results/dev18-search24-r1/mcts/f9c3d9c0ac17ea62/candidate-11.rs:114:7\n    |\n114 |   proof fn lemma_lengths_determine_split(\n    |  _______^\n115 | |     self_0: &T,\n116 | |     self_1: &U,\n117 | |     other_0: &T,\n...   |\n134 | |     assert(self_0.ghost_serialize().len() + self_1.ghost_serialize().len() == other_0.ghost_serialize().len() + other_1.ghost_serialize()...\n135 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0407]: method `lemma_lengths_determine_split` is not a member of trait `Marshalable`\n   --> results/dev18-search24-r1/mcts/f9c3d9c0ac17ea62/candidate-11.rs:137:7\n    |\n137 |   proof fn lemma_lengths_determine_split(\n    |  _______^\n138 | |     self_0: &T,\n139 | |     self_1: &U,\n140 | |     other_0: &T,\n...   |\n157 | |     assert(self_0.ghost_serialize().len() + self_1.ghost_serialize().len() == other_0.ghost_serialize().len() + other_1.ghost_serialize()...\n158 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0425]: cannot find function `lemma_lengths_determine_split` in this scope\n   --> results/dev18-search24-r1/mcts/f9c3d9c0ac17ea62/candidate-11.rs:167:9\n    |\n167 |         lemma_lengths_determine_split(&self.0, &self.1, &other.0, &other.1);\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 3 previous errors\n\nSome errors have detailed explanations: E0407, E0425.\nFor more information about an error, try `rustc --explain E0407`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_lengths_determine_split` in this scope|method `lemma_lengths_determine_split` is not a member of trait `Marshalable`"
+}

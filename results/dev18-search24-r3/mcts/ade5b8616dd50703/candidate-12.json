@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "5dca26d22e1ae332523df1667b7151d925a66cb5f1d55436131b30d3f72db117",
+  "parent_sha256": "467847e948727bc76a9c363e1fbb72e0a05354a11f13ecc7ba0c79fcf7b1abf1",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r3/mcts/ade5b8616dd50703/candidate-12.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r3/mcts/ade5b8616dd50703/candidate-12.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r3/mcts/ade5b8616dd50703/candidate-12.rs:69:18\n   |\n69 |     if last_elem.is_Some() {\n   |                  ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r3/mcts/ade5b8616dd50703/candidate-12.rs:72:61\n   |\n72 |         assert(bools_new.spec_index((bools_end - 1) as int).is_Some());\n   |                                                             ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r3/mcts/ade5b8616dd50703/candidate-12.rs:73:61\n   |\n73 |         assert(bools_new.spec_index((bools_end - 1) as int).get_Some_0() === bools.spec_index((bools_end - 1) as int).get_Some_0());\n   |                                                             ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r3/mcts/ade5b8616dd50703/candidate-12.rs:73:119\n   |\n73 |         assert(bools_new.spec_index((bools_end - 1) as int).get_Some_0() === bools.spec_index((bools_end - 1) as int).get_Some_0());\n   |                                                                                                                       ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r3/mcts/ade5b8616dd50703/candidate-12.rs:91:62\n   |\n91 |         assert(!bools_new.spec_index((bools_end - 1) as int).is_Some());\n   |                                                              ^^^^^^^\n\nerror: recursive function must have a decreases clause\n  --> results/dev18-search24-r3/mcts/ade5b8616dd50703/candidate-12.rs:41:1\n   |\n41 | / pub proof fn rids_match_add_none(\n42 | |     bools: Seq<Option<ReqId>>,\n43 | |     rids: Seq<ReqId>,\n44 | |     bools_start: nat,\n...  |\n47 | |     rids_end: nat,\n48 | | )\n   | |_^\n\nerror: aborting due to 1 previous error; 7 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 7 warnings emitted|recursive function must have a decreases clause"
+}

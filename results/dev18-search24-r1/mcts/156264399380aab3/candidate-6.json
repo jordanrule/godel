@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "921f2689d3a4ebc9565f42e3a35a44de41954d793fcbff7de66751b76da5c342",
+  "parent_sha256": "d267efb8f7357747ca9b5ad22da3e512f61877e46128a3441cce99e1f80390b5",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `reveal_spec_fn` in this scope\n   --> results/dev18-search24-r1/mcts/156264399380aab3/candidate-6.rs:143:9\n    |\n143 |         reveal_spec_fn(LogRangeMatchesQueue::<DT>);\n    |         ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `reveal_spec_fn` in this scope\n   --> results/dev18-search24-r1/mcts/156264399380aab3/candidate-6.rs:144:9\n    |\n144 |         reveal_spec_fn(LogRangeNoNodeId::<DT>);\n    |         ^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `reveal_spec_fn` in this scope"
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "45e56e222a6d9c2130c96a2ae50fd700cd7c593a0811b4f29aa2b4049167b292",
+  "parent_sha256": "ca9be1d27bde98c03435f4ac64709f5e511370237ae4b7d603b3b95bb09d035e",
+  "status": "unsafe_edit",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "Unsafe change detected in the body of executable function: fn set (& mut self , k : K , v : ID)\nDisallowed changes made to impl block: StrictlyOrderedMap < K >\nDisallowed changes made to Verus macros in the original files.\n",
+        "stderr": "Disallowed proof/program changes\n",
+        "status": "rejected"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 1,
+    "stdout": "Unsafe change detected in the body of executable function: fn set (& mut self , k : K , v : ID)\nDisallowed changes made to impl block: StrictlyOrderedMap < K >\nDisallowed changes made to Verus macros in the original files.\n",
+    "stderr": "Disallowed proof/program changes\n",
+    "status": "rejected"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "unsafe_edit:"
+}

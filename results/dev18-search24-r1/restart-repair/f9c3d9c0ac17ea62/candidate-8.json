@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "a9ea131c63cf671efe92be7873d927f23d77495bd597227dd579042ecc2451e2",
+  "parent_sha256": "d82c0d6259b8f772652388d85dff9831c54d03c7e03a5b2aaada2142622961fb",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 6,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-8.rs:136:26\n    |\n136 |             reveal(Seq::<u8>::len);\n    |                          ^^\n\nwarning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-8.rs:137:26\n    |\n137 |             reveal(Seq::<u8>::len);\n    |                          ^^\n\nwarning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-8.rs:138:26\n    |\n138 |             reveal(Seq::<u8>::len);\n    |                          ^^\n\nwarning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-8.rs:139:26\n    |\n139 |             reveal(Seq::<u8>::len);\n    |                          ^^\n\nerror: reveal/fuel statement is not allowed here because the function `vstd::seq::Seq::len` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-8.rs:136:13\n    |\n136 |             reveal(Seq::<u8>::len);\n    |             ^^^^^^\n\nerror: aborting due to 1 previous error; 4 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 4 warnings emitted|reveal/fuel statement is not allowed here because the function `vstd::seq::Seq::len` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)"
+}

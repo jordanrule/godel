@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "792e5322d7f4297c32d4e525786c01ac28a619c3a2fff3c20460aac76d575ffe",
+  "parent_sha256": "e48a26434977ddef155fc467b759b1fbe9ecabfd17f5e61025379dccec8f1518",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `spec_index` found for struct `vstd::set::Set` in the current scope\n --> results/dev18-search24-r3/bestfs/0c005034988aff7a/candidate-10.rs:9:25\n  |\n9 |     assert forall|y: A| #[trigger] s.insert(x).map(f)[y] == s.map(f).insert(f(x))[y] by {\n  |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  |\nhelp: there is a method `spec_add` with a similar name\n  |\n9 -     assert forall|y: A| #[trigger] s.insert(x).map(f)[y] == s.map(f).insert(f(x))[y] by {\n9 +     assert forall|y: A| spec_add == s.map(f).insert(f(x))[y] by {\n  |\n\nerror[E0599]: no method named `spec_index` found for struct `vstd::set::Set` in the current scope\n --> results/dev18-search24-r3/bestfs/0c005034988aff7a/candidate-10.rs:9:61\n  |\n9 |     assert forall|y: A| #[trigger] s.insert(x).map(f)[y] == s.map(f).insert(f(x))[y] by {\n  |                                                             ^^^^^^^^^^^^^^^^^^^^^^^^\n  |\nhelp: there is a method `spec_add` with a similar name\n  |\n9 -     assert forall|y: A| #[trigger] s.insert(x).map(f)[y] == s.map(f).insert(f(x))[y] by {\n9 +     assert forall|y: A| #[trigger] s.insert(x).map(f)[y] == spec_add by {\n  |\n\nerror[E0599]: no method named `spec_index` found for struct `vstd::set::Set` in the current scope\n  --> results/dev18-search24-r3/bestfs/0c005034988aff7a/candidate-10.rs:12:24\n   |\n12 |                 assert(s.insert(x).map(f)[y] == f(x));\n   |                        ^^^^^^^^^^^^^^^^^^^^^\n   |\nhelp: there is a method `spec_add` with a similar name\n   |\n12 -                 assert(s.insert(x).map(f)[y] == f(x));\n12 +                 assert(spec_add == f(x));\n   |\n\nerror[E0599]: no method named `spec_index` found for struct `vstd::set::Set` in the current scope\n  --> results/dev18-search24-r3/bestfs/0c005034988aff7a/candidate-10.rs:14:24\n   |\n14 |                 assert(s.map(f).insert(f(x))[y] == f(x));\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^^\n   |\nhelp: there is a method `spec_add` with a similar name\n   |\n14 -                 assert(s.map(f).insert(f(x))[y] == f(x));\n14 +                 assert(spec_add == f(x));\n   |\n\nerror[E0599]: no method named `spec_index` found for struct `vstd::set::Set` in the current scope\n  --> results/dev18-search24-r3/bestfs/0c005034988aff7a/candidate-10.rs:18:24\n   |\n18 |                 assert(s.map(f)[y] == f(y));\n   |                        ^^^^^^^^^^^\n   |\nhelp: there is a method `spec_add` with a similar name\n   |\n18 -                 assert(s.map(f)[y] == f(y));\n18 +                 assert(spec_add == f(y));\n   |\n\nerror[E0599]: no method named `spec_index` found for struct `vstd::set::Set` in the current scope\n  --> results/dev18-search24-r3/bestfs/0c005034988aff7a/candidate-10.rs:20:24\n   |\n20 |                 assert(s.map(f).insert(f(x))[y] == f(y));\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^^\n   |\nhelp: there is a method `spec_add` with a similar name\n   |\n20 -                 assert(s.map(f).insert(f(x))[y] == f(y));\n20 +                 assert(spec_add == f(y));\n   |\n\nerror: aborting due to 6 previous errors\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 6 previous errors|no method named `spec_index` found for struct `vstd::set::Set` in the current scope"
+}

@@ -1,0 +1,79 @@
+{
+  "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set",
+  "family": "IronKV",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 8866,
+  "verifier_calls": 9,
+  "seconds": 61.943854080000165,
+  "roles": {
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 26191,
+      "completion_tokens": 809,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 19,
+      "prompt_tokens": 100220,
+      "completion_tokens": 8057,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 6,
+    "compiler_failed": 3,
+    "unsafe_edit": 3,
+    "syntax_failed": 3
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 5,
+    "compiler_failed": 3,
+    "unsafe_edit": 3,
+    "syntax_failed": 3
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|assertion failed|postcondition not satisfied": 3,
+    "compiler_failed:aborting due to 4 previous errors; 8 warnings emitted|mismatched types|type annotations needed": 1,
+    "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|postcondition not satisfied": 1,
+    "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|assertion failed": 1,
+    "unsafe_edit:": 3,
+    "syntax_failed:": 3,
+    "compiler_failed:aborting due to 1 previous error|the name `K` is already used for a generic parameter in this item's generic parameters": 2
+  },
+  "event_counts": {
+    "candidate": 15,
+    "iteration": 5,
+    "context": 5,
+    "model_call": 24,
+    "expansion": 5,
+    "proposal": 20,
+    "duplicate": 5
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 20,
+    "expanded_states": 5,
+    "max_depth": 2,
+    "max_fanout": 4,
+    "sibling_proposals": 15,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

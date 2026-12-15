@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "14d4b39b38da51e4d7f3a72a6b6b08f7eeb028547880933a697349305edef475",
+  "parent_sha256": "86a4f99b8792b044efc4e2c18e493640cbc33a7afe1c910903ff446f4cb3648d",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "error: postcondition not satisfied\n --> results/dev18-search24-r2/mcts/0c005034988aff7a/candidate-12.rs:7:9\n  |\n5 | pub proof fn lemma_set_map_insert_commute<A, B>(self_: Set<A>, elt: A, f: spec_fn(A) -> B)\n  | ------------------------------------------------------------------------------------------ at the end of the function body\n6 |     ensures\n7 |         self_.insert(elt).map(f) =~= self_.map(f).insert(f(elt)),\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|postcondition not satisfied"
+}

@@ -1,0 +1,70 @@
+{
+  "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero",
+  "family": "Anvil",
+  "method": "restart-repair",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 10,
+  "output_tokens": 4094,
+  "verifier_calls": 6,
+  "seconds": 22.867384933000267,
+  "roles": {
+    "coder": {
+      "calls": 10,
+      "prompt_tokens": 18480,
+      "completion_tokens": 4094,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 5,
+    "unsafe_edit": 1,
+    "syntax_failed": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 5,
+    "unsafe_edit": 1,
+    "syntax_failed": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 2 previous errors|can't capture dynamic environment in a fn item": 2,
+    "unsafe_edit:": 1,
+    "syntax_failed:": 1,
+    "compiler_failed:aborting due to 1 previous error|reveal/fuel statement is not allowed here because the function `vstd::multiset::impl&%0::empty` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)": 1,
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 1,
+    "compiler_failed:aborting due to 1 previous error|cannot find attribute `trigger` in this scope": 1
+  },
+  "event_counts": {
+    "candidate": 8,
+    "iteration": 4,
+    "proposal": 10,
+    "context": 7,
+    "model_call": 10,
+    "duplicate": 3
+  },
+  "search": {
+    "iterations": 4,
+    "proposals": 10,
+    "expanded_states": 0,
+    "max_depth": 4,
+    "max_fanout": 4,
+    "sibling_proposals": 3,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

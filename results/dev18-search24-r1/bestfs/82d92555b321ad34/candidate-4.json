@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "15f5bee4044d6252b764c8ad639bc333aed2ba41d6b29c13de47db900169951d",
+  "parent_sha256": "16518c04fdddd6cd7d15edef83b52623c7765169346f5f64d2b0fbefdb87b355",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/dev18-search24-r1/bestfs/82d92555b321ad34/candidate-4.rs:142:22\n    |\n142 |         reveal(Seq::<u8>::subrange);\n    |                      ^^\n\nerror: reveal/fuel statement is not allowed here because the function `vstd::seq::Seq::subrange` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)\n   --> results/dev18-search24-r1/bestfs/82d92555b321ad34/candidate-4.rs:142:9\n    |\n142 |         reveal(Seq::<u8>::subrange);\n    |         ^^^^^^\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 1 warning emitted|reveal/fuel statement is not allowed here because the function `vstd::seq::Seq::subrange` is marked 'closed' and thus its body is not visible here. (Note: 'reveal' statements are intended for functions that are opaque, not functions that are closed)"
+}

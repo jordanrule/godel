@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "79f34b2e9305685149927ed88cd3395bbed8f67b360256d84317c5f9b86cff92",
+  "parent_sha256": "f478260406a64d692f5646e373da4adfb2f3f0867fbc73d6456f1de2c60a956d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `a` in this scope\n  --> results/dev18-search24-r2/restart-repair/5d85525485c94fe5/candidate-3.rs:96:41\n   |\n96 |                 assert(lift_state(|t| f(a, t)).satisfied_by(ex) <==> f(a, ex.head())) by {\n   |                                         ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n  --> results/dev18-search24-r2/restart-repair/5d85525485c94fe5/candidate-3.rs:96:72\n   |\n96 |                 assert(lift_state(|t| f(a, t)).satisfied_by(ex) <==> f(a, ex.head())) by {\n   |                                                                        ^ help: a local variable with a similar name exists: `f`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find value `a` in this scope"
+}

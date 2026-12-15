@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "436540807a67d5679f323352825266920f63bb14c9b19044029358ed96207a53",
+  "parent_sha256": "eabe3799bea18b91aed2f098066fab83a551b1a29ccaa66ead628e144695cd7f",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r1/bestfs/ade5b8616dd50703/candidate-3.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r1/bestfs/ade5b8616dd50703/candidate-3.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r1/bestfs/ade5b8616dd50703/candidate-3.rs:72:22\n   |\n72 |         if last_bool.is_Some() {\n   |                      ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r1/bestfs/ade5b8616dd50703/candidate-3.rs:74:30\n   |\n74 |             assert(last_bool.get_Some_0() == last_rid);\n   |                              ^^^^^^^^^^\n\nerror[E0599]: no function or associated item named `singleton` found for struct `vstd::seq::Seq` in the current scope\n   --> results/dev18-search24-r1/bestfs/ade5b8616dd50703/candidate-3.rs:87:74\n    |\n87  |             assert(bools_new == bools_new_prefix + Seq::<Option<ReqId>>::singleton(Option::None));\n    |                                                                          ^^^^^^^^^ function or associated item not found in `Seq<Option<nat>>`\n    |\nnote: if you're trying to build a new `vstd::seq::Seq<std::option::Option<vstd::prelude::nat>>` consider using one of the following associated functions:\n      vstd::seq::Seq::<A>::empty\n      vstd::seq::Seq::<A>::new\n      vstd::seq::Seq::<A>::tracked_empty\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:38:5\n    |\n38  |     pub uninterp spec fn empty() -> Seq<A>;\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n42  |     pub uninterp spec fn new(len: nat, f: impl Fn(int) -> A) -> Seq<A>;\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n169 |     pub proof fn tracked_empty() -> (tracked ret: Self)\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[E0599]: no function or associated item named `singleton` found for struct `vstd::seq::Seq` in the current scope\n   --> results/dev18-search24-r1/bestfs/ade5b8616dd50703/candidate-3.rs:93:63\n    |\n93  |             assert(bools_new == bools + Seq::<Option<ReqId>>::singleton(Option::None));\n    |                                                               ^^^^^^^^^ function or associated item not found in `Seq<Option<nat>>`\n    |\nnote: if you're trying to build a new `vstd::seq::Seq<std::option::Option<vstd::prelude::nat>>` consider using one of the following associated functions:\n      vstd::seq::Seq::<A>::empty\n      vstd::seq::Seq::<A>::new\n      vstd::seq::Seq::<A>::tracked_empty\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:38:5\n    |\n38  |     pub uninterp spec fn empty() -> Seq<A>;\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n42  |     pub uninterp spec fn new(len: nat, f: impl Fn(int) -> A) -> Seq<A>;\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n169 |     pub proof fn tracked_empty() -> (tracked ret: Self)\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors; 4 warnings emitted\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors; 4 warnings emitted|no function or associated item named `singleton` found for struct `vstd::seq::Seq` in the current scope"
+}

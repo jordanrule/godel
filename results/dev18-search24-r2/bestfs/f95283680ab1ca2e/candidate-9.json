@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "2b317de5d1f5c2a4c3fbe5eaa8ff262ea674e83af94c7cb1e6e0432e37dfd620",
+  "parent_sha256": "f0b57fa86f75c51743274cd463e6c8c69fa62e7a04d0f269664300b89adf2c31",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: trigger must be a function call, a field access, or arithmetic operator\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-9.rs:165:46\n    |\n165 |             assert forall|k: nat| #[trigger] !q.satisfied_by(ex.suffix(i + k)) by {\n    |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|trigger must be a function call, a field access, or arithmetic operator"
+}

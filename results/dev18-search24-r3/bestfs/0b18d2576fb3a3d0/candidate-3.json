@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "ad5fee71f61cf4b2119942d0db3470c9a9506e9f30ec65d459f1d39702940909",
+  "parent_sha256": "500b7e3740d33d694256cac70499416f14f6c5846049c18a27cd6d036947d2d6",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-search24-r3/bestfs/0b18d2576fb3a3d0/candidate-3.rs:491:1\n    |\n491 | pub proof fn sht_marshal_data_injective(a: &CSingleMessage, b: &CSingleMessage)\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/dev18-search24-r3/bestfs/0b18d2576fb3a3d0/candidate-3.rs:508:20\n    |\n508 |             assert(seqno_a@ == seqno_b@);\n    |                    ^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-search24-r3/bestfs/0b18d2576fb3a3d0/candidate-3.rs:509:20\n    |\n509 |             assert(dst_a@ == dst_b@);\n    |                    ^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "034a388949b4bb7f6ce78c178505b2ab1bb9ca25afa8eb6ed85bdf8de0737b43",
+  "parent_sha256": "afec1d32f2a983adf86ce7b8e271e71a6cd9292583a77b3e39e66eb782291dc7",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0403]: the name `K` is already used for a generic parameter in this item's generic parameters\n   --> results/dev18-search24-r2/bestfs/a3a07d328c2876b3/candidate-9.rs:226:33\n    |\n165 | impl<K: KeyTrait + VerusClone> StrictlyOrderedMap<K> {\n    |      - first use of `K`\n...\n226 | proof fn lemma_gap_preservation<K: KeyTrait + VerusClone>(\n    |                                 ^ already used\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0403`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|the name `K` is already used for a generic parameter in this item's generic parameters"
+}

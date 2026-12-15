@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "87dd69fedae78cce5bb7fa348cc2201807b0c711d79effc469c8a9a1390ee4ff",
+  "parent_sha256": "fb7b85bb698f0ce4122e2a57e02cc9aec116a46b42096fc931329fd2609898b6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `to_sequence` found for struct `vstd::multiset::Multiset` in the current scope\n  --> results/dev18-search24-r3/mcts/468589d40786a6f8/candidate-5.rs:10:15\n   |\n10 |     let s = m.to_sequence();\n   |               ^^^^^^^^^^^ method not found in `Multiset<V>`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|no method named `to_sequence` found for struct `vstd::multiset::Multiset` in the current scope"
+}

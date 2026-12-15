@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "d82c0d6259b8f772652388d85dff9831c54d03c7e03a5b2aaada2142622961fb",
+  "parent_sha256": "df90868735b09466247d561eea0606c4d92e00a374f3edcc6ebb653164928de7",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 5,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-7.rs:114:11\n    |\n114 |     proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-7.rs:134:20\n    |\n134 |             assert(left_len + right_len == other_left_len + other_right_len);\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-7.rs:138:20\n    |\n138 |             assert(s0 =~= o0.subrange(0, left_len));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-7.rs:138:27\n    |\n138 |             assert(s0 =~= o0.subrange(0, left_len));\n    |                           ^^^^^^^^^^^^^^^^^^^^^^^^\n    |\n   ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:116:13\n    |\n116 |             0 <= start_inclusive <= end_exclusive <= self.len(),\n    |             --------------------------------------------------- recommendation not met\n\nnote: recommendation not met\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-7.rs:139:27\n    |\n139 |             assert(s1 =~= o1.subrange(0, right_len));\n    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^\n    |\n   ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:116:13\n    |\n116 |             0 <= start_inclusive <= end_exclusive <= self.len(),\n    |             --------------------------------------------------- recommendation not met\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "b44be71b0733e6ecc6926df9859c9426060ff11d5f291b593beaf112e5a77c57",
+  "parent_sha256": "65c47aeabb074eeaf9c559d365665773c4cc93ed148015618940af089f4ab842",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `tla_exists_equality_helper` in this scope\n  --> results/dev18-search24-r2/bestfs/5d85525485c94fe5/candidate-10.rs:82:9\n   |\n82 |         tla_exists_equality_helper(ex, f);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `tla_exists_equality_helper` in this scope"
+}

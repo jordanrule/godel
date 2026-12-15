@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "ed6cebc695745261098c167ceeac5d749be99e94506a92069b1478d2cf7c2d88",
+  "parent_sha256": "8429b95f669bdc74daff63e1df36639d8a16a0d90a56d4c3edf65e51320ddfdd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r3/bestfs/f817f6a9469313ab/candidate-7.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r3/bestfs/f817f6a9469313ab/candidate-7.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r3/bestfs/f817f6a9469313ab/candidate-7.rs:68:29\n   |\n68 |     if bools[bools_end - 1].is_Some() {\n   |                             ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/dev18-search24-r3/bestfs/f817f6a9469313ab/candidate-7.rs:71:59\n   |\n71 |         assert(rids[rids_end - 1] == bools[bools_end - 1].get_Some_0());\n   |                                                           ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/dev18-search24-r3/bestfs/f817f6a9469313ab/candidate-7.rs:72:25\n   |\n72 |         assert(rids_new[rids_end] == rid);\n   |                ---------^^^^^^^^-\n   |                |        |\n   |                |        expected `int`, found `nat`\n   |                arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/dev18-search24-r3/bestfs/f817f6a9469313ab/candidate-7.rs:73:26\n   |\n73 |         assert(bools_new[bools_end] == Option::Some(rid));\n   |                ----------^^^^^^^^^-\n   |                |         |\n   |                |         expected `int`, found `nat`\n   |                arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/dev18-search24-r3/bestfs/f817f6a9469313ab/candidate-7.rs:92:26\n   |\n92 |         assert(bools_new[bools_end] == Option::Some(rid));\n   |                ----------^^^^^^^^^-\n   |                |         |\n   |                |         expected `int`, found `nat`\n   |                arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/dev18-search24-r3/bestfs/f817f6a9469313ab/candidate-7.rs:93:25\n   |\n93 |         assert(rids_new[rids_end] == rid);\n   |                ---------^^^^^^^^-\n   |                |        |\n   |                |        expected `int`, found `nat`\n   |                arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror: aborting due to 4 previous errors; 4 warnings emitted\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors; 4 warnings emitted|mismatched types"
+}

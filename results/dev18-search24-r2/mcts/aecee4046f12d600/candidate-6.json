@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "aff2503db81518dd6737cfded8d457ee262c63edd1574079a57862f71777c0af",
+  "parent_sha256": "b88bb1fccfba7d814cafe7b85da7d4f575de2f098f8e47bc03d6dc20b636eb2f",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/dev18-search24-r2/mcts/aecee4046f12d600/candidate-6.rs:79:1\n   |\n79 | pub proof fn leads_to_rank_step_one_usize<T>(spec: TempPred<T>, p: spec_fn(usize) -> TempPred<T>)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/dev18-search24-r2/mcts/aecee4046f12d600/candidate-6.rs:95:103\n   |\n95 | ...p0.satisfied_by(ex.suffix(i)) implies eventually_p0.satisfied_by(ex.suffix(i)) by {\n   |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/dev18-search24-r2/mcts/aecee4046f12d600/candidate-6.rs:96:32\n   |\n96 |                         assert(exists |j: nat| #[trigger] temp_pred_p0.satisfied_by(ex.suffix(i + j)));\n   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

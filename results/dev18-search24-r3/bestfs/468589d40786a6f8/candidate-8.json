@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "cecccbc09e1ec729d4214a7d1e4e0e47a9e69c1b816a73820a41f02c989ef3a3",
+  "parent_sha256": "f9c16a6d1942eb5ab2a6745d1b1b6c97786fca1cb5976a814e205456791bd8f0",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: reveal/fuel statements require a spec-mode function, got proof-mode function\n  --> results/dev18-search24-r3/bestfs/468589d40786a6f8/candidate-8.rs:13:17\n   |\n13 |                 reveal(lemma_multiset_empty_len);\n   |                 ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "proof_reveal"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|reveal/fuel statements require a spec-mode function, got proof-mode function"
+}

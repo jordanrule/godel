@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "a0ccdf1333ddeadcdddbfc2c880f4ba1fb224fba07b45329033700ed52b647d0",
+  "parent_sha256": "759ddc974851c86712afdd79471dfb0ee210abb85e32044db2a1dd710012897a",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n  --> results/dev18-search24-r1/mcts/0c005034988aff7a/candidate-9.rs:17:24\n   |\n17 |                 assert(s1.contains(z) == s.contains(z) || s.contains(x) && z == x);\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: automatically chose triggers for this expression:\n  --> results/dev18-search24-r1/mcts/0c005034988aff7a/candidate-9.rs:14:9\n   |\n14 |         assert forall|y: B| s1.map(f).contains(y) implies s3.contains(y) by {\n   |         ^^^^^^\n\nnote:   trigger 1 of 1:\n  --> results/dev18-search24-r1/mcts/0c005034988aff7a/candidate-9.rs:14:59\n   |\n14 |         assert forall|y: B| s1.map(f).contains(y) implies s3.contains(y) by {\n   |                                                           ^^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n  --> results/dev18-search24-r1/mcts/0c005034988aff7a/candidate-9.rs:28:9\n   |\n28 |         assert forall|y: B| s3.contains(y) implies s1.map(f).contains(y) by {\n   |         ^^^^^^\n\nnote:   trigger 1 of 1:\n  --> results/dev18-search24-r1/mcts/0c005034988aff7a/candidate-9.rs:28:29\n   |\n28 |         assert forall|y: B| s3.contains(y) implies s1.map(f).contains(y) by {\n   |                             ^^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n  --> results/dev18-search24-r1/mcts/0c005034988aff7a/candidate-9.rs:28:9\n   |\n28 |         assert forall|y: B| s3.contains(y) implies s1.map(f).contains(y) by {\n   |         ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "db104ada8b6fe365040df5e023257fdb0030ae767020dc91e0f3a7d90dcd927a",
+  "parent_sha256": "2f363d057d19b92efdb8a354f035b06f253eb9fd73cc3d738dae90755ebd3612",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0599]: no method named `satisfied_by` found for struct `vstd::prelude::FnSpec` in the current scope\n  --> results/dev18-search24-r3/bestfs/5d85525485c94fe5/candidate-6.rs:87:97\n   |\n87 |         let right_def = TempPred::new(|ex: Execution<T>| exists |a: A| #[trigger] (|t| f(a, t)).satisfied_by(ex));\n   |                                                                                                 ^^^^^^^^^^^^ method not found in `FnSpec<(T,), bool>`\n\nerror[E0599]: no method named `satisfied_by` found for struct `vstd::prelude::FnSpec` in the current scope\n  --> results/dev18-search24-r3/bestfs/5d85525485c94fe5/candidate-6.rs:97:109\n   |\n97 |                     assert(exists |a| #[trigger] f(a, ex.head()) ==> exists |a: A| #[trigger] (|t| f(a, t)).satisfied_by(ex)) by {\n   |                                                                                                             ^^^^^^^^^^^^ method not found in `FnSpec<(T,), bool>`\n\nerror[E0599]: no method named `satisfied_by` found for struct `vstd::prelude::FnSpec` in the current scope\n  --> results/dev18-search24-r3/bestfs/5d85525485c94fe5/candidate-6.rs:98:117\n   |\n98 |                         assert forall |a| #[trigger] f(a, ex.head()) implies exists |a: A| #[trigger] (|t| f(a, t)).satisfied_by(ex) by {\n   |                                                                                                                     ^^^^^^^^^^^^ method not found in `FnSpec<(T,), bool>`\n\nerror[E0599]: no method named `satisfied_by` found for struct `vstd::prelude::FnSpec` in the current scope\n   --> results/dev18-search24-r3/bestfs/5d85525485c94fe5/candidate-6.rs:102:50\n    |\n102 | ...                   assert((|t| f(a, t)).satisfied_by(ex)) by {\n    |                                            ^^^^^^^^^^^^ method not found in `FnSpec<(T,), bool>`\n\nerror[E0599]: no method named `satisfied_by` found for struct `vstd::prelude::FnSpec` in the current scope\n   --> results/dev18-search24-r3/bestfs/5d85525485c94fe5/candidate-6.rs:119:67\n    |\n119 |                     assert(exists |a: A| #[trigger] (|t| f(a, t)).satisfied_by(ex) ==> exists |a| #[trigger] f(a, ex.head())) by {\n    |                                                                   ^^^^^^^^^^^^ method not found in `FnSpec<(T,), bool>`\n\nerror[E0599]: no method named `satisfied_by` found for struct `vstd::prelude::FnSpec` in the current scope\n   --> results/dev18-search24-r3/bestfs/5d85525485c94fe5/candidate-6.rs:120:71\n    |\n120 |                         assert forall |a: A| #[trigger] (|t| f(a, t)).satisfied_by(ex) implies exists |a| #[trigger] f(a, ex.head()) by {\n    |                                                                       ^^^^^^^^^^^^ method not found in `FnSpec<(T,), bool>`\n\nerror: aborting due to 6 previous errors\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 6 previous errors|no method named `satisfied_by` found for struct `vstd::prelude::FnSpec` in the current scope"
+}

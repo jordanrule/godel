@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "914e1b719a6a9fa5ff199c7031b65546e9fa98f9218febdb726bee9988d28939",
+  "parent_sha256": "7dbbdf094699c598faceef58b6abb6c56e1ce1d94b6aa6d9e48d542b64dc8262",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `next` in this scope\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-5.rs:137:22\n    |\n137 |         always(p.and(next).implies(later(p).or(later(q)))).satisfied_by(ex),\n    |                      ^^^^ not found in this scope\n\nerror[E0425]: cannot find value `next` in this scope\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-5.rs:138:16\n    |\n138 |         always(next).satisfied_by(ex),\n    |                ^^^^ not found in this scope\n\nerror[E0425]: cannot find value `next` in this scope\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-5.rs:139:20\n    |\n139 |     ensures (p.and(next)).satisfied_by(ex.suffix(i)),\n    |                    ^^^^ not found in this scope\n\nerror[E0425]: cannot find value `next` in this scope\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-5.rs:141:29\n    |\n141 |     always_unfold(ex, p.and(next).implies(later(p).or(later(q))));\n    |                             ^^^^ not found in this scope\n\nerror[E0425]: cannot find value `next` in this scope\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-5.rs:142:23\n    |\n142 |     always_unfold(ex, next);\n    |                       ^^^^ not found in this scope\n\nerror[E0425]: cannot find value `next` in this scope\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-5.rs:143:39\n    |\n143 |     implies_apply(ex.suffix(i), p.and(next), later(p).or(later(q)));\n    |                                       ^^^^ not found in this scope\n\nerror: aborting due to 6 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 6 previous errors|cannot find value `next` in this scope"
+}

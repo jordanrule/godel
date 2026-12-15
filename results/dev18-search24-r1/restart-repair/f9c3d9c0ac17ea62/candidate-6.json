@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "df90868735b09466247d561eea0606c4d92e00a374f3edcc6ebb653164928de7",
+  "parent_sha256": "14b62876b1dbd880a50fc95eb232158b5693b462f5f2cb787c30805c47d066a5",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-6.rs:138:38\n    |\n138 |         assert(s0 =~= o0.subrange(0, left_len));\n    |                          --------    ^^^^^^^^ expected `int`, found `nat`\n    |                          |\n    |                          arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-6.rs:139:38\n    |\n139 |         assert(s1 =~= o1.subrange(0, right_len));\n    |                          --------    ^^^^^^^^^ expected `int`, found `nat`\n    |                          |\n    |                          arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-6.rs:140:38\n    |\n140 |         assert(o0 =~= s0.subrange(0, left_len));\n    |                          --------    ^^^^^^^^ expected `int`, found `nat`\n    |                          |\n    |                          arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-6.rs:141:38\n    |\n141 |         assert(o1 =~= s1.subrange(0, right_len));\n    |                          --------    ^^^^^^^^^ expected `int`, found `nat`\n    |                          |\n    |                          arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|mismatched types"
+}

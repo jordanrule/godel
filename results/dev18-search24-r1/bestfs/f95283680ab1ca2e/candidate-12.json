@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "35a495812c65b8b17e9df71c5972f7e8c91955b4c5c126c7ad75682990212caa",
+  "parent_sha256": "e2b2ab123c802eee2894db5231b3ddbc02dc2fd7e97e48d2a2559f8cf8908a3b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: `suffix` not found\n   --> results/dev18-search24-r1/bestfs/f95283680ab1ca2e/candidate-12.rs:148:17\n    |\n148 |                 reveal(TempPred::suffix);\n    |                 ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:`suffix` not found|aborting due to 1 previous error"
+}

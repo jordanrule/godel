@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "52e9e020eb8976366eee2999db57afc0e2dc75f881523f46b609b54608ed207b",
+  "parent_sha256": "5cc45c3ab2c795215111d56e8dec2e8b59b17d597f2174acad1c29b90ebaaf09",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-9.rs:502:75\n    |\n502 |                 let a_m = CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a };\n    |                                                                           ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-9.rs:502:85\n    |\n502 |                 let a_m = CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a };\n    |                                                                                     ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-9.rs:503:75\n    |\n503 |                 let b_m = CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b };\n    |                                                                           ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-9.rs:503:85\n    |\n503 |                 let b_m = CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b };\n    |                                                                                     ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-9.rs:507:75\n    |\n507 |                 let a_m = CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a };\n    |                                                                           ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-9.rs:507:85\n    |\n507 |                 let a_m = CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a };\n    |                                                                                     ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-9.rs:508:75\n    |\n508 |                 let b_m = CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b };\n    |                                                                           ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-9.rs:508:85\n    |\n508 |                 let b_m = CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b };\n    |                                                                                     ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-9.rs:512:75\n    |\n512 |                 let a_m = CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a };\n    |                                                                           ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-9.rs:512:85\n    |\n512 |                 let a_m = CSingleMessage::Message { seqno: *seqno_a, dst: dst_a, m: m_a };\n    |                                                                                     ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-9.rs:513:75\n    |\n513 |                 let b_m = CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b };\n    |                                                                           ^^^^^ expected `EndPoint`, found `&EndPoint`\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-9.rs:513:85\n    |\n513 |                 let b_m = CSingleMessage::Message { seqno: *seqno_b, dst: dst_b, m: m_b };\n    |                                                                                     ^^^ expected `CMessage`, found `&CMessage`\n\nerror: aborting due to 12 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 12 previous errors|mismatched types"
+}

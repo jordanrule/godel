@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "ad2fb58d46ea3fe6bfb7cd4adf1484da94152fea24377923a7a38d7fe0529d92",
+  "parent_sha256": "8dba263ccc6a7136a243880c5021da7b60211f2cefd68c0ab05b8d066b8c24d6",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 2 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-search24-r1/restart-repair/156264399380aab3/candidate-6.rs:123:7\n    |\n123 |   proof fn concat_LogRangeNoNodeId_LogRangeMatchesQueue<DT: Dispatch>(\n    |  _______^\n124 | |     queue: Seq<ReqId>,\n125 | |     log: Map<LogIdx, LogEntry<DT>>,\n126 | |     queueIndex: nat,\n...   |\n131 | |     updates: Map<ReqId, UpdateState<DT>>,\n132 | | )\n    | |_^\n\nnote: recommendation not met\n   --> results/dev18-search24-r1/restart-repair/156264399380aab3/candidate-6.rs:137:9\n    |\n79  |     recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                 ---------------------------------------------- recommendation not met\n...\n137 |         LogRangeMatchesQueue(queue, log, queueIndex, b, c, nodeId, updates),\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/dev18-search24-r1/restart-repair/156264399380aab3/candidate-6.rs:176:20\n    |\n176 |             assert(LogContainsEntriesUpToHere(log, c));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-search24-r1/restart-repair/156264399380aab3/candidate-6.rs:177:20\n    |\n177 |             assert(LogRangeMatchesQueue(queue, log, queueIndex, a + 1, c, nodeId, updates));\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/dev18-search24-r1/restart-repair/156264399380aab3/candidate-6.rs:184:16\n    |\n79  |     recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                 ---------------------------------------------- recommendation not met\n...\n184 |         assert(LogRangeMatchesQueue(queue, log, queueIndex, a, c, nodeId, updates));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 2,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

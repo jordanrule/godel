@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 16,
+  "source_sha256": "f8abfbf0eeb89933518a7b8e6f14d2c513c5b9c7b1ef439013781184d0eca51e",
+  "parent_sha256": "8cc750ab1be80b21bcc8fde803757c2338c986e5f4b8a1f96754c0baf408aeff",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_leads_to_rank_step_base_and_inductive` in this scope\n  --> results/dev18-search24-r2/bestfs/aecee4046f12d600/candidate-16.rs:86:5\n   |\n86 |     lemma_leads_to_rank_step_base_and_inductive(spec, p);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_leads_to_rank_step_base_and_inductive` in this scope\n  --> results/dev18-search24-r2/bestfs/aecee4046f12d600/candidate-16.rs:90:9\n   |\n90 |         lemma_leads_to_rank_step_base_and_inductive(spec, p);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_leads_to_rank_step_base_and_inductive` in this scope"
+}

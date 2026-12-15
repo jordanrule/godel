@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "28465ae5d7261c03e05b325f55f27e6ff41b2e682b329baf0c85620b9de3fb19",
+  "parent_sha256": "3cb6670e17fc81fd6763b4ed94e1ac76ab91f9807e7e4ce24ffa057ffee5245b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: invariant needs a bool expression\n  --> results/dev18-search24-r2/mcts/468589d40786a6f8/candidate-7.rs:15:23\n   |\n15 |               invariant (\n   |  _______________________^\n16 | |                 m.len() >= 0,\n17 | |                 n >= 0,\n18 | |                 n == 0,\n19 | |                 forall |v| m.count(v) == 0,\n20 | |             )\n   | |_____________^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|invariant needs a bool expression"
+}

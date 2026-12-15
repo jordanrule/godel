@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "2bfca350523327bf1152a26be5343fa6b1d62925edc8c62b36b2a7cbb59c7d09",
+  "parent_sha256": "49e00f4d5aee62cb113a40d6a36766fa25b87016c5f63faa1fe98aab72f2b7d7",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "\nthread '<unnamed>' panicked at rust_verify/src/verifier.rs:832:21:\ninternal error: generated ill-typed AIR code: error 'error 'use of undeclared variable fuel%candidate_6!Marshalable.view_equal.' in expression 'fuel%candidate_6!Marshalable.view_equal.'' in expression '(fuel_bool fuel%candidate_6!Marshalable.view_equal.)'\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread '<unnamed>' panicked at rust_verify/src/verifier.rs:2200:29:\nworker thread panicked\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:"
+}

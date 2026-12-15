@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "84a518575f5936352be970d7363529ebf44dc6834ce49aa392ba156a4cdcb7c7",
+  "parent_sha256": "1e90c2d8fdf8761b5ceea2d99e8ee5525fc82a9252cfcffb620e40d65f3dc370",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/dev18-search24-r3/restart-repair/f9c3d9c0ac17ea62/candidate-7.rs:128:26\n    |\n128 |             reveal(Seq::<u8>::max);\n    |                          ^^\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r3/restart-repair/f9c3d9c0ac17ea62/candidate-7.rs:135:71\n    |\n135 |                 vstd::seq_lib::lemma_max_of_concat(left_serialize.map(|x: u8| x as int), right_serialize.map(|x: u8| x as int));\n    |                                                                   --- ^^^^^^^^^^^^^^^^ expected a tuple with 2 elements, found one with 1 element\n    |                                                                   |\n    |                                                                   arguments to this method are incorrect\n    |\n    = note: expected struct `vstd::prelude::FnSpec<(vstd::prelude::int, u8), _>`\n               found struct `vstd::prelude::FnSpec<(u8,), _>`\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq_lib.rs:25:22\n    |\n25  |     pub open spec fn map<B>(self, f: spec_fn(int, A) -> B) -> Seq<B> {\n    |                      ^^^\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r3/restart-repair/f9c3d9c0ac17ea62/candidate-7.rs:135:110\n    |\n135 |                 vstd::seq_lib::lemma_max_of_concat(left_serialize.map(|x: u8| x as int), right_serialize.map(|x: u8| x as int));\n    |                                                                                                          --- ^^^^^^^^^^^^^^^^ expected a tuple with 2 elements, found one with 1 element\n    |                                                                                                          |\n    |                                                                                                          arguments to this method are incorrect\n    |\n    = note: expected struct `vstd::prelude::FnSpec<(vstd::prelude::int, u8), _>`\n               found struct `vstd::prelude::FnSpec<(u8,), _>`\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq_lib.rs:25:22\n    |\n25  |     pub open spec fn map<B>(self, f: spec_fn(int, A) -> B) -> Seq<B> {\n    |                      ^^^\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r3/restart-repair/f9c3d9c0ac17ea62/candidate-7.rs:138:77\n    |\n138 |                 vstd::seq_lib::lemma_max_of_concat(other_left_serialize.map(|x: u8| x as int), other_right_serialize.map(|x: u8| x as int));\n    |                                                                         --- ^^^^^^^^^^^^^^^^ expected a tuple with 2 elements, found one with 1 element\n    |                                                                         |\n    |                                                                         arguments to this method are incorrect\n    |\n    = note: expected struct `vstd::prelude::FnSpec<(vstd::prelude::int, u8), _>`\n               found struct `vstd::prelude::FnSpec<(u8,), _>`\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq_lib.rs:25:22\n    |\n25  |     pub open spec fn map<B>(self, f: spec_fn(int, A) -> B) -> Seq<B> {\n    |                      ^^^\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r3/restart-repair/f9c3d9c0ac17ea62/candidate-7.rs:138:122\n    |\n138 |                 vstd::seq_lib::lemma_max_of_concat(other_left_serialize.map(|x: u8| x as int), other_right_serialize.map(|x: u8| x as int));\n    |                                                                                                                      --- ^^^^^^^^^^^^^^^^ expected a tuple with 2 elements, found one with 1 element\n    |                                                                                                                      |\n    |                                                                                                                      arguments to this method are incorrect\n    |\n    = note: expected struct `vstd::prelude::FnSpec<(vstd::prelude::int, u8), _>`\n               found struct `vstd::prelude::FnSpec<(u8,), _>`\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq_lib.rs:25:22\n    |\n25  |     pub open spec fn map<B>(self, f: spec_fn(int, A) -> B) -> Seq<B> {\n    |                      ^^^\n\nerror: aborting due to 4 previous errors; 1 warning emitted\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors; 1 warning emitted|mismatched types"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "403c5569873bccc18f0a106fc2da418986c4eb316b8206fd91be07fe320c67f2",
+  "parent_sha256": "453b9a5f7dc1223983210c6752bbfb0373836ce391d5e35e3796eaeb0fa65cec",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: `Message` not found\n   --> results/dev18-search24-r1/restart-repair/0b18d2576fb3a3d0/candidate-5.rs:502:17\n    |\n502 |                 reveal(CSingleMessage::Message);\n    |                 ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:`Message` not found|aborting due to 1 previous error"
+}

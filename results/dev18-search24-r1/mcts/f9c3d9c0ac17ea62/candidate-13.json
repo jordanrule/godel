@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 13,
+  "source_sha256": "47631dacd3934e5d76346549b569106e3c50f587404e2490c6ff700c928cb587",
+  "parent_sha256": "1c2885848bf55fe5900a9fe58a9631b6f8c113bcb0bea66c69383f265723dc0d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: in hide/reveal, type arguments are ignored, replace them with `_`\n   --> results/dev18-search24-r1/mcts/f9c3d9c0ac17ea62/candidate-13.rs:140:26\n    |\n140 |             reveal(Seq::<u8>::empty);\n    |                          ^^\n\nerror: `vstd::seq::Seq::empty` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`)\n   --> results/dev18-search24-r1/mcts/f9c3d9c0ac17ea62/candidate-13.rs:140:13\n    |\n140 |             reveal(Seq::<u8>::empty);\n    |             ^^^^^^\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:`vstd::seq::Seq::empty` is not supported (note: you may be able to add a Verus specification to this function with `assume_specification`)|aborting due to 1 previous error; 1 warning emitted"
+}

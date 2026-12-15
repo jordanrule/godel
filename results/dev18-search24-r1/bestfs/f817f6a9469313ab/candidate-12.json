@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "986d38c401b0471d57748c08cf9e09a37be2c8928744d20fc61796790a6c8992",
+  "parent_sha256": "099b7c1ebd8c7d2f8ef87863a64b9c1c6dd6ba2b398f650130461cc4eaff7a70",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_seq_contains_after_push` in this scope\n  --> results/dev18-search24-r1/bestfs/f817f6a9469313ab/candidate-12.rs:47:5\n   |\n47 |     lemma_seq_contains_after_push(s, v, x);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::seq_lib::lemma_seq_contains_after_push;\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_seq_contains_after_push` in this scope"
+}

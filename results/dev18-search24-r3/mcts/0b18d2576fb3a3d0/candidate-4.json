@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "e5244c169a6557eafe5b449ed27aa2e5839203a8a6461adc98d23a23cc04b479",
+  "parent_sha256": "6fe109b4a05e9585ca5dddb7b58697d28be3b67d593743d43ea84b0f2bcfa516",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/dev18-search24-r3/mcts/0b18d2576fb3a3d0/candidate-4.rs:507:93\n    |\n507 |                     assert(a@ == CSingleMessage::Message { seqno: *seqno_a, dst: *dst_a, m: m_a });\n    |                                                                                             ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r3/mcts/0b18d2576fb3a3d0/candidate-4.rs:508:93\n    |\n508 |                     assert(b@ == CSingleMessage::Message { seqno: *seqno_b, dst: *dst_b, m: m_b });\n    |                                                                                             ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r3/mcts/0b18d2576fb3a3d0/candidate-4.rs:529:93\n    |\n529 |                     assert(a@ == CSingleMessage::Message { seqno: *seqno_a, dst: *dst_a, m: m_a });\n    |                                                                                             ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r3/mcts/0b18d2576fb3a3d0/candidate-4.rs:530:93\n    |\n530 |                     assert(b@ == CSingleMessage::Message { seqno: *seqno_b, dst: *dst_b, m: m_b });\n    |                                                                                             ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r3/mcts/0b18d2576fb3a3d0/candidate-4.rs:533:37\n    |\n533 |                 assert(a_serialized[1 + 8] === b_serialized[1 + 8]) by {\n    |                        -------------^^^^^-\n    |                        |            |\n    |                        |            expected `int`, found `nat`\n    |                        arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n    |\n60  |     pub open spec fn spec_index(self, i: int) -> A\n    |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r3/mcts/0b18d2576fb3a3d0/candidate-4.rs:533:61\n    |\n533 |                 assert(a_serialized[1 + 8] === b_serialized[1 + 8]) by {\n    |                                                -------------^^^^^-\n    |                                                |            |\n    |                                                |            expected `int`, found `nat`\n    |                                                arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n    |\n60  |     pub open spec fn spec_index(self, i: int) -> A\n    |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r3/mcts/0b18d2576fb3a3d0/candidate-4.rs:535:48\n    |\n535 |                     assert(a.ghost_serialize()[1 + 8] === dst_a.ghost_serialize()[0]);\n    |                            --------------------^^^^^-\n    |                            |                   |\n    |                            |                   expected `int`, found `nat`\n    |                            arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n    |\n60  |     pub open spec fn spec_index(self, i: int) -> A\n    |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r3/mcts/0b18d2576fb3a3d0/candidate-4.rs:536:48\n    |\n536 |                     assert(b.ghost_serialize()[1 + 8] === dst_b.ghost_serialize()[0]);\n    |                            --------------------^^^^^-\n    |                            |                   |\n    |                            |                   expected `int`, found `nat`\n    |                            arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n    |\n60  |     pub open spec fn spec_index(self, i: int) -> A\n    |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r3/mcts/0b18d2576fb3a3d0/candidate-4.rs:551:93\n    |\n551 |                     assert(a@ == CSingleMessage::Message { seqno: *seqno_a, dst: *dst_a, m: m_a });\n    |                                                                                             ^^^ expected `CMessage`, found `&CMessage`\n\nerror[E0308]: mismatched types\n   --> results/dev18-search24-r3/mcts/0b18d2576fb3a3d0/candidate-4.rs:552:93\n    |\n552 |                     assert(b@ == CSingleMessage::Message { seqno: *seqno_b, dst: *dst_b, m: m_b });\n    |                                                                                             ^^^ expected `CMessage`, found `&CMessage`\n\nerror: aborting due to 10 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 10 previous errors|mismatched types"
+}

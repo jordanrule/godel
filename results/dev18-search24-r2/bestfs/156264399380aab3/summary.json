@@ -1,0 +1,74 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue",
+  "family": "NodeReplication",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 8614,
+  "verifier_calls": 2,
+  "seconds": 48.26602024099975,
+  "roles": {
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 14407,
+      "completion_tokens": 701,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 19,
+      "prompt_tokens": 55200,
+      "completion_tokens": 7913,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 1,
+    "unsafe_edit": 9,
+    "syntax_failed": 4
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 1,
+    "unsafe_edit": 9,
+    "syntax_failed": 4
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 2 previous errors|can't use generic parameters from outer item": 1,
+    "unsafe_edit:": 9,
+    "syntax_failed:": 4
+  },
+  "event_counts": {
+    "candidate": 15,
+    "iteration": 5,
+    "context": 5,
+    "model_call": 24,
+    "expansion": 5,
+    "proposal": 20,
+    "duplicate": 5
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 20,
+    "expanded_states": 5,
+    "max_depth": 4,
+    "max_fanout": 4,
+    "sibling_proposals": 15,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

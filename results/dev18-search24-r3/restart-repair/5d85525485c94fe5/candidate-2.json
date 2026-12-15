@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "6ba75da7b2278fd6f1f08bda43ecfd0f0ddf7a21b2bf8b54e96a7005cfe994b2",
+  "parent_sha256": "a3635e37f8a37c4a2945e567bd402be225bd2fef1d5d601cb6e2d490235e8746",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: triggers cannot contain let/forall/exists/lambda/choose\n  --> results/dev18-search24-r3/restart-repair/5d85525485c94fe5/candidate-2.rs:86:89\n   |\n86 |                 assert forall |a| #[trigger] f(a, ex.head()) <==> #[trigger] lift_state(|t| f(a, t)).satisfied_by(ex) by {\n   |                                                                                         ^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "invalid_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose"
+}

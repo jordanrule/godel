@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "8ee8549f5ab6b14e250efdcf82c965b6cbb4fd0e4f955d6553815d3d50944000",
+  "parent_sha256": "c9f2aae5ba0dc753bf9cb10e6de106bc5c9f36f57f97b4cea2327565959a1cfd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0423]: expected value, found struct `TempPred`\n  --> results/dev18-search24-r1/restart-repair/5d85525485c94fe5/candidate-1.rs:84:20\n   |\n24 | / pub struct TempPred<T> {\n25 | |     pub pred: spec_fn(Execution<T>) -> bool,\n26 | | }\n   | |_- `TempPred` defined here\n...\n84 |               reveal(TempPred);\n   |                      ^^^^^^^^ help: use struct literal syntax instead: `TempPred { pred: val }`\n\nerror[E0423]: expected value, found struct `Execution`\n  --> results/dev18-search24-r1/restart-repair/5d85525485c94fe5/candidate-1.rs:85:20\n   |\n10 | / pub struct Execution<T> {\n11 | |     pub nat_to_state: spec_fn(nat) -> T,\n12 | | }\n   | |_- `Execution` defined here\n...\n85 |               reveal(Execution);\n   |                      ^^^^^^^^^ help: use struct literal syntax instead: `Execution { nat_to_state: val }`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0423`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|expected value, found struct `Execution`|expected value, found struct `TempPred`"
+}

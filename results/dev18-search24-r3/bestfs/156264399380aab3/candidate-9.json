@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "fc6a4eeeb4139045d70acf9f750e931f08a2468f40a7941af5624f2dd7141f95",
+  "parent_sha256": "ff014907e3752c63b043c2e32a09022181b50766fcac776c2511458cb1303bb9",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `reveal_spec_of_LogRangeNoNodeId` in this scope\n   --> results/dev18-search24-r3/bestfs/156264399380aab3/candidate-9.rs:142:9\n    |\n142 |         reveal_spec_of_LogRangeNoNodeId::<DT>();\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `reveal_spec_of_LogRangeMatchesQueue` in this scope\n   --> results/dev18-search24-r3/bestfs/156264399380aab3/candidate-9.rs:143:9\n    |\n143 |         reveal_spec_of_LogRangeMatchesQueue::<DT>();\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `reveal_spec_of_LogRangeMatchesQueue` in this scope|cannot find function `reveal_spec_of_LogRangeNoNodeId` in this scope"
+}

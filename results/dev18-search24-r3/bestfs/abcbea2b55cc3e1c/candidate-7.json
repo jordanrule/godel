@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "7ecdeed202a896d00b5f03bab0dad87cbc57bc8eccd509fd5cf4bd45db30af94",
+  "parent_sha256": "49c0acf8bddc2c3b2759f34e4384f9c737bc7c82f1be9777c98ed4153f1f8424",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-search24-r3/bestfs/abcbea2b55cc3e1c/candidate-7.rs:107:7\n    |\n107 |   proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |  _______^\n108 | |     queue: Seq<nat>,\n109 | |     log: Map<nat, LogEntry<DT>>,\n110 | |     queueIndex: nat,\n...   |\n115 | |     updates2: Map<ReqId, UpdateState<DT>>,\n116 | | )\n    | |_^\n\nnote: recommendation not met\n   --> results/dev18-search24-r3/bestfs/abcbea2b55cc3e1c/candidate-7.rs:120:9\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n120 | /         LogRangeMatchesQueue(\n121 | |             queue,\n122 | |             log,\n123 | |             queueIndex,\n...   |\n127 | |             updates1,\n128 | |         ),\n    | |_________^\n\nerror: assertion failed\n   --> results/dev18-search24-r3/bestfs/abcbea2b55cc3e1c/candidate-7.rs:144:12\n    |\n144 |     assert(LogContainsEntriesUpToHere(log, logIndexUpper));\n    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/dev18-search24-r3/bestfs/abcbea2b55cc3e1c/candidate-7.rs:158:20\n    |\n158 |               assert(LogRangeMatchesQueue(\n    |  ____________________^\n159 | |                 queue,\n160 | |                 log,\n161 | |                 queueIndex + 1,\n...   |\n165 | |                 updates2,\n166 | |             ));\n    | |_____________^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

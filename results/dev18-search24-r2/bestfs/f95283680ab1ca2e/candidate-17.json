@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 17,
+  "source_sha256": "e8e6cf1db512634bed5cf442adc45f6ededc776b2408a6a11c0bce0e7491cc9a",
+  "parent_sha256": "c7689be9d1b47f5c1b509b4a75d003bda3dbf120da5081fb1d01b2b32bcb7ea6",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-17.rs:135:7\n    |\n135 | proof fn always_p_or_eventually_q<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>)\n    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-17.rs:150:16\n    |\n150 |         assert(p.satisfied_by(suff_i_next) || q.satisfied_by(suff_i_next));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: precondition not satisfied\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-17.rs:153:9\n    |\n82  |     requires always(p).satisfied_by(ex),\n    |              -------------------------- failed precondition\n...\n153 |         always_unfold(ex.suffix(i), next);\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-17.rs:152:5\n    |\n152 |     assert forall|i: nat| next.satisfied_by(ex.suffix(i)) by {\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-17.rs:152:45\n    |\n152 |     assert forall|i: nat| next.satisfied_by(ex.suffix(i)) by {\n    |                                             ^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-17.rs:155:5\n    |\n155 |     assert forall|i: nat| !q.satisfied_by(ex.suffix(i)) by {\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-17.rs:155:43\n    |\n155 |     assert forall|i: nat| !q.satisfied_by(ex.suffix(i)) by {\n    |                                           ^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-17.rs:158:5\n    |\n158 |     assert forall|i: nat| p.satisfied_by(ex.suffix(i)) by {\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-17.rs:158:42\n    |\n158 |     assert forall|i: nat| p.satisfied_by(ex.suffix(i)) by {\n    |                                          ^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/dev18-search24-r2/bestfs/f95283680ab1ca2e/candidate-17.rs:158:5\n    |\n158 |     assert forall|i: nat| p.satisfied_by(ex.suffix(i)) by {\n    |     ^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed|precondition not satisfied"
+}

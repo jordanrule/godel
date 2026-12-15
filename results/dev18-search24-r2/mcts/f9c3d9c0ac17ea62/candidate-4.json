@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "d1cb5f250a258d29f8576de510b7bd4ad825c5e08e859b9595193b3a49a1391a",
+  "parent_sha256": "8023feffb8e1b5d8eb242603734e1b71a49d5e69bc57f9921551e8bf9781843b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_mul_is_distributive_add_other_way` in this scope\n   --> results/dev18-search24-r2/mcts/f9c3d9c0ac17ea62/candidate-4.rs:120:21\n    |\n120 |                     lemma_mul_is_distributive_add_other_way(1, self.0.ghost_serialize().len(), self.1.ghost_serialize().len());\n    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n    |\nhelp: consider importing this function\n    |\n1   + use vstd::arithmetic::mul::lemma_mul_is_distributive_add_other_way;\n    |\n\nerror[E0425]: cannot find function `lemma_mul_is_distributive_add_other_way` in this scope\n   --> results/dev18-search24-r2/mcts/f9c3d9c0ac17ea62/candidate-4.rs:121:21\n    |\n121 |                     lemma_mul_is_distributive_add_other_way(1, other.0.ghost_serialize().len(), other.1.ghost_serialize().len());\n    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n    |\nhelp: consider importing this function\n    |\n1   + use vstd::arithmetic::mul::lemma_mul_is_distributive_add_other_way;\n    |\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_mul_is_distributive_add_other_way` in this scope"
+}

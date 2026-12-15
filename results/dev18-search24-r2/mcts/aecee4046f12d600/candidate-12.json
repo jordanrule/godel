@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "6a9aa141eef26371aa37417bcefb55a6fa09067ff687b623acee9721f04fea4e",
+  "parent_sha256": "e54686620fea070458aae71af34ea061db97909f53257abdd6114539e8ed0b06",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0283]: type annotations needed\n   --> results/dev18-search24-r2/mcts/aecee4046f12d600/candidate-12.rs:102:25\n    |\n102 |                     let j = 0;\n    |                         ^   - type must be known at this point\n    |\n    = note: cannot satisfy `_: vstd::prelude::Integer`\nnote: required by a bound in `vstd::prelude::spec_literal_integer`\n   --> /home/user/godel/.tools/verus-systems/source/builtin/src/lib.rs:925:72\n    |\n924 | pub const fn spec_literal_integer<\n    |              -------------------- required by a bound in this function\n925 |     hint_please_add_suffix_on_literal_like_100u32_or_100int_or_100nat: Integer,\n    |                                                                        ^^^^^^^ required by this bound in `spec_literal_integer`\nhelp: consider giving `j` an explicit type\n    |\n102 |                     let j: /* Type */ = 0;\n    |                          ++++++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0283`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|type annotations needed"
+}

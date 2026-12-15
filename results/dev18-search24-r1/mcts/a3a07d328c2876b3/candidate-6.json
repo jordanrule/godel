@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "e06c6aa8dcd97df9e9bff599a6f668e6c3ab790c029c434894a194d234a3a6e8",
+  "parent_sha256": "ff5f3a91fe51070146f77beb418ce5503a796f37656e680d481d2d6d2c3f2801",
+  "status": "syntax_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Parse error: This block would be parsed as the function/loop body, but it is followed immediately by another block (if you meant this block to be part of the specification, try parenthesizing it)\n",
+        "status": "parse_error"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Parse error: This block would be parsed as the function/loop body, but it is followed immediately by another block (if you meant this block to be part of the specification, try parenthesizing it)\n",
+    "status": "parse_error"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "syntax_failed:"
+}

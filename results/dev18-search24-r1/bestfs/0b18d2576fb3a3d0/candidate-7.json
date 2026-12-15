@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "eaeab2494eb13c125d4cd1cd7e5f54dbf07f4731cbfeeedfffd6c29d4a8ddaf2",
+  "parent_sha256": "e036b9d1493426f781aaac1c2224d05574838cebf01e2da532c08e15652c3ce0",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_different_tags_differ` in this scope\n   --> results/dev18-search24-r1/bestfs/0b18d2576fb3a3d0/candidate-7.rs:517:13\n    |\n517 |             lemma_different_tags_differ(a, b);\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_different_tags_differ` in this scope"
+}

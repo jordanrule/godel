@@ -136,8 +136,10 @@ Per-task, per-method ceilings in `configs/qwen-openrouter.json`:
 | Workers / in-flight inference calls | 4 / 4 |
 
 These budgets are small: at 6 calls, `bestfs` and `mcts` get about one
-expansion and one rollout. Raising them requires authorization and starts a
-new comparison.
+expansion and one rollout. `configs/qwen-openrouter-24.json` is the larger
+matched budget used for `dev18-search24`: 24 calls, 48,000 tokens, 32 verifier calls,
+600 s, and branches / depth / repairs / rollout depth of 4 / 6 / 5 / 2.
+Raising budgets requires authorization and starts a new comparison.
 
 ### One-component ladder
 

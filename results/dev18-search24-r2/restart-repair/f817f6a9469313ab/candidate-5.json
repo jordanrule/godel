@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "b19f6308a961f822d2c8d00a719a3d1ef2236f158715d04d07cc447abbe9a5f8",
+  "parent_sha256": "68f9622af667fcedf00cc4cb6092a1bd32460e102ecd72bf72a476a27595b8f8",
+  "status": "unsafe_edit",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Changed or removed original function signature: ::rids_match_add_rid\n",
+        "status": "rejected"
+      }
+    }
+  ],
+  "depth": 5,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Changed or removed original function signature: ::rids_match_add_rid\n",
+    "status": "rejected"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "unsafe_edit:"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 14,
+  "source_sha256": "45daf9fabbc8b6510ee8bc59674de60e6d84101e350b6d71c2c166b21431cd78",
+  "parent_sha256": "438f4f75ea123c77e85a2d47e9632e54e6255d797704180ced555c3ea7926b80",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0401]: can't use generic parameters from outer item\n  --> results/dev18-search24-r2/bestfs/468589d40786a6f8/candidate-14.rs:16:69\n   |\n7  | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n   |                                                             - type parameter from outer item\n...\n16 |                         reveal(Multiset::lemma_multiset_empty_len::<V>);\n   |                               -                                     ^ use of generic parameter from outer item\n   |                               |\n   |                               help: try introducing a local generic parameter here: `<V>`\n\nerror[E0401]: can't use generic parameters from outer item\n  --> results/dev18-search24-r2/bestfs/468589d40786a6f8/candidate-14.rs:20:65\n   |\n7  | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n   |                                                             - type parameter from outer item\n...\n20 |                     reveal(Multiset::lemma_multiset_empty_len::<V>);\n   |                           -                                     ^ use of generic parameter from outer item\n   |                           |\n   |                           help: try introducing a local generic parameter here: `<V>`\n\nerror[E0401]: can't use generic parameters from outer item\n  --> results/dev18-search24-r2/bestfs/468589d40786a6f8/candidate-14.rs:33:65\n   |\n7  | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n   |                                                             - type parameter from outer item\n...\n33 |                     reveal(Multiset::lemma_multiset_empty_len::<V>);\n   |                           -                                     ^ use of generic parameter from outer item\n   |                           |\n   |                           help: try introducing a local generic parameter here: `<V>`\n\nerror[E0401]: can't use generic parameters from outer item\n  --> results/dev18-search24-r2/bestfs/468589d40786a6f8/candidate-14.rs:36:57\n   |\n7  | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n   |                                                             - type parameter from outer item\n...\n36 |             reveal(Multiset::lemma_multiset_empty_len::<V>);\n   |                   -                                     ^ use of generic parameter from outer item\n   |                   |\n   |                   help: try introducing a local generic parameter here: `<V>`\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|can't use generic parameters from outer item"
+}

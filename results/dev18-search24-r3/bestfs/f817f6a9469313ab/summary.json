@@ -1,0 +1,76 @@
+{
+  "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid",
+  "family": "NodeReplication",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 13161,
+  "verifier_calls": 8,
+  "seconds": 63.88676497600045,
+  "roles": {
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 18363,
+      "completion_tokens": 853,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 19,
+      "prompt_tokens": 70016,
+      "completion_tokens": 12308,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 48000,
+    "tokens_per_call": 2000,
+    "planner_tokens": 600,
+    "verifier_calls": 32,
+    "seconds": 600,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 7,
+    "unsafe_edit": 8
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 7,
+    "unsafe_edit": 8
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 6 previous errors; 4 warnings emitted|arguments to this function are incorrect|mismatched types": 1,
+    "compiler_failed:aborting due to 4 previous errors; 5 warnings emitted|arguments to this function are incorrect|mismatched types": 1,
+    "unsafe_edit:": 8,
+    "compiler_failed:aborting due to 3 previous errors; 3 warnings emitted|mismatched types": 2,
+    "compiler_failed:aborting due to 4 previous errors; 4 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 1 previous error; 5 warnings emitted|type annotations needed": 1,
+    "compiler_failed:aborting due to 1 previous error; 5 warnings emitted|recursive function must have a decreases clause": 1
+  },
+  "event_counts": {
+    "candidate": 16,
+    "iteration": 5,
+    "context": 5,
+    "model_call": 24,
+    "expansion": 5,
+    "proposal": 20,
+    "duplicate": 4
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 20,
+    "expanded_states": 5,
+    "max_depth": 3,
+    "max_fanout": 4,
+    "sibling_proposals": 15,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

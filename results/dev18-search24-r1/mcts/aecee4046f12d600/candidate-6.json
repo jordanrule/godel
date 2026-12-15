@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "d8443c46fb5b4242ccc82288879de9028f5ffb422425d565f8a2041598d153c3",
+  "parent_sha256": "732e09369d9ab1f847612296731e9abd7ba40f4efe479c44597a416f298edf59",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `ex` in this scope\n   --> results/dev18-search24-r1/mcts/aecee4046f12d600/candidate-6.rs:109:45\n    |\n109 |             assert(always_pred.satisfied_by(ex));\n    |                                             ^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find value `ex` in this scope"
+}

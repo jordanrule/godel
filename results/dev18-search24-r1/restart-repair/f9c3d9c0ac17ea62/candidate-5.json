@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "14b62876b1dbd880a50fc95eb232158b5693b462f5f2cb787c30805c47d066a5",
+  "parent_sha256": "cf285b972bdde889a2be7f859fc1c64874b7694d69de70a73817ad217b7a68cf",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-5.rs:119:13\n    |\n119 |             reveal(Self::ghost_serialize);\n    |             ^^^^^^\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-5.rs:120:20\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - type parameter from outer item\n...\n120 |             reveal(T::ghost_serialize);\n    |                   -^^^^^^^^^^^^^^^^^^ use of generic parameter from outer item\n    |                   |\n    |                   help: try introducing a local generic parameter here: `<T>`\n\nerror[E0401]: can't use generic parameters from outer item\n   --> results/dev18-search24-r1/restart-repair/f9c3d9c0ac17ea62/candidate-5.rs:121:20\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |                      - type parameter from outer item\n...\n121 |             reveal(U::ghost_serialize);\n    |                   -^^^^^^^^^^^^^^^^^^ use of generic parameter from outer item\n    |                   |\n    |                   help: try introducing a local generic parameter here: `<U>`\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0401`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "outer_generic"
+  ],
+  "diagnostic_pattern": "compiler_failed:Self is not supported in reveal/hide, use the type name instead, or <T as X> for functions in trait impls|aborting due to 3 previous errors|can't use generic parameters from outer item"
+}

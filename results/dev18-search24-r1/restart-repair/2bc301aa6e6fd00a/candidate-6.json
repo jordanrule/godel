@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "eaf237605af31582f1ee041439ec1564563a5b16be6939748d7f06b8c0d38f7c",
+  "parent_sha256": "9993f9fbe2839b3c8ad6800e8b2f1a37918449f7c65e465fbb80604408875147",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/dev18-search24-r1/restart-repair/2bc301aa6e6fd00a/candidate-6.rs:22:1\n   |\n22 | pub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/dev18-search24-r1/restart-repair/2bc301aa6e6fd00a/candidate-6.rs:63:24\n   |\n63 |                 assert(logical1 == q1 * buffer_size as int + r1);\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/dev18-search24-r1/restart-repair/2bc301aa6e6fd00a/candidate-6.rs:70:24\n   |\n70 |                 assert(q1 * buffer_size as int + r1 + buffer_size as int == (q1 + 1) * buffer_size as int + r1);\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/dev18-search24-r1/restart-repair/2bc301aa6e6fd00a/candidate-6.rs:106:16\n    |\n17  |         buffer_size == LOG_SIZE,\n    |         ----------------------- recommendation not met\n...\n106 |         assert(log_entry_alive_value(logical1, buffer_size) == true) by {\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/dev18-search24-r1/restart-repair/2bc301aa6e6fd00a/candidate-6.rs:120:16\n    |\n17  |         buffer_size == LOG_SIZE,\n    |         ----------------------- recommendation not met\n...\n120 |         assert(log_entry_alive_value(logical1, buffer_size) == false) by {\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/dev18-search24-r1/restart-repair/2bc301aa6e6fd00a/candidate-6.rs:126:16\n    |\n17  |         buffer_size == LOG_SIZE,\n    |         ----------------------- recommendation not met\n...\n126 |         assert(log_entry_alive_value(logical2, buffer_size) == true) by {\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

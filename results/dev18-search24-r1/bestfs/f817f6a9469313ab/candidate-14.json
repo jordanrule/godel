@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 14,
+  "source_sha256": "d973d458292d290b07b442fd9451112a0b87caa50a2b46e4e000fb75102f3921",
+  "parent_sha256": "e9ae7ea46ceb21234692e30b9ae021a9a3b6b78fa1eb9c516d04de7b09c2546e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_filter_push` in this scope\n  --> results/dev18-search24-r1/bestfs/f817f6a9469313ab/candidate-14.rs:85:13\n   |\n85 |             lemma_filter_push(bools, Option::Some(rid), |x: Option<ReqId>| x.is_Some());\n   |             ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_filter_push` in this scope\n  --> results/dev18-search24-r1/bestfs/f817f6a9469313ab/candidate-14.rs:90:13\n   |\n90 |             lemma_filter_push(rids, rid, |x: ReqId| true);\n   |             ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_filter_push` in this scope\n  --> results/dev18-search24-r1/bestfs/f817f6a9469313ab/candidate-14.rs:99:13\n   |\n99 |             lemma_filter_push(bools, Option::Some(rid), |x: Option<ReqId>| x.is_Some());\n   |             ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_filter_push` in this scope\n   --> results/dev18-search24-r1/bestfs/f817f6a9469313ab/candidate-14.rs:104:13\n    |\n104 |             lemma_filter_push(rids, rid, |x: ReqId| true);\n    |             ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|cannot find function `lemma_filter_push` in this scope"
+}

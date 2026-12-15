@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "d8d8e5e9f1015bd92b25b88b8477738e42a099d7b1cd609f912f95f9dc71e2ee",
+  "parent_sha256": "0fcb6b2aedee013c8d8398d7d4551ef22c82bc71779396318a2e5325156c2d95",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n  --> results/dev18-search24-r1/mcts/62c3c174006924a5/candidate-9.rs:29:5\n   |\n29 |     assert(!s.contains(r)) by {\n   |     ^^^^^^ expected `nat`, found `()`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|mismatched types"
+}
