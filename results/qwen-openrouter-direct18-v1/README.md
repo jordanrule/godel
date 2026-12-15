@@ -16,7 +16,7 @@ index `data/library-qwen-iterate` was rebuilt there (608 entries).
 | Mean call latency | 5.3 s |
 | End-to-end search time (4 workers) | 33 s |
 
-This is a **separate comparison** from the local llama.cpp runs (different
+This is a **separate comparison** from the historical locally served runs (different
 serving, sampler, hardware and verifier build host). Local control `direct`
 solved 1/18 (`element_outside_set`); here that task was a compiler failure.
 One unseeded sample per task cannot distinguish the two.

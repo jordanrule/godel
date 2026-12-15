@@ -13,10 +13,12 @@ class DoctorTests(unittest.TestCase):
     def test_doctor_checks_tools_library_and_models_without_generation(self):
         with tempfile.TemporaryDirectory() as tmp:
             config = Path(tmp) / "config.json"
-            settings = {"request_timeout": 10, "library": "data/library"}
+            settings = {"request_timeout": 10, "library": "data/library-qwen-iterate"}
             config.write_text(json.dumps(settings))
-            details = {"profile": {"id": "Qwen/test", "context_tokens": 16384},
-                       "slot_contexts": [16384] * 4, "concurrency": 2}
+            details = {"profile": {"id": "Qwen/test", "context_tokens": 262144},
+                       "provider_endpoint": {"provider_name": "Amazon Bedrock",
+                                             "quantization": "unknown"},
+                       "concurrency": 2}
             output = StringIO()
             with patch("sys.argv", ["verus_search", "doctor", "--config", str(config)]), \
                  patch("verus_search.__main__.provenance") as tools, \
@@ -31,6 +33,7 @@ class DoctorTests(unittest.TestCase):
             self.assertEqual(value["status"], "ready")
             self.assertEqual(value["library_entries"], 2)
             self.assertEqual(value["models"]["coder"]["concurrency"], 2)
+            self.assertEqual(value["models"]["coder"]["provider"], "Amazon Bedrock")
 
     def test_doctor_propagates_missing_dependencies_instead_of_claiming_ready(self):
         with tempfile.TemporaryDirectory() as tmp:

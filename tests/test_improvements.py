@@ -43,7 +43,7 @@ class FeedbackTests(unittest.TestCase):
         self.assertEqual(solver_guidance("ensures x > 0"), "")
 
     def test_ladder_changes_exactly_one_component_and_requires_control(self):
-        plan = json.loads(Path("configs/qwen-improvements.json").read_text())
+        plan = json.loads(Path("configs/ladder.json").read_text())
         validate_plan(plan)
         for bad in (
             {**plan, "arms": plan["arms"][1:]},

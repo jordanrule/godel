@@ -10,8 +10,7 @@ import time
 
 from .core import digest, file_digest, provenance, save_json, write_jsonl
 from .engine import Exhausted, InvalidModelOutput, Limits, Session
-from .inference import (ContextLimit, HostedModel, InferenceError, LocalModel, RUNTIME_COMMIT,
-                        hosted, loopback)
+from .inference import ContextLimit, HostedModel, InferenceError
 from .knowledge import Examples, idioms
 from .library import Library
 from .strategies import METHODS, MODEL_FREE
@@ -19,45 +18,22 @@ from .tasks import load_selection
 
 
 def load_models(config):
-    models, meta, by_profile, by_endpoint = {}, {}, {}, {}
+    """One pinned hosted client per distinct profile; roles may share a profile."""
+    models, meta, clients = {}, {}, {}
     for role in ("planner", "coder"):
         path = str(Path(config["models"][role] or config["models"]["planner"]).resolve())
-        if path not in by_profile:
+        if path not in clients:
             profile = json.loads(Path(path).read_text())
-            if not profile["id"].startswith(("deepseek-ai/DeepSeek-R1-Distill-", "Qwen/Qwen3-Coder-")):
-                raise ValueError(f"{role} profile is not a supported DeepSeek-R1 distill or Qwen3-Coder model")
-            backend = profile.get("backend", "llama.cpp")
-            if backend == "openrouter":
-                endpoint = (hosted(profile["endpoint"]), profile["model"], profile["provider"])
-            elif backend == "llama.cpp":
-                endpoint = loopback(profile["endpoint"])
-            else:
-                raise ValueError(f"Unsupported inference backend {backend}")
-            if endpoint in by_endpoint:
-                client = by_endpoint[endpoint]
-                if profile != client.profile:
-                    raise ValueError("Roles sharing an endpoint must use the same locked profile")
-            else:
-                model_class = HostedModel if backend == "openrouter" else LocalModel
-                client = model_class(profile, config["request_timeout"],
-                                     config.get("inference_concurrency"))
-                by_endpoint[endpoint] = client
-            by_profile[path] = client
-        models[role] = by_profile[path]
+            clients[path] = HostedModel(profile, config["request_timeout"],
+                                        config.get("inference_concurrency"))
+        models[role] = clients[path]
         meta[role] = models[role].meta
     return models, meta
 
 
-def runtime(model_meta):
-    backends = sorted({m.get("backend", "llama.cpp") for m in model_meta.values()})
-    if backends == ["openrouter"]:
-        return {"role": "hosted OpenRouter inference pinned to one provider; no fallbacks, "
-                        "no prompt transforms; provider listing recorded per model",
-                "backend": "openrouter"}
-    if any(b != "llama.cpp" for b in backends):
-        raise ValueError("Do not mix hosted and local inference backends in one run")
-    return {"role": "llama.cpp HTTP inference only; template and properties recorded per server",
-            "expected_commit": RUNTIME_COMMIT}
+RUNTIME = {"role": "hosted OpenRouter inference pinned to one provider; no fallbacks, no prompt "
+                   "transforms; the provider listing is recorded per model",
+           "backend": "openrouter"}
 
 
 def run(config, selection, out, methods):
@@ -93,7 +69,7 @@ def run(config, selection, out, methods):
         "models": model_meta, "library": library.meta, "limits": asdict(limits),
         "methods": methods, "seed": config["seed"], "knowledge": knowledge,
         "schedule": [{"method": m, "id": t["id"]} for m, t in schedule],
-        "runtime": runtime(model_meta),
+        "runtime": RUNTIME,
     }
     out.mkdir(parents=True)
     for path, expected_hash in environment["application_sha256"].items():

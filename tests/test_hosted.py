@@ -5,7 +5,7 @@ from unittest.mock import patch
 from verus_search.inference import (
     ContextLimit, HostedHTTPError, HostedModel, InferenceError, hosted,
 )
-from verus_search.runner import runtime
+from verus_search.runner import load_models
 
 PROFILE = {
     "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "backend": "openrouter",
@@ -106,11 +106,20 @@ class HostedTests(unittest.TestCase):
         with patch("verus_search.inference.time.sleep"), self.assertRaises(HostedHTTPError):
             model.generate("p", 50, 1, 30, 0.6)
 
-    def test_runtime_never_mixes_backends(self):
-        self.assertEqual(runtime({"planner": {"backend": "openrouter"}})["backend"], "openrouter")
-        self.assertIn("expected_commit", runtime({}))
-        with self.assertRaises(ValueError):
-            runtime({"planner": {"backend": "openrouter"}, "coder": {}})
+    def test_roles_sharing_a_profile_share_one_client(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "profile.json"
+            path.write_text(json.dumps(PROFILE))
+            with patch("verus_search.inference.hosted_request", Transport()):
+                models, meta = load_models({"models": {"planner": str(path), "coder": None},
+                                            "request_timeout": 5})
+        self.assertIs(models["planner"], models["coder"])
+        self.assertEqual(meta["coder"]["provider_endpoint"]["provider_name"], "Amazon Bedrock")
+        with self.assertRaisesRegex(ValueError, "Qwen3-Coder"):
+            self.model(id="other/model")
 
     def test_repository_profile_is_well_formed(self):
         import json
