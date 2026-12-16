@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "398ce0a88b57248a45a4c9b31aee03e51d572bf86176f0cfcc46270b1fdc3f5d",
+  "parent_sha256": "a86464912e8536ccc3b91c22d58e202ff3bb6f3367fafbbb9afbbd4208cbc247",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `i` in this scope\n   --> results/deepseek-search24-r2/restart-repair/f95283680ab1ca2e/candidate-10.rs:156:20\n    |\n156 |         (ex.suffix(i).suffix(j).nat_to_state)(k)\n    |                    ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/deepseek-search24-r2/restart-repair/f95283680ab1ca2e/candidate-10.rs:156:30\n    |\n156 |         (ex.suffix(i).suffix(j).nat_to_state)(k)\n    |                              ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/deepseek-search24-r2/restart-repair/f95283680ab1ca2e/candidate-10.rs:157:27\n    |\n157 |             == (ex.suffix(i + j).nat_to_state)(k)\n    |                           ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/deepseek-search24-r2/restart-repair/f95283680ab1ca2e/candidate-10.rs:157:31\n    |\n157 |             == (ex.suffix(i + j).nat_to_state)(k)\n    |                               ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/deepseek-search24-r2/restart-repair/f95283680ab1ca2e/candidate-10.rs:159:27\n    |\n159 |         assert((ex.suffix(i).suffix(j).nat_to_state)(k) == (ex.nat_to_state)(k + j + i));\n    |                           ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/deepseek-search24-r2/restart-repair/f95283680ab1ca2e/candidate-10.rs:159:37\n    |\n159 |         assert((ex.suffix(i).suffix(j).nat_to_state)(k) == (ex.nat_to_state)(k + j + i));\n    |                                     ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/deepseek-search24-r2/restart-repair/f95283680ab1ca2e/candidate-10.rs:159:82\n    |\n159 |         assert((ex.suffix(i).suffix(j).nat_to_state)(k) == (ex.nat_to_state)(k + j + i));\n    |                                                                                  ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/deepseek-search24-r2/restart-repair/f95283680ab1ca2e/candidate-10.rs:159:86\n    |\n159 |         assert((ex.suffix(i).suffix(j).nat_to_state)(k) == (ex.nat_to_state)(k + j + i));\n    |                                                                                      ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/deepseek-search24-r2/restart-repair/f95283680ab1ca2e/candidate-10.rs:160:27\n    |\n160 |         assert((ex.suffix(i + j).nat_to_state)(k) == (ex.nat_to_state)(k + (i + j)));\n    |                           ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/deepseek-search24-r2/restart-repair/f95283680ab1ca2e/candidate-10.rs:160:31\n    |\n160 |         assert((ex.suffix(i + j).nat_to_state)(k) == (ex.nat_to_state)(k + (i + j)));\n    |                               ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/deepseek-search24-r2/restart-repair/f95283680ab1ca2e/candidate-10.rs:160:77\n    |\n160 |         assert((ex.suffix(i + j).nat_to_state)(k) == (ex.nat_to_state)(k + (i + j)));\n    |                                                                             ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/deepseek-search24-r2/restart-repair/f95283680ab1ca2e/candidate-10.rs:160:81\n    |\n160 |         assert((ex.suffix(i + j).nat_to_state)(k) == (ex.nat_to_state)(k + (i + j)));\n    |                                                                                 ^ help: a local variable with a similar name exists: `k`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/deepseek-search24-r2/restart-repair/f95283680ab1ca2e/candidate-10.rs:162:34\n    |\n162 |     execution_equality(ex.suffix(i).suffix(j), ex.suffix(i + j));\n    |                                  ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/deepseek-search24-r2/restart-repair/f95283680ab1ca2e/candidate-10.rs:162:44\n    |\n162 |     execution_equality(ex.suffix(i).suffix(j), ex.suffix(i + j));\n    |                                            ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `i` in this scope\n   --> results/deepseek-search24-r2/restart-repair/f95283680ab1ca2e/candidate-10.rs:162:58\n    |\n162 |     execution_equality(ex.suffix(i).suffix(j), ex.suffix(i + j));\n    |                                                          ^ help: a local variable with a similar name exists: `p`\n\nerror[E0425]: cannot find value `j` in this scope\n   --> results/deepseek-search24-r2/restart-repair/f95283680ab1ca2e/candidate-10.rs:162:62\n    |\n162 |     execution_equality(ex.suffix(i).suffix(j), ex.suffix(i + j));\n    |                                                              ^ help: a local variable with a similar name exists: `p`\n\nerror: aborting due to 16 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 16 previous errors|cannot find value `i` in this scope|cannot find value `j` in this scope"
+}

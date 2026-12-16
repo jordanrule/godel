@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "1739dba9b60d6ddc169780bd040bb2a05dff564542eda91b6950983728082097",
+  "parent_sha256": "d2aa7a857b14237a5875963fb15357dde5647bc632e86214f4abd190d1a80488",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 6,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: triggers cannot contain let/forall/exists/lambda/choose\n  --> results/deepseek-search24-r3/restart-repair/5d85525485c94fe5/candidate-6.rs:88:56\n   |\n88 |             assert(exists |b: A| #[trigger] lift_state(|t: T| f(b, t)).satisfied_by(ex));\n   |                                                        ^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "invalid_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose"
+}

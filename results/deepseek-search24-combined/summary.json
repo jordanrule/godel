@@ -1,0 +1,206 @@
+{
+ "mcts": {
+  "solved": 27,
+  "task_runs": 54,
+  "per_repeat": [
+   10,
+   8,
+   9
+  ],
+  "families": {
+   "NodeReplication": 13,
+   "Anvil": 8,
+   "IronKV": 6
+  },
+  "obligation_types": {
+   "collection lemma": 18,
+   "arithmetic": 1,
+   "temporal/liveness": 5,
+   "marshalling": 3
+  },
+  "distinct": [
+   "AL__always_p_or_eventually_q",
+   "AL__leads_to_rank_step_one_usize",
+   "AL__len_is_zero_means_count_for_each_value_is_zero",
+   "IR__net_sht_v__sht_marshal_data_injective",
+   "IR__verus_extra__lemma_set_map_insert",
+   "NO__exec__utils__rids_match_add_none",
+   "NO__exec__utils__rids_match_add_rid",
+   "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+   "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+   "NO__spec__unbounded_log__element_outside_set"
+  ],
+  "statuses": {
+   "context_limit": 6,
+   "solved": 27,
+   "model_budget": 9,
+   "unsolved": 12
+  },
+  "checked": 247,
+  "logical": 82,
+  "verifier_calls": 215,
+  "task_minutes": 193.41586254444994,
+  "calls": 500,
+  "cost": 0.444,
+  "capped": 75,
+  "planner_calls": 170,
+  "resets": 5,
+  "truncation_recovery": 74,
+  "recovery_calls": 74,
+  "recovered": 74
+ },
+ "restart-repair": {
+  "solved": 30,
+  "task_runs": 54,
+  "per_repeat": [
+   11,
+   9,
+   10
+  ],
+  "families": {
+   "Anvil": 11,
+   "NodeReplication": 13,
+   "IronKV": 6
+  },
+  "obligation_types": {
+   "collection lemma": 16,
+   "arithmetic": 3,
+   "temporal/liveness": 8,
+   "marshalling": 3
+  },
+  "distinct": [
+   "AL__always_p_or_eventually_q",
+   "AL__leads_to_rank_step_one_usize",
+   "AL__len_is_zero_means_count_for_each_value_is_zero",
+   "AL__tla_exists_equality",
+   "IR__net_sht_v__sht_marshal_data_injective",
+   "IR__verus_extra__lemma_set_map_insert",
+   "NO__exec__utils__rids_match_add_none",
+   "NO__exec__utils__rids_match_add_rid",
+   "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+   "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+   "NO__spec__unbounded_log__element_outside_set"
+  ],
+  "statuses": {
+   "solved": 30,
+   "unsolved": 18,
+   "context_limit": 6
+  },
+  "checked": 212,
+  "logical": 74,
+  "verifier_calls": 191,
+  "task_minutes": 152.60734847031662,
+  "calls": 308,
+  "cost": 0.3582,
+  "capped": 79,
+  "planner_calls": 0,
+  "resets": 4,
+  "truncation_recovery": 79,
+  "recovery_calls": 79,
+  "recovered": 79
+ },
+ "bestfs": {
+  "solved": 29,
+  "task_runs": 54,
+  "per_repeat": [
+   10,
+   10,
+   9
+  ],
+  "families": {
+   "IronKV": 8,
+   "NodeReplication": 12,
+   "Anvil": 9
+  },
+  "obligation_types": {
+   "collection lemma": 18,
+   "marshalling": 5,
+   "temporal/liveness": 6
+  },
+  "distinct": [
+   "AL__always_p_or_eventually_q",
+   "AL__leads_to_rank_step_one_usize",
+   "AL__len_is_zero_means_count_for_each_value_is_zero",
+   "IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of",
+   "IR__net_sht_v__sht_marshal_data_injective",
+   "IR__verus_extra__lemma_set_map_insert",
+   "NO__exec__utils__rids_match_add_none",
+   "NO__exec__utils__rids_match_add_rid",
+   "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+   "NO__spec__unbounded_log__element_outside_set"
+  ],
+  "statuses": {
+   "solved": 29,
+   "model_budget": 10,
+   "unsolved": 9,
+   "context_limit": 6
+  },
+  "checked": 288,
+  "logical": 104,
+  "verifier_calls": 242,
+  "task_minutes": 198.60110796313336,
+  "calls": 473,
+  "cost": 0.4486,
+  "capped": 90,
+  "planner_calls": 93,
+  "resets": 5,
+  "truncation_recovery": 88,
+  "recovery_calls": 88,
+  "recovered": 88
+ },
+ "hierarchical": {
+  "solved": 25,
+  "task_runs": 54,
+  "per_repeat": [
+   7,
+   9,
+   9
+  ],
+  "families": {
+   "IronKV": 5,
+   "Anvil": 9,
+   "NodeReplication": 11
+  },
+  "obligation_types": {
+   "marshalling": 3,
+   "temporal/liveness": 6,
+   "collection lemma": 13,
+   "arithmetic": 3
+  },
+  "distinct": [
+   "AL__always_p_or_eventually_q",
+   "AL__leads_to_rank_step_one_usize",
+   "AL__len_is_zero_means_count_for_each_value_is_zero",
+   "IR__net_sht_v__sht_marshal_data_injective",
+   "IR__verus_extra__lemma_set_map_insert",
+   "NO__exec__utils__rids_match_add_none",
+   "NO__exec__utils__rids_match_add_rid",
+   "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+   "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change"
+  ],
+  "statuses": {
+   "solved": 25,
+   "context_limit": 6,
+   "model_budget": 22,
+   "unsolved": 1
+  },
+  "checked": 392,
+  "logical": 113,
+  "verifier_calls": 260,
+  "task_minutes": 255.40368455863336,
+  "calls": 749,
+  "cost": 0.6084,
+  "capped": 41,
+  "planner_calls": 130,
+  "resets": 3,
+  "hierarchy_plan": 116,
+  "proved_subgoal": 74,
+  "helper_retry": 370,
+  "truncation_recovery": 39,
+  "recovery_calls": 39,
+  "recovered": 39,
+  "assembly_failed": 7,
+  "unproved_subgoal": 62,
+  "invalid_hierarchy": 1
+ }
+}

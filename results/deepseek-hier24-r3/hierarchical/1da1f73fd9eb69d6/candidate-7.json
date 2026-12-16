@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "d93eaa85076d14ce876246f1e2962438d8657baf4200231ed6d16a06062cddff",
+  "parent_sha256": "c2b7cac4c3e170c169ca570f9d4cac30ca0693d96bfd3873f0febd7d581e583c",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "note: verifying root module (selected functions)\n\nerror: loop must have a decreases clause\n  --> results/deepseek-hier24-r3/hierarchical/1da1f73fd9eb69d6/candidate-7.rs:56:5\n   |\n56 |     while i < endpoints.len() {\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: to disable this check, use #[verifier::exec_allows_no_decreases_clause] on the function\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|loop must have a decreases clause"
+}

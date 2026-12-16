@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "32f691f39d8b720ef9d7af60f17d13bef1ccaabe88234a5c193dba783a751a26",
+  "parent_sha256": "568977a5b7e50b328858e16c66a9e699cc6da00aba7dfee00c6ee2c9f5829831",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/mcts/ade5b8616dd50703/candidate-3.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/mcts/ade5b8616dd50703/candidate-3.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/mcts/ade5b8616dd50703/candidate-3.rs:71:17\n   |\n71 |     if bools[i].is_Some() {\n   |                 ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/mcts/ade5b8616dd50703/candidate-3.rs:73:47\n   |\n73 |         assert(rids[rids_end - 1] == bools[i].get_Some_0());\n   |                                               ^^^^^^^^^^\n\nerror: recursive function must have a decreases clause\n  --> results/deepseek-search24-r1/mcts/ade5b8616dd50703/candidate-3.rs:41:1\n   |\n41 | / pub proof fn rids_match_add_none(\n42 | |     bools: Seq<Option<ReqId>>,\n43 | |     rids: Seq<ReqId>,\n44 | |     bools_start: nat,\n...  |\n47 | |     rids_end: nat,\n48 | | )\n   | |_^\n\nerror: aborting due to 1 previous error; 4 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 4 warnings emitted|recursive function must have a decreases clause"
+}

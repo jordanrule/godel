@@ -1,0 +1,196 @@
+use vstd::bytes::*;
+use vstd::prelude::*;
+fn main() {}
+verus! {
+
+pub trait Marshalable: Sized {
+    spec fn is_marshalable(&self) -> bool;
+
+    #[verifier::external_body]
+    spec fn ghost_serialize(&self) -> Seq<u8>
+        recommends
+            self.is_marshalable(),
+    {
+        unimplemented!()
+    }
+
+    spec fn view_equal(&self, other: &Self) -> bool;
+
+    #[verifier::external_body]
+    proof fn lemma_view_equal_symmetric(&self, other: &Self)
+        ensures
+            self.view_equal(other) == other.view_equal(self),
+    {
+        unimplemented!()
+    }
+
+    #[verifier::external_body]
+    proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self)
+        requires
+            !self.view_equal(other),
+            self.ghost_serialize().len() <= other.ghost_serialize().len(),
+        ensures
+            self.ghost_serialize() != other.ghost_serialize().subrange(
+                0,
+                self.ghost_serialize().len() as int,
+            ),
+    {
+        unimplemented!()
+    }
+
+    #[verifier::external_body]
+    proof fn lemma_same_views_serialize_the_same(&self, other: &Self)
+        requires
+            self.view_equal(other),
+        ensures
+            self.is_marshalable() == other.is_marshalable(),
+            self.ghost_serialize() == other.ghost_serialize(),
+    {
+        unimplemented!()
+    }
+}
+
+impl Marshalable for u64 {
+    open spec fn view_equal(&self, other: &Self) -> bool {
+        self@ === other@
+    }
+
+    #[verifier::external_body]
+    proof fn lemma_view_equal_symmetric(&self, other: &Self) {
+        unimplemented!()
+    }
+
+    open spec fn is_marshalable(&self) -> bool {
+        true
+    }
+
+    open spec fn ghost_serialize(&self) -> Seq<u8> {
+        spec_u64_to_le_bytes(*self)
+    }
+
+    #[verifier::external_body]
+    proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {
+        unimplemented!()
+    }
+
+    #[verifier::external_body]
+    proof fn lemma_same_views_serialize_the_same(self: &Self, other: &Self) {
+        unimplemented!()
+    }
+}
+
+impl Marshalable for usize {
+    open spec fn view_equal(&self, other: &Self) -> bool {
+        self@ === other@
+    }
+
+    #[verifier::external_body]
+    proof fn lemma_view_equal_symmetric(&self, other: &Self) {
+        unimplemented!()
+    }
+
+    open spec fn is_marshalable(&self) -> bool {
+        &&& *self as int <= u64::MAX
+    }
+
+    open spec fn ghost_serialize(&self) -> Seq<u8> {
+        (*self as u64).ghost_serialize()
+    }
+
+    #[verifier::external_body]
+    proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {
+        unimplemented!()
+    }
+
+    #[verifier::external_body]
+    proof fn lemma_same_views_serialize_the_same(self: &Self, other: &Self) {
+        unimplemented!()
+    }
+}
+
+impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {
+    open spec fn view_equal(&self, other: &Self) -> bool {
+        self.0.view_equal(&other.0) && self.1.view_equal(&other.1)
+    }
+
+    #[verifier::external_body]
+    proof fn lemma_view_equal_symmetric(&self, other: &Self) {
+        unimplemented!()
+    }
+
+    open spec fn is_marshalable(&self) -> bool {
+        &&& self.0.is_marshalable()
+        &&& self.1.is_marshalable()
+        &&& self.0.ghost_serialize().len() + self.1.ghost_serialize().len() <= usize::MAX
+    }
+
+    open spec fn ghost_serialize(&self) -> Seq<u8> {
+        self.0.ghost_serialize() + self.1.ghost_serialize()
+    }
+
+    #[verifier::external_body]
+    proof fn lemma_same_views_serialize_the_same(self: &Self, other: &Self) {
+        unimplemented!()
+    }
+
+proof fn godel_subgoal_3(a: Seq<u8>, b: Seq<u8>, c: Seq<u8>, d: Seq<u8>)
+    requires
+        a.len() + b.len() <= c.len() + d.len(),
+        a + b == (c + d).subrange(0, a.len() + b.len()),
+    ensures
+        (a.len() <= c.len() ==> a == c.subrange(0, a.len()))
+        && (c.len() <= a.len() ==> c == a.subrange(0, c.len()))
+        && (a.len() == c.len() ==> b == d.subrange(0, b.len()) && b.len() <= d.len()),
+{
+    let ab = a + b;
+    let cd = c + d;
+    let n = a.len() + b.len();
+    assert(ab.len() == n);
+    assert(cd.len() == c.len() + d.len());
+    assert(0 <= n <= cd.len());
+
+    // Prefix facts: for any i < min(a.len(), c.len()), a[i] == c[i].
+    assert forall|i: int| 0 <= i < a.len() && i < c.len() implies a[i] == c[i] by {
+        assert(0 <= i < n);
+        assert(ab[i] == cd.subrange(0, n)[i]);
+        assert(cd.subrange(0, n)[i] == cd[i]);
+        assert(ab[i] == a[i]);
+        assert(cd[i] == c[i]);
+    };
+
+    if a.len() <= c.len() {
+        assert forall|i: int| 0 <= i < a.len() implies a[i] == c.subrange(0, a.len())[i] by {
+            assert(c.subrange(0, a.len())[i] == c[i]);
+        };
+        assert(a =~= c.subrange(0, a.len()));
+    }
+
+    if c.len() <= a.len() {
+        assert forall|i: int| 0 <= i < c.len() implies c[i] == a.subrange(0, c.len())[i] by {
+            assert(a.subrange(0, c.len())[i] == a[i]);
+        };
+        assert(c =~= a.subrange(0, c.len()));
+    }
+
+    if a.len() == c.len() {
+        assert(b.len() <= d.len()) by {
+            assert(a.len() + b.len() <= c.len() + d.len());
+        };
+        assert forall|i: int| 0 <= i < b.len() implies b[i] == d.subrange(0, b.len())[i] by {
+            assert(0 <= i < b.len());
+            assert(a.len() + i < n);
+            assert(ab[a.len() + i] == cd.subrange(0, n)[a.len() + i]);
+            assert(cd.subrange(0, n)[a.len() + i] == cd[a.len() + i]);
+            assert(ab[a.len() + i] == b[i]);
+            assert(cd[a.len() + i] == d[i]);
+            assert(d.subrange(0, b.len())[i] == d[i]);
+        };
+        assert(b =~= d.subrange(0, b.len()));
+    }
+}
+
+    proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {
+    }
+}
+
+} // verus!

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "0ca0c73e79cb0050b1123e32be4077e613205e1b0aedbb954de80b460eebda54",
+  "parent_sha256": "a1b1f4bdc154a088af1902f17ab0114e55d8d7130353115233211967912add00",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `m1` in this scope\n   --> results/deepseek-search24-r3/mcts/0b18d2576fb3a3d0/candidate-3.rs:617:12\n    |\n617 |     match (m1, m2) {\n    |            ^^ not found in this scope\n\nerror[E0425]: cannot find value `m2` in this scope\n   --> results/deepseek-search24-r3/mcts/0b18d2576fb3a3d0/candidate-3.rs:617:16\n    |\n617 |     match (m1, m2) {\n    |                ^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find value `m1` in this scope|cannot find value `m2` in this scope"
+}

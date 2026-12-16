@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "0ae8c52ae39d8b42fa199294419ebc312fa8c0874d4356e0cac94bd09634f6c3",
+  "parent_sha256": "b3c785f284aba7bc2648953356770ca4b8b161bfa5fe8d93735117698c493a67",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-search24-r3/bestfs/5d85525485c94fe5/candidate-6.rs:88:44\n   |\n88 |                 assert(lift_state(|t: T| f(a, t)).satisfied_by(ex));\n   |                                            ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-search24-r3/bestfs/5d85525485c94fe5/candidate-6.rs:89:44\n   |\n89 |                 assert(lift_state(|t: T| f(a, t)).satisfied_by(ex) == f(a, ex.head()));\n   |                                            ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-search24-r3/bestfs/5d85525485c94fe5/candidate-6.rs:89:73\n   |\n89 |                 assert(lift_state(|t: T| f(a, t)).satisfied_by(ex) == f(a, ex.head()));\n   |                                                                         ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-search24-r3/bestfs/5d85525485c94fe5/candidate-6.rs:90:26\n   |\n90 |                 assert(f(a, ex.head()));\n   |                          ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-search24-r3/bestfs/5d85525485c94fe5/candidate-6.rs:97:26\n   |\n97 |                 assert(f(a, ex.head()));\n   |                          ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-search24-r3/bestfs/5d85525485c94fe5/candidate-6.rs:98:44\n   |\n98 |                 assert(lift_state(|t: T| f(a, t)).satisfied_by(ex) == f(a, ex.head()));\n   |                                            ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-search24-r3/bestfs/5d85525485c94fe5/candidate-6.rs:98:73\n   |\n98 |                 assert(lift_state(|t: T| f(a, t)).satisfied_by(ex) == f(a, ex.head()));\n   |                                                                         ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-search24-r3/bestfs/5d85525485c94fe5/candidate-6.rs:99:44\n   |\n99 |                 assert(lift_state(|t: T| f(a, t)).satisfied_by(ex));\n   |                                            ^ help: a local variable with a similar name exists: `f`\n\nerror: aborting due to 8 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 8 previous errors|cannot find value `a` in this scope"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "01d602d6a3313c0535f4ac3788986cdb2eb6c5cd01cabead1ae0c8be49abf457",
+  "parent_sha256": "8023feffb8e1b5d8eb242603734e1b71a49d5e69bc57f9921551e8bf9781843b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0407]: method `lemma_concat_prefix_cancel` is not a member of trait `Marshalable`\n   --> results/deepseek-search24-r2/mcts/f9c3d9c0ac17ea62/candidate-3.rs:114:7\n    |\n114 |   proof fn lemma_concat_prefix_cancel(a: Seq<u8>, b: Seq<u8>, c: Seq<u8>, d: Seq<u8>)\n    |  _______^\n115 | |     requires\n116 | |         a + b == c + d,\n117 | |         a.len() <= c.len(),\n...   |\n126 | |     assert((c + d).subrange(a.len() as int, (c + d).len() as int) == c.subrange(a.len() as int, c.len() as int) + d);\n127 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0425]: cannot find function `lemma_concat_prefix_cancel` in this scope\n   --> results/deepseek-search24-r2/mcts/f9c3d9c0ac17ea62/candidate-3.rs:136:9\n    |\n136 |         lemma_concat_prefix_cancel(a, b, c, d);\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_concat_prefix_cancel` in this scope\n   --> results/deepseek-search24-r2/mcts/f9c3d9c0ac17ea62/candidate-3.rs:145:9\n    |\n145 |         lemma_concat_prefix_cancel(c, d, a, b);\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 3 previous errors\n\nSome errors have detailed explanations: E0407, E0425.\nFor more information about an error, try `rustc --explain E0407`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_concat_prefix_cancel` in this scope|method `lemma_concat_prefix_cancel` is not a member of trait `Marshalable`"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "80190905edea112440f08b542ac6581bcdadb705c244fac51e75ba5106eb9fb5",
+  "parent_sha256": "80e993d6387b5adb75eac81e14acc829fe0b6e5d3d64f34266da41650c4c0582",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_mod_self_0` in this scope\n  --> results/deepseek-recover-r1/bestfs/2bc301aa6e6fd00a/candidate-4.rs:29:1\n   |\n29 | lemma_mod_self_0(buffer_size as int);\n   | ^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_mod_self_0;\n   |\n\nerror[E0425]: cannot find function `lemma_mod_adds` in this scope\n  --> results/deepseek-recover-r1/bestfs/2bc301aa6e6fd00a/candidate-4.rs:31:1\n   |\n31 | lemma_mod_adds(i, buffer_size as int, buffer_size as int);\n   | ^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_mod_adds;\n   |\n\nerror[E0425]: cannot find function `lemma_mod_adds` in this scope\n  --> results/deepseek-recover-r1/bestfs/2bc301aa6e6fd00a/candidate-4.rs:39:1\n   |\n39 | lemma_mod_adds(i / (buffer_size as int), 1, 2);\n   | ^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_mod_adds;\n   |\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_mod_adds` in this scope|cannot find function `lemma_mod_self_0` in this scope"
+}

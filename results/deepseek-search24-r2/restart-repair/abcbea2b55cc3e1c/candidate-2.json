@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "150943309b49a4b96d2c40083fd7f16c482e214b53c53ec0dcf4a64678525347",
+  "parent_sha256": "7943ed2b7db9838d84a197562466f7cab9ec0753caf286c2a057d8ba9d6c8dd8",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: recursive function must have a decreases clause\n   --> results/deepseek-search24-r2/restart-repair/abcbea2b55cc3e1c/candidate-2.rs:107:7\n    |\n107 |   proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |  _______^\n108 | |     queue: Seq<nat>,\n109 | |     log: Map<nat, LogEntry<DT>>,\n110 | |     queueIndex: nat,\n...   |\n115 | |     updates2: Map<ReqId, UpdateState<DT>>,\n116 | | )\n    | |_^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|recursive function must have a decreases clause"
+}

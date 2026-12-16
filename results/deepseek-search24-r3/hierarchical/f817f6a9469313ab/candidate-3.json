@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "5a1a2ec9cdd9eec0f4483e8ad4e613c1e3089909f98d046c7ba195d3d4e7fe7e",
+  "parent_sha256": "e2f44e4296ac799beb7ca85d56796cb885803aaf3099cbe7e3de039ba718edd3",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 6 verified, 0 errors\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r3/hierarchical/f817f6a9469313ab/candidate-3.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r3/hierarchical/f817f6a9469313ab/candidate-3.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r3/hierarchical/f817f6a9469313ab/candidate-3.rs:79:33\n   |\n79 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r3/hierarchical/f817f6a9469313ab/candidate-3.rs:81:63\n   |\n81 |             assert(rids[rids_end - 1] == bools[bools_end - 1].get_Some_0());\n   |                                                               ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-search24-r3/hierarchical/f817f6a9469313ab/candidate-3.rs:195:33\n    |\n195 |         if bools[bools_end - 1].is_Some() {\n    |                                 ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-search24-r3/hierarchical/f817f6a9469313ab/candidate-3.rs:197:63\n    |\n197 |             assert(rids[rids_end - 1] == bools[bools_end - 1].get_Some_0());\n    |                                                               ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-search24-r3/hierarchical/f817f6a9469313ab/candidate-3.rs:228:41\n    |\n228 |                 == bools[bools_end - 1].get_Some_0());\n    |                                         ^^^^^^^^^^\n\nwarning: 7 warnings emitted\n\n",
+    "verified": 6,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

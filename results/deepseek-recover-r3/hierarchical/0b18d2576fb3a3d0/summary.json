@@ -1,0 +1,73 @@
+{
+  "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective",
+  "family": "IronKV",
+  "method": "hierarchical",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 6,
+  "output_tokens": 24436,
+  "verifier_calls": 2,
+  "seconds": 344.26234036100004,
+  "roles": {
+    "planner": {
+      "calls": 2,
+      "prompt_tokens": 13274,
+      "completion_tokens": 7310,
+      "reasoning_tokens": 6438,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 4,
+      "prompt_tokens": 26360,
+      "completion_tokens": 17126,
+      "reasoning_tokens": 16000,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 48000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 8,
+    "seconds": 1800,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 16 previous errors|mismatched types|the method `view` exists for reference `&KeyRange<SHTKey>`, but its trait bounds were not satisfied|the method `view` exists for reference `&SHTKey`, but its trait bounds were not satisfied": 1
+  },
+  "event_counts": {
+    "candidate": 2,
+    "context": 1,
+    "model_call": 6,
+    "hierarchy_plan": 2,
+    "iteration": 5,
+    "proposal": 3,
+    "truncation_recovery": 2,
+    "invalid_candidate": 1,
+    "helper_retry": 1,
+    "unproved_subgoal": 1
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 3,
+    "expanded_states": 0,
+    "max_depth": 1,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "fb79716ca7e41ae13dc6ef6e0840291ce45f8d94bd68a0ca2a8fe136417b0bcc",
+  "parent_sha256": "dacdbc5c4fa87b160cab224752a71a0b695f10647e06377427ae199b4ea5e29d",
+  "status": "syntax_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Parse error: expected one of: `default`, `broadcast`, `fn`, `const`, `type`, identifier, `self`, `super`, `crate`, `::`\n",
+        "status": "parse_error"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Parse error: expected one of: `default`, `broadcast`, `fn`, `const`, `type`, identifier, `self`, `super`, `crate`, `::`\n",
+    "status": "parse_error"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "syntax_failed:"
+}

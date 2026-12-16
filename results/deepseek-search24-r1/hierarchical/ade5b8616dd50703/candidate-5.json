@@ -1,0 +1,54 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "8286f56244f27de7ba1729b27c1af74f6fb8ccfa04e3485b15ebb6b0969d7c85",
+  "parent_sha256": "c64acace5374ae6391be18d49650f5bb3d3012e751d7e040f2bfc59636222b49",
+  "status": "helper_verified",
+  "helper": "godel_subgoal_2",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 1 verified, 0 errors (partial verification with `--verify-*`)\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/hierarchical/ade5b8616dd50703/candidate-5.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/hierarchical/ade5b8616dd50703/candidate-5.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/hierarchical/ade5b8616dd50703/candidate-5.rs:62:31\n   |\n62 |         (bools[bools_end - 1].is_Some() ==> (\n   |                               ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/hierarchical/ade5b8616dd50703/candidate-5.rs:64:59\n   |\n64 |             && rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                           ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/hierarchical/ade5b8616dd50703/candidate-5.rs:73:38\n   |\n73 |         )) && (!bools[bools_end - 1].is_Some() ==> rids_match(\n   |                                      ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/hierarchical/ade5b8616dd50703/candidate-5.rs:84:29\n   |\n84 |     if bools[bools_end - 1].is_Some() {\n   |                             ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/hierarchical/ade5b8616dd50703/candidate-5.rs:86:59\n   |\n86 |         assert(rids[rids_end - 1] == bools[bools_end - 1].get_Some_0());\n   |                                                           ^^^^^^^^^^\n\nnote: verifying root module (selected functions)\n\nwarning: 7 warnings emitted\n\n",
+    "verified": 1,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "helper_verified:"
+}

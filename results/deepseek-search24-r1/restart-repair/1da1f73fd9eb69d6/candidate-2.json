@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "862f93b0d436f19d13211754b97ff7079f733525ec0549ee706ce4dfd7e52e79",
+  "parent_sha256": "c2b7cac4c3e170c169ca570f9d4cac30ca0693d96bfd3873f0febd7d581e583c",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n  --> results/deepseek-search24-r1/restart-repair/1da1f73fd9eb69d6/candidate-2.rs:63:43\n   |\n63 |                     #![trigger endpoints@[i], endpoints@[b]]\n   |                                -----------^-\n   |                                |          |\n   |                                |          expected `int`, found `usize`\n   |                                arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/deepseek-search24-r1/restart-repair/1da1f73fd9eb69d6/candidate-2.rs:64:51\n   |\n64 |                     0 <= b && b < j && endpoints@[i]@ == endpoints@[b]@ ==> b == i,\n   |                                        -----------^-\n   |                                        |          |\n   |                                        |          expected `int`, found `usize`\n   |                                        arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/deepseek-search24-r1/restart-repair/1da1f73fd9eb69d6/candidate-2.rs:77:35\n   |\n77 |             #![trigger endpoints@[i], endpoints@[b]]\n   |                        -----------^-\n   |                        |          |\n   |                        |          expected `int`, found `usize`\n   |                        arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/deepseek-search24-r1/restart-repair/1da1f73fd9eb69d6/candidate-2.rs:78:57\n   |\n78 |             0 <= b && b < endpoints.len() && endpoints@[i]@ == endpoints@[b]@ ==> b == i\n   |                                              -----------^-\n   |                                              |          |\n   |                                              |          expected `int`, found `usize`\n   |                                              arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/deepseek-search24-r1/restart-repair/1da1f73fd9eb69d6/candidate-2.rs:80:60\n   |\n80 |             if 0 <= b && b < endpoints.len() && endpoints@[i]@ == endpoints@[b]@ {\n   |                                                 -----------^-\n   |                                                 |          |\n   |                                                 |          expected `int`, found `usize`\n   |                                                 arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/deepseek-search24-r1/restart-repair/1da1f73fd9eb69d6/candidate-2.rs:82:57\n   |\n82 |                     assert(endpoints@[b]@ == endpoints@[i]@);\n   |                                              -----------^-\n   |                                              |          |\n   |                                              |          expected `int`, found `usize`\n   |                                              arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/deepseek-search24-r1/restart-repair/1da1f73fd9eb69d6/candidate-2.rs:86:39\n   |\n86 |                     assert(endpoints@[i]@ == endpoints@[b]@);\n   |                            -----------^-\n   |                            |          |\n   |                            |          expected `int`, found `usize`\n   |                            arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n   |\n60 |     pub open spec fn spec_index(self, i: int) -> A\n   |                      ^^^^^^^^^^\n\nerror: aborting due to 7 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 7 previous errors|mismatched types"
+}

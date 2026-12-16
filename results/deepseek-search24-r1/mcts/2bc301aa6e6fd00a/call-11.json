@@ -1,0 +1,94 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nSystems-proof guidance: supplied spec definitions and lemma contracts are authoritative. Do not invent library functions or import paths. Library contracts are not automatic facts: a proof-function call requires proving its preconditions.\n\nAvailable vstd library contracts:\nvstd::arithmetic::div_mod: proof fn lemma_fundamental_div_mod_converse (x : int , d : int , q : int , r : int) requires d != 0 , 0 <= r < d , x == q * d + r , ensures r == x % d , q == x / d ,\nvstd::arithmetic::div_mod: proof fn lemma_fundamental_div_mod_converse_div (x : int , d : int , q : int , r : int) requires d != 0 , 0 <= r < d , x == # [trigger] (q * d + r) , ensures q == # [trigger] (x / d) ,\nvstd::arithmetic::div_mod: proof fn lemma_fundamental_div_mod_converse_mod (x : int , d : int , q : int , r : int) requires d != 0 , 0 <= r < d , x == # [trigger] (q * d + r) , ensures r == # [trigger] (x % d) ,\nvstd::arithmetic::div_mod: proof fn lemma_fundamental_div_mod (x : int , d : int) requires d != 0 , ensures x == # [trigger] (d * (x / d) + (x % d)) ,\nvstd::arithmetic::div_mod: proof fn lemma_small_div_converse (x : int , d : int) ensures 0 <= x && 0 < d && # [trigger] (x / d) == 0 ==> x < d ,\n\nFILE (complete target and transitive local dependencies; unrelated items may be explicitly omitted):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\npub type NodeId = nat;\npub type LogicalLogIdx = int;\n\nverus!{\n\n// File: constants.rs\npub open const LOG_SIZE: usize = 512 * 1024;\n\n// File: spec/cyclicbuffer.rs\n/// the value the alive but must have for the entry to be alive, this flips on wrap around\npub open spec fn log_entry_alive_value(logical: LogicalLogIdx, buffer_size: nat) -> bool\n    recommends\n        buffer_size == LOG_SIZE,\n{\n    ((logical / buffer_size as int) % 2) == 0\n}\n\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\nlet b: int = buffer_size as int;\nassert(b > 0);\nassert(i == (i / b) * b + i % b);\nassert(0 <= i % b < b);\nassert(i + b == b * ((i / b) + 1) + i % b);\nlemma_fundamental_div_mod_converse(i + b, b, (i / b) + 1, i % b);\nassert((i + b) / b == (i / b) + 1);\nassert((i / b) % 2 == 0 || (i / b) % 2 == 1);\nif (i / b) % 2 == 0 {\n    assert(((i / b) + 1) % 2 == 1);\n} else {\n    assert((i / b) % 2 == 1);\n    assert(((i / b) + 1) % 2 == 0);\n}\nassert(log_entry_alive_value(i, buffer_size) == ((i / b) % 2 == 0));\nassert(log_entry_alive_value(i + b, buffer_size) == (((i / b) + 1) % 2 == 0));\nassert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + b, buffer_size));\n}\n\n\n}\n\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\nlet b: int = buffer_size as int;\nassert(b > 0);\nassert(i == (i / b) * b + i % b);\nassert(0 <= i % b < b);\nassert(i + b == b * ((i / b) + 1) + i % b);\nlemma_fundamental_div_mod_converse(i + b, b, (i / b) + 1, i % b);\nassert((i + b) / b == (i / b) + 1);\nassert((i / b) % 2 == 0 || (i / b) % 2 == 1);\nif (i / b) % 2 == 0 {\n    assert(((i / b) + 1) % 2 == 1);\n} else {\n    assert((i / b) % 2 == 1);\n    assert(((i / b) + 1) % 2 == 0);\n}\nassert(log_entry_alive_value(i, buffer_size) == ((i / b) % 2 == 0));\nassert(log_entry_alive_value(i + b, buffer_size) == (((i / b) + 1) % 2 == 0));\nassert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + b, buffer_size));\n}\n```\n\nVerifier feedback on the current file:\nerror[E0425]: cannot find function `lemma_fundamental_div_mod_converse` in this scope\n  --> results/deepseek-search24-r1/mcts/2bc301aa6e6fd00a/candidate-5.rs:33:1\n   |\n33 | lemma_fundamental_div_mod_converse(i + b, b, (i / b) + 1, i % b);\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse;\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n\n\nINSTRUCTION: Replace the unqualified call with `vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse(i + b, b, (i / b) + 1, i % b);` so the existing proof uses the library lemma without changing imports.\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Call only functions with supplied declarations/contracts, using their exact types and preconditions. No prose.",
+  "response": {
+    "content": "```rust\nlet b: int = buffer_size as int;\nassert(b > 0);\nassert(i == (i / b) * b + i % b);\nassert(0 <= i % b < b);\nassert(i + b == b * ((i / b) + 1) + i % b);\nvstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse(i + b, b, (i / b) + 1, i % b);\nassert((i + b) / b == (i / b) + 1);\nassert((i / b) % 2 == 0 || (i / b) % 2 == 1);\nif (i / b) % 2 == 0 {\n    assert(((i / b) + 1) % 2 == 1);\n} else {\n    assert((i / b) % 2 == 1);\n    assert(((i / b) + 1) % 2 == 0);\n}\nassert(log_entry_alive_value(i, buffer_size) == ((i / b) % 2 == 0));\nassert(log_entry_alive_value(i + b, buffer_size) == (((i / b) + 1) % 2 == 0));\nassert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + b, buffer_size));\n```",
+    "reasoning_content": "We need answer exactly rust block. Need replace unqualified call with qualified. Target body statements? Instruction says either only statements for TARGET's body (no signature), or helpers. We should provide body statements only. Preserve rest. Need ensure no issue. Return block with body content replacing call.",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2173,
+      "completion_tokens": 352,
+      "total_tokens": 2525,
+      "cost": 0.00012175912,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 2048,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00012175912,
+        "upstream_inference_prompt_cost": 1.827112e-05,
+        "upstream_inference_completions_cost": 0.000103488
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 60,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "raw": {
+      "id": "gen-1797376909-RIGrE52QwZcHsXPckygx",
+      "object": "chat.completion",
+      "created": 1797376909,
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "provider": "DeepInfra",
+      "system_fingerprint": null,
+      "service_tier": "default",
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "```rust\nlet b: int = buffer_size as int;\nassert(b > 0);\nassert(i == (i / b) * b + i % b);\nassert(0 <= i % b < b);\nassert(i + b == b * ((i / b) + 1) + i % b);\nvstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse(i + b, b, (i / b) + 1, i % b);\nassert((i + b) / b == (i / b) + 1);\nassert((i / b) % 2 == 0 || (i / b) % 2 == 1);\nif (i / b) % 2 == 0 {\n    assert(((i / b) + 1) % 2 == 1);\n} else {\n    assert((i / b) % 2 == 1);\n    assert(((i / b) + 1) % 2 == 0);\n}\nassert(log_entry_alive_value(i, buffer_size) == ((i / b) % 2 == 0));\nassert(log_entry_alive_value(i + b, buffer_size) == (((i / b) + 1) % 2 == 0));\nassert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + b, buffer_size));\n```",
+            "refusal": null,
+            "reasoning": "We need answer exactly rust block. Need replace unqualified call with qualified. Target body statements? Instruction says either only statements for TARGET's body (no signature), or helpers. We should provide body statements only. Preserve rest. Need ensure no issue. Return block with body content replacing call.",
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "We need answer exactly rust block. Need replace unqualified call with qualified. Target body statements? Instruction says either only statements for TARGET's body (no signature), or helpers. We should provide body statements only. Preserve rest. Need ensure no issue. Return block with body content replacing call.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2173,
+        "completion_tokens": 352,
+        "total_tokens": 2525,
+        "cost": 0.00012175912,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00012175912,
+          "upstream_inference_prompt_cost": 1.827112e-05,
+          "upstream_inference_completions_cost": 0.000103488
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 60,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    "client": {
+      "queue_seconds": 5.734000296797603e-06,
+      "seconds": 2.869448502000523,
+      "prompt_tokens": 2173,
+      "provider": "DeepInfra",
+      "reasoning_tokens": 60,
+      "retries": []
+    }
+  }
+}

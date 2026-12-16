@@ -1,0 +1,54 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "5046f9f7ce08d21a235cee1ff2653f1c78b2d92973ac6b4c0d411b20fe1a44ba",
+  "parent_sha256": "449b6eb27d3a65a3b38afd80e589d5e47cb93c4318d3bb060ddf98836b8aacce",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-search24-r1/hierarchical/0c005034988aff7a/candidate-3.rs:14:7\n   |\n14 | proof fn godel_subgoal_1<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A, y: B)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-search24-r1/hierarchical/0c005034988aff7a/candidate-3.rs:18:12\n   |\n18 |       assert(s.insert(x).map(f).contains(y) <==>\n   |  ____________^\n19 | |         (exists|a: A| (a == x || s.contains(a)) && f(a) == y));\n   | |_____________________________________________________________^ assertion failed\n\nnote: recommendation not met: cannot prove that there exists values that satisfy the condition of the choose expression\n  --> results/deepseek-search24-r1/hierarchical/0c005034988aff7a/candidate-3.rs:26:37\n   |\n26 |             let a: A = choose|a: A| (a == x || s.contains(a)) && f(a) == y;\n   |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-search24-r1/hierarchical/0c005034988aff7a/candidate-3.rs:46:20\n   |\n46 |             assert(exists|a: A| (a == x || s.contains(a)) && f(a) == y);\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

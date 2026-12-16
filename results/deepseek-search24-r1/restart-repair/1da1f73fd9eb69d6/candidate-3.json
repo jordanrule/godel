@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "af7d81594d3960bd72033173ebc6adb669bdb767cd630c069553fe1656cd6d3e",
+  "parent_sha256": "862f93b0d436f19d13211754b97ff7079f733525ec0549ee706ce4dfd7e52e79",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 2 errors\n",
+    "stderr": "note: while loop: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-search24-r1/restart-repair/1da1f73fd9eb69d6/candidate-3.rs:44:1\n   |\n44 | while i < endpoints.len()\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: invariant not satisfied at end of loop body\n  --> results/deepseek-search24-r1/restart-repair/1da1f73fd9eb69d6/candidate-3.rs:47:9\n   |\n47 | /         forall|a: int, b: int|\n48 | |             #![trigger endpoints@[a], endpoints@[b]]\n49 | |             0 <= a && a < i && 0 <= b && b < endpoints.len()\n50 | |                 && endpoints@[a]@ == endpoints@[b]@ ==> a == b,\n   | |______________________________________________________________^\n\nerror: invariant not satisfied at end of loop body\n  --> results/deepseek-search24-r1/restart-repair/1da1f73fd9eb69d6/candidate-3.rs:62:13\n   |\n62 | /             forall|b: int|\n63 | |                 #![trigger endpoints@[i as int], endpoints@[b]]\n64 | |                 0 <= b && b < j && endpoints@[i as int]@ == endpoints@[b]@ ==> b == i as int,\n   | |____________________________________________________________________________________________^\n\nerror: assertion failed\n  --> results/deepseek-search24-r1/restart-repair/1da1f73fd9eb69d6/candidate-3.rs:78:5\n   |\n78 |     assert forall|b: int|\n   |     ^^^^^^ assertion failed\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 1,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed|invariant not satisfied at end of loop body"
+}

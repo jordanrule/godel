@@ -1,0 +1,54 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "2445f000144ffea7c0b9ecd9e668032e6b613322b26eac3b78e0787b6dc1622c",
+  "parent_sha256": "de534bbc5eba840b3dfe4b1d2a622742e46e4a6be45a2aab2b30d8d3d48766fa",
+  "status": "helper_verified",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 1 verified, 0 errors (partial verification with `--verify-*`)\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hier24-r3/hierarchical/ade5b8616dd50703/candidate-3.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hier24-r3/hierarchical/ade5b8616dd50703/candidate-3.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hier24-r3/hierarchical/ade5b8616dd50703/candidate-3.rs:70:23\n   |\n70 |         if b1[be - 1].is_Some() {\n   |                       ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hier24-r3/hierarchical/ade5b8616dd50703/candidate-3.rs:71:31\n   |\n71 |             assert(b2[be - 1].is_Some());\n   |                               ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hier24-r3/hierarchical/ade5b8616dd50703/candidate-3.rs:73:47\n   |\n73 |             assert(rids[re - 1] == b1[be - 1].get_Some_0());\n   |                                               ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-hier24-r3/hierarchical/ade5b8616dd50703/candidate-3.rs:110:47\n    |\n110 |             assert(rids[re - 1] == b2[be - 1].get_Some_0());\n    |                                               ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-hier24-r3/hierarchical/ade5b8616dd50703/candidate-3.rs:113:32\n    |\n113 |             assert(!b2[be - 1].is_Some());\n    |                                ^^^^^^^\n\nnote: verifying root module (selected functions)\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hier24-r3/hierarchical/ade5b8616dd50703/candidate-3.rs:137:9\n    |\n137 |         forall|i: int| bs <= i < be ==> bools.push(Option::None)[i] == bools[i],\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hier24-r3/hierarchical/ade5b8616dd50703/candidate-3.rs:137:72\n    |\n137 |         forall|i: int| bs <= i < be ==> bools.push(Option::None)[i] == bools[i],\n    |                                                                        ^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hier24-r3/hierarchical/ade5b8616dd50703/candidate-3.rs:143:5\n    |\n143 |     assert forall|i: int| bs <= i < be implies bools.push(Option::None)[i] == bools[i] by {\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hier24-r3/hierarchical/ade5b8616dd50703/candidate-3.rs:143:79\n    |\n143 |     assert forall|i: int| bs <= i < be implies bools.push(Option::None)[i] == bools[i] by {\n    |                                                                               ^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-hier24-r3/hierarchical/ade5b8616dd50703/candidate-3.rs:143:5\n    |\n143 |     assert forall|i: int| bs <= i < be implies bools.push(Option::None)[i] == bools[i] by {\n    |     ^^^^^^\n\nwarning: 7 warnings emitted\n\n",
+    "verified": 1,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "helper_verified:"
+}

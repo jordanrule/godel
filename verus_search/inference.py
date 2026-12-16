@@ -127,17 +127,20 @@ class HostedModel:
                      "seed_honored": bool(profile.get("send_seed")),
                      "concurrency": concurrency}
 
-    def generate(self, prompt, max_tokens, seed, timeout, temperature):
+    def generate(self, prompt, max_tokens, seed, timeout, temperature, reasoning=None):
+        """`reasoning` overrides the profile's reasoning request for this call only."""
         started = time.monotonic()
         if timeout <= 0 or not self.admission.acquire(timeout=max(0, timeout)):
             raise InferenceTimeout("admission", False, time.monotonic() - started)
         queued = time.monotonic() - started
         try:
-            return self._generate(prompt, max_tokens, seed, temperature, timeout, started, queued)
+            return self._generate(prompt, max_tokens, seed, temperature, timeout, started, queued,
+                                  reasoning)
         finally:
             self.admission.release()
 
-    def _generate(self, prompt, max_tokens, seed, temperature, timeout, started, queued):
+    def _generate(self, prompt, max_tokens, seed, temperature, timeout, started, queued,
+                  reasoning=None):
         profile = self.profile
         payload = {
             "model": profile["model"], "messages": [{"role": "user", "content": prompt}],
@@ -152,7 +155,7 @@ class HostedModel:
             payload["provider"]["quantizations"] = [profile["quantization"]]
         if profile.get("reasoning") is not None:
             # Thinking budget (or {"enabled": false}); reasoning counts against max_tokens.
-            payload["reasoning"] = profile["reasoning"]
+            payload["reasoning"] = profile["reasoning"] if reasoning is None else reasoning
         if profile.get("send_seed"):
             payload["seed"] = seed
         retries = []
@@ -174,9 +177,22 @@ class HostedModel:
                     time.sleep(min(2 ** len(retries), max(0, remaining - 1)))
                     continue
                 raise
-            except (TimeoutError, urllib.error.URLError) as error:
+            except (ConnectionResetError, ConnectionAbortedError, urllib.error.URLError) as error:
+                reason = error.reason if isinstance(error, urllib.error.URLError) else error
+                if (isinstance(reason, (ConnectionResetError, ConnectionAbortedError))
+                        and len(retries) < profile.get("max_retries", 4)):
+                    # A dropped connection returns no response. It is retried like an outage
+                    # and logged; any provider-side billing for it is not visible to us.
+                    retries.append({"status": "connection_reset", "at": time.monotonic() - started})
+                    time.sleep(min(2 ** len(retries), max(0, remaining - 1)))
+                    continue
                 if isinstance(error, urllib.error.URLError) and not isinstance(error.reason, TimeoutError):
                     raise
+                if not isinstance(error, urllib.error.URLError):
+                    raise
+                # A sent request may have generated (and been billed); reserve its tokens.
+                raise InferenceTimeout("generation", True, queued) from error
+            except TimeoutError as error:
                 # A sent request may have generated (and been billed); reserve its tokens.
                 raise InferenceTimeout("generation", True, queued) from error
         if "error" in response:

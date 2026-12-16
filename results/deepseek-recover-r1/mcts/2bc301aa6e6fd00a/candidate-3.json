@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "034e07f37e9462117e3f5973cb49e27a24f235154cc318e150738e90f389cf43",
+  "parent_sha256": "8870c53de7e967d65365dbd59621931695f17ee3080db38ac0b81224730209b9",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_fundamental_div_mod_converse_div` in this scope\n  --> results/deepseek-recover-r1/mcts/2bc301aa6e6fd00a/candidate-3.rs:35:9\n   |\n35 |         lemma_fundamental_div_mod_converse_div(x, m, q, r);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse_div;\n   |\n\nerror[E0425]: cannot find function `lemma_fundamental_div_mod_converse_mod` in this scope\n  --> results/deepseek-recover-r1/mcts/2bc301aa6e6fd00a/candidate-3.rs:36:9\n   |\n36 |         lemma_fundamental_div_mod_converse_mod(x, m, q, r);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse_mod;\n   |\n\nerror[E0425]: cannot find function `lemma_fundamental_div_mod_converse_div` in this scope\n  --> results/deepseek-recover-r1/mcts/2bc301aa6e6fd00a/candidate-3.rs:42:9\n   |\n42 |         lemma_fundamental_div_mod_converse_div(x, m, q, r);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse_div;\n   |\n\nerror[E0425]: cannot find function `lemma_fundamental_div_mod_converse_mod` in this scope\n  --> results/deepseek-recover-r1/mcts/2bc301aa6e6fd00a/candidate-3.rs:43:9\n   |\n43 |         lemma_fundamental_div_mod_converse_mod(x, m, q, r);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse_mod;\n   |\n\nerror[E0425]: cannot find function `lemma_fundamental_div_mod_converse_div` in this scope\n  --> results/deepseek-recover-r1/mcts/2bc301aa6e6fd00a/candidate-3.rs:49:9\n   |\n49 |         lemma_fundamental_div_mod_converse_div(x, m, q, r);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse_div;\n   |\n\nerror[E0425]: cannot find function `lemma_fundamental_div_mod_converse_mod` in this scope\n  --> results/deepseek-recover-r1/mcts/2bc301aa6e6fd00a/candidate-3.rs:50:9\n   |\n50 |         lemma_fundamental_div_mod_converse_mod(x, m, q, r);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse_mod;\n   |\n\nerror[E0425]: cannot find function `lemma_fundamental_div_mod_converse_div` in this scope\n  --> results/deepseek-recover-r1/mcts/2bc301aa6e6fd00a/candidate-3.rs:69:5\n   |\n69 |     lemma_fundamental_div_mod_converse_div(i + b, b, q + 1, r);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse_div;\n   |\n\nerror[E0425]: cannot find function `lemma_fundamental_div_mod_converse_mod` in this scope\n  --> results/deepseek-recover-r1/mcts/2bc301aa6e6fd00a/candidate-3.rs:70:5\n   |\n70 |     lemma_fundamental_div_mod_converse_mod(i + b, b, q + 1, r);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse_mod;\n   |\n\nerror: aborting due to 8 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 8 previous errors|cannot find function `lemma_fundamental_div_mod_converse_div` in this scope|cannot find function `lemma_fundamental_div_mod_converse_mod` in this scope"
+}

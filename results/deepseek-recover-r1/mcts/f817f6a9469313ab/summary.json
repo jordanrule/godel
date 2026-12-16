@@ -1,0 +1,80 @@
+{
+  "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid",
+  "family": "NodeReplication",
+  "method": "mcts",
+  "solved": true,
+  "status": "solved",
+  "calls": 5,
+  "output_tokens": 13292,
+  "verifier_calls": 3,
+  "seconds": 172.5293157819999,
+  "roles": {
+    "planner": {
+      "calls": 2,
+      "prompt_tokens": 5948,
+      "completion_tokens": 2985,
+      "reasoning_tokens": 2574,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 3,
+      "prompt_tokens": 8464,
+      "completion_tokens": 10307,
+      "reasoning_tokens": 7687,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 48000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 8,
+    "seconds": 1800,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 1,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 1,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error; 5 warnings emitted|recursive function must have a decreases clause": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 3,
+    "iteration": 2,
+    "context": 2,
+    "model_call": 5,
+    "expansion": 2,
+    "proposal": 3,
+    "duplicate": 1,
+    "backpropagation": 2
+  },
+  "search": {
+    "iterations": 2,
+    "proposals": 3,
+    "expanded_states": 2,
+    "max_depth": 2,
+    "max_fanout": 2,
+    "sibling_proposals": 1,
+    "rollout_proposals": 1,
+    "first_solve": {
+      "iteration": 2,
+      "calls": 5,
+      "verifier_calls": 3,
+      "candidate_index": 2,
+      "seconds": 172.52897530699988
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "e190abc86e67935d224d850249b14cb29fdc6caae0a7317da6410f8b860217d0",
+  "parent_sha256": "db6e8edfcd5f38f86c6b582ec011773e279edc2c41579295ec6bd28c13bcd5f6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_fundamental_div_mod_converse` in this scope\n  --> results/deepseek-search24-r1/restart-repair/2bc301aa6e6fd00a/candidate-3.rs:34:9\n   |\n34 |         lemma_fundamental_div_mod_converse(i, b, q, r);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse;\n   |\n\nerror[E0425]: cannot find function `lemma_fundamental_div_mod_converse_div` in this scope\n  --> results/deepseek-search24-r1/restart-repair/2bc301aa6e6fd00a/candidate-3.rs:40:9\n   |\n40 |         lemma_fundamental_div_mod_converse_div(i + b, b, q + 1, r);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse_div;\n   |\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_fundamental_div_mod_converse_div` in this scope|cannot find function `lemma_fundamental_div_mod_converse` in this scope"
+}

@@ -1,0 +1,751 @@
+{
+  "config": {
+    "seed": 20261207,
+    "guard": "proof-guard/target/release/proof-guard",
+    "library": "data/vstd-index",
+    "rag": {
+      "cheatsheet": true,
+      "examples": false,
+      "contracts": true,
+      "slice_chars": 32000
+    },
+    "z3_version": "4.12.5",
+    "verifiers": {
+      "VeruSAGE-Bench": {
+        "binary": ".tools/verus-systems/source/target-verus/release/verus",
+        "args": [],
+        "expected_commit": "ddc66116aa7a844a9e19cc50922fe85c84b8b4a5"
+      }
+    },
+    "request_timeout": 600,
+    "verify_timeout": 15,
+    "models": {
+      "planner": "configs/profiles/deepseek-v4.1-flash-1214-deepinfra.json",
+      "coder": null
+    },
+    "limits": {
+      "calls": 24,
+      "output_tokens": 192000,
+      "tokens_per_call": 8000,
+      "planner_tokens": 8000,
+      "verifier_calls": 32,
+      "seconds": 5400,
+      "branches": 4,
+      "depth": 6,
+      "repairs": 5,
+      "rollout_depth": 2,
+      "exploration": 1.41421356237,
+      "temperature": 0.6
+    },
+    "workers": 6,
+    "inference_concurrency": 6,
+    "features": {
+      "truncation_recovery": true,
+      "hierarchy_replan": true
+    },
+    "repeat": 2
+  },
+  "verifiers": {
+    "VeruSAGE-Bench": {
+      "version": "Verus\n  Version: 0.2025.09.11.ddc6611\n  Profile: release\n  Platform: linux_x86_64\n  Toolchain: 1.88.0-x86_64-unknown-linux-gnu",
+      "binary_sha256": "b40c7b79918ce91cf92002bc6f4d37b562bb4ab3049e76d8446f1e0f52d77635",
+      "z3_version": "Z3 version 4.12.5 - 64 bit",
+      "z3_sha256": "260a93f9ad37363d880d251c79e3af07888ef3b2171eb8ec8d4d3808678a3e84"
+    }
+  },
+  "guard_sha256": "08680f5d29f023a498c10a135595107801963fd497b0ad32a4eb16a770f6765b",
+  "application_sha256": {
+    "verus_search/__init__.py": "99a125731c394dd4bfdc22f23766d768eb99cd8c17ed02fb1b93767b8542e975",
+    "verus_search/__main__.py": "6f2bee57dbdac40f9d4f007edd33539d0239e043f1563b25dd2bef4494920488",
+    "verus_search/core.py": "998dd8c239295a9047b580c8e9cb155957a99ba4b5d0f76745a00e1d2d28b9a3",
+    "verus_search/engine.py": "a1d47fe73f69bdf03d01dbe26a348479415a49d7a3a6271658873b2d9bc17212",
+    "verus_search/experiment.py": "0f46771390b533cf66263758c10ca1885ec38c6c69686fc7ac57eed34ab9bcdb",
+    "verus_search/feedback.py": "e4127e4d7b91c0a54cf62a8c1471550b7c4e4fb6fc40bae9b0f42caadc3a9df5",
+    "verus_search/focus.py": "000c2b6df7dec4bd7110060e936b9e83a91b3fae9de1abea73038029165ddefb",
+    "verus_search/inference.py": "9f4d290b7868dfd8f459c6b6806e2227d888338daaab0af4bd914877383e0ed2",
+    "verus_search/knowledge.py": "12b963b96a2a4e39dc7305a32535a2f6b3856ff98721931543e9bc7ebfb866c4",
+    "verus_search/library.py": "e824d94c0fe5cc809e4ed97876fea464eebe87fac8880043c4904607df582f36",
+    "verus_search/library_search.py": "f600e5499dcdb1bce8aa81bf27d2119a23e07682fbce0cca269c0a744bc31ff0",
+    "verus_search/obligations.py": "4795dce9313285bc02c17371d2c257083ee92befb690ea2b1641591d5f497139",
+    "verus_search/reporting.py": "24c00de964d7d12122f51f5b631fe612b4cc8107c4484141e2483bcaf54c35ce",
+    "verus_search/runner.py": "ce4f5636341ae6ff11078671dc6712a9d2276c19356445302d12e8ecd226cbcb",
+    "verus_search/steps.py": "4a7aad1a0a4249d7234f8bd81833c6c96981f34a1f8e9d5e2ade112850919473",
+    "verus_search/strategies.py": "603c7f392dac4a4197eff80f897187b2d4f2cfad3711000d2205c440760b3353",
+    "verus_search/tasks.py": "4aa413e6256047ff344f5385a5249f748a3e2e02b0bf99cd5ab219a8d1883c9f",
+    "verus_search/templates.py": "ca7e291919e66a58248f5cc3db10f6f422f148f913b6ecbf138377ebbfbf630c",
+    "verus_search/trajectories.py": "c1999eb72e68814f7cf4f181547f7c79946d4558decea60081ec33d83727a0a1",
+    "proof-guard/src/main.rs": "075c2ed85ee39ffe5bbf0771a753cdd5d3452092d0cea7610bd57cc4f55be257",
+    "proof-guard/Cargo.lock": "eb374d892972212d695f80dc1df3da524a72fec3b056ffd746ee9c07c68849ed"
+  },
+  "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "schema": 1,
+  "status": "completed",
+  "selection": {
+    "schema": 1,
+    "benchmark_commit": "cbf9c0c6337b224fd8e5b7cb4e01ae65c0f98bc1",
+    "input_files_sha256": "8ca99ccf50f6eb5fa12be47a0b6dc5a7b1e8d2b87efee8aee5c6b30435c03d3d",
+    "seed": 20261207,
+    "tasks_sha256": "8bf668a83ee196b2fea27a80e732837f39bf4d04c86e8f8930525e1b6b327be5",
+    "per_family": 6,
+    "available": {
+      "Anvil": 167,
+      "IronKV": 118,
+      "NodeReplication": 29
+    },
+    "max_chars": null,
+    "eligible": {
+      "Anvil": 167,
+      "IronKV": 118,
+      "NodeReplication": 29
+    },
+    "selected": {
+      "Anvil": 6,
+      "IronKV": 6,
+      "NodeReplication": 6
+    },
+    "sampling": "equal-family, equal-length-tertile development sample",
+    "length_strata": {
+      "Anvil": [
+        {
+          "available": 55,
+          "selected": 2,
+          "min_chars": 171,
+          "max_chars": 1893
+        },
+        {
+          "available": 56,
+          "selected": 2,
+          "min_chars": 1895,
+          "max_chars": 23760
+        },
+        {
+          "available": 56,
+          "selected": 2,
+          "min_chars": 24053,
+          "max_chars": 223425
+        }
+      ],
+      "IronKV": [
+        {
+          "available": 39,
+          "selected": 2,
+          "min_chars": 171,
+          "max_chars": 1536
+        },
+        {
+          "available": 39,
+          "selected": 2,
+          "min_chars": 1644,
+          "max_chars": 6383
+        },
+        {
+          "available": 40,
+          "selected": 2,
+          "min_chars": 6894,
+          "max_chars": 64580
+        }
+      ],
+      "NodeReplication": [
+        {
+          "available": 9,
+          "selected": 2,
+          "min_chars": 219,
+          "max_chars": 884
+        },
+        {
+          "available": 10,
+          "selected": 2,
+          "min_chars": 965,
+          "max_chars": 2536
+        },
+        {
+          "available": 10,
+          "selected": 2,
+          "min_chars": 2702,
+          "max_chars": 4846
+        }
+      ]
+    },
+    "excluded": "Other domains and overlapping no-lemma variants",
+    "exposure": "All selections are development: this repository has used this benchmark before. AL/AC are one family. Pretraining contamination is unknown. No new held-out claim."
+  },
+  "models": {
+    "planner": {
+      "profile": {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider": "deepinfra/fp8",
+        "quantization": "fp8",
+        "context_tokens": 1048576,
+        "backend": "openrouter",
+        "endpoint": "https://openrouter.ai/api/v1",
+        "sampling": {
+          "top_p": 0.95,
+          "top_k": 40
+        },
+        "send_seed": true,
+        "data_collection": "deny",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "proxy_credential": true,
+        "max_retries": 4,
+        "concurrency": 8,
+        "reasoning": {
+          "max_tokens": 4000
+        }
+      },
+      "backend": "openrouter",
+      "provider_endpoint": {
+        "name": "DeepInfra | deepseek/deepseek-v4.1-flash-20261214",
+        "model_id": "deepseek/deepseek-v4.1-flash-1214",
+        "model_name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+        "context_length": 1048576,
+        "pricing": {
+          "prompt": "0.000000098",
+          "completion": "0.000000294",
+          "input_cache_read": "0.00000000294",
+          "discount": 0.51
+        },
+        "provider_name": "DeepInfra",
+        "tag": "deepinfra/fp8",
+        "service_tier": null,
+        "quantization": "fp8",
+        "max_completion_tokens": 393216,
+        "max_prompt_tokens": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "stop",
+          "frequency_penalty",
+          "presence_penalty",
+          "repetition_penalty",
+          "top_k",
+          "seed",
+          "min_p",
+          "logit_bias",
+          "response_format",
+          "structured_outputs",
+          "tools",
+          "tool_choice",
+          "reasoning_effort"
+        ],
+        "supports_tool_choice": {
+          "none": true,
+          "auto": true,
+          "required": true,
+          "function": true
+        },
+        "status": 0,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "supports_implicit_caching": true,
+        "native_tools": {},
+        "supports_voice_cloning": false,
+        "supports_multiple_audio_references": false,
+        "supports_image_reference": false,
+        "supports_diarization": false,
+        "latency_last_30m": {
+          "p50": 1052,
+          "p75": 1574,
+          "p90": 2409,
+          "p99": 5297.27
+        },
+        "throughput_last_30m": {
+          "p50": 64,
+          "p75": 54,
+          "p90": 43,
+          "p99": 25.909999999999997
+        },
+        "perf_last_30m_by_workload": {
+          "text_generation": {
+            "latency": {
+              "p50": 1052,
+              "p75": 1574,
+              "p90": 2409,
+              "p99": 5297.27
+            },
+            "throughput": {
+              "p50": 64,
+              "p75": 54,
+              "p90": 43,
+              "p99": 25.909999999999997
+            },
+            "request_count": 224094
+          }
+        }
+      },
+      "listed_at": "2026-12-15T23:11:34Z",
+      "seed_honored": true,
+      "concurrency": 6
+    },
+    "coder": {
+      "profile": {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider": "deepinfra/fp8",
+        "quantization": "fp8",
+        "context_tokens": 1048576,
+        "backend": "openrouter",
+        "endpoint": "https://openrouter.ai/api/v1",
+        "sampling": {
+          "top_p": 0.95,
+          "top_k": 40
+        },
+        "send_seed": true,
+        "data_collection": "deny",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "proxy_credential": true,
+        "max_retries": 4,
+        "concurrency": 8,
+        "reasoning": {
+          "max_tokens": 4000
+        }
+      },
+      "backend": "openrouter",
+      "provider_endpoint": {
+        "name": "DeepInfra | deepseek/deepseek-v4.1-flash-20261214",
+        "model_id": "deepseek/deepseek-v4.1-flash-1214",
+        "model_name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+        "context_length": 1048576,
+        "pricing": {
+          "prompt": "0.000000098",
+          "completion": "0.000000294",
+          "input_cache_read": "0.00000000294",
+          "discount": 0.51
+        },
+        "provider_name": "DeepInfra",
+        "tag": "deepinfra/fp8",
+        "service_tier": null,
+        "quantization": "fp8",
+        "max_completion_tokens": 393216,
+        "max_prompt_tokens": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "stop",
+          "frequency_penalty",
+          "presence_penalty",
+          "repetition_penalty",
+          "top_k",
+          "seed",
+          "min_p",
+          "logit_bias",
+          "response_format",
+          "structured_outputs",
+          "tools",
+          "tool_choice",
+          "reasoning_effort"
+        ],
+        "supports_tool_choice": {
+          "none": true,
+          "auto": true,
+          "required": true,
+          "function": true
+        },
+        "status": 0,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "supports_implicit_caching": true,
+        "native_tools": {},
+        "supports_voice_cloning": false,
+        "supports_multiple_audio_references": false,
+        "supports_image_reference": false,
+        "supports_diarization": false,
+        "latency_last_30m": {
+          "p50": 1052,
+          "p75": 1574,
+          "p90": 2409,
+          "p99": 5297.27
+        },
+        "throughput_last_30m": {
+          "p50": 64,
+          "p75": 54,
+          "p90": 43,
+          "p99": 25.909999999999997
+        },
+        "perf_last_30m_by_workload": {
+          "text_generation": {
+            "latency": {
+              "p50": 1052,
+              "p75": 1574,
+              "p90": 2409,
+              "p99": 5297.27
+            },
+            "throughput": {
+              "p50": 64,
+              "p75": 54,
+              "p90": 43,
+              "p99": 25.909999999999997
+            },
+            "request_count": 224094
+          }
+        }
+      },
+      "listed_at": "2026-12-15T23:11:34Z",
+      "seed_honored": true,
+      "concurrency": 6
+    }
+  },
+  "library": {
+    "files": {
+      "/home/user/godel/.tools/verus-systems/source/vstd/seq_lib.rs": "50d2d63e15868fa1404ee945d06b0ed298c0e978e35ef8c9ddb2fe49a3af81ca",
+      "/home/user/godel/.tools/verus-systems/source/vstd/set_lib.rs": "aafde9e8441be778fb26d970678c7d937c08b0e221926f8349498f053ec43a8b",
+      "/home/user/godel/.tools/verus-systems/source/vstd/map_lib.rs": "1832f96fb40012d7087b5b409eb8c2b8acb5f1e2b71bc60d5d9b1557d6834e12",
+      "/home/user/godel/.tools/verus-systems/source/vstd/multiset.rs": "bd6fa95066a3af0fbddc97528fced26c34d78af4dbde4194c675b74b866fb0cc",
+      "/home/user/godel/.tools/verus-systems/source/vstd/seq.rs": "cac4355a0b80d831d08986dffc96003a0e8deae3950ecf720eac946047426642",
+      "/home/user/godel/.tools/verus-systems/source/vstd/set.rs": "d01e32977672ed20d081ded975c3c4f6bc8a9cb9488828610c79d38c2434e71b",
+      "/home/user/godel/.tools/verus-systems/source/vstd/map.rs": "1d418797ff9d50d2202a4f6de087060c49ca72858e355f37003c140bef5de5d1",
+      "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/div_mod.rs": "be1e17174cf7b8eb083caa512a1f1e1903bafa0a47151627e3c79fee17e37f50",
+      "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/logarithm.rs": "b27f12aba5351402ae458793912887a966a882eb6943439ce1dd57d20646fdc4",
+      "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/mod.rs": "2a2fe9b694880a4a43753a6c520899e2786f39388ca7c2e9166969f681e66e48",
+      "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/mul.rs": "5e70abd01449b207f358ec69e6f83760ccfc2fa32aa08d32ca168db53ec5ca04",
+      "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/overflow.rs": "f5316a606c7bc5e756b7883cc0833066a0b39288e597b25d787c5725b202efeb",
+      "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/power.rs": "cd00b1318597a0d60685f714ac4eb0c24ce9cf7bcf65520fb756de6a2dc259f7",
+      "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/power2.rs": "8bfd1c23bccbeb7a6225911935a0183dd54ed66809f0df24f1e3c3b7a15a3b62"
+    },
+    "entries_sha256": "fe0d02708ed6c30b25dd9636a045dfd6838d896a855fe52ea9911cac90fddbd0",
+    "guard_sha256": "08680f5d29f023a498c10a135595107801963fd497b0ad32a4eb16a770f6765b",
+    "verifiers": {
+      "VeruSAGE-Bench": {
+        "version": "Verus\n  Version: 0.2025.09.11.ddc6611\n  Profile: release\n  Platform: linux_x86_64\n  Toolchain: 1.88.0-x86_64-unknown-linux-gnu",
+        "binary_sha256": "b40c7b79918ce91cf92002bc6f4d37b562bb4ab3049e76d8446f1e0f52d77635",
+        "z3_version": "Z3 version 4.12.5 - 64 bit",
+        "z3_sha256": "260a93f9ad37363d880d251c79e3af07888ef3b2171eb8ec8d4d3808678a3e84"
+      }
+    },
+    "policy": "Exported pinned vstd signatures/contracts only; no proof bodies"
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "methods": [
+    "restart-repair",
+    "bestfs",
+    "mcts",
+    "hierarchical"
+  ],
+  "seed": 20261207,
+  "knowledge": {
+    "rag": {
+      "cheatsheet": true,
+      "examples": false,
+      "contracts": true,
+      "slice_chars": 32000
+    }
+  },
+  "schedule": [
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__helper_invariants__proof__lemma_always_every_msg_from_vrs_controller_carries_vrs_key"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/AL__tla_exists_equality"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/AL__tla_exists_equality"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__helper_invariants__proof__lemma_always_every_msg_from_vrs_controller_carries_vrs_key"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__helper_invariants__proof__lemma_always_every_msg_from_vrs_controller_carries_vrs_key"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__liveness__proof__spec_before_phase_n_entails_true_leads_to_current_state_matches"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__liveness__proof__spec_before_phase_n_entails_true_leads_to_current_state_matches"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/AL__tla_exists_equality"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective"
+    },
+    {
+      "method": "restart-repair",
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__helper_invariants__proof__lemma_always_every_msg_from_vrs_controller_carries_vrs_key"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/AL__tla_exists_equality"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change"
+    },
+    {
+      "method": "mcts",
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__liveness__proof__spec_before_phase_n_entails_true_leads_to_current_state_matches"
+    },
+    {
+      "method": "bestfs",
+      "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize"
+    },
+    {
+      "method": "hierarchical",
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__liveness__proof__spec_before_phase_n_entails_true_leads_to_current_state_matches"
+    }
+  ],
+  "runtime": {
+    "role": "hosted OpenRouter inference pinned to one provider; no fallbacks, no prompt transforms; the provider listing is recorded per model",
+    "backend": "openrouter"
+  },
+  "workers": 6,
+  "search_elapsed_seconds": 3008.60251335
+}

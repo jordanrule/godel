@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "cb6f85981c14ca6161cf3c945d22ffe295f4cefa62e03b33986456ff40bb9921",
+  "parent_sha256": "d01320b0697d1e32bc2201fb41cdc472ad8aecb5689c93287caffee219992f47",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `p` in this scope\n  --> results/deepseek-search24-r2/bestfs/5d85525485c94fe5/candidate-6.rs:78:34\n   |\n78 | assert forall |ex: Execution<T>| p.satisfied_by(ex) implies q.satisfied_by(ex) by {\n   |                                  ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `q` in this scope\n  --> results/deepseek-search24-r2/bestfs/5d85525485c94fe5/candidate-6.rs:78:61\n   |\n78 | assert forall |ex: Execution<T>| p.satisfied_by(ex) implies q.satisfied_by(ex) by {\n   |                                                             ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `q` in this scope\n  --> results/deepseek-search24-r2/bestfs/5d85525485c94fe5/candidate-6.rs:83:16\n   |\n83 |         assert(q.satisfied_by(ex));\n   |                ^ help: a local variable with a similar name exists: `a`\n\nerror[E0425]: cannot find value `p` in this scope\n  --> results/deepseek-search24-r2/bestfs/5d85525485c94fe5/candidate-6.rs:85:12\n   |\n85 |     assert(p.entails(q));\n   |            ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `q` in this scope\n  --> results/deepseek-search24-r2/bestfs/5d85525485c94fe5/candidate-6.rs:85:22\n   |\n85 |     assert(p.entails(q));\n   |                      ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `q` in this scope\n  --> results/deepseek-search24-r2/bestfs/5d85525485c94fe5/candidate-6.rs:87:38\n   |\n87 |     assert forall |ex: Execution<T>| q.satisfied_by(ex) implies p.satisfied_by(ex) by {\n   |                                      ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `p` in this scope\n  --> results/deepseek-search24-r2/bestfs/5d85525485c94fe5/candidate-6.rs:87:65\n   |\n87 |     assert forall |ex: Execution<T>| q.satisfied_by(ex) implies p.satisfied_by(ex) by {\n   |                                                                 ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `p` in this scope\n  --> results/deepseek-search24-r2/bestfs/5d85525485c94fe5/candidate-6.rs:92:16\n   |\n92 |         assert(p.satisfied_by(ex));\n   |                ^ help: a local variable with a similar name exists: `a`\n\nerror[E0425]: cannot find value `q` in this scope\n  --> results/deepseek-search24-r2/bestfs/5d85525485c94fe5/candidate-6.rs:94:12\n   |\n94 |     assert(q.entails(p));\n   |            ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `p` in this scope\n  --> results/deepseek-search24-r2/bestfs/5d85525485c94fe5/candidate-6.rs:94:22\n   |\n94 |     assert(q.entails(p));\n   |                      ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `p` in this scope\n  --> results/deepseek-search24-r2/bestfs/5d85525485c94fe5/candidate-6.rs:96:24\n   |\n96 |     temp_pred_equality(p, q);\n   |                        ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `q` in this scope\n  --> results/deepseek-search24-r2/bestfs/5d85525485c94fe5/candidate-6.rs:96:27\n   |\n96 |     temp_pred_equality(p, q);\n   |                           ^ help: a local variable with a similar name exists: `f`\n\nerror: aborting due to 12 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 12 previous errors|cannot find value `p` in this scope|cannot find value `q` in this scope"
+}

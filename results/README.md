@@ -12,6 +12,14 @@ exposed development data, not held-out sets.
 | [`dev18-search24-combined`](dev18-search24-combined/README.md) (raw runs `dev18-search24-r1`, `-r2`, `-r3`) | `data/dev18`, 3 repeats, Qwen3-Coder-30B, 24-call budget | restart-repair, bestfs, mcts | 11/162 task-runs; bestfs 7/54, restart-repair 3/54, mcts 1/54; $1.76 |
 | [`screen-combined`](screen-combined/README.md) (raw runs `screen-<model>-<6\|24>-r1..r3`) | `data/dev18`, 3 repeats, 4 models | direct, best-of-n (6 calls), bestfs (24 calls) | DeepSeek V4.1 Flash 16/17/23 of 54, 11 tasks, $0.67; GLM-5.3-Flash 9/17/19; Qwen4-35B 4/3/4; Qwen3-Coder 1/2/6; $3.53 total |
 | [`deepseek-methods-combined`](deepseek-methods-combined/README.md) (raw runs `deepseek-methods-r1`, `-r2`, `-r3`) | `data/dev18`, 3 repeats, DeepSeek V4.1 Flash | direct, restart-repair, best-of-n, bestfs, mcts, hierarchical, template-search | 103/378 task-runs, 11 distinct tasks; restart-repair 24/54, mcts 21, best-of-n 18, bestfs 16, direct 14, hierarchical 10, template 0; $1.00 |
+| [`deepseek-recover-combined`](deepseek-recover-combined/README.md) (raw runs `deepseek-recover-r1..r3`; ledger `deepseek-recover-steps`) | `data/dev18`, 3 repeats, DeepSeek, 6 calls, truncation recovery + hierarchy replanning | direct, restart-repair, best-of-n, bestfs, mcts, hierarchical | 125/324 task-runs, 13 distinct tasks; restart-repair 28/54, best-of-n 27, mcts 22, bestfs 20, direct 15, hierarchical 13; $1.12 |
+| [`deepseek-search24-combined`](deepseek-search24-combined/README.md) (raw runs `deepseek-search24-r1..r3`; ledger `deepseek-search24-steps`) | `data/dev18`, 3 repeats, DeepSeek, 24 calls | restart-repair, bestfs, mcts (hierarchical arm superseded by a bug; see its README) | restart-repair 30/54, bestfs 29, mcts 27; $1.25 for the valid arms ($1.86 in total) |
+| [`deepseek-hier24-combined`](deepseek-hier24-combined/README.md) (raw runs `deepseek-hier24-r1..r3`; ledger `deepseek-hier24-steps`) | `data/dev18`, 3 repeats, DeepSeek, 24 calls, fixed helper proving | hierarchical | 24/54, 8 distinct tasks; $0.56 |
+
+Obligation-type labels for `data/dev18` are in `data/dev18-obligations`. The
+`*-steps` directories are labeled ledgers of every checked proof step
+(`python3 -m verus_search steps`); `deepseek-methods-steps` covers the
+`deepseek-methods` run.
 
 Each report has per-family scores, per-role model work and cost, candidate
 outcomes, and search-work and trajectory graphs. A `proof.rs` file exists only for a

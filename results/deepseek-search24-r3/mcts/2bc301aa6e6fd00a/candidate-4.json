@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "cd1731b91ab75da0e0a25a960b97f0e1ec94aae85b9f0617a6cc180188dfbb27",
+  "parent_sha256": "cd00ded4f3fec944868dc50eb1465142e46d9f0182a74ddfc468f56b8c455c66",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 3 errors\n",
+    "stderr": "error: assertion failed\n  --> results/deepseek-search24-r3/mcts/2bc301aa6e6fd00a/candidate-4.rs:33:12\n   |\n33 |     assert(i == b * q + i % b) by(nonlinear_arith);\n   |            ^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-search24-r3/mcts/2bc301aa6e6fd00a/candidate-4.rs:35:12\n   |\n35 |     assert(i + b == b * (q + 1) + i % b) by(nonlinear_arith);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-search24-r3/mcts/2bc301aa6e6fd00a/candidate-4.rs:36:12\n   |\n36 |     assert((i + b) / b == q + 1);\n   |            ^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/deepseek-search24-r3/mcts/2bc301aa6e6fd00a/candidate-4.rs:45:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n45 |     assert(log_entry_alive_value(i, buffer_size) == (q % 2 == 0));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-search24-r3/mcts/2bc301aa6e6fd00a/candidate-4.rs:46:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n46 |     assert(log_entry_alive_value(i + b, buffer_size) == ((q + 1) % 2 == 0));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 1,
+    "errors": 3,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed"
+}

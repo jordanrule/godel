@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "4f53d3c7852e8705b8060482197c650cbef36a2395926bca470e1e581ec23c8d",
+  "parent_sha256": "32dedeaffc445c8e42d4edf9105b7315cf3594bbcc823e78063f6dd28f97aeb0",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n   --> results/deepseek-search24-r2/bestfs/f95283680ab1ca2e/candidate-7.rs:181:24\n    |\n181 |                 assert(always(p).satisfied_by(ex.suffix(i)));\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: function body check: Resource limit (rlimit) exceeded; consider rerunning with --profile for more details\n   --> results/deepseek-search24-r2/bestfs/f95283680ab1ca2e/candidate-7.rs:135:7\n    |\n135 | proof fn always_p_or_eventually_q<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>)\n    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed|function body check: Resource limit (rlimit) exceeded; consider rerunning with --profile for more details"
+}

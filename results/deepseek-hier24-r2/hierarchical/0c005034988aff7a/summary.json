@@ -1,0 +1,89 @@
+{
+  "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert",
+  "family": "IronKV",
+  "method": "hierarchical",
+  "solved": true,
+  "status": "solved",
+  "calls": 8,
+  "output_tokens": 24596,
+  "verifier_calls": 5,
+  "seconds": 214.72855742800039,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 1489,
+      "completion_tokens": 1049,
+      "reasoning_tokens": 871,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 7,
+      "prompt_tokens": 12388,
+      "completion_tokens": 23547,
+      "reasoning_tokens": 21717,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "compiler_failed": 1,
+    "unsafe_edit": 1,
+    "helper_verified": 1,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 1,
+    "unsafe_edit": 1,
+    "helper_verified": 1,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 2 previous errors|assertion failed": 1,
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`": 1,
+    "unsafe_edit:": 1,
+    "helper_verified:": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 6,
+    "context": 4,
+    "model_call": 8,
+    "hierarchy_plan": 1,
+    "iteration": 7,
+    "proposal": 7,
+    "invalid_candidate": 2,
+    "helper_retry": 3,
+    "proved_subgoal": 1
+  },
+  "search": {
+    "iterations": 7,
+    "proposals": 7,
+    "expanded_states": 0,
+    "max_depth": 3,
+    "max_fanout": 4,
+    "sibling_proposals": 3,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 7,
+      "calls": 8,
+      "verifier_calls": 5,
+      "candidate_index": 5,
+      "seconds": 214.72841407499982
+    }
+  }
+}

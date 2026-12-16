@@ -1,5 +1,6 @@
 import json
 import math
+import shutil
 from pathlib import Path
 import tempfile
 import unittest
@@ -532,3 +533,107 @@ class ProtocolTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReasoningQueueModel(QueueModel):
+    """Replies with a finish reason; records the per-call reasoning override."""
+    profile = {"reasoning": {"max_tokens": 4000}}
+
+    def __init__(self, values):
+        super().__init__([v for v, _ in values])
+        self.finishes, self.reasoning = iter([f for _, f in values]), []
+
+    def generate(self, prompt, max_tokens, seed, timeout, temperature, reasoning=None):
+        reply = super().generate(prompt, max_tokens, seed, timeout, temperature)
+        self.reasoning.append(reasoning)
+        return dict(reply, finish_reason=next(self.finishes))
+
+
+class RecoveryTests(SessionTests.__base__):
+    def setUp(self):
+        SessionTests.setUp(self)
+
+    session = SessionTests.session
+
+    def test_truncated_reply_is_retried_once_without_reasoning_and_counted(self):
+        self.config["features"] = {"truncation_recovery": True}
+        self.planner = ReasoningQueueModel([("cut", "length"), ("1.0 | A", "stop")])
+        session = self.session()
+        self.assertEqual(session.ask("planner", "prompt"), "1.0 | A")
+        self.assertEqual(self.planner.reasoning, [None, {"enabled": False}])
+        self.assertEqual(session.calls, 2)
+        self.assertEqual(session.role_usage["planner"]["calls"], 2)
+        self.assertIn("truncation_recovery", [e["kind"] for e in session.events])
+
+    def test_recovery_happens_once_and_only_when_enabled(self):
+        self.config["features"] = {"truncation_recovery": True}
+        self.planner = ReasoningQueueModel([("cut", "length"), ("cut again", "length")])
+        with self.assertRaisesRegex(InvalidModelOutput, "Nonfinal"):
+            self.session().ask("planner", "prompt")
+        shutil.rmtree(Path(self.tmp.name) / "attempt")
+        self.config["features"] = {}
+        self.planner = ReasoningQueueModel([("cut", "length")])
+        session = self.session()
+        with self.assertRaisesRegex(InvalidModelOutput, "Nonfinal"):
+            session.ask("planner", "prompt")
+        self.assertEqual(session.calls, 1)
+
+    def test_recovery_respects_the_call_budget(self):
+        self.config["features"] = {"truncation_recovery": True}
+        self.planner = ReasoningQueueModel([("cut", "length")])
+        session = self.session(calls=1)
+        with self.assertRaisesRegex(InvalidModelOutput, "Nonfinal"):
+            session.ask("planner", "prompt")
+        self.assertEqual(session.calls, 1)
+
+    def test_hierarchy_retries_rejected_helper_and_replans_after_failure(self):
+        self.config["features"] = {"hierarchy_replan": True}
+        self.planner = QueueModel([
+            "godel_subgoal_0: false\nINTEGRATION: call helper",
+            "godel_subgoal_1: true\nINTEGRATION: call helper",
+        ])
+        self.coder = QueueModel([
+            "no code here",                               # rejected reply: retried from base
+            block("", "godel_subgoal_0"),                 # proof fails; repairs=0 ends helper
+            block("", "godel_subgoal_1"),                 # second plan's helper proves
+            block("godel_subgoal_1();"),                  # assembly
+        ])
+        session = self.session(repairs=1, calls=12)
+
+        def verify(config, row, path, timeout):
+            text = Path(path).read_text()
+            ok = "godel_subgoal_0" not in text
+            return {"status": "verified" if ok else "failed", "stdout": "", "stderr": "e",
+                    "errors": 0 if ok else 1}
+
+        with patch("verus_search.engine.guard", return_value={"status": "accepted"}), \
+             patch("verus_search.engine.command", return_value={"returncode": 0, "stderr": ""}), \
+             patch("verus_search.engine.verify", side_effect=verify):
+            hierarchical(session, State(ROOT, "proof_failed", ""))
+        kinds = [e["kind"] for e in session.events]
+        self.assertIn("helper_retry", kinds)
+        self.assertIn("unproved_subgoal", kinds)
+        self.assertEqual(kinds.count("hierarchy_plan"), 2)
+        self.assertIsNotNone(session.solved)
+        self.assertIn("Earlier attempts", self.planner.calls[1][0])
+        self.assertIn("godel_subgoal_1();", session.solved.source)
+
+    def test_helper_rejected_on_last_attempt_after_a_proved_helper_is_not_proved(self):
+        # Regression: the reset-to-base state (status helper_verified) must never be
+        # returned as if the new helper were proved.
+        self.config["features"] = {"hierarchy_replan": True}
+        self.planner = QueueModel(["godel_subgoal_0: true\ngodel_subgoal_1: true\nINTEGRATION: x"])
+        self.coder = QueueModel([block("", "godel_subgoal_0"), "no code", "no code"])
+        session = self.session(repairs=1, calls=4, branches=2)
+        with patch("verus_search.engine.guard", return_value={"status": "accepted"}), \
+             patch("verus_search.engine.command", return_value={"returncode": 0, "stderr": ""}), \
+             patch("verus_search.engine.verify", return_value={
+                 "status": "verified", "stdout": "", "stderr": "", "errors": 0}), \
+             self.assertRaises(Exhausted):  # the replanning call finds the budget spent
+            hierarchical(session, State(ROOT, "proof_failed", ""))
+        proved = [e["name"] for e in session.events if e["kind"] == "proved_subgoal"]
+        self.assertEqual(proved, ["godel_subgoal_0"])
+        self.assertIn({"kind": "unproved_subgoal", "name": "godel_subgoal_1",
+                       "status": "invalid_output"},
+                      [{k: e.get(k) for k in ("kind", "name", "status")} for e in session.events])
+        self.assertIsNone(session.solved)

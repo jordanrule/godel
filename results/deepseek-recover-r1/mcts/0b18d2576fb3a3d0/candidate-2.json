@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "f2b8473151c9f3747fe76b245c030cf258cfff155a06f38cb21f10f27e998e2b",
+  "parent_sha256": "8c3119f1aa892dbe8cc162a1fb05ab4befc4cfd72754fc1199e9bbe4656a8be9",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_concat_injective` in this scope\n   --> results/deepseek-recover-r1/mcts/0b18d2576fb3a3d0/candidate-2.rs:521:13\n    |\n521 |             lemma_concat_injective(\n    |             ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_concat_injective` in this scope"
+}

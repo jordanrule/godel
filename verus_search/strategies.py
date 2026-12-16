@@ -169,51 +169,110 @@ def parse_helpers(text, limit, source):
     return helpers, integration[1].strip()[:700] if integration else "Use the helper lemmas."
 
 
-def hierarchical(session, root):
-    try:
-        text = session.ask("planner", SAFETY + "\n\n" + session.context(root) + f"""
-Decompose the proof: name 1-{session.limits.branches} helper lemmas that, once proved, make the
+HELPER_PLAN = """
+Decompose the proof: name 1-{count} helper lemmas that, once proved, make the
 TARGET easy. A helper is a root-level `proof fn` with typed parameters and requires/ensures;
 it may only use earlier helpers. Answer with exactly these lines and nothing else:
 godel_subgoal_0: precise typed statement (requires/ensures) and purpose
 godel_subgoal_1: ...
-INTEGRATION: how the target's proof should use the helpers""")
-        helpers, integration = parse_helpers(text, session.limits.branches, root.source)
-    except InvalidModelOutput as error:
-        session.event({"kind": "invalid_hierarchy", "error": str(error)})
-        return
-    base = root
-    for helper in helpers:
-        session.iteration("helper", helper=helper["name"])
-        extension_base = session.directory / "extension-base.rs"
-        extension_base.write_text(base.source)
-        state = replace(base, chunk=None)
-        instruction = (
-            f"Add and completely prove exactly one new root-level proof fn {helper['name']}. "
+INTEGRATION: how the target's proof should use the helpers"""
+
+REPLAN = """
+Helpers already proved and frozen in this file (call them; never restate or change them):
+{proved}
+Earlier attempts in this search, most recent last:
+{notes}
+Plan 1-{count} NEW helper lemmas, named after godel_subgoal_ numbers not used in the file, that
+close the remaining gap. Answer with exactly these lines and nothing else:
+godel_subgoal_N: precise typed statement (requires/ensures) and purpose
+INTEGRATION: how the target's proof should use all the helpers"""
+
+
+def helper_instruction(helper):
+    return (f"Add and completely prove exactly one new root-level proof fn {helper['name']}. "
             f"Statement: {helper['statement']}\n"
             "Leave every existing function, including its body, unchanged. "
-            "Do not add other functions. If repairing, repair only this new helper."
-        )
-        for _ in range(session.limits.repairs + 1):
-            session.iteration("integration")
-            state = session.propose(state, instruction, helper=helper["name"],
-                                    extension_base=extension_base)
-            if state.status == "helper_verified" or not state.expandable:
-                break
-        if state.status != "helper_verified":
-            session.event({"kind": "unproved_subgoal", "name": helper["name"],
-                           "status": state.status})
-            return
-        base = state
-        session.freeze_helpers(base)
-        session.event({"kind": "proved_subgoal", "name": helper["name"]})
-    base = replace(base, chunk=None)
+            "Do not add other functions or attributes. If repairing, repair only this new helper.")
+
+
+def prove_helper(session, base, helper, retry_rejected):
+    """Prove one helper against a frozen base. With `retry_rejected`, a rejected or
+    unparseable reply is retried from the base with the rejection reason instead of
+    ending the attempt; failed proofs are repaired as before."""
+    extension_base = session.directory / "extension-base.rs"
+    extension_base.write_text(base.source)
+    fresh = replace(base, chunk=None)
+    parent, instruction, state = fresh, helper_instruction(helper), None
     for _ in range(session.limits.repairs + 1):
-        base = session.propose(base, "Use the verified helpers to prove the ORIGINAL goals. "
-                               "Keep all godel_subgoal_ function signatures and bodies unchanged. "
-                               + integration)
-        if session.solved or not base.expandable:
+        session.iteration("integration")
+        state = session.propose(parent, instruction, helper=helper["name"],
+                                extension_base=extension_base)
+        if state.status == "helper_verified":
+            return state
+        parent = state
+        if not state.expandable:
+            if not retry_rejected:
+                return state
+            session.event({"kind": "helper_retry", "name": helper["name"], "status": state.status})
+            instruction = (helper_instruction(helper) + "\nThe previous reply was rejected ("
+                           + state.status + "): " + state.feedback[:600])
+            parent = fresh  # retry from the frozen base; never return the base itself
+    return state
+
+
+def hierarchical(session, root):
+    """Plan helpers, prove and freeze each, then assemble the full file.
+
+    With the `hierarchy_replan` feature, a failed helper or failed assembly does not end
+    the search: proved helpers stay frozen and the planner is asked for new helpers,
+    up to `branches` planning rounds while budget remains."""
+    replan = session.features.get("hierarchy_replan", False)
+    base, proved, notes = root, [], []
+    for round_index in range(session.limits.branches if replan else 1):
+        prompt = HELPER_PLAN.format(count=session.limits.branches)
+        if round_index:
+            prompt = REPLAN.format(count=session.limits.branches,
+                                   proved="\n".join(proved) or "(none)",
+                                   notes="\n".join(notes[-3:]))
+        try:
+            text = session.ask("planner", SAFETY + "\n\n" + session.context(replace(base, chunk=None))
+                               + prompt)
+            helpers, integration = parse_helpers(text, session.limits.branches, base.source)
+        except InvalidModelOutput as error:
+            session.event({"kind": "invalid_hierarchy", "error": str(error), "round": round_index})
+            notes.append(f"Plan rejected: {error}")
+            continue
+        session.event({"kind": "hierarchy_plan", "round": round_index,
+                       "helpers": helpers, "integration": integration})
+        failed = None
+        for helper in helpers:
+            session.iteration("helper", helper=helper["name"])
+            state = prove_helper(session, base, helper, replan)
+            if state.status != "helper_verified":
+                session.event({"kind": "unproved_subgoal", "name": helper["name"],
+                               "status": state.status})
+                failed = (f"{helper['name']} ({helper['statement'][:200]}) could not be proved: "
+                          f"{state.status}: {diagnostic_excerpt(state.feedback, 500)}")
+                break
+            base = state
+            session.freeze_helpers(base)
+            proved.append(f"{helper['name']}: {helper['statement'][:300]}")
+            session.event({"kind": "proved_subgoal", "name": helper["name"]})
+        if failed:
+            notes.append(failed)
+            continue
+        attempt = replace(base, chunk=None)
+        for _ in range(session.limits.repairs + 1):
+            attempt = session.propose(attempt, "Use the verified helpers to prove the ORIGINAL goals. "
+                                      "Keep all godel_subgoal_ function signatures and bodies unchanged. "
+                                      + integration)
+            if session.solved or not attempt.expandable:
+                break
+        if session.solved:
             return
+        notes.append(f"Assembly failed ({attempt.status}): "
+                     + diagnostic_excerpt(attempt.feedback, 500))
+        session.event({"kind": "assembly_failed", "status": attempt.status, "round": round_index})
 
 
 def typed_library(session, root):

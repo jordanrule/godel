@@ -1,0 +1,87 @@
+{
+  "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective",
+  "family": "IronKV",
+  "method": "mcts",
+  "solved": true,
+  "status": "solved",
+  "calls": 17,
+  "output_tokens": 71524,
+  "verifier_calls": 7,
+  "seconds": 603.4470730820003,
+  "roles": {
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 42186,
+      "completion_tokens": 16665,
+      "reasoning_tokens": 15129,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 12,
+      "prompt_tokens": 91943,
+      "completion_tokens": 54859,
+      "reasoning_tokens": 50157,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "compiler_failed": 4,
+    "syntax_failed": 1,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 4,
+    "syntax_failed": 1,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 1 previous error|precondition not satisfied": 1,
+    "compiler_failed:aborting due to 12 previous errors|mismatched types|the method `view` exists for reference `&SHTKey`, but its trait bounds were not satisfied": 1,
+    "compiler_failed:aborting due to 2 previous errors|cannot find value `m1` in this scope|cannot find value `m2` in this scope": 1,
+    "compiler_failed:aborting due to 12 previous errors|the method `view` exists for reference `&KeyRange<SHTKey>`, but its trait bounds were not satisfied|the method `view` exists for reference `&SHTKey`, but its trait bounds were not satisfied": 2,
+    "syntax_failed:": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 8,
+    "iteration": 3,
+    "context": 5,
+    "model_call": 17,
+    "expansion": 5,
+    "proposal": 7,
+    "truncation_recovery": 5,
+    "backpropagation": 3
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 7,
+    "expanded_states": 5,
+    "max_depth": 3,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 4,
+    "first_solve": {
+      "iteration": 3,
+      "calls": 17,
+      "verifier_calls": 7,
+      "candidate_index": 7,
+      "seconds": 603.4468413210006
+    }
+  }
+}

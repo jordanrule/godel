@@ -1,0 +1,80 @@
+{
+  "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective",
+  "family": "IronKV",
+  "method": "mcts",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 79731,
+  "verifier_calls": 5,
+  "seconds": 654.9296651140003,
+  "roles": {
+    "planner": {
+      "calls": 7,
+      "prompt_tokens": 26128,
+      "completion_tokens": 13257,
+      "reasoning_tokens": 11027,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 17,
+      "prompt_tokens": 55146,
+      "completion_tokens": 66474,
+      "reasoning_tokens": 60062,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "unsafe_edit": 4,
+    "compiler_failed": 4,
+    "syntax_failed": 4
+  },
+  "generated_candidate_statuses": {
+    "unsafe_edit": 4,
+    "compiler_failed": 4,
+    "syntax_failed": 4
+  },
+  "diagnostic_patterns": {
+    "unsafe_edit:": 4,
+    "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_concat_prefix_cancel` in this scope|method `lemma_concat_prefix_cancel` is not a member of trait `Marshalable`": 1,
+    "syntax_failed:": 4,
+    "compiler_failed:aborting due to 142 previous errors|cannot find value `a` in this scope|cannot find value `b` in this scope|cannot find value `c` in this scope|cannot find value `d` in this scope|method `lemma_concat_prefix_cancel` is not a member of trait `Marshalable`": 1,
+    "compiler_failed:aborting due to 94 previous errors|cannot find value `a` in this scope|cannot find value `b` in this scope|cannot find value `c` in this scope|cannot find value `d` in this scope|method `lemma_concat_prefix_cancel` is not a member of trait `Marshalable`": 1,
+    "compiler_failed:aborting due to 1 previous error|method `lemma_concat_prefix_cancel` is not a member of trait `Marshalable`": 1
+  },
+  "event_counts": {
+    "candidate": 13,
+    "iteration": 7,
+    "context": 7,
+    "model_call": 24,
+    "expansion": 7,
+    "proposal": 12,
+    "backpropagation": 6,
+    "truncation_recovery": 5
+  },
+  "search": {
+    "iterations": 7,
+    "proposals": 12,
+    "expanded_states": 7,
+    "max_depth": 4,
+    "max_fanout": 4,
+    "sibling_proposals": 6,
+    "rollout_proposals": 5,
+    "first_solve": null
+  }
+}

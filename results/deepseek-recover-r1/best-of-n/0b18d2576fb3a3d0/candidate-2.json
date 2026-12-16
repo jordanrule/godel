@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "245f9e383afda8ade253a666645686a8c110553152e393cd8a31d08e1b30ccdb",
+  "parent_sha256": "bbcc76a1e04258dbede32fe764e8f78b27335e387306096838c1d71752a384d6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `lemma_view_equal_shtkey` is defined multiple times\n   --> results/deepseek-recover-r1/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:611:7\n    |\n491 |   proof fn lemma_view_equal_shtkey(a: &SHTKey, b: &SHTKey)\n    |  _______-\n492 | |     requires\n493 | |         a.view_equal(b),\n494 | |     ensures\n...   |\n498 | |     assert(a@ == b@);\n499 | | }\n    | |_- previous definition of the value `lemma_view_equal_shtkey` here\n...\n611 |   proof fn lemma_view_equal_shtkey(a: &SHTKey, b: &SHTKey)\n    |  _______^\n612 | |     requires\n613 | |         a.view_equal(b),\n614 | |     ensures\n...   |\n618 | |     assert(a@ == b@);\n619 | | }\n    | |_^ `lemma_view_equal_shtkey` redefined here\n    |\n    = note: `lemma_view_equal_shtkey` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_view_equal_keyrange` is defined multiple times\n   --> results/deepseek-recover-r1/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:621:7\n    |\n501 |   proof fn lemma_view_equal_keyrange(a: &KeyRange<SHTKey>, b: &KeyRange<SHTKey>)\n    |  _______-\n502 | |     requires\n503 | |         a.view_equal(b),\n504 | |     ensures\n...   |\n524 | |     assert(a@ == b@);\n525 | | }\n    | |_- previous definition of the value `lemma_view_equal_keyrange` here\n...\n621 |   proof fn lemma_view_equal_keyrange(a: &KeyRange<SHTKey>, b: &KeyRange<SHTKey>)\n    |  _______^\n622 | |     requires\n623 | |         a.view_equal(b),\n624 | |     ensures\n...   |\n644 | |     assert(a@ == b@);\n645 | | }\n    | |_^ `lemma_view_equal_keyrange` redefined here\n    |\n    = note: `lemma_view_equal_keyrange` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_view_equal_option_vec_u8` is defined multiple times\n   --> results/deepseek-recover-r1/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:647:7\n    |\n527 |   proof fn lemma_view_equal_option_vec_u8(a: &Option<Vec<u8>>, b: &Option<Vec<u8>>)\n    |  _______-\n528 | |     requires\n529 | |         a.view_equal(b),\n530 | |     ensures\n...   |\n540 | | }\n    | |_- previous definition of the value `lemma_view_equal_option_vec_u8` here\n...\n647 |   proof fn lemma_view_equal_option_vec_u8(a: &Option<Vec<u8>>, b: &Option<Vec<u8>>)\n    |  _______^\n648 | |     requires\n649 | |         a.view_equal(b),\n650 | |     ensures\n...   |\n660 | | }\n    | |_^ `lemma_view_equal_option_vec_u8` redefined here\n    |\n    = note: `lemma_view_equal_option_vec_u8` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_view_equal_endpoint` is defined multiple times\n   --> results/deepseek-recover-r1/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:662:7\n    |\n542 |   proof fn lemma_view_equal_endpoint(a: &EndPoint, b: &EndPoint)\n    |  _______-\n543 | |     requires\n544 | |         a.view_equal(b),\n545 | |     ensures\n...   |\n553 | |     assert(a@ == b@);\n554 | | }\n    | |_- previous definition of the value `lemma_view_equal_endpoint` here\n...\n662 |   proof fn lemma_view_equal_endpoint(a: &EndPoint, b: &EndPoint)\n    |  _______^\n663 | |     requires\n664 | |         a.view_equal(b),\n665 | |     ensures\n...   |\n673 | |     assert(a@ == b@);\n674 | | }\n    | |_^ `lemma_view_equal_endpoint` redefined here\n    |\n    = note: `lemma_view_equal_endpoint` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_view_equal_cmessage` is defined multiple times\n   --> results/deepseek-recover-r1/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:676:7\n    |\n556 |   proof fn lemma_view_equal_cmessage(a: &CMessage, b: &CMessage)\n    |  _______-\n557 | |     requires\n558 | |         a.view_equal(b),\n559 | |     ensures\n...   |\n588 | | }\n    | |_- previous definition of the value `lemma_view_equal_cmessage` here\n...\n676 |   proof fn lemma_view_equal_cmessage(a: &CMessage, b: &CMessage)\n    |  _______^\n677 | |     requires\n678 | |         a.view_equal(b),\n679 | |     ensures\n...   |\n708 | | }\n    | |_^ `lemma_view_equal_cmessage` redefined here\n    |\n    = note: `lemma_view_equal_cmessage` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_view_equal_csinglemessage` is defined multiple times\n   --> results/deepseek-recover-r1/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:710:7\n    |\n590 |   proof fn lemma_view_equal_csinglemessage(a: &CSingleMessage, b: &CSingleMessage)\n    |  _______-\n591 | |     requires\n592 | |         a.view_equal(b),\n593 | |     ensures\n...   |\n609 | | }\n    | |_- previous definition of the value `lemma_view_equal_csinglemessage` here\n...\n710 |   proof fn lemma_view_equal_csinglemessage(a: &CSingleMessage, b: &CSingleMessage)\n    |  _______^\n711 | |     requires\n712 | |         a.view_equal(b),\n713 | |     ensures\n...   |\n729 | | }\n    | |_^ `lemma_view_equal_csinglemessage` redefined here\n    |\n    = note: `lemma_view_equal_csinglemessage` must be defined only once in the value namespace of this module\n\nerror: aborting due to 6 previous errors\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 6 previous errors|the name `lemma_view_equal_cmessage` is defined multiple times|the name `lemma_view_equal_csinglemessage` is defined multiple times|the name `lemma_view_equal_endpoint` is defined multiple times|the name `lemma_view_equal_keyrange` is defined multiple times|the name `lemma_view_equal_option_vec_u8` is defined multiple times|the name `lemma_view_equal_shtkey` is defined multiple times"
+}

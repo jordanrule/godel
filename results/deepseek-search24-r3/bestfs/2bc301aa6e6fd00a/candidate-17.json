@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 17,
+  "source_sha256": "40a18952c0f7ed7597c1bbe27db98919aada0924443dbdbc528d28826e953831",
+  "parent_sha256": "de3a7fd2f51c1a76707bbc8a3ade63b53ea5a3375e9a0731ba95898c862226c8",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 2 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-search24-r3/bestfs/2bc301aa6e6fd00a/candidate-17.rs:22:7\n   |\n22 | proof fn div_mod_decomp(i: int, b: int)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-search24-r3/bestfs/2bc301aa6e6fd00a/candidate-17.rs:45:16\n   |\n45 |         assert(i == (qp + 1) * b + r);\n   |                ^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-search24-r3/bestfs/2bc301aa6e6fd00a/candidate-17.rs:56:16\n   |\n56 |         assert(i == (qp - 1) * b + r);\n   |                ^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-search24-r3/bestfs/2bc301aa6e6fd00a/candidate-17.rs:78:12\n   |\n78 |     assert(i + b == (q + 1) * b + i % b);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/deepseek-search24-r3/bestfs/2bc301aa6e6fd00a/candidate-17.rs:90:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n90 |     assert(log_entry_alive_value(i, buffer_size) == (q % 2 == 0));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-search24-r3/bestfs/2bc301aa6e6fd00a/candidate-17.rs:91:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n91 |     assert(log_entry_alive_value(i + b, buffer_size) == ((q + 1) % 2 == 0));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 1,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed"
+}

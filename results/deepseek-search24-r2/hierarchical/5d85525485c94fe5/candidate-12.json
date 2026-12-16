@@ -1,0 +1,56 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "cad09f44adbbd45d57c24ce8c570c9b32d9cf9f48d32435440e82ac38229823e",
+  "parent_sha256": "96918dbda036dae10fc13f5564d18ca6bbe6ea5ba0d76b8cd57c6b73973c7626",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_2",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "note: verifying root module (selected functions)\n\nerror: triggers cannot contain let/forall/exists/lambda/choose\n  --> results/deepseek-search24-r2/hierarchical/5d85525485c94fe5/candidate-12.rs:84:93\n   |\n84 |         (exists |a: A| #[trigger] f(a, ex.head())) ==> (exists |a: A| #[trigger] lift_state(|t: T| f(a, t)).satisfied_by(ex)),\n   |                                                                                             ^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "invalid_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose"
+}

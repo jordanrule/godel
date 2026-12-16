@@ -1,0 +1,78 @@
+{
+  "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q",
+  "family": "Anvil",
+  "method": "best-of-n",
+  "solved": true,
+  "status": "solved",
+  "calls": 4,
+  "output_tokens": 15814,
+  "verifier_calls": 3,
+  "seconds": 211.40824440999995,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 2674,
+      "completion_tokens": 4477,
+      "reasoning_tokens": 4153,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 3,
+      "prompt_tokens": 10342,
+      "completion_tokens": 11337,
+      "reasoning_tokens": 10062,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 48000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 8,
+    "seconds": 1800,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 1,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 1 previous error; 1 warning emitted|assertion failed": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 3,
+    "context": 2,
+    "model_call": 4,
+    "expansion": 1,
+    "iteration": 1,
+    "proposal": 2,
+    "truncation_recovery": 1
+  },
+  "search": {
+    "iterations": 1,
+    "proposals": 2,
+    "expanded_states": 1,
+    "max_depth": 2,
+    "max_fanout": 1,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 1,
+      "calls": 4,
+      "verifier_calls": 3,
+      "candidate_index": 2,
+      "seconds": 211.40810472400017
+    }
+  }
+}

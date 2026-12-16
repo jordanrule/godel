@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 18,
+  "source_sha256": "7fe9ec697b00efb927e99fe2082620962a3987365a7428e9f0865b948af4a82b",
+  "parent_sha256": "de3a7fd2f51c1a76707bbc8a3ade63b53ea5a3375e9a0731ba95898c862226c8",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 2 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-search24-r3/bestfs/2bc301aa6e6fd00a/candidate-18.rs:22:7\n   |\n22 | proof fn div_add_self(i: int, b: int)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: could not prove termination\n  --> results/deepseek-search24-r3/bestfs/2bc301aa6e6fd00a/candidate-18.rs:40:13\n   |\n40 |             div_add_self(i - b + b, b);\n   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-search24-r3/bestfs/2bc301aa6e6fd00a/candidate-18.rs:57:20\n   |\n57 |             assert(i / b == (i + b) / b - 1);\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 2,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed|could not prove termination"
+}

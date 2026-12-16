@@ -46,7 +46,7 @@ def plot(rows, path, metric, title):
     path.write_text("\n".join(lines + ["</svg>"]) + "\n")
 
 
-def report(directories, out):
+def report(directories, out, labels=None):
     out = Path(out)
     if out.exists():
         raise FileExistsError(out)
@@ -118,8 +118,19 @@ def report(directories, out):
                     row[f"{role}_{key}"] = value
             summaries.append(row)
         per_task.extend([dict(r, run=directory.name) for r in rows])
+    types = None
+    if labels:
+        from .obligations import TYPES, load_labels
+        types = load_labels(labels, metadata[0]["selection"]["tasks_sha256"])
+        for row in summaries:
+            group = [r for r in per_task if r["run"] == row["run"] and r["method"] == row["method"]]
+            row["obligation_types"] = {kind: {
+                "solved": sum(r["solved"] for r in group if types[r["id"]] == kind),
+                "selected": sum(types[r["id"]] == kind for r in group),
+            } for kind in TYPES if any(types[r["id"]] == kind for r in group)}
     out.mkdir(parents=True)
-    save_json(out / "comparison.json", {"runs": metadata, "summary": summaries, "per_task": per_task})
+    save_json(out / "comparison.json", {"runs": metadata, "summary": summaries, "per_task": per_task,
+                                        "obligation_labels": types})
     columns = ["run", "method", "selected", "solved", "solved_percent", "calls",
                "output_tokens", "verifier_calls", "seconds", "iterations", "proposals",
                "expanded_states", "sibling_proposals", "rollout_proposals", "max_depth",
@@ -180,6 +191,16 @@ def report(directories, out):
         for family, counts in row["families"].items():
             lines.append(f"| {row['run']} / {row['method']} | {family} "
                          f"| {counts['solved']}/{counts['selected']} |")
+    if types:
+        kinds = [k for k in TYPES if k in set(types.values())]
+        lines += ["", "## Method × obligation type", "",
+                  f"Rule-based labels from `{labels}` (target signatures and contracts only).", "",
+                  "| Run / method | " + " | ".join(kinds) + " |",
+                  "|---|" + "---:|" * len(kinds)]
+        for row in summaries:
+            cells = [row["obligation_types"].get(k, {"solved": 0, "selected": 0}) for k in kinds]
+            lines.append(f"| {row['run']} / {row['method']} | "
+                         + " | ".join(f"{c['solved']}/{c['selected']}" for c in cells) + " |")
     lines += ["", "## Failures and coverage", ""]
     for row in summaries:
         lines.append(f"- {row['run']} / {row['method']}: `{json.dumps(row['statuses'], sort_keys=True)}`")

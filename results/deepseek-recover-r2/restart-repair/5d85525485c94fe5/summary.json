@@ -1,0 +1,72 @@
+{
+  "id": "VeruSAGE-Bench/AL__tla_exists_equality",
+  "family": "Anvil",
+  "method": "restart-repair",
+  "solved": true,
+  "status": "solved",
+  "calls": 6,
+  "output_tokens": 16144,
+  "verifier_calls": 7,
+  "seconds": 202.401246463,
+  "roles": {
+    "coder": {
+      "calls": 6,
+      "prompt_tokens": 14603,
+      "completion_tokens": 16144,
+      "reasoning_tokens": 14092,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 48000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 8,
+    "seconds": 1800,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 5,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 5,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 2,
+    "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose": 2,
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error; 2 warnings emitted": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 7,
+    "iteration": 3,
+    "proposal": 6,
+    "context": 4,
+    "model_call": 6
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 6,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 3,
+      "calls": 6,
+      "verifier_calls": 7,
+      "candidate_index": 6,
+      "seconds": 202.40112068999997
+    }
+  }
+}

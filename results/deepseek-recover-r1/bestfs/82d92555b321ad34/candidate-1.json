@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "4787f76883d31a3dbfe2ed5f9afdff9ad27c75df020768e588b11b89d676ead7",
+  "parent_sha256": "16518c04fdddd6cd7d15edef83b52623c7765169346f5f64d2b0fbefdb87b355",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/deepseek-recover-r1/bestfs/82d92555b321ad34/candidate-1.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-recover-r1/bestfs/82d92555b321ad34/candidate-1.rs:141:21\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n141 |             let a = self.0.ghost_serialize();\n    |                     ^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: precondition not satisfied\n   --> results/deepseek-recover-r1/bestfs/82d92555b321ad34/candidate-1.rs:157:13\n    |\n31  |             self.ghost_serialize().len() <= other.ghost_serialize().len(),\n    |             ------------------------------------------------------------- failed precondition\n...\n157 |             self.0.lemma_serialization_is_not_a_prefix_of(&other.0);\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-recover-r1/bestfs/82d92555b321ad34/candidate-1.rs:158:21\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n158 |             let a = self.0.ghost_serialize();\n    |                     ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-recover-r1/bestfs/82d92555b321ad34/candidate-1.rs:159:21\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n159 |             let b = other.0.ghost_serialize();\n    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-recover-r1/bestfs/82d92555b321ad34/candidate-1.rs:167:64\n    |\n167 |                 assert forall|i: int| 0 <= i < a.len() implies a[i] == b[i] by {\n    |                                                                ^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed|precondition not satisfied"
+}

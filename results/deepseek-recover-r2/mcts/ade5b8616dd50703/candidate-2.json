@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "8e539dc6874b586cfb4792787e7e306ae18e9729d39c697b29803f5c43a0c250",
+  "parent_sha256": "eabe3799bea18b91aed2f098066fab83a551b1a29ccaa66ead628e144695cd7f",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-recover-r2/mcts/ade5b8616dd50703/candidate-2.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-recover-r2/mcts/ade5b8616dd50703/candidate-2.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-recover-r2/mcts/ade5b8616dd50703/candidate-2.rs:74:33\n   |\n74 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-recover-r2/mcts/ade5b8616dd50703/candidate-2.rs:76:63\n   |\n76 |             assert(rids[rids_end - 1] == bools[bools_end - 1].get_Some_0());\n   |                                                               ^^^^^^^^^^\n\nerror[E0308]: arguments to this function are incorrect\n  --> results/deepseek-recover-r2/mcts/ade5b8616dd50703/candidate-2.rs:77:20\n   |\n77 |             assert(rids_match(\n   |                    ^^^^^^^^^^\n...\n81 |                 bools_end - 1,\n   |                 ------------- expected `nat`, found `int`\n82 |                 rids_start,\n83 |                 rids_end - 1,\n   |                 ------------ expected `nat`, found `int`\n   |\nnote: function defined here\n  --> results/deepseek-recover-r2/mcts/ade5b8616dd50703/candidate-2.rs:10:18\n   |\n10 | pub open spec fn rids_match(\n   |                  ^^^^^^^^^^\n...\n14 |     bools_end: nat,\n   |     --------------\n15 |     rids_start: nat,\n16 |     rids_end: nat,\n   |     -------------\n\nerror[E0308]: arguments to this function are incorrect\n  --> results/deepseek-recover-r2/mcts/ade5b8616dd50703/candidate-2.rs:85:13\n   |\n85 |             rids_match_add_none_induction(\n   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n89 |                 bools_end - 1,\n   |                 ------------- expected `nat`, found `int`\n90 |                 rids_start,\n91 |                 rids_end - 1,\n   |                 ------------ expected `nat`, found `int`\n   |\nnote: function defined here\n  --> results/deepseek-recover-r2/mcts/ade5b8616dd50703/candidate-2.rs:41:10\n   |\n41 | proof fn rids_match_add_none_induction(\n   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n45 |     bools_end: nat,\n   |     --------------\n46 |     rids_start: nat,\n47 |     rids_end: nat,\n   |     -------------\n\nerror[E0308]: arguments to this function are incorrect\n  --> results/deepseek-recover-r2/mcts/ade5b8616dd50703/candidate-2.rs:93:20\n   |\n93 |             assert(rids_match(\n   |                    ^^^^^^^^^^\n...\n97 |                 bools_end - 1,\n   |                 ------------- expected `nat`, found `int`\n98 |                 rids_start,\n99 |                 rids_end - 1,\n   |                 ------------ expected `nat`, found `int`\n   |\nnote: function defined here\n  --> results/deepseek-recover-r2/mcts/ade5b8616dd50703/candidate-2.rs:10:18\n   |\n10 | pub open spec fn rids_match(\n   |                  ^^^^^^^^^^\n...\n14 |     bools_end: nat,\n   |     --------------\n15 |     rids_start: nat,\n16 |     rids_end: nat,\n   |     -------------\n\nerror[E0308]: mismatched types\n   --> results/deepseek-recover-r2/mcts/ade5b8616dd50703/candidate-2.rs:114:17\n    |\n110 |             assert(rids_match(\n    |                    ---------- arguments to this function are incorrect\n...\n114 |                 bools_end - 1,\n    |                 ^^^^^^^^^^^^^ expected `nat`, found `int`\n    |\nnote: function defined here\n   --> results/deepseek-recover-r2/mcts/ade5b8616dd50703/candidate-2.rs:10:18\n    |\n10  | pub open spec fn rids_match(\n    |                  ^^^^^^^^^^\n...\n14  |     bools_end: nat,\n    |     --------------\n\nerror[E0308]: mismatched types\n   --> results/deepseek-recover-r2/mcts/ade5b8616dd50703/candidate-2.rs:122:17\n    |\n118 |             rids_match_add_none_induction(\n    |             ----------------------------- arguments to this function are incorrect\n...\n122 |                 bools_end - 1,\n    |                 ^^^^^^^^^^^^^ expected `nat`, found `int`\n    |\nnote: function defined here\n   --> results/deepseek-recover-r2/mcts/ade5b8616dd50703/candidate-2.rs:41:10\n    |\n41  | proof fn rids_match_add_none_induction(\n    |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n45  |     bools_end: nat,\n    |     --------------\n\nerror[E0308]: mismatched types\n   --> results/deepseek-recover-r2/mcts/ade5b8616dd50703/candidate-2.rs:130:17\n    |\n126 |             assert(rids_match(\n    |                    ---------- arguments to this function are incorrect\n...\n130 |                 bools_end - 1,\n    |                 ^^^^^^^^^^^^^ expected `nat`, found `int`\n    |\nnote: function defined here\n   --> results/deepseek-recover-r2/mcts/ade5b8616dd50703/candidate-2.rs:10:18\n    |\n10  | pub open spec fn rids_match(\n    |                  ^^^^^^^^^^\n...\n14  |     bools_end: nat,\n    |     --------------\n\nerror: aborting due to 6 previous errors; 4 warnings emitted\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 6 previous errors; 4 warnings emitted|arguments to this function are incorrect|mismatched types"
+}
