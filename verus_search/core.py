@@ -60,6 +60,20 @@ def command(args, timeout=60, env=None):
         return {"returncode": None, "stdout": stdout, "stderr": stderr, "timeout": True}
 
 
+ATTRIBUTE = r"#\s*\[[^\]]*\]"
+# A macro invocation is a (possibly qualified) name, `!`, then a delimiter. Rust keywords
+# cannot name macros, so `if !(x)` is negation; `a != b` and `!x` have no delimiter.
+RUST_KEYWORDS = ("as|break|const|continue|crate|dyn|else|enum|extern|fn|for|if|impl|in|let|"
+                 "loop|match|mod|move|mut|pub|ref|return|self|Self|static|struct|super|trait|"
+                 "type|unsafe|use|where|while")
+MACRO = (r"\b((?:\w+\s*::\s*)*(?!(?:" + RUST_KEYWORDS + r")\b)\w+)\s*!\s*[(\[{]")
+
+
+def normalize(match):
+    """Attributes compare as written; macro names compare as `name!` without spacing."""
+    return re.sub(r"\s+", "", match) + ("" if match.startswith("#") else "!")
+
+
 def guard(original, candidate, binary, timeout):
     before, after = Path(original).read_text(), Path(candidate).read_text()
     risky = re.compile(
@@ -72,14 +86,14 @@ def guard(original, candidate, binary, timeout):
     if any(risky.search(line) for line in added):
         return {"status": "rejected", "stderr": "New trusted construct or bypass"}
     for pattern, permitted in (
-        (r"#\s*\[[^\]]*\]", {"#[trigger]"}),
-        (r"\b(?:\w+\s*::\s*)*\w+\s*!", {
+        (ATTRIBUTE, {"#[trigger]"}),
+        (MACRO, {
             "seq!", "set!", "map!", "multiset!",
             "vstd::seq!", "vstd::set!", "vstd::map!", "vstd::multiset!",
         }),
     ):
-        old = Counter(re.sub(r"\s+", "", m) for m in re.findall(pattern, before))
-        new = Counter(re.sub(r"\s+", "", m) for m in re.findall(pattern, after))
+        old = Counter(normalize(m) for m in re.findall(pattern, before))
+        new = Counter(normalize(m) for m in re.findall(pattern, after))
         for allowed in permitted:
             new.pop(allowed, None)
             old.pop(allowed, None)
