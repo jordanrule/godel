@@ -1,0 +1,29 @@
+use vstd::prelude::*;
+fn main() {}
+verus! {
+
+proof fn godel_subgoal_0<A, B>(
+    s: Set<A>,
+    f: spec_fn(A) -> B,
+    x: A,
+    y: B,
+)
+    ensures
+        #[trigger] s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y),
+{
+    if y == f(x) {
+        assert(s.insert(x).map(f).contains(y));
+        assert(s.map(f).insert(f(x)).contains(y));
+    } else {
+        assert(s.insert(x).map(f).contains(y) <==> s.map(f).contains(y));
+        assert(s.map(f).insert(f(x)).contains(y) <==> s.map(f).contains(y));
+    }
+}
+
+pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)
+    ensures
+        s.insert(x).map(f) == s.map(f).insert(f(x)),
+{
+}
+
+} // verus!

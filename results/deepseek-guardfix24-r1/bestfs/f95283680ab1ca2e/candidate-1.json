@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "bd5de1e32dd0b7c522b4d98b0726fa8f99b628b2f3167c8e735b1a9d6f2dc0f6",
+  "parent_sha256": "e58d6615fc1910d1276a0ff5dd8dcbe731374603d6cef30749e0d440653a5f73",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/deepseek-guardfix24-r1/bestfs/f95283680ab1ca2e/candidate-1.rs:172:50\n    |\n172 | ...                   assert(ex.suffix(i + (idx - i)) == ex.suffix(idx));\n    |                                 ------ ^^^^^^^^^^^^^ expected `nat`, found `int`\n    |                                 |\n    |                                 arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/deepseek-guardfix24-r1/bestfs/f95283680ab1ca2e/candidate-1.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/deepseek-guardfix24-r1/bestfs/f95283680ab1ca2e/candidate-1.rs:173:65\n    |\n173 | ...                   assert(q.satisfied_by(ex.suffix(i + (idx - i))));\n    |                                                ------ ^^^^^^^^^^^^^ expected `nat`, found `int`\n    |                                                |\n    |                                                arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/deepseek-guardfix24-r1/bestfs/f95283680ab1ca2e/candidate-1.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|mismatched types"
+}

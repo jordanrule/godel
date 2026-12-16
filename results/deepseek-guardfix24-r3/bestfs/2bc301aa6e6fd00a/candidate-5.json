@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "2c023d9c0e663a8ae9c13f35dde1608731d50d62c417249ae5eb2d69f9d74b22",
+  "parent_sha256": "48af596712c0d9f5c285b444f68a03828bad99410240574af653721acafcedca",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-5.rs:22:1\n   |\n22 | pub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-5.rs:31:16\n   |\n31 |         assert(i == b * (i / b) + i % b);\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-5.rs:33:16\n   |\n33 |         assert(i + b == b * (i / b + 1) + i % b);\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-5.rs:39:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n39 |     assert(log_entry_alive_value(i, buffer_size) == (((i / b) % 2) == 0));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-5.rs:40:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n40 |     assert(log_entry_alive_value(i + b, buffer_size) == ((((i + b) / b) % 2) == 0));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-5.rs:41:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n41 |     assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + b, buffer_size));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

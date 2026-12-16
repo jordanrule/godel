@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "4fc742e0d91a8d37d80d23bbd3cc4fc6f236604a240185a628a56240e5fec685",
+  "parent_sha256": "6d3953ac0ae8e337a0e36d93c516e9903e1d6d624ecce9e61c13a7be34c81073",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 3 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/deepseek-guardfix-r1/restart-repair/1da1f73fd9eb69d6/candidate-3.rs:82:9\n   |\n82 |         assert forall|a: int, b: int|\n   |         ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: while loop: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-guardfix-r1/restart-repair/1da1f73fd9eb69d6/candidate-3.rs:45:5\n   |\n45 |     while i < endpoints.len()\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-guardfix-r1/restart-repair/1da1f73fd9eb69d6/candidate-3.rs:39:1\n   |\n39 | pub fn test_unique(endpoints: &Vec<EndPoint>) -> (unique: bool)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-guardfix-r1/restart-repair/1da1f73fd9eb69d6/candidate-3.rs:70:24\n   |\n70 |                 assert(endpoints@[i as int] == endpoints@[j as int]);\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-guardfix-r1/restart-repair/1da1f73fd9eb69d6/candidate-3.rs:87:24\n   |\n87 |                 assert(a == b);\n   |                        ^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-guardfix-r1/restart-repair/1da1f73fd9eb69d6/candidate-3.rs:89:24\n   |\n89 |                 assert(a == i);\n   |                        ^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/deepseek-guardfix-r1/restart-repair/1da1f73fd9eb69d6/candidate-3.rs:106:16\n    |\n106 |         assert(abstractify_end_points(*endpoints)[a] == (endpoints@[a])@);\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    |\n   ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:62:13\n    |\n62  |             0 <= i < self.len(),\n    |             ------------------- recommendation not met\n\nerror: assertion failed\n   --> results/deepseek-guardfix-r1/restart-repair/1da1f73fd9eb69d6/candidate-3.rs:106:16\n    |\n106 |         assert(abstractify_end_points(*endpoints)[a] == (endpoints@[a])@);\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/deepseek-guardfix-r1/restart-repair/1da1f73fd9eb69d6/candidate-3.rs:106:57\n    |\n106 |         assert(abstractify_end_points(*endpoints)[a] == (endpoints@[a])@);\n    |                                                         ^^^^^^^^^^^^^^^\n    |\n   ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:62:13\n    |\n62  |             0 <= i < self.len(),\n    |             ------------------- recommendation not met\n\nnote: recommendation not met\n   --> results/deepseek-guardfix-r1/restart-repair/1da1f73fd9eb69d6/candidate-3.rs:107:16\n    |\n107 |         assert(abstractify_end_points(*endpoints)[b] == (endpoints@[b])@);\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    |\n   ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:62:13\n    |\n62  |             0 <= i < self.len(),\n    |             ------------------- recommendation not met\n\nerror: assertion failed\n   --> results/deepseek-guardfix-r1/restart-repair/1da1f73fd9eb69d6/candidate-3.rs:107:16\n    |\n107 |         assert(abstractify_end_points(*endpoints)[b] == (endpoints@[b])@);\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 5 previous errors; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": 3,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 5 previous errors; 1 warning emitted|assertion failed"
+}

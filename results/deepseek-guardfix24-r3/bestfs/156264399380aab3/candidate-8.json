@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "e97935a8fc977d6d325e41ff4245dc380f8ebc7cb151ea94a39dffb72b2e6545",
+  "parent_sha256": "e80e8cce9c4f0f4e04c0217cec7cbb6f90e9adc7bc93f6da6dadc8fe004defaf",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `concat_LogRangeNoNodeId_LogRangeMatchesQueue_induct` is defined multiple times\n   --> results/deepseek-guardfix24-r3/bestfs/156264399380aab3/candidate-8.rs:165:7\n    |\n123 |   proof fn concat_LogRangeNoNodeId_LogRangeMatchesQueue_induct<DT: Dispatch>(\n    |  _______-\n124 | |     queue: Seq<ReqId>,\n125 | |     log: Map<LogIdx, LogEntry<DT>>,\n126 | |     queueIndex: nat,\n...   |\n163 | | }\n    | |_- previous definition of the value `concat_LogRangeNoNodeId_LogRangeMatchesQueue_induct` here\n164 |\n165 |   proof fn concat_LogRangeNoNodeId_LogRangeMatchesQueue_induct<DT: Dispatch>(\n    |  _______^\n166 | |     queue: Seq<ReqId>,\n167 | |     log: Map<LogIdx, LogEntry<DT>>,\n168 | |     queueIndex: nat,\n...   |\n206 | | }\n    | |_^ `concat_LogRangeNoNodeId_LogRangeMatchesQueue_induct` redefined here\n    |\n    = note: `concat_LogRangeNoNodeId_LogRangeMatchesQueue_induct` must be defined only once in the value namespace of this module\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|the name `concat_LogRangeNoNodeId_LogRangeMatchesQueue_induct` is defined multiple times"
+}

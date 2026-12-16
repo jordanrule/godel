@@ -1,0 +1,74 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+  "family": "NodeReplication",
+  "method": "mcts",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 35626,
+  "verifier_calls": 14,
+  "seconds": 317.65230664,
+  "roles": {
+    "planner": {
+      "calls": 11,
+      "prompt_tokens": 24020,
+      "completion_tokens": 20412,
+      "reasoning_tokens": 17271,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 13,
+      "prompt_tokens": 28370,
+      "completion_tokens": 15214,
+      "reasoning_tokens": 11957,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 12,
+    "compiler_failed": 2
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 11,
+    "compiler_failed": 2
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 1 previous error|assertion failed": 4,
+    "proof_failed:aborting due to 2 previous errors|assertion failed": 7,
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_mod_multiples_vanish` in this scope": 1,
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_fundamental_div_mod_converse_div` in this scope": 1
+  },
+  "event_counts": {
+    "candidate": 14,
+    "iteration": 5,
+    "context": 10,
+    "model_call": 24,
+    "expansion": 11,
+    "proposal": 14,
+    "backpropagation": 4
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 14,
+    "expanded_states": 11,
+    "max_depth": 3,
+    "max_fanout": 4,
+    "sibling_proposals": 4,
+    "rollout_proposals": 9,
+    "first_solve": null
+  }
+}

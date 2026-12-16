@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "19c416afd03890f781eaf52296854f1266644c2b0107c058681cb97e1e0f3f5c",
+  "parent_sha256": "a353c71bd7ce2d54049ba5270037492451a8da9bb6ddb5e9a1246c4eb68bccd4",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_mod_multiples_vanish` in this scope\n  --> results/deepseek-guardfix24-r2/mcts/2bc301aa6e6fd00a/candidate-11.rs:30:1\n   |\n30 | lemma_mod_multiples_vanish(1, i, b);\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_mod_multiples_vanish;\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_mod_multiples_vanish` in this scope"
+}

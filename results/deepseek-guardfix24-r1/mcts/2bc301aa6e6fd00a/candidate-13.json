@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 13,
+  "source_sha256": "6f6fb7aee5d9a0f9da75c96dd3d5a4dbadd69e8b7ff5a0011dc6ddf601c686db",
+  "parent_sha256": "c6e80c6d2be71291b39693f085d9693368a62f23f69bef227d6db2c7e1d20a27",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-guardfix24-r1/mcts/2bc301aa6e6fd00a/candidate-13.rs:22:1\n   |\n22 | pub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r1/mcts/2bc301aa6e6fd00a/candidate-13.rs:32:16\n   |\n32 |         assert(i == (i / b) * b + i % b);\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r1/mcts/2bc301aa6e6fd00a/candidate-13.rs:34:16\n   |\n34 |         assert(i + b == (i / b + 1) * b + i % b);\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r1/mcts/2bc301aa6e6fd00a/candidate-13.rs:37:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n37 |     assert(log_entry_alive_value(i, buffer_size) == (((i / buffer_size as int) % 2) == 0));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r1/mcts/2bc301aa6e6fd00a/candidate-13.rs:38:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n38 |     assert(log_entry_alive_value(i + (buffer_size as int), buffer_size) == ((((i + buffer_size as int) / buffer_size as int) % 2) == 0));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r1/mcts/2bc301aa6e6fd00a/candidate-13.rs:39:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n39 |     assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

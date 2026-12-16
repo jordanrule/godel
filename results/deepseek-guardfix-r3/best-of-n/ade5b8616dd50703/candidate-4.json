@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "8770f9278cfc35b85cca9bc0d4a5526d7e4db5964c20bcfe033523352a2c2fad",
+  "parent_sha256": "0a98f06723d1521d56e3e452cbaf3b705806e05c59cb2e25283213a86b8c82d1",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `bools2` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:158:27\n    |\n158 |         assert(rids_match(bools2, rids, bools_start, bools_end, rids_start, rids_end));\n    |                           ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools1` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:161:16\n    |\n161 |         assert(bools1[last as int] == bools2[last as int]);\n    |                ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools2` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:161:39\n    |\n161 |         assert(bools1[last as int] == bools2[last as int]);\n    |                                       ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools1` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:164:41\n    |\n164 |             bools_start <= i < last ==> bools1[i] == bools2[i]\n    |                                         ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools2` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:164:54\n    |\n164 |             bools_start <= i < last ==> bools1[i] == bools2[i]\n    |                                                      ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools1` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:167:20\n    |\n167 |             assert(bools1[i] == bools2[i]);\n    |                    ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools2` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:167:33\n    |\n167 |             assert(bools1[i] == bools2[i]);\n    |                                 ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools1` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:170:12\n    |\n170 |         if bools1[last as int].is_Some() {\n    |            ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools1` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:172:42\n    |\n172 |             assert(rids[rids_end - 1] == bools1[last as int].get_Some_0());\n    |                                          ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools2` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:173:20\n    |\n173 |             assert(bools2[last as int].is_Some());\n    |                    ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools2` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:174:20\n    |\n174 |             assert(bools2[last as int].get_Some_0() == bools1[last as int].get_Some_0());\n    |                    ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools1` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:174:56\n    |\n174 |             assert(bools2[last as int].get_Some_0() == bools1[last as int].get_Some_0());\n    |                                                        ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools1` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:176:17\n    |\n176 |                 bools1,\n    |                 ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools1` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:185:17\n    |\n185 |                 bools1,\n    |                 ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools2` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:186:17\n    |\n186 |                 bools2,\n    |                 ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools2` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:195:17\n    |\n195 |                 bools2,\n    |                 ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools2` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:203:21\n    |\n203 |             assert(!bools2[last as int].is_Some());\n    |                     ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools1` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:205:17\n    |\n205 |                 bools1,\n    |                 ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools1` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:214:17\n    |\n214 |                 bools1,\n    |                 ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools2` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:215:17\n    |\n215 |                 bools2,\n    |                 ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror[E0425]: cannot find value `bools2` in this scope\n   --> results/deepseek-guardfix-r3/best-of-n/ade5b8616dd50703/candidate-4.rs:224:17\n    |\n224 |                 bools2,\n    |                 ^^^^^^ help: a local variable with a similar name exists: `bools`\n\nerror: aborting due to 21 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 21 previous errors|cannot find value `bools1` in this scope|cannot find value `bools2` in this scope"
+}

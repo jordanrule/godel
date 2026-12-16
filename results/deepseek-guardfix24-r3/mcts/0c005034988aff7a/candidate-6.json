@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "e8dee7bf7c16cb51daa49170694c89268312ea489d2b7bb142db186f7c811ccd",
+  "parent_sha256": "a6263a4d1065d41fd02dbac05cae55ea61d06dad8152999a55709fe5fa0d3d51",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `z` in this scope\n  --> results/deepseek-guardfix24-r3/mcts/0c005034988aff7a/candidate-6.rs:15:16\n   |\n15 |             if z == x {\n   |                ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `z` in this scope\n  --> results/deepseek-guardfix24-r3/mcts/0c005034988aff7a/candidate-6.rs:18:35\n   |\n18 |                 assert(s.contains(z));\n   |                                   ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `z` in this scope\n  --> results/deepseek-guardfix24-r3/mcts/0c005034988aff7a/candidate-6.rs:29:45\n   |\n29 |                 assert(s.insert(x).contains(z));\n   |                                             ^ help: a local variable with a similar name exists: `f`\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|cannot find value `z` in this scope"
+}

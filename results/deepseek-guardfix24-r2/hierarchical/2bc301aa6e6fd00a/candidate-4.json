@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "c37ed4399190c60fd06b8064f5be64903f36b110a10eb8e82155e99ff960e573",
+  "parent_sha256": "cc2068e254564cd690d3831f1f7581e9a11a011ae0a56943f35c78997655b998",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-guardfix24-r2/hierarchical/2bc301aa6e6fd00a/candidate-4.rs:22:7\n   |\n22 | proof fn godel_subgoal_0(i: int, b: nat)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r2/hierarchical/2bc301aa6e6fd00a/candidate-4.rs:38:12\n   |\n38 |     assert(d * q + d == d * (q + 1));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r2/hierarchical/2bc301aa6e6fd00a/candidate-4.rs:40:12\n   |\n40 |     assert(d * (q + 2) == d * (q + 1) + d);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "fdb555f65d9f5d421d0cf91daf5905db51fbbb35cdbd4d886ba7e5087404b48c",
+  "parent_sha256": "49b3b957f80162505981d994dc829c284df47b219f4a994bb493f2ee09919ab1",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 10,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_rids_match_push_aux` in this scope\n   --> results/deepseek-guardfix24-r2/hierarchical/f817f6a9469313ab/candidate-10.rs:250:5\n    |\n250 |     lemma_rids_match_push_aux(\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_rids_match_push_aux` in this scope"
+}

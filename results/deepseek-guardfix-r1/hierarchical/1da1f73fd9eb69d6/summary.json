@@ -1,0 +1,72 @@
+{
+  "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique",
+  "family": "IronKV",
+  "method": "hierarchical",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 6,
+  "output_tokens": 15067,
+  "verifier_calls": 3,
+  "seconds": 124.73264524399997,
+  "roles": {
+    "planner": {
+      "calls": 2,
+      "prompt_tokens": 3849,
+      "completion_tokens": 11584,
+      "reasoning_tokens": 10367,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 4,
+      "prompt_tokens": 7929,
+      "completion_tokens": 3483,
+      "reasoning_tokens": 2852,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 48000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 8,
+    "seconds": 1800,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "compiler_failed": 3
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 2
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error|loop must have a decreases clause": 2
+  },
+  "event_counts": {
+    "candidate": 3,
+    "context": 2,
+    "model_call": 6,
+    "hierarchy_plan": 2,
+    "iteration": 6,
+    "proposal": 4,
+    "invalid_candidate": 1,
+    "helper_retry": 2,
+    "unproved_subgoal": 2,
+    "duplicate": 1
+  },
+  "search": {
+    "iterations": 6,
+    "proposals": 4,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "795180767604451b43c1f84f25dd73cdb66b84af7b7bb039ab44d551f4595661",
+  "parent_sha256": "a2c5798e8a6dd4497a8e24a55af96c3d3ea7df47d8ea9809d96c0fa4872f026a",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: recursive function must have a decreases clause\n   --> results/deepseek-guardfix-r1/hierarchical/156264399380aab3/candidate-3.rs:166:7\n    |\n166 |   proof fn concat_LogRangeNoNodeId_LogRangeMatchesQueue<DT: Dispatch>(\n    |  _______^\n167 | |     queue: Seq<ReqId>,\n168 | |     log: Map<LogIdx, LogEntry<DT>>,\n169 | |     queueIndex: nat,\n...   |\n174 | |     updates: Map<ReqId, UpdateState<DT>>,\n175 | | )\n    | |_^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|recursive function must have a decreases clause"
+}

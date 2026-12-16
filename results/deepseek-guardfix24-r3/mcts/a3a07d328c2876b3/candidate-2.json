@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "ba8dc9b798e4c9ee86486d421baff672e49ff0531dbda020bc5a4dbb4651833b",
+  "parent_sha256": "dacdbc5c4fa87b160cab224752a71a0b695f10647e06377427ae199b4ea5e29d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r3/mcts/a3a07d328c2876b3/candidate-2.rs:82:18\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                  ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r3/mcts/a3a07d328c2876b3/candidate-2.rs:82:39\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                       ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r3/mcts/a3a07d328c2876b3/candidate-2.rs:82:62\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                                              ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r3/mcts/a3a07d328c2876b3/candidate-2.rs:82:84\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                                                                    ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r3/mcts/a3a07d328c2876b3/candidate-2.rs:83:23\n   |\n83 |             && self.k.get_Some_0().cmp_spec(other.k.get_Some_0()).lt())\n   |                       ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r3/mcts/a3a07d328c2876b3/candidate-2.rs:83:53\n   |\n83 |             && self.k.get_Some_0().cmp_spec(other.k.get_Some_0()).lt())\n   |                                                     ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r3/mcts/a3a07d328c2876b3/candidate-2.rs:96:17\n   |\n96 |         &self.k.get_Some_0()\n   |                 ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-guardfix24-r3/mcts/a3a07d328c2876b3/candidate-2.rs:100:16\n    |\n100 |         self.k.is_None()\n    |                ^^^^^^^\n\nerror[E0599]: no method named `prove_set_existing` found for mutable reference `&mut StrictlyOrderedMap<K>` in the current scope\n   --> results/deepseek-guardfix24-r3/mcts/a3a07d328c2876b3/candidate-2.rs:246:26\n    |\n246 |                     self.prove_set_existing(k, v, i, old_m, old_keys, old_vals);\n    |                          ^^^^^^^^^^^^^^^^^^ method not found in `&mut StrictlyOrderedMap<K>`\n\nerror[E0599]: no method named `prove_set_new` found for mutable reference `&mut StrictlyOrderedMap<K>` in the current scope\n   --> results/deepseek-guardfix24-r3/mcts/a3a07d328c2876b3/candidate-2.rs:258:26\n    |\n258 |                     self.prove_set_new(k, v, index, old_m, old_keys, old_vals);\n    |                          ^^^^^^^^^^^^^ method not found in `&mut StrictlyOrderedMap<K>`\n\nerror: aborting due to 2 previous errors; 8 warnings emitted\n\nFor more information about this error, try `rustc --explain E0599`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors; 8 warnings emitted|no method named `prove_set_existing` found for mutable reference `&mut StrictlyOrderedMap<K>` in the current scope|no method named `prove_set_new` found for mutable reference `&mut StrictlyOrderedMap<K>` in the current scope"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "be43704136339e6290b45b918325a76b57bf44e0a108e6bf49e03f1793475004",
+  "parent_sha256": "1b869aa6743a67cb622345792c7889ce0e10277017c94cee8f14dc9a1a63a71f",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: precondition not satisfied\n   --> results/deepseek-guardfix24-r2/bestfs/f95283680ab1ca2e/candidate-5.rs:180:21\n    |\n117 | ...   forall |idx| p.satisfied_by(ex.suffix(idx)) && next.satisfied_by(ex.suffix(idx)) ==> p.satisfied_by(ex.suffix(idx + 1)) || q.satisfied_by(ex.suffix(idx + 1)),\n    |       ------------------------------------------------------------------------------------------------------------------------------------------------------------- failed precondition\n...\n180 | ...               always_p_or_eventually_q_rec(ex.suffix(i), next, p, q, j);\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|precondition not satisfied"
+}

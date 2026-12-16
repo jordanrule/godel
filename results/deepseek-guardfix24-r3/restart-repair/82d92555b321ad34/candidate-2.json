@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "4e673dd23fa99d38aeb066c2eadf62c4032ab21c3cb8268bafecb6b4e338731d",
+  "parent_sha256": "d3898a1359d36ffe6125dc4507a0422fd30b7a919ae1a3b435291c6083189484",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_seq_take_index` in this scope\n   --> results/deepseek-guardfix24-r3/restart-repair/82d92555b321ad34/candidate-2.rs:160:9\n    |\n160 |         lemma_seq_take_index(o, n, i);\n    |         ^^^^^^^^^^^^^^^^^^^^ not found in this scope\n    |\nhelp: consider importing this function\n    |\n1   + use vstd::seq_lib::lemma_seq_take_index;\n    |\n\nerror[E0425]: cannot find function `lemma_seq_take_len` in this scope\n   --> results/deepseek-guardfix24-r3/restart-repair/82d92555b321ad34/candidate-2.rs:164:9\n    |\n164 |         lemma_seq_take_len(c, la);\n    |         ^^^^^^^^^^^^^^^^^^ not found in this scope\n    |\nhelp: consider importing this function\n    |\n1   + use vstd::seq_lib::lemma_seq_take_len;\n    |\n\nerror[E0425]: cannot find function `lemma_seq_take_index` in this scope\n   --> results/deepseek-guardfix24-r3/restart-repair/82d92555b321ad34/candidate-2.rs:170:13\n    |\n170 |             lemma_seq_take_index(c, la, i);\n    |             ^^^^^^^^^^^^^^^^^^^^ not found in this scope\n    |\nhelp: consider importing this function\n    |\n1   + use vstd::seq_lib::lemma_seq_take_index;\n    |\n\nerror[E0425]: cannot find function `lemma_seq_take_len` in this scope\n   --> results/deepseek-guardfix24-r3/restart-repair/82d92555b321ad34/candidate-2.rs:181:9\n    |\n181 |         lemma_seq_take_len(a, lc);\n    |         ^^^^^^^^^^^^^^^^^^ not found in this scope\n    |\nhelp: consider importing this function\n    |\n1   + use vstd::seq_lib::lemma_seq_take_len;\n    |\n\nerror[E0425]: cannot find function `lemma_seq_take_index` in this scope\n   --> results/deepseek-guardfix24-r3/restart-repair/82d92555b321ad34/candidate-2.rs:187:13\n    |\n187 |             lemma_seq_take_index(a, lc, i);\n    |             ^^^^^^^^^^^^^^^^^^^^ not found in this scope\n    |\nhelp: consider importing this function\n    |\n1   + use vstd::seq_lib::lemma_seq_take_index;\n    |\n\nerror[E0425]: cannot find function `lemma_seq_take_len` in this scope\n   --> results/deepseek-guardfix24-r3/restart-repair/82d92555b321ad34/candidate-2.rs:206:5\n    |\n206 |     lemma_seq_take_len(d, lb);\n    |     ^^^^^^^^^^^^^^^^^^ not found in this scope\n    |\nhelp: consider importing this function\n    |\n1   + use vstd::seq_lib::lemma_seq_take_len;\n    |\n\nerror[E0425]: cannot find function `lemma_seq_take_index` in this scope\n   --> results/deepseek-guardfix24-r3/restart-repair/82d92555b321ad34/candidate-2.rs:213:9\n    |\n213 |         lemma_seq_take_index(d, lb, i);\n    |         ^^^^^^^^^^^^^^^^^^^^ not found in this scope\n    |\nhelp: consider importing this function\n    |\n1   + use vstd::seq_lib::lemma_seq_take_index;\n    |\n\nerror: aborting due to 7 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 7 previous errors|cannot find function `lemma_seq_take_index` in this scope|cannot find function `lemma_seq_take_len` in this scope"
+}

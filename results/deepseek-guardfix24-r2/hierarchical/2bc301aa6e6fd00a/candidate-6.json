@@ -1,0 +1,54 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "75de20d1eaf5952a45d3b409ab6f330ddf930904423b884e46e7f17d4db5cba8",
+  "parent_sha256": "eb40b2fab618ee79ecace519da8cdf6dc742b66779b637f694d3b58142497996",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 6,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 2 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r2/hierarchical/2bc301aa6e6fd00a/candidate-6.rs:65:16\n   |\n65 |         assert((q + 1) % 2 == 1) by (nonlinear_arith);\n   |                ^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r2/hierarchical/2bc301aa6e6fd00a/candidate-6.rs:82:16\n   |\n82 |         assert((q + 1) % 2 == 0) by (nonlinear_arith);\n   |                ^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

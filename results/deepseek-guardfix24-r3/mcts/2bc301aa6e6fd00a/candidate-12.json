@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "c5fc87a3f5b7f37de9b3df968d76b3d2ed73287f4cdc26287c4bc301540652f6",
+  "parent_sha256": "db92610f4787302a495a97dce1b90865bf94197d4125e16c2ef0f17eb608c6dd",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `lemma_div_add_one` is defined multiple times\n  --> results/deepseek-guardfix24-r3/mcts/2bc301aa6e6fd00a/candidate-12.rs:35:7\n   |\n22 |   proof fn lemma_div_add_one(i: int, b: nat)\n   |  _______-\n23 | |     requires\n24 | |         b > 0,\n25 | |     ensures\n...  |\n32 | |     assert((i + bi) / bi == (i / bi) + 1);\n33 | | }\n   | |_- previous definition of the value `lemma_div_add_one` here\n34 |\n35 |   proof fn lemma_div_add_one(i: int, b: nat)\n   |  _______^\n36 | |     requires\n37 | |         b > 0,\n38 | |     ensures\n...  |\n45 | |     assert((i + bi) / bi == (i / bi) + 1);\n46 | | }\n   | |_^ `lemma_div_add_one` redefined here\n   |\n   = note: `lemma_div_add_one` must be defined only once in the value namespace of this module\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|the name `lemma_div_add_one` is defined multiple times"
+}

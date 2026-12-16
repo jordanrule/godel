@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "0ff72a1c5df1d93f43756a501007be62aa700e338233757efb0116b4a59933ce",
+  "parent_sha256": "df13d5cb034cb627fc6bffbc293e346e74baac805f4ec53702b569f743795323",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0403]: the name `T` is already used for a generic parameter in this item's generic parameters\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-8.rs:136:39\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - first use of `T`\n...\n136 | proof fn lemma_concat_subrange_prefix<T>(x: Seq<T>, y: Seq<T>, n: int)\n    |                                       ^ already used\n\nerror[E0407]: method `lemma_concat_subrange_prefix` is not a member of trait `Marshalable`\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-8.rs:136:7\n    |\n136 |   proof fn lemma_concat_subrange_prefix<T>(x: Seq<T>, y: Seq<T>, n: int)\n    |  _______^\n137 | |     requires\n138 | |         0 <= n <= x.len() + y.len(),\n139 | |     ensures\n...   |\n169 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0425]: cannot find function `lemma_concat_subrange_prefix` in this scope\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-8.rs:190:9\n    |\n190 |         lemma_concat_subrange_prefix(c, d, (a + b).len() as int);\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_concat_subrange_prefix` in this scope\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-8.rs:207:9\n    |\n207 |         lemma_concat_subrange_prefix(c, d, (a + b).len() as int);\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 4 previous errors\n\nSome errors have detailed explanations: E0403, E0407, E0425.\nFor more information about an error, try `rustc --explain E0403`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|cannot find function `lemma_concat_subrange_prefix` in this scope|method `lemma_concat_subrange_prefix` is not a member of trait `Marshalable`|the name `T` is already used for a generic parameter in this item's generic parameters"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "c886bc2a5544377bd280c3a72d78f09be3abd70010b198e267bc229d14350878",
+  "parent_sha256": "c2b7cac4c3e170c169ca570f9d4cac30ca0693d96bfd3873f0febd7d581e583c",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 3 verified, 0 errors\n",
+    "stderr": "note: automatically chose triggers for this expression:\n  --> results/deepseek-guardfix24-r2/bestfs/1da1f73fd9eb69d6/candidate-3.rs:60:17\n   |\n60 | /                 forall|a: int, b: int|\n61 | |                     0 <= a && a < (i as int) &&\n62 | |                     0 <= b && b < (*endpoints)@.len() &&\n63 | |                     a != b\n64 | |                     ==> ((*endpoints)@[a])@ != ((*endpoints)@[b])@,\n   | |__________________________________________________________________^\n\nnote:   trigger 1 of 1:\n  --> results/deepseek-guardfix24-r2/bestfs/1da1f73fd9eb69d6/candidate-3.rs:64:25\n   |\n64 |                     ==> ((*endpoints)@[a])@ != ((*endpoints)@[b])@,\n   |                         ^^^^^^^^^^^^^^^^^^     ^^^^^^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n  --> results/deepseek-guardfix24-r2/bestfs/1da1f73fd9eb69d6/candidate-3.rs:65:17\n   |\n65 | /                 forall|b: int|\n66 | |                     0 <= b && b < (j as int) && b != (i as int)\n67 | |                     ==> ((*endpoints)@[i as int])@ != ((*endpoints)@[b])@,\n   | |_________________________________________________________________________^\n\nnote:   trigger 1 of 1:\n  --> results/deepseek-guardfix24-r2/bestfs/1da1f73fd9eb69d6/candidate-3.rs:67:55\n   |\n67 |                     ==> ((*endpoints)@[i as int])@ != ((*endpoints)@[b])@,\n   |                                                       ^^^^^^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n  --> results/deepseek-guardfix24-r2/bestfs/1da1f73fd9eb69d6/candidate-3.rs:97:13\n   |\n97 |             assert forall|a: int, b: int|\n   |             ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-guardfix24-r2/bestfs/1da1f73fd9eb69d6/candidate-3.rs:101:25\n    |\n101 |                 implies ((*endpoints)@[a])@ != ((*endpoints)@[b])@ by {\n    |                         ^^^^^^^^^^^^^^^^^^     ^^^^^^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n  --> results/deepseek-guardfix24-r2/bestfs/1da1f73fd9eb69d6/candidate-3.rs:48:13\n   |\n48 | /             forall|a: int, b: int|\n49 | |                 0 <= a && a < (i as int) &&\n50 | |                 0 <= b && b < (*endpoints)@.len() &&\n51 | |                 a != b\n52 | |                 ==> ((*endpoints)@[a])@ != ((*endpoints)@[b])@,\n   | |______________________________________________________________^\n\nnote:   trigger 1 of 1:\n  --> results/deepseek-guardfix24-r2/bestfs/1da1f73fd9eb69d6/candidate-3.rs:52:21\n   |\n52 |                 ==> ((*endpoints)@[a])@ != ((*endpoints)@[b])@,\n   |                     ^^^^^^^^^^^^^^^^^^     ^^^^^^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n  --> results/deepseek-guardfix24-r2/bestfs/1da1f73fd9eb69d6/candidate-3.rs:48:13\n   |\n48 | /             forall|a: int, b: int|\n49 | |                 0 <= a && a < (i as int) &&\n50 | |                 0 <= b && b < (*endpoints)@.len() &&\n51 | |                 a != b\n52 | |                 ==> ((*endpoints)@[a])@ != ((*endpoints)@[b])@,\n   | |______________________________________________________________^\n\n",
+    "verified": 3,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

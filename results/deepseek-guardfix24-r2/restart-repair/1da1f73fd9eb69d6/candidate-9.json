@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "a66a38022edfa2734a6f207c7191025f67e16a9a3bdf8bc6b9bb7a74c637c6e2",
+  "parent_sha256": "758b31b04a611d966633ae28aed5f9d307182784711cdc883e629345c4d5bdb1",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 2 errors\n",
+    "stderr": "note: while loop: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-guardfix24-r2/restart-repair/1da1f73fd9eb69d6/candidate-9.rs:54:9\n   |\n54 |         while j < endpoints.len()\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: while loop: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-guardfix24-r2/restart-repair/1da1f73fd9eb69d6/candidate-9.rs:45:5\n   |\n45 |     while i < endpoints.len()\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r2/restart-repair/1da1f73fd9eb69d6/candidate-9.rs:81:28\n   |\n81 |                     assert(endpoints@[i as int]@ == endpoints@[b]@);\n   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r2/restart-repair/1da1f73fd9eb69d6/candidate-9.rs:81:53\n   |\n81 |                     assert(endpoints@[i as int]@ == endpoints@[b]@);\n   |                                                     ^^^^^^^^^^^^^\n   |\n  ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:62:13\n   |\n62 |             0 <= i < self.len(),\n   |             ------------------- recommendation not met\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r2/restart-repair/1da1f73fd9eb69d6/candidate-9.rs:82:28\n   |\n82 |                     assert(false);\n   |                            ^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r2/restart-repair/1da1f73fd9eb69d6/candidate-9.rs:101:24\n    |\n101 |                 assert(endpoints@[a]@ == endpoints@[b]@);\n    |                        ^^^^^^^^^^^^^\n    |\n   ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:62:13\n    |\n62  |             0 <= i < self.len(),\n    |             ------------------- recommendation not met\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r2/restart-repair/1da1f73fd9eb69d6/candidate-9.rs:101:24\n    |\n101 |                 assert(endpoints@[a]@ == endpoints@[b]@);\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r2/restart-repair/1da1f73fd9eb69d6/candidate-9.rs:101:42\n    |\n101 |                 assert(endpoints@[a]@ == endpoints@[b]@);\n    |                                          ^^^^^^^^^^^^^\n    |\n   ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:62:13\n    |\n62  |             0 <= i < self.len(),\n    |             ------------------- recommendation not met\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r2/restart-repair/1da1f73fd9eb69d6/candidate-9.rs:102:24\n    |\n102 |                 assert(a == b);\n    |                        ^^^^^^ assertion failed\n\nerror: aborting due to 4 previous errors\n\n",
+    "verified": 1,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 4 previous errors|assertion failed"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective",
+  "family": "IronKV",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 97396,
+  "verifier_calls": 11,
+  "seconds": 827.4527547859998,
+  "roles": {
+    "planner": {
+      "calls": 3,
+      "prompt_tokens": 23080,
+      "completion_tokens": 9490,
+      "reasoning_tokens": 8462,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 21,
+      "prompt_tokens": 165290,
+      "completion_tokens": 87906,
+      "reasoning_tokens": 80453,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 5,
+    "compiler_failed": 6,
+    "syntax_failed": 2
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 4,
+    "compiler_failed": 6,
+    "syntax_failed": 2
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 1 previous error|precondition not satisfied": 2,
+    "compiler_failed:aborting due to 16 previous errors|mismatched types|the method `view` exists for reference `&KeyRange<SHTKey>`, but its trait bounds were not satisfied|the method `view` exists for reference `&SHTKey`, but its trait bounds were not satisfied": 1,
+    "proof_failed:aborting due to 1 previous error|assertion failed": 1,
+    "proof_failed:aborting due to 3 previous errors|assertion failed": 1,
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_concat_injective` in module `vstd::seq_lib`": 2,
+    "compiler_failed:aborting due to 4 previous errors|cannot find function `lemma_concat_injective` in this scope": 1,
+    "syntax_failed:": 2,
+    "compiler_failed:aborting due to 1 previous error|the name `lemma_cmessage_view_equal_implies_view_eq` is defined multiple times": 2
+  },
+  "event_counts": {
+    "candidate": 13,
+    "iteration": 4,
+    "context": 4,
+    "model_call": 24,
+    "expansion": 3,
+    "proposal": 12,
+    "truncation_recovery": 9
+  },
+  "search": {
+    "iterations": 4,
+    "proposals": 12,
+    "expanded_states": 3,
+    "max_depth": 2,
+    "max_fanout": 4,
+    "sibling_proposals": 9,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

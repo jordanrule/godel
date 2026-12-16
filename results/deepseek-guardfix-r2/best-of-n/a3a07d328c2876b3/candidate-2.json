@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "36e375fd44f5d317b5c7bbbb738c252862565fe386acc23d7b9f2e8c4d8d4b75",
+  "parent_sha256": "dacdbc5c4fa87b160cab224752a71a0b695f10647e06377427ae199b4ea5e29d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_set_existing` in this scope\n   --> results/deepseek-guardfix-r2/best-of-n/a3a07d328c2876b3/candidate-2.rs:312:21\n    |\n312 |                     lemma_set_existing(old_m, old_m.insert(k, v), old_keys, self.vals@, k, v, i as int);\n    |                     ^^^^^^^^^^^^^^^^^^ not found in this scope\n    |\nhelp: consider using the associated function on `Self`\n    |\n312 |                     Self::lemma_set_existing(old_m, old_m.insert(k, v), old_keys, self.vals@, k, v, i as int);\n    |                     ++++++\n\nerror[E0425]: cannot find function `lemma_set_new` in this scope\n   --> results/deepseek-guardfix-r2/best-of-n/a3a07d328c2876b3/candidate-2.rs:321:21\n    |\n321 |                     lemma_set_new(\n    |                     ^^^^^^^^^^^^^ not found in this scope\n    |\nhelp: consider using the associated function on `Self`\n    |\n321 |                     Self::lemma_set_new(\n    |                     ++++++\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_set_existing` in this scope|cannot find function `lemma_set_new` in this scope"
+}

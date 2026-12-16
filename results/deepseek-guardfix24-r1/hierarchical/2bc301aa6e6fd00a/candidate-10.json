@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "5a14f6bd5b649c0e114b0cfee46732b5777b578ed13d876bfb5c8e4879763ffb",
+  "parent_sha256": "60cd8437489900df0092b43bb1c9deb3e87666aa89f63176cc2eb63b8950769b",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 5,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-guardfix24-r1/hierarchical/2bc301aa6e6fd00a/candidate-10.rs:22:7\n   |\n22 | proof fn godel_subgoal_1(i: int, b: nat)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r1/hierarchical/2bc301aa6e6fd00a/candidate-10.rs:34:12\n   |\n34 |     assert(i % d == i - d * (i / d));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r1/hierarchical/2bc301aa6e6fd00a/candidate-10.rs:36:12\n   |\n36 |     assert(i == (i / d) * d + i % d);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

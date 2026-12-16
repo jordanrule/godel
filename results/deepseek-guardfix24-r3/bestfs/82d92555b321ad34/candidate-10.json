@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "e0af2d066015ccc99eedb7ff59cd33710ebd5954e8f46d17bc1cdf0a52430ef7",
+  "parent_sha256": "58456cec247c3ee96e0f2c78e85d474485c78f8702d2a398b18140b5cc56ce99",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-10.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-10.rs:138:16\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n138 |             if self.0.ghost_serialize().len() <= other.0.ghost_serialize().len() {\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-10.rs:168:24\n    |\n168 |                 assert(a.subrange(0, m) == b);\n    |                        ^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-10.rs:169:24\n    |\n169 |                 assert(a != b + d.subrange(0, n - m));\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-10.rs:173:22\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n173 |             let a0 = self.0.ghost_serialize();\n    |                      ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-10.rs:174:22\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n174 |             let b0 = other.0.ghost_serialize();\n    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

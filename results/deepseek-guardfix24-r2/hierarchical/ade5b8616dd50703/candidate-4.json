@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "42395eb9cef9dad2adeb1c46567b377008fd7dcebfc6874288f02a7c3f8e006b",
+  "parent_sha256": "f07e7e365f226bc9bc9421c9aefe0603d4240ec222fb3c01eeddc106ca1a5c7e",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-4.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-4.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-4.rs:67:32\n   |\n67 |         if bools1[last as int].is_Some() {\n   |                                ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-4.rs:69:62\n   |\n69 |             assert(rids[rids_end - 1] == bools1[last as int].get_Some_0());\n   |                                                              ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-4.rs:92:40\n   |\n92 |             assert(bools2[last as int].is_Some());\n   |                                        ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-4.rs:93:40\n   |\n93 |             assert(bools2[last as int].get_Some_0() == bools1[last as int].get_Some_0());\n   |                                        ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-4.rs:93:76\n   |\n93 |             assert(bools2[last as int].get_Some_0() == bools1[last as int].get_Some_0());\n   |                                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-4.rs:111:41\n    |\n111 |             assert(!bools2[last as int].is_Some());\n    |                                         ^^^^^^^\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-4.rs:78:13\n   |\n78 |             assert forall|i: nat| bools_start <= i < last ==> bools1[i as int] == bools2[i as int] by {\n   |             ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-4.rs:97:13\n   |\n97 |             assert forall|i: nat| bools_start <= i < last ==> bools1[i as int] == bools2[i as int] by {\n   |             ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: verifying root module (selected functions)\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-4.rs:41:1\n   |\n41 | / pub proof fn godel_subgoal_0(\n42 | |     bools1: Seq<Option<ReqId>>,\n43 | |     bools2: Seq<Option<ReqId>>,\n44 | |     rids: Seq<ReqId>,\n...  |\n48 | |     rids_end: nat,\n49 | | )\n   | |_^\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-4.rs:79:24\n   |\n79 |                 assert(bools_start <= i < last);\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-4.rs:98:24\n   |\n98 |                 assert(bools_start <= i < last);\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors; 10 warnings emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors; 10 warnings emitted|assertion failed"
+}

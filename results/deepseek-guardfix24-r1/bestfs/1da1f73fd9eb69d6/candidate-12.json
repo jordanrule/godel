@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "066aeb0a7bec5af052248171b34eed8854e5eb4e48e0a308d2055e8597077828",
+  "parent_sha256": "23d8725722d387fe36801df0c6ba1142a7f4c223b6de8a0a2c3a0e2817256203",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 3 verified, 0 errors\n",
+    "stderr": "note: automatically chose triggers for this expression:\n  --> results/deepseek-guardfix24-r1/bestfs/1da1f73fd9eb69d6/candidate-12.rs:78:17\n   |\n78 |                 assert forall|q: int|\n   |                 ^^^^^^\n\nnote:   trigger 1 of 1:\n  --> results/deepseek-guardfix24-r1/bestfs/1da1f73fd9eb69d6/candidate-12.rs:80:53\n   |\n80 |                     implies endpoints[i as int]@ != endpoints[q]@ by {\n   |                                                     ^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n  --> results/deepseek-guardfix24-r1/bestfs/1da1f73fd9eb69d6/candidate-12.rs:58:17\n   |\n58 | /                 forall|q: int|\n59 | |                     0 <= q && q < j && q != i\n60 | |                     ==> endpoints[i as int]@ != endpoints[q]@,\n   | |_____________________________________________________________^\n\nnote:   trigger 1 of 1:\n  --> results/deepseek-guardfix24-r1/bestfs/1da1f73fd9eb69d6/candidate-12.rs:60:49\n   |\n60 |                     ==> endpoints[i as int]@ != endpoints[q]@,\n   |                                                 ^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n  --> results/deepseek-guardfix24-r1/bestfs/1da1f73fd9eb69d6/candidate-12.rs:95:13\n   |\n95 |             assert forall|p: int, q: int|\n   |             ^^^^^^\n\nnote:   trigger 1 of 1:\n  --> results/deepseek-guardfix24-r1/bestfs/1da1f73fd9eb69d6/candidate-12.rs:97:25\n   |\n97 |                 implies endpoints[p]@ != endpoints[q]@ by {\n   |                         ^^^^^^^^^^^^     ^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n  --> results/deepseek-guardfix24-r1/bestfs/1da1f73fd9eb69d6/candidate-12.rs:48:13\n   |\n48 | /             forall|p: int, q: int|\n49 | |                 0 <= p && p < i && 0 <= q && q < endpoints.len() && p != q\n50 | |                 ==> endpoints[p]@ != endpoints[q]@,\n   | |__________________________________________________^\n\nnote:   trigger 1 of 1:\n  --> results/deepseek-guardfix24-r1/bestfs/1da1f73fd9eb69d6/candidate-12.rs:50:21\n   |\n50 |                 ==> endpoints[p]@ != endpoints[q]@,\n   |                     ^^^^^^^^^^^^     ^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n  --> results/deepseek-guardfix24-r1/bestfs/1da1f73fd9eb69d6/candidate-12.rs:48:13\n   |\n48 | /             forall|p: int, q: int|\n49 | |                 0 <= p && p < i && 0 <= q && q < endpoints.len() && p != q\n50 | |                 ==> endpoints[p]@ != endpoints[q]@,\n   | |__________________________________________________^\n\n",
+    "verified": 3,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

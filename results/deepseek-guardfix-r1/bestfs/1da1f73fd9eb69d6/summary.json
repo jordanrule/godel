@@ -1,0 +1,72 @@
+{
+  "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique",
+  "family": "IronKV",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 6,
+  "output_tokens": 25746,
+  "verifier_calls": 3,
+  "seconds": 218.10478073799982,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 1788,
+      "completion_tokens": 993,
+      "reasoning_tokens": 777,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 5,
+      "prompt_tokens": 9225,
+      "completion_tokens": 24753,
+      "reasoning_tokens": 23141,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 48000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 8,
+    "seconds": 1800,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "compiler_failed": 3,
+    "syntax_failed": 1
+  },
+  "generated_candidate_statuses": {
+    "syntax_failed": 1,
+    "compiler_failed": 2
+  },
+  "diagnostic_patterns": {
+    "syntax_failed:": 1,
+    "compiler_failed:aborting due to 1 previous error|mismatched types": 2
+  },
+  "event_counts": {
+    "candidate": 4,
+    "iteration": 2,
+    "context": 2,
+    "model_call": 6,
+    "expansion": 1,
+    "proposal": 3,
+    "truncation_recovery": 2
+  },
+  "search": {
+    "iterations": 2,
+    "proposals": 3,
+    "expanded_states": 1,
+    "max_depth": 1,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

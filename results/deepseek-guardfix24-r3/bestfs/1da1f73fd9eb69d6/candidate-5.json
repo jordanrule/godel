@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "924c6dd0932afd1d1e06a3ac7fda8a3ffcf9c44fbc4b0c2102c64dee5c224151",
+  "parent_sha256": "a8c2347a237d6f80be9244dc6afaa97aa27f0a99e12604ec693eef5c97855e65",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 2 errors\n",
+    "stderr": "error: assertion failed\n  --> results/deepseek-guardfix24-r3/bestfs/1da1f73fd9eb69d6/candidate-5.rs:72:24\n   |\n72 |                 assert(!seq_is_unique(abstractify_end_points(*endpoints)));\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r3/bestfs/1da1f73fd9eb69d6/candidate-5.rs:79:12\n   |\n79 |     assert(seq_is_unique(abstractify_end_points(*endpoints)));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

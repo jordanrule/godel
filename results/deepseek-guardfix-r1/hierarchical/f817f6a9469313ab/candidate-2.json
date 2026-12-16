@@ -1,0 +1,56 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "71b94ac6abcd12a253219c24a07ced673de60579d18e635da922b7d22be4aa9e",
+  "parent_sha256": "e6c1c999412efed495b942893eb831e69f2d89cee9749b67a4dfaa8b3d062a85",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_seq_push_index_old` in this scope\n   --> results/deepseek-guardfix-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:112:13\n    |\n112 |             lemma_seq_push_index_old(\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_seq_push_index_old` in this scope\n   --> results/deepseek-guardfix-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:117:13\n    |\n117 |             lemma_seq_push_index_old(\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_seq_push_index_old` in this scope\n   --> results/deepseek-guardfix-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:155:13\n    |\n155 |             lemma_seq_push_index_old(\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_seq_push_index_old` in this scope"
+}

@@ -1,0 +1,78 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+  "family": "NodeReplication",
+  "method": "hierarchical",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 68113,
+  "verifier_calls": 16,
+  "seconds": 557.1178071210002,
+  "roles": {
+    "planner": {
+      "calls": 4,
+      "prompt_tokens": 18725,
+      "completion_tokens": 21234,
+      "reasoning_tokens": 18188,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 20,
+      "prompt_tokens": 100900,
+      "completion_tokens": 46879,
+      "reasoning_tokens": 34785,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "helper_verified": 10,
+    "syntax_failed": 2,
+    "compiler_failed": 5
+  },
+  "generated_candidate_statuses": {
+    "helper_verified": 10,
+    "syntax_failed": 2,
+    "compiler_failed": 5
+  },
+  "diagnostic_patterns": {
+    "helper_verified:": 10,
+    "syntax_failed:": 2,
+    "compiler_failed:aborting due to 1 previous error; 1 warning emitted|recursive function must have a decreases clause": 5
+  },
+  "event_counts": {
+    "candidate": 18,
+    "context": 18,
+    "model_call": 24,
+    "hierarchy_plan": 4,
+    "iteration": 21,
+    "proposal": 21,
+    "proved_subgoal": 10,
+    "duplicate": 3,
+    "assembly_failed": 3
+  },
+  "search": {
+    "iterations": 21,
+    "proposals": 21,
+    "expanded_states": 0,
+    "max_depth": 12,
+    "max_fanout": 2,
+    "sibling_proposals": 3,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

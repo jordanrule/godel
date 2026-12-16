@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 16,
+  "source_sha256": "6581a95d6f18aa3f5d83266d9d4b342d57178c72cdc9a50fea9aa748ab20b36d",
+  "parent_sha256": "a2ef1880bf38889269f9d400869572d2d690948c14e067c54d5f080bfa2a45ff",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_2",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 5,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 2 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r1/hierarchical/2bc301aa6e6fd00a/candidate-16.rs:33:12\n   |\n33 |     assert(i % d == i - (i / d) * d) by (nonlinear_arith);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r1/hierarchical/2bc301aa6e6fd00a/candidate-16.rs:34:12\n   |\n34 |     assert(i == (i / d) * d + (i % d)) by (nonlinear_arith);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

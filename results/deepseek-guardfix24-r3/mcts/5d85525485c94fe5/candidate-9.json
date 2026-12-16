@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "4f26f4474627b836cb550194590edbb758061634e916e0db48354eb980a0d18f",
+  "parent_sha256": "3aac8d83e30b6ab871ca475f55e93bd22d7d5999305ce29b407f8e3a5c04c2a4",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/deepseek-guardfix24-r3/mcts/5d85525485c94fe5/candidate-9.rs:81:5\n   |\n81 |     assert forall|ex: Execution<T>| p.satisfied_by(ex) ==> q.satisfied_by(ex) by {\n   |     ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/deepseek-guardfix24-r3/mcts/5d85525485c94fe5/candidate-9.rs:89:5\n   |\n89 |     assert forall|ex: Execution<T>| q.satisfied_by(ex) ==> p.satisfied_by(ex) by {\n   |     ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nerror: triggers cannot contain let/forall/exists/lambda/choose\n  --> results/deepseek-guardfix24-r3/mcts/5d85525485c94fe5/candidate-9.rs:91:59\n   |\n91 |             let a: A = choose|a: A| #[trigger] lift_state(|t: T| f(a, t)).satisfied_by(ex);\n   |                                                           ^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error; 2 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "invalid_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 2 warnings emitted|triggers cannot contain let/forall/exists/lambda/choose"
+}

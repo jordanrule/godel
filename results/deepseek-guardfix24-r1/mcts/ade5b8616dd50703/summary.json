@@ -1,0 +1,75 @@
+{
+  "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none",
+  "family": "NodeReplication",
+  "method": "mcts",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 32352,
+  "verifier_calls": 9,
+  "seconds": 256.5489341260004,
+  "roles": {
+    "planner": {
+      "calls": 11,
+      "prompt_tokens": 49031,
+      "completion_tokens": 11975,
+      "reasoning_tokens": 9236,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 13,
+      "prompt_tokens": 53231,
+      "completion_tokens": 20377,
+      "reasoning_tokens": 11825,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 8
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 8
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error; 4 warnings emitted|recursive function must have a decreases clause": 2,
+    "compiler_failed:aborting due to 8 previous errors; 8 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 8 previous errors; 14 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 4 previous errors; 4 warnings emitted|mismatched types": 1,
+    "compiler_failed:aborting due to 4 previous errors; 6 warnings emitted|mismatched types": 3
+  },
+  "event_counts": {
+    "candidate": 9,
+    "iteration": 6,
+    "context": 8,
+    "model_call": 24,
+    "expansion": 11,
+    "proposal": 14,
+    "duplicate": 5,
+    "backpropagation": 5
+  },
+  "search": {
+    "iterations": 6,
+    "proposals": 14,
+    "expanded_states": 11,
+    "max_depth": 4,
+    "max_fanout": 4,
+    "sibling_proposals": 6,
+    "rollout_proposals": 8,
+    "first_solve": null
+  }
+}

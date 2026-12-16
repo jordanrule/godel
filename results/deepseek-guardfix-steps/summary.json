@@ -1,0 +1,67 @@
+{
+  "sources": [
+    {
+      "run": "deepseek-guardfix-r1",
+      "results_sha256": "43ea53e0a32017fcf8e16e2ac5239d4e5414cc8e111bf7623f4888e88010334a"
+    },
+    {
+      "run": "deepseek-guardfix-r2",
+      "results_sha256": "1bc873a60ea2372f990579c5da5b3764c73c45e0ea2b27e860e34f9e23e58a3a"
+    },
+    {
+      "run": "deepseek-guardfix-r3",
+      "results_sha256": "67027969c162ce3a7835d4e057e5d96318c06f8a46dace32cb340ba8ef674d13"
+    }
+  ],
+  "labels": "data/dev18-obligations",
+  "steps": 597,
+  "statuses": {
+    "proof_failed": 111,
+    "verified": 151,
+    "compiler_failed": 205,
+    "helper_verified": 45,
+    "unsafe_edit": 54,
+    "syntax_failed": 31
+  },
+  "by_obligation_type": {
+    "arithmetic": {
+      "proof_failed": 54,
+      "verified": 2,
+      "compiler_failed": 4,
+      "helper_verified": 2
+    },
+    "collection lemma": {
+      "verified": 96,
+      "helper_verified": 36,
+      "compiler_failed": 92,
+      "syntax_failed": 12,
+      "proof_failed": 4
+    },
+    "invariant preservation": {
+      "unsafe_edit": 32,
+      "proof_failed": 13,
+      "compiler_failed": 19,
+      "syntax_failed": 15,
+      "verified": 2
+    },
+    "marshalling": {
+      "verified": 26,
+      "compiler_failed": 20,
+      "proof_failed": 23,
+      "helper_verified": 1,
+      "unsafe_edit": 20
+    },
+    "temporal/liveness": {
+      "verified": 25,
+      "compiler_failed": 70,
+      "helper_verified": 6,
+      "proof_failed": 17,
+      "unsafe_edit": 2,
+      "syntax_failed": 4
+    }
+  },
+  "solution_path_steps": 195,
+  "helpers_proved": 45,
+  "helpers_on_solution_path": 28,
+  "helper_statements_reproved_in_several_runs": 0
+}

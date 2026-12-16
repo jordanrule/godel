@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "f3433f1d60da169dec495d6246188480988432764bddca07540c24ccd4d9d2c2",
+  "parent_sha256": "df13d5cb034cb627fc6bffbc293e346e74baac805f4ec53702b569f743795323",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-6.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-6.rs:139:20\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n139 |             assert(self.0.ghost_serialize() == other.0.ghost_serialize());\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-6.rs:153:20\n    |\n153 |             assert(a + b == c + d);\n    |                    ^^^^^^^^^^^^^^ assertion failed\n\nerror: precondition not satisfied\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-6.rs:182:13\n    |\n31  |             self.ghost_serialize().len() <= other.ghost_serialize().len(),\n    |             ------------------------------------------------------------- failed precondition\n...\n182 |             self.0.lemma_serialization_is_not_a_prefix_of(&other.0);\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-6.rs:183:21\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n183 |             let a = self.0.ghost_serialize();\n    |                     ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-6.rs:184:21\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n184 |             let b = self.1.ghost_serialize();\n    |                     ^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-6.rs:190:28\n    |\n190 | ...rt((c + d).subrange(0, (a + b).len() as int) == c.subrange(0, a.len() as int) + (c + d).subrange(a.len() as int, (a + b).len() as int));\n    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-6.rs:157:21\n    |\n157 |                     assert forall|i: int|\n    |                     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-6.rs:160:73\n    |\n160 |                         (c + d).subrange(0, (a + b).len() as int)[i] == (c + d.subrange(0, b.len() as int))[i]\n    |                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-6.rs:157:21\n    |\n157 |                     assert forall|i: int|\n    |                     ^^^^^^\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed|precondition not satisfied"
+}

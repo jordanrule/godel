@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "bc94a1a13a905829b3b360c5d95981f06a824ec85fad1845c93529fc5043a7e8",
+  "parent_sha256": "c7c271f90ab093ff180ea552a2e76cafbc9e95ede726e48ed5da986adb0bae42",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 3 verified, 0 errors\n",
+    "stderr": "note: automatically chose triggers for this expression:\n  --> results/deepseek-guardfix24-r3/restart-repair/1da1f73fd9eb69d6/candidate-2.rs:87:9\n   |\n87 |         assert forall|b: int|\n   |         ^^^^^^\n\nnote:   trigger 1 of 1:\n  --> results/deepseek-guardfix24-r3/restart-repair/1da1f73fd9eb69d6/candidate-2.rs:89:46\n   |\n89 |             implies endpoints@[i as int]@ != endpoints@[b]@ by {\n   |                                              ^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n  --> results/deepseek-guardfix24-r3/restart-repair/1da1f73fd9eb69d6/candidate-2.rs:87:9\n   |\n87 |         assert forall|b: int|\n   |         ^^^^^^\n\n",
+    "verified": 3,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

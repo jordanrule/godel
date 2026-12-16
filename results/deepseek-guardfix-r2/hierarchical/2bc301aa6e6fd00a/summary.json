@@ -1,0 +1,82 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+  "family": "NodeReplication",
+  "method": "hierarchical",
+  "solved": true,
+  "status": "solved",
+  "calls": 6,
+  "output_tokens": 17577,
+  "verifier_calls": 5,
+  "seconds": 141.70139910600005,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 1830,
+      "completion_tokens": 1362,
+      "reasoning_tokens": 1145,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 5,
+      "prompt_tokens": 10409,
+      "completion_tokens": 16215,
+      "reasoning_tokens": 14941,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 48000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 8,
+    "seconds": 1800,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "helper_verified": 2,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 1,
+    "helper_verified": 2,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 3 previous errors|assertion failed": 1,
+    "helper_verified:": 2,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 5,
+    "context": 4,
+    "model_call": 6,
+    "hierarchy_plan": 1,
+    "iteration": 5,
+    "proposal": 4,
+    "truncation_recovery": 1,
+    "proved_subgoal": 2
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 4,
+    "expanded_states": 0,
+    "max_depth": 4,
+    "max_fanout": 1,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 5,
+      "calls": 6,
+      "verifier_calls": 5,
+      "candidate_index": 4,
+      "seconds": 141.70116988199993
+    }
+  }
+}

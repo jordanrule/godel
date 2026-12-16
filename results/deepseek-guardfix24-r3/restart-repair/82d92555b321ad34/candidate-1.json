@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "d3898a1359d36ffe6125dc4507a0422fd30b7a919ae1a3b435291c6083189484",
+  "parent_sha256": "16518c04fdddd6cd7d15edef83b52623c7765169346f5f64d2b0fbefdb87b355",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: recommendation not met\n  --> results/deepseek-guardfix24-r3/restart-repair/82d92555b321ad34/candidate-1.rs:33:13\n   |\n12 |             self.is_marshalable(),\n   |             --------------------- recommendation not met\n...\n33 |             self.ghost_serialize() != other.ghost_serialize().subrange(\n   |             ^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n   --> results/deepseek-guardfix24-r3/restart-repair/82d92555b321ad34/candidate-1.rs:33:13\n    |\n33  | /             self.ghost_serialize() != other.ghost_serialize().subrange(\n34  | |                 0,\n35  | |                 self.ghost_serialize().len() as int,\n36  | |             ),\n    | |_____________^ failed this postcondition\n...\n142 | /         if s == o.subrange(0, n) {\n143 | |             assert(s == o.take(n));\n144 | |             assert(s.len() == n);\n145 | |             assert(o.take(n).len() == n);\n146 | |             assert(s =~= o.take(n));\n147 | |         }\n    | |_________- at the end of the function body\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r3/restart-repair/82d92555b321ad34/candidate-1.rs:137:17\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n137 |         let s = self.ghost_serialize();\n    |                 ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r3/restart-repair/82d92555b321ad34/candidate-1.rs:138:17\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n138 |         let o = other.ghost_serialize();\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|postcondition not satisfied"
+}

@@ -1,0 +1,85 @@
+{
+  "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of",
+  "family": "IronKV",
+  "method": "mcts",
+  "solved": true,
+  "status": "solved",
+  "calls": 16,
+  "output_tokens": 58563,
+  "verifier_calls": 7,
+  "seconds": 460.9904581889996,
+  "roles": {
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 21943,
+      "completion_tokens": 8860,
+      "reasoning_tokens": 6617,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 11,
+      "prompt_tokens": 45205,
+      "completion_tokens": 49703,
+      "reasoning_tokens": 44118,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 5,
+    "compiler_failed": 1,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 4,
+    "compiler_failed": 1,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 3 previous errors|assertion failed|precondition not satisfied": 1,
+    "proof_failed:aborting due to 3 previous errors|assertion failed": 1,
+    "compiler_failed:aborting due to 4 previous errors|cannot find function `lemma_prefix_split` in this scope|method `lemma_prefix_split` is not a member of trait `Marshalable`": 1,
+    "proof_failed:aborting due to 2 previous errors|assertion failed": 1,
+    "proof_failed:aborting due to 1 previous error|assertion failed": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 7,
+    "iteration": 2,
+    "context": 5,
+    "model_call": 16,
+    "expansion": 5,
+    "proposal": 6,
+    "truncation_recovery": 5,
+    "backpropagation": 2
+  },
+  "search": {
+    "iterations": 2,
+    "proposals": 6,
+    "expanded_states": 5,
+    "max_depth": 3,
+    "max_fanout": 2,
+    "sibling_proposals": 1,
+    "rollout_proposals": 4,
+    "first_solve": {
+      "iteration": 2,
+      "calls": 16,
+      "verifier_calls": 7,
+      "candidate_index": 6,
+      "seconds": 460.9902147499997
+    }
+  }
+}

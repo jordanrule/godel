@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "94727264e14cc92bd69124be75fde908a4b376ed3107a047aa801665b3cbf4e3",
+  "parent_sha256": "371e720eac9c03125ecafd9f942c8b5d989b87105c8e3101da08247dcefc5702",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_fundamental_div_mod_converse` in this scope\n  --> results/deepseek-guardfix-r1/best-of-n/2bc301aa6e6fd00a/candidate-4.rs:43:9\n   |\n43 |         lemma_fundamental_div_mod_converse(x, d, q, r);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse;\n   |\n\nerror[E0425]: cannot find function `lemma_fundamental_div_mod_converse` in this scope\n  --> results/deepseek-guardfix-r1/best-of-n/2bc301aa6e6fd00a/candidate-4.rs:51:9\n   |\n51 |         lemma_fundamental_div_mod_converse(x, d, q, r);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse;\n   |\n\nerror[E0425]: cannot find function `lemma_fundamental_div_mod_converse` in this scope\n  --> results/deepseek-guardfix-r1/best-of-n/2bc301aa6e6fd00a/candidate-4.rs:54:9\n   |\n54 |         lemma_fundamental_div_mod_converse(x, d, 0, x);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse;\n   |\n\nerror[E0425]: cannot find function `lemma_fundamental_div_mod_converse_div` in this scope\n  --> results/deepseek-guardfix-r1/best-of-n/2bc301aa6e6fd00a/candidate-4.rs:75:5\n   |\n75 |     lemma_fundamental_div_mod_converse_div(i + b, b, q + 1, r);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse_div;\n   |\n\nerror[E0425]: cannot find function `lemma_fundamental_div_mod_converse_mod` in this scope\n  --> results/deepseek-guardfix-r1/best-of-n/2bc301aa6e6fd00a/candidate-4.rs:76:5\n   |\n76 |     lemma_fundamental_div_mod_converse_mod(i + b, b, q + 1, r);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse_mod;\n   |\n\nerror: aborting due to 5 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 5 previous errors|cannot find function `lemma_fundamental_div_mod_converse_div` in this scope|cannot find function `lemma_fundamental_div_mod_converse_mod` in this scope|cannot find function `lemma_fundamental_div_mod_converse` in this scope"
+}

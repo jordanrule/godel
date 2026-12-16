@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "ac10dc3a270da6d67dc61d6bfa503e79d2f42b685b4b40f2f9aeb47f31fb3e58",
+  "parent_sha256": "43e67dc8ac93f00dac9542fa97cc94c66902745901967d25440daf38b14c972e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0407]: method `lemma_prefix_split` is not a member of trait `Marshalable`\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-3.rs:136:7\n    |\n136 |   proof fn lemma_prefix_split<A>(\n    |  _______^\n137 | |     x: Seq<A>,\n138 | |     y: Seq<A>,\n139 | |     z: Seq<A>,\n...   |\n160 | |     assert(y =~= (z + w).subrange(x.len(), x.len() + y.len()));\n161 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0425]: cannot find function `lemma_prefix_split` in this scope\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-3.rs:180:13\n    |\n180 |             lemma_prefix_split(\n    |             ^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_prefix_split` in this scope\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-3.rs:213:17\n    |\n213 |                 lemma_prefix_split(\n    |                 ^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_prefix_split` in this scope\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-3.rs:244:17\n    |\n244 |                 lemma_prefix_split(\n    |                 ^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 4 previous errors\n\nSome errors have detailed explanations: E0407, E0425.\nFor more information about an error, try `rustc --explain E0407`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|cannot find function `lemma_prefix_split` in this scope|method `lemma_prefix_split` is not a member of trait `Marshalable`"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 19,
+  "source_sha256": "7ee4577ec38459ab433623b057b2909c3194f1b51975f08d5774c93d09d8bf71",
+  "parent_sha256": "53e025969096d66b4cd767c0e81e2c8a8e3fe68be076567fab12d8d5910fe3a2",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:49:19\n   |\n49 | let q: int = i / (d as int);\n   |                   ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:50:22\n   |\n50 |     assert(i == q * (d as int) + i % (d as int));\n   |                      ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:50:39\n   |\n50 |     assert(i == q * (d as int) + i % (d as int));\n   |                                       ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:51:22\n   |\n51 |     assert(0 <= i % (d as int) < d as int);\n   |                      ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:51:34\n   |\n51 |     assert(0 <= i % (d as int) < d as int);\n   |                                  ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:52:18\n   |\n52 |     assert((i + (d as int)) == (q + 1) * (d as int) + i % (d as int));\n   |                  ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:52:43\n   |\n52 |     assert((i + (d as int)) == (q + 1) * (d as int) + i % (d as int));\n   |                                           ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:52:60\n   |\n52 |     assert((i + (d as int)) == (q + 1) * (d as int) + i % (d as int));\n   |                                                            ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:54:14\n   |\n54 |         i + (d as int),\n   |              ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:55:9\n   |\n55 |         d as int,\n   |         ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:57:14\n   |\n57 |         i % (d as int),\n   |              ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:59:18\n   |\n59 |     assert((i + (d as int)) / (d as int) == q + 1);\n   |                  ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:59:32\n   |\n59 |     assert((i + (d as int)) / (d as int) == q + 1);\n   |                                ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:63:41\n   |\n63 |         assert(log_entry_alive_value(i, d));\n   |                                         ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:64:44\n   |\n64 |         assert(!log_entry_alive_value(i + (d as int), d));\n   |                                            ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:64:55\n   |\n64 |         assert(!log_entry_alive_value(i + (d as int), d));\n   |                                                       ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:68:42\n   |\n68 |         assert(!log_entry_alive_value(i, d));\n   |                                          ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:69:43\n   |\n69 |         assert(log_entry_alive_value(i + (d as int), d));\n   |                                           ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find value `d` in this scope\n  --> results/deepseek-guardfix24-r3/bestfs/2bc301aa6e6fd00a/candidate-19.rs:69:54\n   |\n69 |         assert(log_entry_alive_value(i + (d as int), d));\n   |                                                      ^ help: a local variable with a similar name exists: `i`\n\nerror: aborting due to 19 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 19 previous errors|cannot find value `d` in this scope"
+}

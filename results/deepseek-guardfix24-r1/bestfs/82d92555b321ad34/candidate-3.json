@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "070bc61e03a0b9e1b20b5a1659514e56f15b5e83f0ef35e60d349c9f578e4267",
+  "parent_sha256": "16518c04fdddd6cd7d15edef83b52623c7765169346f5f64d2b0fbefdb87b355",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0407]: method `lemma_seq_prefix_concat_u8` is not a member of trait `Marshalable`\n   --> results/deepseek-guardfix24-r1/bestfs/82d92555b321ad34/candidate-3.rs:136:7\n    |\n136 |   proof fn lemma_seq_prefix_concat_u8(\n    |  _______^\n137 | |     a: Seq<u8>,\n138 | |     b: Seq<u8>,\n139 | |     c: Seq<u8>,\n...   |\n182 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0425]: cannot find function `lemma_seq_prefix_concat_u8` in this scope\n   --> results/deepseek-guardfix24-r1/bestfs/82d92555b321ad34/candidate-3.rs:201:9\n    |\n201 |         lemma_seq_prefix_concat_u8(a, b, c, d);\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nSome errors have detailed explanations: E0407, E0425.\nFor more information about an error, try `rustc --explain E0407`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_seq_prefix_concat_u8` in this scope|method `lemma_seq_prefix_concat_u8` is not a member of trait `Marshalable`"
+}

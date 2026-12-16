@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "51fcbdb5201991f6688e460857b07df3c415774d501378a523ad7ec7cf13e7b5",
+  "parent_sha256": "f6c9afbecf3311f9c06ce1f51cb5edf6bcee4bf8e05111821c073ade06c9c091",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0407]: method `lemma_seq_concat_cancel_left` is not a member of trait `Marshalable`\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-9.rs:114:7\n    |\n114 |   proof fn lemma_seq_concat_cancel_left(x: Seq<u8>, y: Seq<u8>, z: Seq<u8>)\n    |  _______^\n115 | |     requires\n116 | |         x + y == x + z,\n117 | |     ensures\n...   |\n124 | |     assert(y =~= z);\n125 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0425]: cannot find function `lemma_seq_concat_cancel_left` in this scope\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-9.rs:139:9\n    |\n139 |         lemma_seq_concat_cancel_left(a, b, c.subrange(a.len() as int, c.len() as int) + d);\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_seq_concat_cancel_left` in this scope\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-9.rs:148:9\n    |\n148 |         lemma_seq_concat_cancel_left(c, a.subrange(c.len() as int, a.len() as int) + b, d);\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_seq_concat_cancel_left` in this scope\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-9.rs:155:5\n    |\n155 |     lemma_seq_concat_cancel_left(a, b, d);\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 4 previous errors\n\nSome errors have detailed explanations: E0407, E0425.\nFor more information about an error, try `rustc --explain E0407`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|cannot find function `lemma_seq_concat_cancel_left` in this scope|method `lemma_seq_concat_cancel_left` is not a member of trait `Marshalable`"
+}

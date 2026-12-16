@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "1d2fb1555f3cc472041c2a469dd9549ec7c0dad4ec61900e6889c3fda1de56f7",
+  "parent_sha256": "159ce87f25f04cae5b61d0d372ec740edc508107343b3f62644aeeab267c2c56",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `skip_remote_entry` is defined multiple times\n   --> results/deepseek-guardfix24-r2/mcts/156264399380aab3/candidate-3.rs:147:7\n    |\n123 |   proof fn skip_remote_entry<DT: Dispatch>(\n    |  _______-\n124 | |     queue: Seq<ReqId>,\n125 | |     log: Map<LogIdx, LogEntry<DT>>,\n126 | |     queueIndex: nat,\n...   |\n144 | |     assert(LogRangeMatchesQueue(queue, log, queueIndex, a, c, nodeId, updates));\n145 | | }\n    | |_- previous definition of the value `skip_remote_entry` here\n146 |\n147 |   proof fn skip_remote_entry<DT: Dispatch>(\n    |  _______^\n148 | |     queue: Seq<ReqId>,\n149 | |     log: Map<LogIdx, LogEntry<DT>>,\n150 | |     queueIndex: nat,\n...   |\n168 | |     assert(LogRangeMatchesQueue(queue, log, queueIndex, a, c, nodeId, updates));\n169 | | }\n    | |_^ `skip_remote_entry` redefined here\n    |\n    = note: `skip_remote_entry` must be defined only once in the value namespace of this module\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|the name `skip_remote_entry` is defined multiple times"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "e6e0997dd445514999d3a970f982820d0469cfe46c39f950d521804f2bf7de52",
+  "parent_sha256": "d7228cc0369cd6f82051a09e0669ed7017102f2c11dafeca38c3731d6ee41a57",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n   --> results/deepseek-guardfix24-r2/restart-repair/f95283680ab1ca2e/candidate-3.rs:185:38\n    |\n185 |             assert forall |idx: nat| !q.satisfied_by(#[trigger] exi.suffix(idx)) by {\n    |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-guardfix24-r2/restart-repair/f95283680ab1ca2e/candidate-3.rs:191:16\n    |\n191 |             if exists |j: nat| q.satisfied_by(exi.suffix(j)) {\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-guardfix24-r2/restart-repair/f95283680ab1ca2e/candidate-3.rs:191:47\n    |\n191 |             if exists |j: nat| q.satisfied_by(exi.suffix(j)) {\n    |                                               ^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-guardfix24-r2/restart-repair/f95283680ab1ca2e/candidate-3.rs:192:25\n    |\n192 |                 let j = choose |j: nat| q.satisfied_by(exi.suffix(j));\n    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-guardfix24-r2/restart-repair/f95283680ab1ca2e/candidate-3.rs:192:56\n    |\n192 |                 let j = choose |j: nat| q.satisfied_by(exi.suffix(j));\n    |                                                        ^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-guardfix24-r2/restart-repair/f95283680ab1ca2e/candidate-3.rs:192:25\n    |\n192 |                 let j = choose |j: nat| q.satisfied_by(exi.suffix(j));\n    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

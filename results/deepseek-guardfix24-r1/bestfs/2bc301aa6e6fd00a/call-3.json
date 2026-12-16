@@ -1,0 +1,94 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nSystems-proof guidance: supplied spec definitions and lemma contracts are authoritative. Do not invent library functions or import paths. Library contracts are not automatic facts: a proof-function call requires proving its preconditions.\n\nAvailable vstd library contracts:\nvstd::arithmetic::logarithm: proof fn lemma_log_s (base : int , pow : int) requires base > 1 , pow >= base , ensures pow / base >= 0 , log (base , pow) == 1 + log (base , pow / base) ,\nvstd::arithmetic::logarithm: proof fn lemma_log_nonnegative (base : int , pow : int) requires base > 1 , 0 <= pow , ensures log (base , pow) >= 0 , decreases pow ,\nvstd::arithmetic::logarithm: proof fn lemma_log_pow (base : int , n : nat) requires base > 1 , ensures log (base , pow (base , n)) == n , decreases n ,\nvstd::arithmetic::logarithm: proof fn lemma_log_is_ordered (base : int , pow1 : int , pow2 : int) requires base > 1 , 0 <= pow1 <= pow2 , ensures log (base , pow1) <= log (base , pow2) , decreases pow1 ,\nvstd::set_lib: proof fn lemma_map_size < A , B > (x : Set < A > , y : Set < B > , f : spec_fn (A) -> B) requires injective (f) , forall | a : A | x . contains (a) ==> y . contains (# [trigger] f (a)) , forall | b : B | (# [trigger] y . contains (b)) ==> exists | a : A | x . contains (a) && f (a) == b , x . finite () , ensures y . finite () , x . len () == y . len () , decreases x . len () ,\n\nFILE (complete target and transitive local dependencies; unrelated items may be explicitly omitted):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\npub type NodeId = nat;\npub type LogicalLogIdx = int;\n\nverus!{\n\n// File: constants.rs\npub open const LOG_SIZE: usize = 512 * 1024;\n\n// File: spec/cyclicbuffer.rs\n/// the value the alive but must have for the entry to be alive, this flips on wrap around\npub open spec fn log_entry_alive_value(logical: LogicalLogIdx, buffer_size: nat) -> bool\n    recommends\n        buffer_size == LOG_SIZE,\n{\n    ((logical / buffer_size as int) % 2) == 0\n}\n\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\n}\n\n\n}\n\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 1 verified, 1 errors\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r1/bestfs/2bc301aa6e6fd00a/candidate-0.rs:26:9\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n  --> results/deepseek-guardfix24-r1/bestfs/2bc301aa6e6fd00a/candidate-0.rs:26:9\n   |\n22 | pub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n   | ---------------------------------------------------------------------------------- at the end of the function body\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r1/bestfs/2bc301aa6e6fd00a/candidate-0.rs:26:50\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n\n\nINSTRUCTION: Let `b = buffer_size as int` and `q = i / b`; assert `i == q * b + i % b`, `0 <= i % b < b`, then assert `(i + b) / b == q + 1` and case-split on `q % 2 == 0` to prove the two alive predicates differ.\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Call only functions with supplied declarations/contracts, using their exact types and preconditions. No prose.",
+  "response": {
+    "content": "```rust\n    let b: int = buffer_size as int;\n    let q: int = i / b;\n    assert(i == q * b + i % b);\n    assert(0 <= i % b && i % b < b);\n    assert((i + b) / b == q + 1);\n    if q % 2 == 0 {\n        assert(((i / b) % 2) == 0);\n        assert((((i + b) / b) % 2) != 0);\n    } else {\n        assert(q % 2 == 1);\n        assert(((i / b) % 2) != 0);\n        assert((((i + b) / b) % 2) == 0);\n    }\n    assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size));\n```",
+    "reasoning_content": "We need provide body statements. Need Verus syntax. Need account recommends maybe not needed. Prove division arithmetic. Need assert facts Z3 can derive. Let b: int = buffer_size as int; q = i / b; r = i % b maybe. Need ensure i can be negative? LogicalLogIdx = int, no restriction. Euclidean/truncated division in SMT? Rust/Verus int division likely Euclidean? For negative i, i % b can be negative? In SMT Int div/mod: Euclidean? Z3 div/mod satisfies 0 <= mod < b for b>0 even negative dividend (Euclidean). Verus int division maybe Euclidean. Instruction explicitly says assert 0 <= i % b < b, so yes.\n\nNeed assert i == q*b + i%b. Then (i+b)/b == q+1. Then unfold spec log_entry_alive_value. It is open spec, can assert definitions. Case split q % 2 == 0. Note log_entry_alive_value uses ((logical / buffer_size as int) % 2)==0. For i, q. For i+b, q+1. If q even, q%2==0 true, (q+1)%2 !=0. If odd, q%2 !=0 and (q+1)%2==0. Need assert.\n\nPotential issue `%` negative q: parity modulo 2 can be -1? SMT mod nonnegative since divisor 2 positive, so 0 or 1. Need case q % 2 ==0 else q%2 ==1 maybe assert. Since q % 2 >=0 <2. We can assert. Then (q+1)%2? For q even -> 1; odd q%2=1 -> (q+1)%2=0. Z3.\n\nSyntax proof body:\nlet b: int = buffer_size as int;\nlet q: int = i / b;\nassert(i == q * b + i % b);\nassert(0 <= i % b && i % b < b);\nassert((i + b) / b == q + 1);\nif q % 2 == 0 {\n    assert(((i / b) % 2) == 0);\n    assert((((i + b) / b) % 2) != 0);\n} else {\n    assert(q % 2 == 1); // maybe\n    assert(((i / b) % 2) != 0);\n    assert((((i + b) / b) % 2) == 0);\n}\nThen assert(log_entry_alive_value(i,buffer_size) != ...)? Since spec body direct, maybe after cases assertion holds. Could assert at end. Need perhaps `reveal`? open spec means transparent. No.\n\nBut note `let` in proof fn allowed ghost? Proof code statements yes. They said don't write var, let okay. Could use `let b: int = ...;`.\n\nNeed ensure `i + (buffer_size as int)` same as i+b. yes.\n\nCould simply final assert. Let's craft exact one rust block. No signature.",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1873,
+      "completion_tokens": 843,
+      "total_tokens": 2716,
+      "cost": 0.00027321616,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 1664,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00027321616,
+        "upstream_inference_prompt_cost": 2.537416e-05,
+        "upstream_inference_completions_cost": 0.000247842
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 651,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "raw": {
+      "id": "gen-1797384314-Xm9E3kKg0KD4hUfCDvgw",
+      "object": "chat.completion",
+      "created": 1797384314,
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "provider": "DeepInfra",
+      "system_fingerprint": null,
+      "service_tier": "default",
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "```rust\n    let b: int = buffer_size as int;\n    let q: int = i / b;\n    assert(i == q * b + i % b);\n    assert(0 <= i % b && i % b < b);\n    assert((i + b) / b == q + 1);\n    if q % 2 == 0 {\n        assert(((i / b) % 2) == 0);\n        assert((((i + b) / b) % 2) != 0);\n    } else {\n        assert(q % 2 == 1);\n        assert(((i / b) % 2) != 0);\n        assert((((i + b) / b) % 2) == 0);\n    }\n    assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size));\n```",
+            "refusal": null,
+            "reasoning": "We need provide body statements. Need Verus syntax. Need account recommends maybe not needed. Prove division arithmetic. Need assert facts Z3 can derive. Let b: int = buffer_size as int; q = i / b; r = i % b maybe. Need ensure i can be negative? LogicalLogIdx = int, no restriction. Euclidean/truncated division in SMT? Rust/Verus int division likely Euclidean? For negative i, i % b can be negative? In SMT Int div/mod: Euclidean? Z3 div/mod satisfies 0 <= mod < b for b>0 even negative dividend (Euclidean). Verus int division maybe Euclidean. Instruction explicitly says assert 0 <= i % b < b, so yes.\n\nNeed assert i == q*b + i%b. Then (i+b)/b == q+1. Then unfold spec log_entry_alive_value. It is open spec, can assert definitions. Case split q % 2 == 0. Note log_entry_alive_value uses ((logical / buffer_size as int) % 2)==0. For i, q. For i+b, q+1. If q even, q%2==0 true, (q+1)%2 !=0. If odd, q%2 !=0 and (q+1)%2==0. Need assert.\n\nPotential issue `%` negative q: parity modulo 2 can be -1? SMT mod nonnegative since divisor 2 positive, so 0 or 1. Need case q % 2 ==0 else q%2 ==1 maybe assert. Since q % 2 >=0 <2. We can assert. Then (q+1)%2? For q even -> 1; odd q%2=1 -> (q+1)%2=0. Z3.\n\nSyntax proof body:\nlet b: int = buffer_size as int;\nlet q: int = i / b;\nassert(i == q * b + i % b);\nassert(0 <= i % b && i % b < b);\nassert((i + b) / b == q + 1);\nif q % 2 == 0 {\n    assert(((i / b) % 2) == 0);\n    assert((((i + b) / b) % 2) != 0);\n} else {\n    assert(q % 2 == 1); // maybe\n    assert(((i / b) % 2) != 0);\n    assert((((i + b) / b) % 2) == 0);\n}\nThen assert(log_entry_alive_value(i,buffer_size) != ...)? Since spec body direct, maybe after cases assertion holds. Could assert at end. Need perhaps `reveal`? open spec means transparent. No.\n\nBut note `let` in proof fn allowed ghost? Proof code statements yes. They said don't write var, let okay. Could use `let b: int = ...;`.\n\nNeed ensure `i + (buffer_size as int)` same as i+b. yes.\n\nCould simply final assert. Let's craft exact one rust block. No signature.",
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "We need provide body statements. Need Verus syntax. Need account recommends maybe not needed. Prove division arithmetic. Need assert facts Z3 can derive. Let b: int = buffer_size as int; q = i / b; r = i % b maybe. Need ensure i can be negative? LogicalLogIdx = int, no restriction. Euclidean/truncated division in SMT? Rust/Verus int division likely Euclidean? For negative i, i % b can be negative? In SMT Int div/mod: Euclidean? Z3 div/mod satisfies 0 <= mod < b for b>0 even negative dividend (Euclidean). Verus int division maybe Euclidean. Instruction explicitly says assert 0 <= i % b < b, so yes.\n\nNeed assert i == q*b + i%b. Then (i+b)/b == q+1. Then unfold spec log_entry_alive_value. It is open spec, can assert definitions. Case split q % 2 == 0. Note log_entry_alive_value uses ((logical / buffer_size as int) % 2)==0. For i, q. For i+b, q+1. If q even, q%2==0 true, (q+1)%2 !=0. If odd, q%2 !=0 and (q+1)%2==0. Need assert.\n\nPotential issue `%` negative q: parity modulo 2 can be -1? SMT mod nonnegative since divisor 2 positive, so 0 or 1. Need case q % 2 ==0 else q%2 ==1 maybe assert. Since q % 2 >=0 <2. We can assert. Then (q+1)%2? For q even -> 1; odd q%2=1 -> (q+1)%2=0. Z3.\n\nSyntax proof body:\nlet b: int = buffer_size as int;\nlet q: int = i / b;\nassert(i == q * b + i % b);\nassert(0 <= i % b && i % b < b);\nassert((i + b) / b == q + 1);\nif q % 2 == 0 {\n    assert(((i / b) % 2) == 0);\n    assert((((i + b) / b) % 2) != 0);\n} else {\n    assert(q % 2 == 1); // maybe\n    assert(((i / b) % 2) != 0);\n    assert((((i + b) / b) % 2) == 0);\n}\nThen assert(log_entry_alive_value(i,buffer_size) != ...)? Since spec body direct, maybe after cases assertion holds. Could assert at end. Need perhaps `reveal`? open spec means transparent. No.\n\nBut note `let` in proof fn allowed ghost? Proof code statements yes. They said don't write var, let okay. Could use `let b: int = ...;`.\n\nNeed ensure `i + (buffer_size as int)` same as i+b. yes.\n\nCould simply final assert. Let's craft exact one rust block. No signature.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1873,
+        "completion_tokens": 843,
+        "total_tokens": 2716,
+        "cost": 0.00027321616,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 1664,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00027321616,
+          "upstream_inference_prompt_cost": 2.537416e-05,
+          "upstream_inference_completions_cost": 0.000247842
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 651,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    "client": {
+      "queue_seconds": 6.298000016613514e-06,
+      "seconds": 6.508221604000028,
+      "prompt_tokens": 1873,
+      "provider": "DeepInfra",
+      "reasoning_tokens": 651,
+      "retries": []
+    }
+  }
+}

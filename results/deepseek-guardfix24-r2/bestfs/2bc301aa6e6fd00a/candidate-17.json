@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 17,
+  "source_sha256": "0619446c446a4675345b1215c3dc55ecec6c46091b2918c63d2f4654cd8eb246",
+  "parent_sha256": "73fbbff717ee27a301a39c4df4a1384698a4d34acfe3f50aa43db4f835b4a186",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `b` in this scope\n  --> results/deepseek-guardfix24-r2/bestfs/2bc301aa6e6fd00a/candidate-17.rs:43:19\n   |\n43 |     let bi: int = b as int;\n   |                   ^ help: a local variable with a similar name exists: `i`\n\nerror[E0425]: cannot find function `lemma_fundamental_div_mod_converse_div` in this scope\n  --> results/deepseek-guardfix24-r2/bestfs/2bc301aa6e6fd00a/candidate-17.rs:48:5\n   |\n48 |     lemma_fundamental_div_mod_converse_div(i + bi, bi, i / bi + 1, i % bi);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse_div;\n   |\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_fundamental_div_mod_converse_div` in this scope|cannot find value `b` in this scope"
+}

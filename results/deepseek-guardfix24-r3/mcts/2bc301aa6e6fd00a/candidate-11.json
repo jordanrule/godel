@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "db92610f4787302a495a97dce1b90865bf94197d4125e16c2ef0f17eb608c6dd",
+  "parent_sha256": "b8ebcef96f760efd8fad5ebe17d9f4fea568ee5b884e7400b7fab9fae696d7ee",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `b` in this scope\n  --> results/deepseek-guardfix24-r3/mcts/2bc301aa6e6fd00a/candidate-11.rs:41:15\n   |\n41 | let bi: int = b as int;\n   |               ^ help: a local variable with a similar name exists: `i`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find value `b` in this scope"
+}
