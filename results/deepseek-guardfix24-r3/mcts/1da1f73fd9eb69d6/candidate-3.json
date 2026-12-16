@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "05b60cac7c2aa2d01c906806371929c34e0ed8f8051cbcb339de4faf615da598",
+  "parent_sha256": "4a75dad87b0ebbf781eac11d5e3fe36b9264bb1018c915ee3e22f5c2bc1e0c3e",
+  "status": "unsafe_edit",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "Disallowed changes found in the body of function: fn test_unique (endpoints : & Vec < EndPoint >)\nDisallowed changes made to Verus macros in the original files.\n",
+        "stderr": "Disallowed proof/program changes\n",
+        "status": "rejected"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 1,
+    "stdout": "Disallowed changes found in the body of function: fn test_unique (endpoints : & Vec < EndPoint >)\nDisallowed changes made to Verus macros in the original files.\n",
+    "stderr": "Disallowed proof/program changes\n",
+    "status": "rejected"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "unsafe_edit:"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "5fc2c5e6e0fce28a23b735a1f6ee307809f21034b0993195c6d83688bf8ece11",
+  "parent_sha256": "57c9fe19daeb2da0c052b7b71387c2cafb357436e3646ca727d98fdc0ff32bc2",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 2 verified, 0 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-guardfix24-r3/mcts/f95283680ab1ca2e/candidate-10.rs:167:17\n    |\n167 | ...   assert forall |idx: nat| p.satisfied_by(#[trigger] exi.suffix(idx)) && next.satisfied_by(exi.suffix(idx)) ==> p.satisfied_by(exi.su...\n    |       ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: 1 warning emitted\n\n",
+    "verified": 2,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

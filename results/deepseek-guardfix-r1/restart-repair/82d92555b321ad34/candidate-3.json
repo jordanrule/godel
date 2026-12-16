@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "d0942872f26227b6aa6cf3a82700eba2e9568a8154924c4faf2368dacc221926",
+  "parent_sha256": "c501b9d48ef2e4fbdefac1b3df68e4f5976e9d6a745ae39bcf0aaa8e61e2ab5b",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/deepseek-guardfix-r1/restart-repair/82d92555b321ad34/candidate-3.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix-r1/restart-repair/82d92555b321ad34/candidate-3.rs:143:24\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n143 |                 assert(self.1.ghost_serialize().len() <= other.1.ghost_serialize().len());\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-guardfix-r1/restart-repair/82d92555b321ad34/candidate-3.rs:143:24\n    |\n143 |                 assert(self.1.ghost_serialize().len() <= other.1.ghost_serialize().len());\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/deepseek-guardfix-r1/restart-repair/82d92555b321ad34/candidate-3.rs:159:20\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n159 |             assert(self.0.ghost_serialize().len() <= other.0.ghost_serialize().len());\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-guardfix-r1/restart-repair/82d92555b321ad34/candidate-3.rs:159:20\n    |\n159 |             assert(self.0.ghost_serialize().len() <= other.0.ghost_serialize().len());\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/deepseek-guardfix-r1/restart-repair/82d92555b321ad34/candidate-3.rs:159:54\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n159 |             assert(self.0.ghost_serialize().len() <= other.0.ghost_serialize().len());\n    |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-guardfix-r1/restart-repair/82d92555b321ad34/candidate-3.rs:167:20\n    |\n167 |               assert(other.ghost_serialize().subrange(\n    |  ____________________^\n168 | |                 0,\n169 | |                 self.ghost_serialize().len() as int,\n170 | |             ) == other.0.ghost_serialize().subrange(\n...   |\n175 | |                 self.1.ghost_serialize().len() as int,\n176 | |             ));\n    | |_____________^ assertion failed\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed"
+}

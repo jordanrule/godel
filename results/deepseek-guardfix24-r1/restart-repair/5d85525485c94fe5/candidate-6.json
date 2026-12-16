@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "15eca7c332ae0ae8cf90c709a4a545de4feef7cf90c04a73828918698b1fce05",
+  "parent_sha256": "f5df90b4b4673f0e4c3c3f59e9089ad8c4271103e3a779ccb030f71b440d2251",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 6,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n  --> results/deepseek-guardfix24-r1/restart-repair/5d85525485c94fe5/candidate-6.rs:97:24\n   |\n97 |             let a: A = choose |a: A| (|a: A| lift_state(|t: T| f(a, t)))(a).satisfied_by(ex);\n   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error"
+}

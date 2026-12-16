@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "8c73d26f8ed20a090c1602f2f890f873d1dbf0c2af9deab713419b615d681acc",
+  "parent_sha256": "16518c04fdddd6cd7d15edef83b52623c7765169346f5f64d2b0fbefdb87b355",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/deepseek-guardfix24-r3/mcts/82d92555b321ad34/candidate-4.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n   --> results/deepseek-guardfix24-r3/mcts/82d92555b321ad34/candidate-4.rs:33:13\n    |\n33  | /             self.ghost_serialize() != other.ghost_serialize().subrange(\n34  | |                 0,\n35  | |                 self.ghost_serialize().len() as int,\n36  | |             ),\n    | |_____________^ failed this postcondition\n...\n141 | /         if !self.0.view_equal(&other.0) {\n142 | |             if a0.len() <= b0.len() {\n143 | |                 if self.ghost_serialize() == other.ghost_serialize().subrange(\n144 | |                     0,\n...   |\n157 | |         }\n    | |_________- at the end of the function body\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r3/mcts/82d92555b321ad34/candidate-4.rs:137:18\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n137 |         let a0 = self.0.ghost_serialize();\n    |                  ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r3/mcts/82d92555b321ad34/candidate-4.rs:138:18\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n138 |         let a1 = self.1.ghost_serialize();\n    |                  ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r3/mcts/82d92555b321ad34/candidate-4.rs:139:18\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n139 |         let b0 = other.0.ghost_serialize();\n    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r3/mcts/82d92555b321ad34/candidate-4.rs:153:28\n    |\n153 |                     assert(a0 =~= b0.subrange(0, a0.len() as int));\n    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed|postcondition not satisfied"
+}

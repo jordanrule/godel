@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "eb2dced68f73efcdc14a3a19805e9a245c2d34b3d356144a3446051af361c407",
+  "parent_sha256": "c2b7cac4c3e170c169ca570f9d4cac30ca0693d96bfd3873f0febd7d581e583c",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n  --> results/deepseek-guardfix-r1/bestfs/1da1f73fd9eb69d6/candidate-2.rs:58:61\n   |\n58 |                     0 <= b && b < j && b != i ==> endpoints[i]@ != endpoints[b]@,\n   |                                                   ----------^-\n   |                                                   |         |\n   |                                                   |         expected `int`, found `usize`\n   |                                                   arguments to this method are incorrect\n   |\nnote: method defined here\n  --> /home/user/godel/.tools/verus-systems/source/vstd/std_specs/vec.rs:21:13\n   |\n21 |     spec fn spec_index(&self, i: int) -> T\n   |             ^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|mismatched types"
+}

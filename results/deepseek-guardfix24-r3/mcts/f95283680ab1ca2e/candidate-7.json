@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "6a57ed381216174cd8beed01c395e458a6061129cefc07ca9eff890164760531",
+  "parent_sha256": "98fe69f75ab9919478282bf59ba6e1c6f7c429731c8379303a4e06012f269dfa",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n   --> results/deepseek-guardfix24-r3/mcts/f95283680ab1ca2e/candidate-7.rs:200:36\n    |\n200 | ...                   assert(!q.satisfied_by(ex.suffix(i + idx)));\n    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

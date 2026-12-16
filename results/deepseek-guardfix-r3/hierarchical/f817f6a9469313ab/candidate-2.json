@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "f5eb2016eff3030bc330f748c6070953c28f1a63888ea75ef852fc7a18345fe6",
+  "parent_sha256": "8f5cb1b43efbc78308fdd1030c74c78d84c6850716c3c71eb6bd85d5212085c3",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 4 verified, 0 errors\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix-r3/hierarchical/f817f6a9469313ab/candidate-2.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix-r3/hierarchical/f817f6a9469313ab/candidate-2.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix-r3/hierarchical/f817f6a9469313ab/candidate-2.rs:80:33\n   |\n80 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix-r3/hierarchical/f817f6a9469313ab/candidate-2.rs:82:63\n   |\n82 |             assert(rids[rids_end - 1] == bools[bools_end - 1].get_Some_0());\n   |                                                               ^^^^^^^^^^\n\nwarning: 4 warnings emitted\n\n",
+    "verified": 4,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

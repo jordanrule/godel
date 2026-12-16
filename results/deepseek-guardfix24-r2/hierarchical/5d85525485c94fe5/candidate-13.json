@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 13,
+  "source_sha256": "23848afb006ff0c7a1f3455e722a079bdf6b5f2158ffcf9cb1d88121fc2d2796",
+  "parent_sha256": "e57f6a8168940fe397bc4bd5e170b28bc8068b2c887b38ad0942cd3f647cd2e8",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "note: verifying root module (selected functions)\n\nerror: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n  --> results/deepseek-guardfix24-r2/hierarchical/5d85525485c94fe5/candidate-13.rs:81:17\n   |\n81 |         let a = choose |a: A| f(a, ex.head());\n   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error"
+}

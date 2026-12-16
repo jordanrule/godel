@@ -1,0 +1,94 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nSystems-proof guidance: supplied spec definitions and lemma contracts are authoritative. Do not invent library functions or import paths. Library contracts are not automatic facts: a proof-function call requires proving its preconditions.\n\nAvailable vstd library contracts:\nvstd::arithmetic::div_mod: proof fn lemma_mod_mod (x : int , a : int , b : int) requires 0 < a , 0 < b , ensures 0 < a * b , (x % (a * b)) % a == x % a ,\nvstd::arithmetic::div_mod: proof fn lemma_mod_adds (a : int , b : int , d : int) requires 0 < d , ensures a % d + b % d == (a + b) % d + d * ((a % d + b % d) / d) , (a % d + b % d) < d ==> a % d + b % d == (a + b) % d ,\nvstd::arithmetic::div_mod: proof fn lemma_mod_neg_neg (x : int , d : int) requires 0 < d , ensures x % d == (x * (1 - d)) % d ,\nvstd::arithmetic::div_mod: proof fn lemma_mod_self_0 (m : int) requires m > 0 , ensures # [trigger] (m % m) == 0 ,\nvstd::arithmetic::div_mod: proof fn lemma_mod_subtraction (x : nat , s : nat , d : nat) requires 0 < d , 0 <= s <= x % d , ensures x % d - s % d == (x - s) % d as int ,\n\nFILE (complete target and transitive local dependencies; unrelated items may be explicitly omitted):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\npub type NodeId = nat;\npub type LogicalLogIdx = int;\n\nverus!{\n\n// File: constants.rs\npub open const LOG_SIZE: usize = 512 * 1024;\n\n// File: spec/cyclicbuffer.rs\n/// the value the alive but must have for the entry to be alive, this flips on wrap around\npub open spec fn log_entry_alive_value(logical: LogicalLogIdx, buffer_size: nat) -> bool\n    recommends\n        buffer_size == LOG_SIZE,\n{\n    ((logical / buffer_size as int) % 2) == 0\n}\n\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\nassert((i + buffer_size as int) / (buffer_size as int) == i / (buffer_size as int) + 1);\nassert((((i / buffer_size as int) + 1) % 2) != ((i / buffer_size as int) % 2));\nassert((i / buffer_size as int) % 2 == 0 || (i / buffer_size as int) % 2 == 1);\nassert(log_entry_alive_value(i, buffer_size) == (((i / buffer_size as int) % 2) == 0));\nassert(log_entry_alive_value(i + (buffer_size as int), buffer_size) == ((((i + buffer_size as int) / (buffer_size as int)) % 2) == 0));\nassert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size));\n}\n\n\n}\n\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\nassert((i + buffer_size as int) / (buffer_size as int) == i / (buffer_size as int) + 1);\nassert((((i / buffer_size as int) + 1) % 2) != ((i / buffer_size as int) % 2));\nassert((i / buffer_size as int) % 2 == 0 || (i / buffer_size as int) % 2 == 1);\nassert(log_entry_alive_value(i, buffer_size) == (((i / buffer_size as int) % 2) == 0));\nassert(log_entry_alive_value(i + (buffer_size as int), buffer_size) == ((((i + buffer_size as int) / (buffer_size as int)) % 2) == 0));\nassert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size));\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 1 verified, 1 errors\nerror: assertion failed\n  --> results/deepseek-guardfix24-r2/bestfs/2bc301aa6e6fd00a/candidate-1.rs:28:8\n   |\n28 | assert((i + buffer_size as int) / (buffer_size as int) == i / (buffer_size as int) + 1);\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r2/bestfs/2bc301aa6e6fd00a/candidate-1.rs:31:8\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n31 | assert(log_entry_alive_value(i, buffer_size) == (((i / buffer_size as int) % 2) == 0));\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r2/bestfs/2bc301aa6e6fd00a/candidate-1.rs:32:8\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n32 | assert(log_entry_alive_value(i + (buffer_size as int), buffer_size) == ((((i + buffer_size as int) / (buffer_size as int)) % 2) == 0));\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r2/bestfs/2bc301aa6e6fd00a/candidate-1.rs:33:8\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n33 | assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size));\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n\n\nINSTRUCTION: Before the first assertion, add `assert(i == (buffer_size as int) * (i / (buffer_size as int)) + i % (buffer_size as int));` and `assert(0 <= i % (buffer_size as int) && i % (buffer_size as int) < buffer_size as int);`.\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Call only functions with supplied declarations/contracts, using their exact types and preconditions. No prose.",
+  "response": {
+    "content": "```rust\nassert(i == (buffer_size as int) * (i / (buffer_size as int)) + i % (buffer_size as int));\nassert(0 <= i % (buffer_size as int) && i % (buffer_size as int) < buffer_size as int);\nassert((i + buffer_size as int) / (buffer_size as int) == i / (buffer_size as int) + 1);\nassert((((i / (buffer_size as int)) + 1) % 2) != ((i / (buffer_size as int)) % 2));\nassert((i / (buffer_size as int)) % 2 == 0 || (i / (buffer_size as int)) % 2 == 1);\nassert(log_entry_alive_value(i, buffer_size) == (((i / (buffer_size as int)) % 2) == 0));\nassert(log_entry_alive_value(i + (buffer_size as int), buffer_size) == ((((i + (buffer_size as int)) / (buffer_size as int)) % 2) == 0));\nassert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size));\n```",
+    "reasoning_content": "We need answer exact one rust block. Need target body only likely. Need add specified assertions before first assertion. Need ensure proof passes. Let's reason.\n\nFunction spec log_entry_alive_value has recommends buffer_size == LOG_SIZE, not requires. In proof function, calling/revealing spec? Spec fn open, can unfold by assert maybe Verus doesn't automatically because recommends unmet? Recommendation note means recommendation not met when mentioning function? It may still unfold? Need prove. Since spec fn open, assert definition equality likely triggers? They had assert(log_entry_alive_value... == ...) but recommendation unmet perhaps warning not error. Main error first division identity.\n\nAdd two assertions as instructed. Then division identity should follow via nonlinear arithmetic? Let's check:\ni int, buffer_size nat >0. Let b = buffer_size as int >0.\nassert(i == b * (i / b) + i % b);\nassert(0 <= i % b && i % b < b);\nThen (i + b)/b == i/b + 1. SMT can prove using div identity. Likely.\n\nThen parity modulo 2. Need assert ((q+1)%2 != q%2). Could prove via mod properties. Existing assert may be accepted by Z3 nonlinear? q int, modulo 2. It can reason. q%2 0 or1. Existing third assert says q%2 ==0 || ==1, but order after parity inequality. The inequality should be known. Z3 handles mod 2. Could reorder? Instruction only add before first assertion, preserve rest. Should pass.\n\nBut concern log_entry_alive_value definition has recommends buffer_size == LOG_SIZE. Since open spec fn, assert equality maybe recommendation warning only, but SMT can unfold regardless? In Verus, recommends are checked at call sites? Spec fn with recommends may not unfold unless recommendation? Actually recommends are assumptions? Verus recommends are proof obligations when calling spec function? The note \"recommendation not met\" is warning, not error. It may still unfold. Existing final assert likely follows.\n\nNeed output only body statements no signature. Include added assertions. Exactly.",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2258,
+      "completion_tokens": 695,
+      "total_tokens": 2953,
+      "cost": 0.00023093112,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 2048,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00023093112,
+        "upstream_inference_prompt_cost": 2.660112e-05,
+        "upstream_inference_completions_cost": 0.00020433
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 439,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "raw": {
+      "id": "gen-1797384408-AWHvWLGJDQJwiGjSYs2K",
+      "object": "chat.completion",
+      "created": 1797384408,
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "provider": "DeepInfra",
+      "system_fingerprint": null,
+      "service_tier": "default",
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "```rust\nassert(i == (buffer_size as int) * (i / (buffer_size as int)) + i % (buffer_size as int));\nassert(0 <= i % (buffer_size as int) && i % (buffer_size as int) < buffer_size as int);\nassert((i + buffer_size as int) / (buffer_size as int) == i / (buffer_size as int) + 1);\nassert((((i / (buffer_size as int)) + 1) % 2) != ((i / (buffer_size as int)) % 2));\nassert((i / (buffer_size as int)) % 2 == 0 || (i / (buffer_size as int)) % 2 == 1);\nassert(log_entry_alive_value(i, buffer_size) == (((i / (buffer_size as int)) % 2) == 0));\nassert(log_entry_alive_value(i + (buffer_size as int), buffer_size) == ((((i + (buffer_size as int)) / (buffer_size as int)) % 2) == 0));\nassert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size));\n```",
+            "refusal": null,
+            "reasoning": "We need answer exact one rust block. Need target body only likely. Need add specified assertions before first assertion. Need ensure proof passes. Let's reason.\n\nFunction spec log_entry_alive_value has recommends buffer_size == LOG_SIZE, not requires. In proof function, calling/revealing spec? Spec fn open, can unfold by assert maybe Verus doesn't automatically because recommends unmet? Recommendation note means recommendation not met when mentioning function? It may still unfold? Need prove. Since spec fn open, assert definition equality likely triggers? They had assert(log_entry_alive_value... == ...) but recommendation unmet perhaps warning not error. Main error first division identity.\n\nAdd two assertions as instructed. Then division identity should follow via nonlinear arithmetic? Let's check:\ni int, buffer_size nat >0. Let b = buffer_size as int >0.\nassert(i == b * (i / b) + i % b);\nassert(0 <= i % b && i % b < b);\nThen (i + b)/b == i/b + 1. SMT can prove using div identity. Likely.\n\nThen parity modulo 2. Need assert ((q+1)%2 != q%2). Could prove via mod properties. Existing assert may be accepted by Z3 nonlinear? q int, modulo 2. It can reason. q%2 0 or1. Existing third assert says q%2 ==0 || ==1, but order after parity inequality. The inequality should be known. Z3 handles mod 2. Could reorder? Instruction only add before first assertion, preserve rest. Should pass.\n\nBut concern log_entry_alive_value definition has recommends buffer_size == LOG_SIZE. Since open spec fn, assert equality maybe recommendation warning only, but SMT can unfold regardless? In Verus, recommends are checked at call sites? Spec fn with recommends may not unfold unless recommendation? Actually recommends are assumptions? Verus recommends are proof obligations when calling spec function? The note \"recommendation not met\" is warning, not error. It may still unfold. Existing final assert likely follows.\n\nNeed output only body statements no signature. Include added assertions. Exactly.",
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "We need answer exact one rust block. Need target body only likely. Need add specified assertions before first assertion. Need ensure proof passes. Let's reason.\n\nFunction spec log_entry_alive_value has recommends buffer_size == LOG_SIZE, not requires. In proof function, calling/revealing spec? Spec fn open, can unfold by assert maybe Verus doesn't automatically because recommends unmet? Recommendation note means recommendation not met when mentioning function? It may still unfold? Need prove. Since spec fn open, assert definition equality likely triggers? They had assert(log_entry_alive_value... == ...) but recommendation unmet perhaps warning not error. Main error first division identity.\n\nAdd two assertions as instructed. Then division identity should follow via nonlinear arithmetic? Let's check:\ni int, buffer_size nat >0. Let b = buffer_size as int >0.\nassert(i == b * (i / b) + i % b);\nassert(0 <= i % b && i % b < b);\nThen (i + b)/b == i/b + 1. SMT can prove using div identity. Likely.\n\nThen parity modulo 2. Need assert ((q+1)%2 != q%2). Could prove via mod properties. Existing assert may be accepted by Z3 nonlinear? q int, modulo 2. It can reason. q%2 0 or1. Existing third assert says q%2 ==0 || ==1, but order after parity inequality. The inequality should be known. Z3 handles mod 2. Could reorder? Instruction only add before first assertion, preserve rest. Should pass.\n\nBut concern log_entry_alive_value definition has recommends buffer_size == LOG_SIZE. Since open spec fn, assert equality maybe recommendation warning only, but SMT can unfold regardless? In Verus, recommends are checked at call sites? Spec fn with recommends may not unfold unless recommendation? Actually recommends are assumptions? Verus recommends are proof obligations when calling spec function? The note \"recommendation not met\" is warning, not error. It may still unfold. Existing final assert likely follows.\n\nNeed output only body statements no signature. Include added assertions. Exactly.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2258,
+        "completion_tokens": 695,
+        "total_tokens": 2953,
+        "cost": 0.00023093112,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00023093112,
+          "upstream_inference_prompt_cost": 2.660112e-05,
+          "upstream_inference_completions_cost": 0.00020433
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 439,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    "client": {
+      "queue_seconds": 5.546000011236174e-06,
+      "seconds": 6.543050608000158,
+      "prompt_tokens": 2258,
+      "provider": "DeepInfra",
+      "reasoning_tokens": 439,
+      "retries": []
+    }
+  }
+}

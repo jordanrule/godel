@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "c4b04cdf2206758bb93aa7e1b419c65538059310ac37dc35b308d325b4610642",
+  "parent_sha256": "d655fc40e0e4f05327e7b7bdd5268d141566aabc97f6945410a6ea5dadc24f1e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_set_map_insert_commute` in this scope\n --> results/deepseek-guardfix24-r1/mcts/0c005034988aff7a/candidate-3.rs:9:1\n  |\n9 | lemma_set_map_insert_commute(s, x, f);\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_set_map_insert_commute` in this scope"
+}

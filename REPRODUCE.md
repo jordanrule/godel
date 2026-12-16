@@ -239,6 +239,16 @@ counted as model calls, and they are logged under `client.retries`.
 These are source-edit searches, not interactive tactic states. Status quality and
 verifier error counts are not partial credit or distance to a proof.
 
+The guard's quick text checks run before the AST guard:
+
+- **New trusted constructs** such as `assume`, `admit` or `external_body` are rejected.
+- **New attributes** other than `#[trigger]` are rejected.
+- **New macro invocations** other than the vstd collection literals are rejected.
+
+A macro invocation is a name, `!`, then `(`, `[` or `{`, where the name is not
+a Rust keyword. Ordinary `a != b` and `!x` are not macros. Until the December
+2026 guard fix, they were misread as macros; see `results/guard-counterfactual`.
+
 Every candidate must preserve executable code, original signatures,
 contracts, specs, declarations, imports, attributes and trusted boundaries.
 The AST guard is a conservative integrity filter, not a sandbox for malicious

@@ -16,10 +16,10 @@ come from the three distributed-systems projects in
 
 | Area | State |
 |---|---|
-| Pipeline | Working end to end: hosted inference with reasoning models; recovery of replies cut off at the token cap; AST edit guard; full-file Verus checks; per-task event logs; reports by family and by obligation type; a labeled ledger of every checked proof step. 95 unit and real-Verus fixture tests pass. |
+| Pipeline | Working end to end: hosted inference with reasoning models; recovery of replies cut off at the token cap; AST edit guard; full-file Verus checks; per-task event logs; reports by family and by obligation type; a labeled ledger of every checked proof step. 98 unit and real-Verus fixture tests pass. |
 | Methods | Eight implemented (see below). Hierarchical search now replans and keeps proved helpers frozen. |
-| Results | At 24 calls, **restart-repair (30 of 54), bestfs (29) and MCTS (27)** are close; hierarchical rose from 13 to 24. Across runs, 13 of 18 tasks have been solved at least once. Every solve was independently rechecked. |
-| Main bottlenecks | (1) No invariant-preservation task has ever been solved. (2) The guard's macro rule misreads `!=` and `!` as macros and rejects about 800 candidates. (3) Two long Anvil inputs exceed the prompt limit. |
+| Results | After fixing a guard false positive, at 24 calls **restart-repair solves 42 of 54**, MCTS 37, bestfs 34 and hierarchical 30. 16 of 18 tasks are solved, including the first invariant-preservation proofs. Every solve was independently rechecked. |
+| Main bottlenecks | (1) Two long Anvil inputs exceed the prompt limit and have never been attempted. (2) dev18 is close to saturated at these budgets, so a larger, newly frozen sample is needed to separate methods. (3) Searches still end at the call budget, especially hierarchical. |
 
 ## Benchmark families
 
@@ -69,27 +69,36 @@ the lowest cost
 
 ### Method × family
 
-These are the current results, with truncation recovery and hierarchical
-replanning on (`configs/deepseek-v4.1-flash-recover*.json`). Scores are
+These are the current results, from the
+[guard-fix comparison](results/deepseek-guardfix-combined/README.md):
+truncation recovery and hierarchical replanning are on
+(`configs/deepseek-v4.1-flash-recover*.json`), with the fixed guard. Scores are
 task-runs solved out of 18 per family and out of 54 in total, over 18 tasks
-and 3 repeats.
+and 3 repeats. Before-values in parentheses use the old guard.
 
 | Method | 6 calls: Anvil | IronKV | Node Repl. | **Total** | 24 calls: Anvil | IronKV | Node Repl. | **Total** | Cost at 24 calls |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| restart-repair | 11 | 7 | 10 | **28** | 11 | 6 | 13 | **30** | $0.36 |
-| bestfs | 7 | 4 | 9 | 20 | 9 | 8 | 12 | **29** | $0.45 |
-| mcts | 9 | 4 | 9 | 22 | 8 | 6 | 13 | **27** | $0.44 |
-| hierarchical | 7 | 1 | 5 | 13 | 9 | 6 | 9 | **24** | $0.56 |
-| best-of-n | 9 | 7 | 11 | **27** | – | – | – | – | – |
-| direct | 6 | 2 | 7 | 15 | – | – | – | – | – |
+| restart-repair | 9 | 10 | 16 | **35** (28) | 11 | 13 | 18 | **42** (30) | $0.30 |
+| mcts | 7 | 10 | 10 | 27 (22) | 9 | 14 | 14 | **37** (27) | $0.42 |
+| bestfs | 8 | 7 | 11 | 26 (20) | 8 | 11 | 15 | **34** (29) | $0.52 |
+| hierarchical | 6 | 0 | 10 | 16 (13) | 9 | 6 | 15 | **30** (24) | $0.59 |
+| best-of-n | 7 | 7 | 12 | 26 (27) | – | – | – | – | – |
+| direct | 6 | 6 | 9 | 21 (15) | – | – | – | – | – |
 | template-search (no model) | 0 | 0 | 0 | 0 | – | – | – | – | – |
 
-Details are in the per-run write-ups:
+Two Anvil tasks never fit in the prompt, so at most 12 of each method's 18
+Anvil task-runs are reachable.
 
-- 6 calls: [`deepseek-recover`](results/deepseek-recover-combined/README.md).
-  Template-search is from [`deepseek-methods`](results/deepseek-methods-combined/README.md).
-- 24 calls: [`deepseek-search24`](results/deepseek-search24-combined/README.md).
-  Hierarchical at 24 calls is from the bug-fixed rerun `deepseek-hier24`.
+Earlier runs, in order:
+
+- [`deepseek-methods`](results/deepseek-methods-combined/README.md): the first
+  seven-method run.
+- [`deepseek-recover`](results/deepseek-recover-combined/README.md): adds
+  truncation recovery and replanning.
+- [`deepseek-search24`](results/deepseek-search24-combined/README.md) and
+  `deepseek-hier24`: 24 calls with the old guard.
+- [`guard-counterfactual`](results/guard-counterfactual/README.md): an
+  offline re-judging of what the old guard rejected.
 
 ### Method × obligation type
 
@@ -99,49 +108,42 @@ calls (6 calls for best-of-n and direct):
 
 | Method | temporal/liveness /12 | invariant preservation /9 | marshalling /9 | collection lemma /21 | arithmetic /3 |
 |---|---:|---:|---:|---:|---:|
-| restart-repair | **8** | 0 | 3 | 16 | **3** |
-| bestfs | 6 | 0 | **5** | **18** | 0 |
-| mcts | 5 | 0 | 3 | **18** | 1 |
-| hierarchical | 6 | 0 | 3 | 12 | **3** |
-| best-of-n (6 calls) | 6 | 0 | 4 | 17 | 0 |
-| direct (6 calls) | 3 | 0 | 2 | 10 | 0 |
+| restart-repair | **8** | 1 | **9** | **21** | **3** |
+| mcts | 6 | 2 | **9** | 20 | 0 |
+| bestfs | 5 | **3** | 5 | 20 | 1 |
+| hierarchical | 6 | 0 | 3 | 20 | 1 |
+| best-of-n (6 calls) | 4 | 0 | 4 | 18 | 0 |
+| direct (6 calls) | 3 | 0 | 5 | 13 | 0 |
 
-One temporal task and one invariant task are long Anvil inputs that exceed
-the prompt limit in every arm. They stay in the denominators.
+One temporal task and one invariant task are the long Anvil inputs, so at
+most 11 temporal and 6 invariant task-runs are reachable.
 
 ### What this tells us
 
-1. **Repair is the strongest and cheapest method, and planned search catches
-   up with budget.** At 24 calls, restart-repair (30) is just ahead of bestfs (29)
-   and MCTS (27), at about two-thirds of their calls. Restart-repair leads on
-   temporal proofs; bestfs leads on marshalling and ties MCTS on collection
-   lemmas.
-2. **Hierarchical search is budget-bound, not broken.** Once rejected helper
-   replies are retried and failed plans lead to replanning, hierarchical goes
-   from 10 to 13 at 6 calls and to 24 at 24 calls. Together with
-   restart-repair, it is the only method that solves the arithmetic
-   wrap-around lemma reliably: it proves a division lemma and a parity lemma,
-   then assembles them.
-3. **Truncation was hiding sampling methods' strength.** In the first DeepSeek
-   run, about a quarter of planned-search replies hit the 8,000-token cap. Retrying them once without
-   reasoning lifted best-of-n from 18 to 27 at 6 calls, and bestfs from 16
-   to 20.
-4. **Most failed helpers never reach the verifier.** Of hierarchical helper
-   attempts at 24 calls:
-   - the guard rejected 197;
-   - 119 repeated an earlier reply;
-   - 80 were malformed;
-   - only 17 compiled and failed to verify.
-
-   The guard's macro rule rejects new `a != b` and `if !x` expressions as
-   "macros". That false positive affects every method and is the first
-   roadmap item.
-5. **Invariant preservation is the open domain.** No method has solved the
-   delegation map `set`, `test_unique`, or the long Anvil invariant. The Node
-   Replication `concat_LogRangeNoNodeId` lemma and the long Anvil liveness proof
-   are the other two tasks no run has solved.
-6. **Repeats are essential.** Per-repeat counts still move by 1–2 per method.
-   These are exposed development tasks, and model contamination is unknown.
+1. **An integrity false positive was the largest single obstacle.** The
+   guard's macro rule read `a != b` and `if !x` as new macros and rejected
+   about 800 candidates, 167 of which were complete, correct proofs. Matching
+   only real macro invocations raised the searches by 3–12 task-runs each,
+   and no trust check was weakened.
+2. **Repair is the strongest and cheapest method at every budget tried.**
+   Restart-repair solves 42 of 54 at 24 calls with less than half the calls of
+   the tree searches. It is first or tied first on four of the five
+   obligation types.
+3. **Planned search has a niche in invariant preservation.** Bestfs (3) and
+   MCTS (2) produced most of the first invariant-preservation proofs: loop
+   invariants for `test_unique`, and once, the ghost-map invariants of the
+   delegation map `set`. MCTS ties restart-repair on marshalling.
+4. **Hierarchical search scales with budget but is still last among the
+   searches.** It goes from 16 to 30 between 6 and 24 calls. At 24 calls, each
+   task-run makes about two plans and proves about one and a half helpers. A third of its
+   task-runs still end at the call budget.
+5. **Truncation recovery matters for sampling methods.** Retrying replies cut
+   off at the token cap without reasoning lifted best-of-n from 18 to 27 at
+   6 calls.
+6. **dev18 is close to saturated.** 16 of 18 tasks are solved, and the other
+   two never fit in the prompt. Separating the methods further needs a
+   larger, newly frozen sample. These are exposed development tasks, and
+   model contamination is unknown.
 
 ## Workflow
 
@@ -196,24 +198,23 @@ methods that reuse proved steps.
 - [x] Give hierarchy enough budget, retries and replanning to prove its
       helpers and assemble the full proof (`deepseek-hier24`).
 - [x] Label tasks by obligation type and report method × type.
-- [ ] **Fix the guard's macro false positive.** Match only real macro
-      invocations (`name!(`, `name![`, `name!{`), not `!=` or `!` negation.
-      Keep every other trust check unchanged, add tests, and measure the fix
-      as its own comparison.
+- [x] Fix the guard's macro false positive, measured as its own comparison
+      (`guard-counterfactual`, `deepseek-guardfix`, `deepseek-guardfix24`).
 - [ ] **Share proved lemmas across bestfs branches**, the proposed panel in
       the caching figure. Use the step ledger to check first how often a
       lemma proved in a failed branch would have helped a sibling.
 - [ ] **Vary retried helper replies.** 119 helper retries repeated an earlier
       reply. Detect the repeat and change the instruction before spending a
       call.
-- [ ] **Target invariant preservation**: loop and data-structure invariants
-      for executable code, where no method has succeeded.
+- [ ] **Target invariant preservation.** Loop and data-structure invariants
+      for executable code have only a handful of solves so far, mostly by planned search.
 - [ ] **Target the Anvil gap.** Prune context by module reachability so the
       long controller tasks fit, and add temporal-rule templates (`leads_to`
       transitivity, `always` weakening) as hierarchy helpers.
-- [ ] **Widen the evidence.** Use a larger, newly frozen, stratified
-      development sample, so that obligation types other than collection
-      lemmas have more than a few tasks each.
+- [ ] **Widen the evidence (next).** dev18 is nearly saturated. Freeze a
+      larger stratified sample, for example 12 tasks per family, with more
+      tasks per obligation type, and rerun the four searches at 6 and 24
+      calls.
 
 ## Integrity rules
 

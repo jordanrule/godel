@@ -1,0 +1,73 @@
+{
+  "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert",
+  "family": "IronKV",
+  "method": "hierarchical",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 6,
+  "output_tokens": 19160,
+  "verifier_calls": 3,
+  "seconds": 158.4570460770001,
+  "roles": {
+    "planner": {
+      "calls": 2,
+      "prompt_tokens": 3070,
+      "completion_tokens": 9106,
+      "reasoning_tokens": 8683,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 4,
+      "prompt_tokens": 6691,
+      "completion_tokens": 10054,
+      "reasoning_tokens": 9675,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 48000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 8,
+    "seconds": 1800,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 2
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 2
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`": 2
+  },
+  "event_counts": {
+    "candidate": 3,
+    "context": 3,
+    "model_call": 6,
+    "hierarchy_plan": 2,
+    "iteration": 6,
+    "proposal": 4,
+    "truncation_recovery": 1,
+    "duplicate": 1,
+    "helper_retry": 1,
+    "unproved_subgoal": 1
+  },
+  "search": {
+    "iterations": 6,
+    "proposals": 4,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 2,
+    "sibling_proposals": 1,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

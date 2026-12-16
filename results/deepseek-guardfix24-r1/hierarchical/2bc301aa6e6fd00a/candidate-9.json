@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "60cd8437489900df0092b43bb1c9deb3e87666aa89f63176cc2eb63b8950769b",
+  "parent_sha256": "2cc92c0dafd7c6110c3cfecd2ccaf891289bdfefe5e724912390c0697b005e66",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r1/hierarchical/2bc301aa6e6fd00a/candidate-9.rs:33:12\n   |\n33 |     assert(i == (i / (b as int)) * (b as int) + (i % (b as int))) by (nonlinear_arith);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

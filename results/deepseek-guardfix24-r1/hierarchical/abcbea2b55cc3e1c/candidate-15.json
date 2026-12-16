@@ -1,0 +1,54 @@
+{
+  "kind": "candidate",
+  "index": 15,
+  "source_sha256": "b5e1f74d3a923e55a041fdaaf3c1f73d31d4a94283ceeb68b64a2006971bbeef",
+  "parent_sha256": "b052a1f67223ebf431e7bfa45221c775a1b23323dba6bfece01d5bd40b3492b8",
+  "status": "helper_verified",
+  "helper": "godel_subgoal_8",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 10,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 1 verified, 0 errors (partial verification with `--verify-*`)\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-guardfix24-r1/hierarchical/abcbea2b55cc3e1c/candidate-15.rs:148:5\n    |\n148 |     assert forall|r: ReqId| #[trigger] updates1.contains_key(r) implies\n    |     ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: verifying root module (selected functions)\n\nwarning: 1 warning emitted\n\n",
+    "verified": 1,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "helper_verified:"
+}

@@ -1,0 +1,94 @@
+{
+  "role": "planner",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nSystems-proof guidance: supplied spec definitions and lemma contracts are authoritative. Do not invent library functions or import paths. Library contracts are not automatic facts: a proof-function call requires proving its preconditions.\nFor collection equality, establish pointwise equality or membership equivalence with explicit bounds/domain facts before asserting extensional equality (`=~=`). Unfold filter/membership definitions only as needed; use an existing lemma only if its exact declaration is present.\n\nAvailable vstd library contracts:\nvstd::set_lib: proof fn lemma_set_map_insert_commute < B > (self , elt : A , f : spec_fn (A) -> B) ensures # [trigger] self . insert (elt) . map (f) =~= self . map (f) . insert (f (elt)) ,\nvstd::set_lib: proof fn lemma_filter_map_insert < B > (s : Set < A > , f : spec_fn (A) -> Option < B > , elem : A ,) ensures # [trigger] s . insert (elem) . filter_map (f) == (match f (elem) { Some (res) => s . filter_map (f) . insert (res) , None => s . filter_map (f) , }) ,\nvstd::set_lib: proof fn lemma_set_insert_finite_iff < A > (s : Set < A > , a : A) ensures # [trigger] s . insert (a) . finite () <==> s . finite () ,\nvstd::set_lib: proof fn lemma_set_insert_diff_decreases (self , s : Set < A > , elt : A) requires self . contains (elt) , ! s . contains (elt) , self . finite () , ensures # [trigger] self . difference (s . insert (elt)) . len () < self . difference (s) . len () ,\nvstd::set_lib: open spec fn map < B > (self , f : spec_fn (A) -> B) -> Set < B >\n\nFILE (complete target and transitive local dependencies; unrelated items may be explicitly omitted):\n```rust\nuse vstd::prelude::*;\nfn main() {}\nverus! {\n\npub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n    ensures\n        s.insert(x).map(f) == s.map(f).insert(f(x)),\n{\nassert(s.insert(x).map(f) =~= s.map(f).insert(f(x)));\n}\n\n} // verus!\n\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n    ensures\n        s.insert(x).map(f) == s.map(f).insert(f(x)),\n{\nassert(s.insert(x).map(f) =~= s.map(f).insert(f(x)));\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 0 verified, 1 errors\nerror: assertion failed\n --> results/deepseek-guardfix24-r1/mcts/0c005034988aff7a/candidate-2.rs:9:8\n  |\n9 | assert(s.insert(x).map(f) =~= s.map(f).insert(f(x)));\n  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n\n\nPlan 4 distinct next proof steps to try.\nThink about invariants, induction, quantified facts, witnesses and applicable lemmas.\nAnswer with exactly one line per approach, most promising first, in the form\n`0.6 | one concrete instruction` where the number in (0,1] is your confidence. No other text.",
+  "response": {
+    "content": "0.95 | Call the available library lemma `lemma_set_map_insert_commute(s, x, f);`, then reassert `s.insert(x).map(f) =~= s.map(f).insert(f(x))`.\n0.70 | Prove extensional equality by asserting `forall|y: B| s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y)` using membership unfolding and the cases `y == f(x)` versus `exists|z: A| s.contains(z) && f(z) == y`.\n0.55 | Assert membership of the inserted image explicitly: `assert(s.insert(x).map(f).contains(f(x)));` and `assert(s.map(f).insert(f(x)).contains(f(x)));`, then prove the remaining membership equivalence for `y != f(x)` via the preimage in `s`.\n0.40 | Assert `s.insert(x).map(f) =~= s.map(f).insert(f(x)) by { assert forall|y: B| #[trigger] s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y); }` after exposing `Set::map` membership through the trigger terms.",
+    "reasoning_content": "We need answer exactly lines. Need plan 4 distinct proof steps. Need know Verus set map extensional proof. Available lemma lemma_set_map_insert_commute already exactly? It says ensures self.insert(elt).map(f) =~= self.map(f).insert(f(elt)). That's exactly target! Wait library contract available. Could call lemma_set_map_insert_commute(s, x, f)? Signature order self, elt, f. So step call lemma_set_map_insert_commute(s, x, f); then assert equality. Most promising.\n\nOther approaches: prove extensional via membership equivalence: assert forall|y:B| s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y) by { ... } then =~=. Need unfold Set::map? Could use reveal? Need concrete.\n\nAlternative pointwise: assert forall|y: B| #[trigger] s.insert(x).map(f).contains(y) <==> ... by { ... } maybe SMT can. Then assert =~=.\n\nAlternative use insert then map membership: assert(s.insert(x).map(f).contains(f(x))); etc maybe insufficient.\n\nCould use lemma_set_map_insert_commute directly. Plan distinct next proof steps. Need only instructions. Confidence numbers.\n\nLet's craft 4. 0.95 call available lemma. 0.6 extensional membership. 0.45 assert membership equivalence with witness x or existing member. 0.3 reveal map? Need no invent. The available open spec fn map. Could unfold via reveal? Set map maybe open spec fn, can assert membership definitions. Instruction: `assert forall|y: B| s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y) by { ... }` with cases y == f(x) and witness z. But concrete proof body maybe. They ask one concrete instruction per approach. Fine.\n\nNeed exactly one line each, no other text. Ensure format.",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1443,
+      "completion_tokens": 683,
+      "total_tokens": 2126,
+      "cost": 0.00023270688,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00023270688,
+        "upstream_inference_prompt_cost": 3.190488e-05,
+        "upstream_inference_completions_cost": 0.000200802
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 421,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "raw": {
+      "id": "gen-1797385158-mBKawGZYxkpzQjDbV9eX",
+      "object": "chat.completion",
+      "created": 1797385158,
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "provider": "DeepInfra",
+      "system_fingerprint": null,
+      "service_tier": "default",
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "0.95 | Call the available library lemma `lemma_set_map_insert_commute(s, x, f);`, then reassert `s.insert(x).map(f) =~= s.map(f).insert(f(x))`.\n0.70 | Prove extensional equality by asserting `forall|y: B| s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y)` using membership unfolding and the cases `y == f(x)` versus `exists|z: A| s.contains(z) && f(z) == y`.\n0.55 | Assert membership of the inserted image explicitly: `assert(s.insert(x).map(f).contains(f(x)));` and `assert(s.map(f).insert(f(x)).contains(f(x)));`, then prove the remaining membership equivalence for `y != f(x)` via the preimage in `s`.\n0.40 | Assert `s.insert(x).map(f) =~= s.map(f).insert(f(x)) by { assert forall|y: B| #[trigger] s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y); }` after exposing `Set::map` membership through the trigger terms.",
+            "refusal": null,
+            "reasoning": "We need answer exactly lines. Need plan 4 distinct proof steps. Need know Verus set map extensional proof. Available lemma lemma_set_map_insert_commute already exactly? It says ensures self.insert(elt).map(f) =~= self.map(f).insert(f(elt)). That's exactly target! Wait library contract available. Could call lemma_set_map_insert_commute(s, x, f)? Signature order self, elt, f. So step call lemma_set_map_insert_commute(s, x, f); then assert equality. Most promising.\n\nOther approaches: prove extensional via membership equivalence: assert forall|y:B| s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y) by { ... } then =~=. Need unfold Set::map? Could use reveal? Need concrete.\n\nAlternative pointwise: assert forall|y: B| #[trigger] s.insert(x).map(f).contains(y) <==> ... by { ... } maybe SMT can. Then assert =~=.\n\nAlternative use insert then map membership: assert(s.insert(x).map(f).contains(f(x))); etc maybe insufficient.\n\nCould use lemma_set_map_insert_commute directly. Plan distinct next proof steps. Need only instructions. Confidence numbers.\n\nLet's craft 4. 0.95 call available lemma. 0.6 extensional membership. 0.45 assert membership equivalence with witness x or existing member. 0.3 reveal map? Need no invent. The available open spec fn map. Could unfold via reveal? Set map maybe open spec fn, can assert membership definitions. Instruction: `assert forall|y: B| s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y) by { ... }` with cases y == f(x) and witness z. But concrete proof body maybe. They ask one concrete instruction per approach. Fine.\n\nNeed exactly one line each, no other text. Ensure format.",
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "We need answer exactly lines. Need plan 4 distinct proof steps. Need know Verus set map extensional proof. Available lemma lemma_set_map_insert_commute already exactly? It says ensures self.insert(elt).map(f) =~= self.map(f).insert(f(elt)). That's exactly target! Wait library contract available. Could call lemma_set_map_insert_commute(s, x, f)? Signature order self, elt, f. So step call lemma_set_map_insert_commute(s, x, f); then assert equality. Most promising.\n\nOther approaches: prove extensional via membership equivalence: assert forall|y:B| s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y) by { ... } then =~=. Need unfold Set::map? Could use reveal? Need concrete.\n\nAlternative pointwise: assert forall|y: B| #[trigger] s.insert(x).map(f).contains(y) <==> ... by { ... } maybe SMT can. Then assert =~=.\n\nAlternative use insert then map membership: assert(s.insert(x).map(f).contains(f(x))); etc maybe insufficient.\n\nCould use lemma_set_map_insert_commute directly. Plan distinct next proof steps. Need only instructions. Confidence numbers.\n\nLet's craft 4. 0.95 call available lemma. 0.6 extensional membership. 0.45 assert membership equivalence with witness x or existing member. 0.3 reveal map? Need no invent. The available open spec fn map. Could unfold via reveal? Set map maybe open spec fn, can assert membership definitions. Instruction: `assert forall|y: B| s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y) by { ... }` with cases y == f(x) and witness z. But concrete proof body maybe. They ask one concrete instruction per approach. Fine.\n\nNeed exactly one line each, no other text. Ensure format.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1443,
+        "completion_tokens": 683,
+        "total_tokens": 2126,
+        "cost": 0.00023270688,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00023270688,
+          "upstream_inference_prompt_cost": 3.190488e-05,
+          "upstream_inference_completions_cost": 0.000200802
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 421,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    "client": {
+      "queue_seconds": 5.377999968914082e-06,
+      "seconds": 6.546454036999876,
+      "prompt_tokens": 1443,
+      "provider": "DeepInfra",
+      "reasoning_tokens": 421,
+      "retries": []
+    }
+  }
+}

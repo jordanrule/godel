@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "9274630e4aefa4e0cfa1b0d4b9939415f3aa4691b7ff748a35794005f7c5c009",
+  "parent_sha256": "bd5de1e32dd0b7c522b4d98b0726fa8f99b628b2f3167c8e735b1a9d6f2dc0f6",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-guardfix24-r1/bestfs/f95283680ab1ca2e/candidate-6.rs:152:25\n    |\n152 | ...   assert forall |idx: nat| p.satisfied_by(ex.suffix(idx)) && next.satisfied_by(ex.suffix(idx)) ==> p.satisfied_by(ex.suffix(idx + 1))...\n    |       ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/deepseek-guardfix24-r1/bestfs/f95283680ab1ca2e/candidate-6.rs:135:7\n    |\n135 | proof fn always_p_or_eventually_q<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>)\n    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r1/bestfs/f95283680ab1ca2e/candidate-6.rs:147:24\n    |\n147 |                 assert(eventually(q).satisfied_by(ex.suffix(i)));\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r1/bestfs/f95283680ab1ca2e/candidate-6.rs:153:36\n    |\n153 | ...                   assert(p.and(next).satisfied_by(ex.suffix(idx)));\n    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors; 1 warning emitted|assertion failed"
+}

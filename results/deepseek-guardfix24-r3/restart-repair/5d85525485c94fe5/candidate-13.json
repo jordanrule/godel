@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 13,
+  "source_sha256": "14877e66f498f546fa077e2d0b1cc3390d5578f3160c94a3ee10c68d33c9690f",
+  "parent_sha256": "6bf709cf7bb3219cf985f08f751d8fef3618550c2df7d23a6a893f9d37685b0f",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: triggers cannot contain let/forall/exists/lambda/choose\n  --> results/deepseek-guardfix24-r3/restart-repair/5d85525485c94fe5/candidate-13.rs:94:50\n   |\n94 |             let a: A = choose |a: A| #[trigger] (|a: A| lift_state(|t: T| f(a, t)))(a).satisfied_by(ex);\n   |                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "invalid_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose"
+}

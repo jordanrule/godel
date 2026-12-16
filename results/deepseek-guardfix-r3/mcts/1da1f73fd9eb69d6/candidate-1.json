@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "c0fbde5454c953c9a7cb5721aa9a022f25c368360b4c51843c0ee123a0b60906",
+  "parent_sha256": "c2b7cac4c3e170c169ca570f9d4cac30ca0693d96bfd3873f0febd7d581e583c",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 2 errors\n",
+    "stderr": "note: while loop: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-guardfix-r3/mcts/1da1f73fd9eb69d6/candidate-1.rs:50:9\n   |\n50 |         while j < endpoints.len()\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n  --> results/deepseek-guardfix-r3/mcts/1da1f73fd9eb69d6/candidate-1.rs:41:9\n   |\n41 |         unique == seq_is_unique(abstractify_end_points(*endpoints)),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n...\n57 |                 return false;\n   |                 ------------ at this exit\n\nerror: postcondition not satisfied\n  --> results/deepseek-guardfix-r3/mcts/1da1f73fd9eb69d6/candidate-1.rs:41:9\n   |\n41 |         unique == seq_is_unique(abstractify_end_points(*endpoints)),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n...\n63 |     return true;\n   |     ----------- at this exit\n\nerror: precondition not satisfied\n  --> results/deepseek-guardfix-r3/mcts/1da1f73fd9eb69d6/candidate-1.rs:56:47\n   |\n56 |             if i != j && do_end_points_match(&endpoints[i], &endpoints[j]) {\n   |                                               ^^^^^^^^^^^^\n   |\n  ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/std_specs/vec.rs:48:9\n   |\n48 |         i < vec.view().len(),\n   |         -------------------- failed precondition\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 1,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|postcondition not satisfied|precondition not satisfied"
+}

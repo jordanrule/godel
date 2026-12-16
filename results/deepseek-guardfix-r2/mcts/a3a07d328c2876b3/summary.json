@@ -1,0 +1,71 @@
+{
+  "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set",
+  "family": "IronKV",
+  "method": "mcts",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 6,
+  "output_tokens": 19509,
+  "verifier_calls": 3,
+  "seconds": 168.70662266200003,
+  "roles": {
+    "planner": {
+      "calls": 2,
+      "prompt_tokens": 10826,
+      "completion_tokens": 2629,
+      "reasoning_tokens": 2028,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 4,
+      "prompt_tokens": 21962,
+      "completion_tokens": 16880,
+      "reasoning_tokens": 16000,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 48000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 8,
+    "seconds": 1800,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 3
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 2
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|postcondition not satisfied": 1,
+    "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|assertion failed|postcondition not satisfied": 1
+  },
+  "event_counts": {
+    "candidate": 3,
+    "iteration": 2,
+    "context": 2,
+    "model_call": 6,
+    "expansion": 2,
+    "proposal": 3,
+    "truncation_recovery": 2,
+    "backpropagation": 1
+  },
+  "search": {
+    "iterations": 2,
+    "proposals": 3,
+    "expanded_states": 2,
+    "max_depth": 2,
+    "max_fanout": 2,
+    "sibling_proposals": 1,
+    "rollout_proposals": 1,
+    "first_solve": null
+  }
+}

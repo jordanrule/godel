@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "5666d10a868e62c6a7ac049e2153d0081d7e633adfcec56662a01af4e9ac73c2",
+  "parent_sha256": "1fddbcd0b7ce25925a021508b69636627c7cfbaaedc27e48c2f4b93433b9190d",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 5,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n  --> results/deepseek-guardfix24-r2/restart-repair/2bc301aa6e6fd00a/candidate-5.rs:38:12\n   |\n38 |     assert((q + 1) * b == q * b + b);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r2/restart-repair/2bc301aa6e6fd00a/candidate-5.rs:52:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n52 |     assert(log_entry_alive_value(i, buffer_size) == ((q % 2) == 0));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r2/restart-repair/2bc301aa6e6fd00a/candidate-5.rs:53:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n53 |     assert(log_entry_alive_value(i + b, buffer_size) == (((q + 1) % 2) == 0));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r2/restart-repair/2bc301aa6e6fd00a/candidate-5.rs:54:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n54 |     assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + b, buffer_size));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

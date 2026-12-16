@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "0f07896727e0b7576afe46d26ec4ccfef6b51a111f4c6e94724752cb64c69c7c",
+  "parent_sha256": "176e250f73680ca670f80e3c92c9a59156842a4eb8db5c58b5507aa548e492eb",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-guardfix24-r1/bestfs/5d85525485c94fe5/candidate-5.rs:85:22\n   |\n85 |             assert(f(a, ex.head()));\n   |                      ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-guardfix24-r1/bestfs/5d85525485c94fe5/candidate-5.rs:86:40\n   |\n86 |             assert(lift_state(|t: T| f(a, t)).satisfied_by(ex));\n   |                                        ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-guardfix24-r1/bestfs/5d85525485c94fe5/candidate-5.rs:95:22\n   |\n95 |             assert(f(a, ex.head()));\n   |                      ^ help: a local variable with a similar name exists: `f`\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|cannot find value `a` in this scope"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "06365598b463ee5a3cca34225a53e463817dcebb683886b2da6bf39c6e0aff80",
+  "parent_sha256": "5ebbf29185e33729ab341dd832ffd24bc99befadbae5f8a72dd6603fb4da6229",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/deepseek-guardfix24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:148:7\n    |\n148 | proof fn always_p_or_eventually_q<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>)\n    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:190:24\n    |\n190 |                 assert(!q.satisfied_by(ex.suffix(i)));\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: precondition not satisfied\n   --> results/deepseek-guardfix24-r1/bestfs/f95283680ab1ca2e/candidate-9.rs:191:17\n    |\n117 |           forall |idx| p.satisfied_by(ex.suffix(idx)) && next.satisfied_by(ex.suffix(idx)) ==> p.satisfied_by(ex.suffix(idx + 1)) || q.satisfied_by(ex.suffix(idx + 1)),\n    |           ------------------------------------------------------------------------------------------------------------------------------------------------------------- failed precondition\n...\n191 | /                 always_p_or_eventually_q_rec(\n192 | |                     ex.suffix(i),\n193 | |                     next,\n194 | |                     p,\n195 | |                     q,\n196 | |                     i,\n197 | |                 );\n    | |_________________^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed|precondition not satisfied"
+}

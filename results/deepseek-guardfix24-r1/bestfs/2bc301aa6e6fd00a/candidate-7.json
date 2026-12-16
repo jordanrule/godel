@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "b8ca4a03e747d379f1dfb1733e3cf1dd0d398db72beb157dbdc1389ea33c7b95",
+  "parent_sha256": "067fb77a67ac593ed9285c1a8fbfadb26771336f5b16bc2d865076041e4d3f56",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_mod_self_0` in this scope\n  --> results/deepseek-guardfix24-r1/bestfs/2bc301aa6e6fd00a/candidate-7.rs:28:5\n   |\n28 |     lemma_mod_self_0(b);\n   |     ^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_mod_self_0;\n   |\n\nerror[E0425]: cannot find function `lemma_mod_adds` in this scope\n  --> results/deepseek-guardfix24-r1/bestfs/2bc301aa6e6fd00a/candidate-7.rs:29:5\n   |\n29 |     lemma_mod_adds(i, b, b);\n   |     ^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_mod_adds;\n   |\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_mod_adds` in this scope|cannot find function `lemma_mod_self_0` in this scope"
+}

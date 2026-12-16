@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "7d71622a81d5de5349b7b9c94aaf8eecbf82e5f219e3bd5de139c1da545588b9",
+  "parent_sha256": "f85d588dc8a419dd8d2344ee8d3d5d5f9a6240f418fcbef26dd4aee23de5f7fc",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_concat_injective` in this scope\n   --> results/deepseek-guardfix24-r1/bestfs/0b18d2576fb3a3d0/candidate-6.rs:508:13\n    |\n508 |             lemma_concat_injective(seq![0u8], d1.ghost_serialize() + m1.ghost_serialize());\n    |             ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_concat_injective` in this scope\n   --> results/deepseek-guardfix24-r1/bestfs/0b18d2576fb3a3d0/candidate-6.rs:509:13\n    |\n509 |             lemma_concat_injective(seq![0u8], d2.ghost_serialize() + m2.ghost_serialize());\n    |             ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_concat_injective` in this scope\n   --> results/deepseek-guardfix24-r1/bestfs/0b18d2576fb3a3d0/candidate-6.rs:512:13\n    |\n512 |             lemma_concat_injective(d1.ghost_serialize(), m1.ghost_serialize());\n    |             ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_concat_injective` in this scope\n   --> results/deepseek-guardfix24-r1/bestfs/0b18d2576fb3a3d0/candidate-6.rs:513:13\n    |\n513 |             lemma_concat_injective(d2.ghost_serialize(), m2.ghost_serialize());\n    |             ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|cannot find function `lemma_concat_injective` in this scope"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "e21beeacd0d52a6ac4ab582af9a8462e52930bb254ed33bcb3548b07b782f178",
+  "parent_sha256": "6ac708b91f576bfb5576654784fe47fd1c21666708a8182b444149a3646cc81f",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 2 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/deepseek-guardfix-r1/bestfs/abcbea2b55cc3e1c/candidate-2.rs:187:7\n    |\n187 |   proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |  _______^\n188 | |     queue: Seq<nat>,\n189 | |     log: Map<nat, LogEntry<DT>>,\n190 | |     queueIndex: nat,\n...   |\n195 | |     updates2: Map<ReqId, UpdateState<DT>>,\n196 | | )\n    | |_^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix-r1/bestfs/abcbea2b55cc3e1c/candidate-2.rs:200:9\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n200 | /         LogRangeMatchesQueue(\n201 | |             queue,\n202 | |             log,\n203 | |             queueIndex,\n...   |\n207 | |             updates1,\n208 | |         ),\n    | |_________^\n\nerror: postcondition not satisfied\n   --> results/deepseek-guardfix-r1/bestfs/abcbea2b55cc3e1c/candidate-2.rs:214:9\n    |\n214 | /         LogRangeMatchesQueue(\n215 | |             queue,\n216 | |             log,\n217 | |             queueIndex,\n...   |\n221 | |             updates2,\n222 | |         ),\n    | |_________^ failed this postcondition\n223 |   {\n224 |       assert(LogContainsEntriesUpToHere(log, logIndexUpper)) by {\n    |       ------ at the end of the function body\n\nerror: assertion failed\n   --> results/deepseek-guardfix-r1/bestfs/abcbea2b55cc3e1c/candidate-2.rs:225:62\n    |\n225 |         assert forall|i: nat| 0 <= i < logIndexUpper implies log.contains_key(i) by {\n    |                                                              ^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 2,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed|postcondition not satisfied"
+}

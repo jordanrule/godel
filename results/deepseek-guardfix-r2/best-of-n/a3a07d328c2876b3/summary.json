@@ -1,0 +1,74 @@
+{
+  "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set",
+  "family": "IronKV",
+  "method": "best-of-n",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 6,
+  "output_tokens": 31734,
+  "verifier_calls": 2,
+  "seconds": 270.81481751900014,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 5380,
+      "completion_tokens": 5133,
+      "reasoning_tokens": 4750,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 5,
+      "prompt_tokens": 27585,
+      "completion_tokens": 26601,
+      "reasoning_tokens": 24000,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 48000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 8,
+    "seconds": 1800,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "unsafe_edit": 1,
+    "compiler_failed": 1
+  },
+  "generated_candidate_statuses": {
+    "unsafe_edit": 1,
+    "compiler_failed": 1
+  },
+  "diagnostic_patterns": {
+    "unsafe_edit:": 1,
+    "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_set_existing` in this scope|cannot find function `lemma_set_new` in this scope": 1
+  },
+  "event_counts": {
+    "candidate": 3,
+    "context": 2,
+    "model_call": 6,
+    "expansion": 1,
+    "iteration": 3,
+    "proposal": 4,
+    "truncation_recovery": 2,
+    "invalid_candidate": 1
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 4,
+    "expanded_states": 1,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

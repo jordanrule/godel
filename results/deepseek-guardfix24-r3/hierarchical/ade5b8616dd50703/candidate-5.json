@@ -1,0 +1,57 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "beea8279a543e0010da51f6ffbce2f8c7cd9e03ace314d38ef99a257f6e196a9",
+  "parent_sha256": "becf0e90f8143ba2f6c2277f25c6671ea9a6216a18bd6d8e8ca4cf1a5193cfa2",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r3/hierarchical/ade5b8616dd50703/candidate-5.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r3/hierarchical/ade5b8616dd50703/candidate-5.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/deepseek-guardfix24-r3/hierarchical/ade5b8616dd50703/candidate-5.rs:64:50\n   |\n64 |             rids_match(bools, rids, bools_start, bools_end - 1, rids_start, rids_end)\n   |             ----------                           ^^^^^^^^^^^^^ expected `nat`, found `int`\n   |             |\n   |             arguments to this function are incorrect\n   |\nnote: function defined here\n  --> results/deepseek-guardfix24-r3/hierarchical/ade5b8616dd50703/candidate-5.rs:10:18\n   |\n10 | pub open spec fn rids_match(\n   |                  ^^^^^^^^^^\n...\n14 |     bools_end: nat,\n   |     --------------\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r3/hierarchical/ade5b8616dd50703/candidate-5.rs:66:81\n   |\n66 |             rids_end > rids_start && rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                                                 ^^^^^^^^^^\n\nerror[E0308]: arguments to this function are incorrect\n  --> results/deepseek-guardfix24-r3/hierarchical/ade5b8616dd50703/candidate-5.rs:67:20\n   |\n67 |                 && rids_match(bools, rids, bools_start, bools_end - 1, rids_start, rids_end - 1)\n   |                    ^^^^^^^^^^                           -------------              ------------ expected `nat`, found `int`\n   |                                                         |\n   |                                                         expected `nat`, found `int`\n   |\nnote: function defined here\n  --> results/deepseek-guardfix24-r3/hierarchical/ade5b8616dd50703/candidate-5.rs:10:18\n   |\n10 | pub open spec fn rids_match(\n   |                  ^^^^^^^^^^\n...\n14 |     bools_end: nat,\n   |     --------------\n15 |     rids_start: nat,\n16 |     rids_end: nat,\n   |     -------------\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r3/hierarchical/ade5b8616dd50703/candidate-5.rs:72:38\n   |\n72 |         assert(!bools[bools_end - 1].is_Some());\n   |                                      ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r3/hierarchical/ade5b8616dd50703/candidate-5.rs:82:37\n   |\n82 |         assert(bools[bools_end - 1].is_Some());\n   |                                     ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r3/hierarchical/ade5b8616dd50703/candidate-5.rs:84:59\n   |\n84 |         assert(rids[rids_end - 1] == bools[bools_end - 1].get_Some_0());\n   |                                                           ^^^^^^^^^^\n\nerror: aborting due to 2 previous errors; 6 warnings emitted\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors; 6 warnings emitted|arguments to this function are incorrect|mismatched types"
+}

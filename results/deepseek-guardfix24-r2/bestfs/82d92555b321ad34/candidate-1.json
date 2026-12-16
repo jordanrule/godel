@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "7293a0b4a37e0a68ac4198ed6f61fc57580dab68b613ff176007615b65d5cd20",
+  "parent_sha256": "16518c04fdddd6cd7d15edef83b52623c7765169346f5f64d2b0fbefdb87b355",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/deepseek-guardfix24-r2/bestfs/82d92555b321ad34/candidate-1.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: precondition not satisfied\n   --> results/deepseek-guardfix24-r2/bestfs/82d92555b321ad34/candidate-1.rs:138:13\n    |\n31  |             self.ghost_serialize().len() <= other.ghost_serialize().len(),\n    |             ------------------------------------------------------------- failed precondition\n...\n138 |             self.1.lemma_serialization_is_not_a_prefix_of(&other.1);\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r2/bestfs/82d92555b321ad34/candidate-1.rs:139:20\n    |\n12  | ...   self.is_marshalable(),\n    |       --------------------- recommendation not met\n...\n139 | ...   assert(self.0.ghost_serialize() + self.1.ghost_serialize() != (other.0.ghost_serialize() + other.1.ghost_serialize()).subrange(0, (...\n    |              ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r2/bestfs/82d92555b321ad34/candidate-1.rs:141:16\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n141 |             if self.0.ghost_serialize().len() <= other.0.ghost_serialize().len() {\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r2/bestfs/82d92555b321ad34/candidate-1.rs:141:50\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n141 |             if self.0.ghost_serialize().len() <= other.0.ghost_serialize().len() {\n    |                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r2/bestfs/82d92555b321ad34/candidate-1.rs:144:24\n    |\n144 | ...rt(self.0.ghost_serialize() + self.1.ghost_serialize() != (other.0.ghost_serialize() + other.1.ghost_serialize()).subrange(0, (self.0.ghost_serialize() + self.1.ghost_serialize()).len() as int));\n    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r2/bestfs/82d92555b321ad34/candidate-1.rs:149:24\n    |\n149 | ...rt(self.0.ghost_serialize() + self.1.ghost_serialize() != (other.0.ghost_serialize() + other.1.ghost_serialize()).subrange(0, (self.0.ghost_serialize() + self.1.ghost_serialize()).len() as int));\n    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed|precondition not satisfied"
+}

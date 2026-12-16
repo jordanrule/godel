@@ -1,0 +1,56 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "3e416f937a58a980dce079c260b5f1cf08f05b3868f52861ac1aca5e674cad51",
+  "parent_sha256": "e2568b6eddff87708a6cd5136f01a732ce7df9fa1ae78616def900fb3dcf6337",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 5,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-6.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-6.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-6.rs:67:32\n   |\n67 |         if bools1[last as int].is_Some() {\n   |                                ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-6.rs:69:62\n   |\n69 |             assert(rids[rids_end - 1] == bools1[last as int].get_Some_0());\n   |                                                              ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-6.rs:92:40\n   |\n92 |             assert(bools2[last as int].is_Some());\n   |                                        ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-6.rs:93:40\n   |\n93 |             assert(bools2[last as int].get_Some_0() == bools1[last as int].get_Some_0());\n   |                                        ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-6.rs:93:76\n   |\n93 |             assert(bools2[last as int].get_Some_0() == bools1[last as int].get_Some_0());\n   |                                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-6.rs:111:41\n    |\n111 |             assert(!bools2[last as int].is_Some());\n    |                                         ^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-6.rs:125:70\n    |\n125 |         forall|i: nat| start <= i < end ==> bools.push(Option::None)[i] == bools[i],\n    |                                             -------------------------^-\n    |                                             |                        |\n    |                                             |                        expected `int`, found `nat`\n    |                                             arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n    |\n60  |     pub open spec fn spec_index(self, i: int) -> A\n    |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-6.rs:125:82\n    |\n125 |         forall|i: nat| start <= i < end ==> bools.push(Option::None)[i] == bools[i],\n    |                                                                            ------^-\n    |                                                                            |     |\n    |                                                                            |     expected `int`, found `nat`\n    |                                                                            arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n    |\n60  |     pub open spec fn spec_index(self, i: int) -> A\n    |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-6.rs:127:77\n    |\n127 |     assert forall|i: nat| start <= i < end implies bools.push(Option::None)[i] == bools[i] by {\n    |                                                    -------------------------^-\n    |                                                    |                        |\n    |                                                    |                        expected `int`, found `nat`\n    |                                                    arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n    |\n60  |     pub open spec fn spec_index(self, i: int) -> A\n    |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-6.rs:127:89\n    |\n127 |     assert forall|i: nat| start <= i < end implies bools.push(Option::None)[i] == bools[i] by {\n    |                                                                                   ------^-\n    |                                                                                   |     |\n    |                                                                                   |     expected `int`, found `nat`\n    |                                                                                   arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n    |\n60  |     pub open spec fn spec_index(self, i: int) -> A\n    |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-6.rs:130:41\n    |\n130 |         assert(bools.push(Option::None)[i] == bools[i]);\n    |                -------------------------^-\n    |                |                        |\n    |                |                        expected `int`, found `nat`\n    |                arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n    |\n60  |     pub open spec fn spec_index(self, i: int) -> A\n    |                      ^^^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-6.rs:130:53\n    |\n130 |         assert(bools.push(Option::None)[i] == bools[i]);\n    |                                               ------^-\n    |                                               |     |\n    |                                               |     expected `int`, found `nat`\n    |                                               arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:60:22\n    |\n60  |     pub open spec fn spec_index(self, i: int) -> A\n    |                      ^^^^^^^^^^\n\nerror: aborting due to 6 previous errors; 8 warnings emitted\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 6 previous errors; 8 warnings emitted|mismatched types"
+}

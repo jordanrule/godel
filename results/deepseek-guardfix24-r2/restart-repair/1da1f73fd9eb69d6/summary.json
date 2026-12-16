@@ -1,0 +1,73 @@
+{
+  "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique",
+  "family": "IronKV",
+  "method": "restart-repair",
+  "solved": false,
+  "status": "invalid_candidate",
+  "calls": 24,
+  "output_tokens": 104632,
+  "verifier_calls": 7,
+  "seconds": 919.1397028339998,
+  "roles": {
+    "coder": {
+      "calls": 24,
+      "prompt_tokens": 69870,
+      "completion_tokens": 104632,
+      "reasoning_tokens": 92709,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "compiler_failed": 4,
+    "unsafe_edit": 1,
+    "syntax_failed": 6,
+    "proof_failed": 3
+  },
+  "generated_candidate_statuses": {
+    "unsafe_edit": 1,
+    "compiler_failed": 3,
+    "syntax_failed": 6,
+    "proof_failed": 3
+  },
+  "diagnostic_patterns": {
+    "unsafe_edit:": 1,
+    "compiler_failed:aborting due to 2 previous errors|mismatched types": 3,
+    "syntax_failed:": 6,
+    "proof_failed:aborting due to 2 previous errors|invariant not satisfied at end of loop body": 1,
+    "proof_failed:aborting due to 4 previous errors|assertion failed": 2
+  },
+  "event_counts": {
+    "candidate": 14,
+    "iteration": 4,
+    "proposal": 16,
+    "context": 13,
+    "model_call": 24,
+    "truncation_recovery": 8,
+    "duplicate": 2,
+    "invalid_candidate": 1
+  },
+  "search": {
+    "iterations": 4,
+    "proposals": 16,
+    "expanded_states": 0,
+    "max_depth": 6,
+    "max_fanout": 4,
+    "sibling_proposals": 3,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

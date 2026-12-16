@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "c3dfc20756d230a52afce5bb61dcb76350e25982ce085b8e8948e416d29e14a7",
+  "parent_sha256": "f6c9afbecf3311f9c06ce1f51cb5edf6bcee4bf8e05111821c073ade06c9c091",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-10.rs:126:9\n    |\n126 |         assert forall|i: int| 0 <= i < b.len() ==> b[i] == (c.subrange(a.len() as int, c.len() as int) + d)[i] by {\n    |         ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-10.rs:144:9\n    |\n144 |         assert forall|i: int| 0 <= i < d.len() ==> (a.subrange(c.len() as int, a.len() as int) + b)[i] == d[i] by {\n    |         ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-10.rs:114:11\n    |\n114 |     proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-10.rs:116:13\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n116 |     let a = self.0.ghost_serialize();\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-10.rs:117:13\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n117 |     let b = self.1.ghost_serialize();\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-10.rs:118:13\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n118 |     let c = other.0.ghost_serialize();\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-10.rs:125:16\n    |\n125 |         assert(a =~= c.subrange(0, a.len() as int));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-10.rs:143:16\n    |\n143 |         assert(c =~= a.subrange(0, c.len() as int));\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-10.rs:146:20\n    |\n146 |             assert(0 <= k < (c + d).len());\n    |                    ^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-10.rs:126:9\n    |\n126 |         assert forall|i: int| 0 <= i < b.len() ==> b[i] == (c.subrange(a.len() as int, c.len() as int) + d)[i] by {\n    |         ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-10.rs:126:52\n    |\n126 |         assert forall|i: int| 0 <= i < b.len() ==> b[i] == (c.subrange(a.len() as int, c.len() as int) + d)[i] by {\n    |                                                    ^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-10.rs:144:9\n    |\n144 |         assert forall|i: int| 0 <= i < d.len() ==> (a.subrange(c.len() as int, a.len() as int) + b)[i] == d[i] by {\n    |         ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-10.rs:144:107\n    |\n144 |         assert forall|i: int| 0 <= i < d.len() ==> (a.subrange(c.len() as int, a.len() as int) + b)[i] == d[i] by {\n    |                                                                                                           ^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-guardfix24-r2/bestfs/f9c3d9c0ac17ea62/candidate-10.rs:144:9\n    |\n144 |         assert forall|i: int| 0 <= i < d.len() ==> (a.subrange(c.len() as int, a.len() as int) + b)[i] == d[i] by {\n    |         ^^^^^^\n\nerror: aborting due to 3 previous errors; 2 warnings emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors; 2 warnings emitted|assertion failed"
+}

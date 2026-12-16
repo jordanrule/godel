@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "7cc31bd0eef384e8b75fdb72a6b38f37b6038c2b0d5eddb41c29949050a3b03b",
+  "parent_sha256": "9e5708b6fa3a6f041775149d15ef200c97e1320cad8d94bce2fe9e3ba8edb87b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 8,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `lemma_set_map_insert_contains` is defined multiple times\n   --> results/deepseek-guardfix24-r2/hierarchical/0c005034988aff7a/candidate-8.rs:80:1\n    |\n27  | / pub proof fn lemma_set_map_insert_contains<A, B>(\n28  | |     s: Set<A>,\n29  | |     f: spec_fn(A) -> B,\n30  | |     x: A,\n...   |\n60  | |     assert(s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y));\n61  | | }\n    | |_- previous definition of the value `lemma_set_map_insert_contains` here\n...\n80  | / pub proof fn lemma_set_map_insert_contains<A, B>(\n81  | |     s: Set<A>,\n82  | |     f: spec_fn(A) -> B,\n83  | |     x: A,\n...   |\n113 | |     assert(s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y));\n114 | | }\n    | |_^ `lemma_set_map_insert_contains` redefined here\n    |\n    = note: `lemma_set_map_insert_contains` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_set_map_insert_eq` is defined multiple times\n   --> results/deepseek-guardfix24-r2/hierarchical/0c005034988aff7a/candidate-8.rs:116:1\n    |\n63  | / pub proof fn lemma_set_map_insert_eq<A, B>(\n64  | |     s: Set<A>,\n65  | |     f: spec_fn(A) -> B,\n66  | |     x: A,\n...   |\n77  | |     assert(s.insert(x).map(f) =~= s.map(f).insert(f(x)));\n78  | | }\n    | |_- previous definition of the value `lemma_set_map_insert_eq` here\n...\n116 | / pub proof fn lemma_set_map_insert_eq<A, B>(\n117 | |     s: Set<A>,\n118 | |     f: spec_fn(A) -> B,\n119 | |     x: A,\n...   |\n130 | |     assert(s.insert(x).map(f) =~= s.map(f).insert(f(x)));\n131 | | }\n    | |_^ `lemma_set_map_insert_eq` redefined here\n    |\n    = note: `lemma_set_map_insert_eq` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_set_map_insert_contains` is defined multiple times\n   --> results/deepseek-guardfix24-r2/hierarchical/0c005034988aff7a/candidate-8.rs:133:1\n    |\n27  | / pub proof fn lemma_set_map_insert_contains<A, B>(\n28  | |     s: Set<A>,\n29  | |     f: spec_fn(A) -> B,\n30  | |     x: A,\n...   |\n60  | |     assert(s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y));\n61  | | }\n    | |_- previous definition of the value `lemma_set_map_insert_contains` here\n...\n133 | / pub proof fn lemma_set_map_insert_contains<A, B>(\n134 | |     s: Set<A>,\n135 | |     f: spec_fn(A) -> B,\n136 | |     x: A,\n...   |\n166 | |     assert(s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y));\n167 | | }\n    | |_^ `lemma_set_map_insert_contains` redefined here\n    |\n    = note: `lemma_set_map_insert_contains` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_set_map_insert_eq` is defined multiple times\n   --> results/deepseek-guardfix24-r2/hierarchical/0c005034988aff7a/candidate-8.rs:169:1\n    |\n63  | / pub proof fn lemma_set_map_insert_eq<A, B>(\n64  | |     s: Set<A>,\n65  | |     f: spec_fn(A) -> B,\n66  | |     x: A,\n...   |\n77  | |     assert(s.insert(x).map(f) =~= s.map(f).insert(f(x)));\n78  | | }\n    | |_- previous definition of the value `lemma_set_map_insert_eq` here\n...\n169 | / pub proof fn lemma_set_map_insert_eq<A, B>(\n170 | |     s: Set<A>,\n171 | |     f: spec_fn(A) -> B,\n172 | |     x: A,\n...   |\n183 | |     assert(s.insert(x).map(f) =~= s.map(f).insert(f(x)));\n184 | | }\n    | |_^ `lemma_set_map_insert_eq` redefined here\n    |\n    = note: `lemma_set_map_insert_eq` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_set_map_insert_contains` is defined multiple times\n   --> results/deepseek-guardfix24-r2/hierarchical/0c005034988aff7a/candidate-8.rs:186:1\n    |\n27  | / pub proof fn lemma_set_map_insert_contains<A, B>(\n28  | |     s: Set<A>,\n29  | |     f: spec_fn(A) -> B,\n30  | |     x: A,\n...   |\n60  | |     assert(s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y));\n61  | | }\n    | |_- previous definition of the value `lemma_set_map_insert_contains` here\n...\n186 | / pub proof fn lemma_set_map_insert_contains<A, B>(\n187 | |     s: Set<A>,\n188 | |     f: spec_fn(A) -> B,\n189 | |     x: A,\n...   |\n197 | |     assert(s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y));\n198 | | }\n    | |_^ `lemma_set_map_insert_contains` redefined here\n    |\n    = note: `lemma_set_map_insert_contains` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_set_map_insert_eq` is defined multiple times\n   --> results/deepseek-guardfix24-r2/hierarchical/0c005034988aff7a/candidate-8.rs:200:1\n    |\n63  | / pub proof fn lemma_set_map_insert_eq<A, B>(\n64  | |     s: Set<A>,\n65  | |     f: spec_fn(A) -> B,\n66  | |     x: A,\n...   |\n77  | |     assert(s.insert(x).map(f) =~= s.map(f).insert(f(x)));\n78  | | }\n    | |_- previous definition of the value `lemma_set_map_insert_eq` here\n...\n200 | / pub proof fn lemma_set_map_insert_eq<A, B>(\n201 | |     s: Set<A>,\n202 | |     f: spec_fn(A) -> B,\n203 | |     x: A,\n...   |\n214 | |     assert(s.insert(x).map(f) =~= s.map(f).insert(f(x)));\n215 | | }\n    | |_^ `lemma_set_map_insert_eq` redefined here\n    |\n    = note: `lemma_set_map_insert_eq` must be defined only once in the value namespace of this module\n\nerror[E0425]: cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`\n   --> results/deepseek-guardfix24-r2/hierarchical/0c005034988aff7a/candidate-8.rs:195:20\n    |\n195 |     vstd::set_lib::lemma_set_map_insert_commute(s, x, f);\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::set_lib`\n\nerror: aborting due to 7 previous errors\n\nSome errors have detailed explanations: E0425, E0428.\nFor more information about an error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 7 previous errors|cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`|the name `lemma_set_map_insert_contains` is defined multiple times|the name `lemma_set_map_insert_eq` is defined multiple times"
+}

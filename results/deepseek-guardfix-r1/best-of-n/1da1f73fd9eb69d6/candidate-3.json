@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "62d61aa476f59c5304aaf5b6270931790e3cdf65e0471f1c0945cd1f5e0a42e0",
+  "parent_sha256": "d3cedbaae8b54802cb4ed7d0001665b17f0fce65d3514702b423c521d764b3d3",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 2 errors\n",
+    "stderr": "error: invariant not satisfied at end of loop body\n  --> results/deepseek-guardfix-r1/best-of-n/1da1f73fd9eb69d6/candidate-3.rs:47:9\n   |\n47 | /         forall|a: int, b: int|\n48 | |             #![trigger endpoints@[a]@, endpoints@[b]@]\n49 | |             0 <= a < i && 0 <= b < endpoints.len() && a != b\n50 | |                 ==> endpoints@[a]@ != endpoints@[b]@,\n   | |____________________________________________________^\n\nerror: invariant not satisfied at end of loop body\n  --> results/deepseek-guardfix-r1/best-of-n/1da1f73fd9eb69d6/candidate-3.rs:62:13\n   |\n62 | /             forall|b: int|\n63 | |                 #![trigger endpoints@[i as int]@, endpoints@[b]@]\n64 | |                 0 <= b < j && b != i as int\n65 | |                     ==> endpoints@[i as int]@ != endpoints@[b]@,\n   | |_______________________________________________________________^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|invariant not satisfied at end of loop body"
+}

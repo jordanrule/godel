@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 13,
+  "source_sha256": "cbbfa34a92d9de1d2cb5257b835d312d9867ff3aa2cce55007b41e6626889ce8",
+  "parent_sha256": "aa76e3617a87c15b0830d209c094fa6d748065a7e823247829f8897f9ab09058",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n  --> results/deepseek-guardfix24-r2/bestfs/5d85525485c94fe5/candidate-13.rs:86:16\n   |\n86 |         assert(exists |a: A| f(a, ex.head()));\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error"
+}

@@ -1,0 +1,93 @@
+{
+  "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none",
+  "family": "NodeReplication",
+  "method": "hierarchical",
+  "solved": true,
+  "status": "solved",
+  "calls": 20,
+  "output_tokens": 56542,
+  "verifier_calls": 12,
+  "seconds": 459.8515264729999,
+  "roles": {
+    "planner": {
+      "calls": 3,
+      "prompt_tokens": 8421,
+      "completion_tokens": 12402,
+      "reasoning_tokens": 10585,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 17,
+      "prompt_tokens": 56322,
+      "completion_tokens": 44140,
+      "reasoning_tokens": 36764,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 7,
+    "helper_verified": 3,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 7,
+    "helper_verified": 3,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 4 previous errors; 2 warnings emitted|mismatched types": 1,
+    "helper_verified:": 3,
+    "compiler_failed:aborting due to 2 previous errors; 8 warnings emitted|arguments to this function are incorrect|mismatched types": 1,
+    "compiler_failed:aborting due to 2 previous errors; 5 warnings emitted|arguments to this function are incorrect|mismatched types": 1,
+    "compiler_failed:aborting due to 2 previous errors; 6 warnings emitted|arguments to this function are incorrect|mismatched types": 2,
+    "compiler_failed:aborting due to 1 previous error; 6 warnings emitted|type annotations needed": 1,
+    "compiler_failed:aborting due to 1 previous error; 12 warnings emitted|recursive function must have a decreases clause": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 12,
+    "context": 10,
+    "model_call": 20,
+    "hierarchy_plan": 3,
+    "iteration": 17,
+    "proposal": 16,
+    "invalid_candidate": 3,
+    "helper_retry": 4,
+    "proved_subgoal": 3,
+    "duplicate": 2,
+    "truncation_recovery": 1,
+    "unproved_subgoal": 1,
+    "assembly_failed": 1
+  },
+  "search": {
+    "iterations": 17,
+    "proposals": 16,
+    "expanded_states": 0,
+    "max_depth": 6,
+    "max_fanout": 4,
+    "sibling_proposals": 6,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 17,
+      "calls": 20,
+      "verifier_calls": 12,
+      "candidate_index": 11,
+      "seconds": 459.85128321699995
+    }
+  }
+}

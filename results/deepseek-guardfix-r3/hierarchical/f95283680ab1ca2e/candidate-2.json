@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "ec26cb67d6931cc985914c84674a53bc31905381e6ce6849e7ceed8e779497ca",
+  "parent_sha256": "8e4336e0165766d0547317faef29cdbb4386737bbe46d1821c536e052a8f9bfa",
+  "status": "helper_verified",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 1 verified, 0 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-guardfix-r3/hierarchical/f95283680ab1ca2e/candidate-2.rs:179:5\n    |\n179 |     assert forall |i: nat| p.satisfied_by(ex.suffix(i)) by {\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-guardfix-r3/hierarchical/f95283680ab1ca2e/candidate-2.rs:179:43\n    |\n179 |     assert forall |i: nat| p.satisfied_by(ex.suffix(i)) by {\n    |                                           ^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-guardfix-r3/hierarchical/f95283680ab1ca2e/candidate-2.rs:179:5\n    |\n179 |     assert forall |i: nat| p.satisfied_by(ex.suffix(i)) by {\n    |     ^^^^^^\n\n",
+    "verified": 1,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "helper_verified:"
+}

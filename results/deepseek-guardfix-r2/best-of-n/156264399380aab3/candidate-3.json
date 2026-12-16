@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "dbb4f068aa63ac31d1df3f84ea64542975a484397ad7c5718545f606be467b45",
+  "parent_sha256": "f0895e35e57034bc7a27aea48d315d23df6a6db897e975fcc866ff7709a88f68",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `lemma_LogRangeNoNodeId_contains` is defined multiple times\n   --> results/deepseek-guardfix-r2/best-of-n/156264399380aab3/candidate-3.rs:202:7\n    |\n123 |   proof fn lemma_LogRangeNoNodeId_contains<DT: Dispatch>(\n    |  _______-\n124 | |     log: Map<LogIdx, LogEntry<DT>>,\n125 | |     start: LogIdx,\n126 | |     end: LogIdx,\n...   |\n148 | | }\n    | |_- previous definition of the value `lemma_LogRangeNoNodeId_contains` here\n...\n202 |   proof fn lemma_LogRangeNoNodeId_contains<DT: Dispatch>(\n    |  _______^\n203 | |     log: Map<LogIdx, LogEntry<DT>>,\n204 | |     start: LogIdx,\n205 | |     end: LogIdx,\n...   |\n219 | | }\n    | |_^ `lemma_LogRangeNoNodeId_contains` redefined here\n    |\n    = note: `lemma_LogRangeNoNodeId_contains` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_LogRangeMatchesQueue_contains` is defined multiple times\n   --> results/deepseek-guardfix-r2/best-of-n/156264399380aab3/candidate-3.rs:221:7\n    |\n150 |   proof fn lemma_LogRangeMatchesQueue_contains<DT: Dispatch>(\n    |  _______-\n151 | |     queue: Seq<ReqId>,\n152 | |     log: Map<LogIdx, LogEntry<DT>>,\n153 | |     queueIndex: nat,\n...   |\n200 | | }\n    | |_- previous definition of the value `lemma_LogRangeMatchesQueue_contains` here\n...\n221 |   proof fn lemma_LogRangeMatchesQueue_contains<DT: Dispatch>(\n    |  _______^\n222 | |     queue: Seq<ReqId>,\n223 | |     log: Map<LogIdx, LogEntry<DT>>,\n224 | |     queueIndex: nat,\n...   |\n262 | | }\n    | |_^ `lemma_LogRangeMatchesQueue_contains` redefined here\n    |\n    = note: `lemma_LogRangeMatchesQueue_contains` must be defined only once in the value namespace of this module\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|the name `lemma_LogRangeMatchesQueue_contains` is defined multiple times|the name `lemma_LogRangeNoNodeId_contains` is defined multiple times"
+}

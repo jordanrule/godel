@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "58c9f5bfd7975365a908f5d072c6ed05957b925826f8cbddc73a6cc6b3195d3b",
+  "parent_sha256": "dd0493d8fd607f6d9cf4c8422fc5d977d6db75c5c9a71bfbc80edab4e21fc883",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: recommendation not met\n   --> results/deepseek-guardfix24-r2/mcts/82d92555b321ad34/candidate-3.rs:137:10\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n137 | let a0 = self.0.ghost_serialize();\n    |          ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r2/mcts/82d92555b321ad34/candidate-3.rs:138:10\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n138 | let b0 = other.0.ghost_serialize();\n    |          ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r2/mcts/82d92555b321ad34/candidate-3.rs:139:10\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n139 | let a1 = self.1.ghost_serialize();\n    |          ^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r2/mcts/82d92555b321ad34/candidate-3.rs:191:20\n    |\n191 |             assert(false);\n    |                    ^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

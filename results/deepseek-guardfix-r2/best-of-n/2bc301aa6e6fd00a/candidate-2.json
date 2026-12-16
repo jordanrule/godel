@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "895ffe060284661177147235f813bb8b60fc02a5f5e1b9517abfe8870a044a0d",
+  "parent_sha256": "d16fc3c13a1d465f47ff3554092c120841d037e30e42455b487a4c604245e61c",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_mod_self_0` in this scope\n  --> results/deepseek-guardfix-r2/best-of-n/2bc301aa6e6fd00a/candidate-2.rs:35:5\n   |\n35 |     lemma_mod_self_0(b);\n   |     ^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_mod_self_0;\n   |\n\nerror[E0425]: cannot find function `lemma_mod_adds` in this scope\n  --> results/deepseek-guardfix-r2/best-of-n/2bc301aa6e6fd00a/candidate-2.rs:36:5\n   |\n36 |     lemma_mod_adds(i, b, b);\n   |     ^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_mod_adds;\n   |\n\nerror[E0425]: cannot find function `lemma_mod_adds` in this scope\n  --> results/deepseek-guardfix-r2/best-of-n/2bc301aa6e6fd00a/candidate-2.rs:43:5\n   |\n43 |     lemma_mod_adds(q, 1, 2);\n   |     ^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_mod_adds;\n   |\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_mod_adds` in this scope|cannot find function `lemma_mod_self_0` in this scope"
+}

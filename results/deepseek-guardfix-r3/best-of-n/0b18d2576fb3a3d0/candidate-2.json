@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "c9bdacbe63ee7db04d4c6faf5a11dcb8a6bb0061040308b037607edf44467ed5",
+  "parent_sha256": "be3582d503e1cea9286829bfcd79137d93490d578bd88312d74b8d656eecac6c",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `lemma_cmessage_view_equal_implies_view_eq` is defined multiple times\n   --> results/deepseek-guardfix-r3/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:593:7\n    |\n491 |   proof fn lemma_cmessage_view_equal_implies_view_eq(a: &CMessage, b: &CMessage)\n    |  _______-\n492 | |     requires\n493 | |         a.view_equal(b),\n494 | |     ensures\n...   |\n538 | | }\n    | |_- previous definition of the value `lemma_cmessage_view_equal_implies_view_eq` here\n...\n593 |   proof fn lemma_cmessage_view_equal_implies_view_eq(a: &CMessage, b: &CMessage)\n    |  _______^\n594 | |     requires\n595 | |         a.view_equal(b),\n596 | |     ensures\n...   |\n640 | | }\n    | |_^ `lemma_cmessage_view_equal_implies_view_eq` redefined here\n    |\n    = note: `lemma_cmessage_view_equal_implies_view_eq` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_option_vec_view_equal_implies_view_eq` is defined multiple times\n   --> results/deepseek-guardfix-r3/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:642:7\n    |\n540 |   proof fn lemma_option_vec_view_equal_implies_view_eq(a: &Option<Vec<u8>>, b: &Option<Vec<u8>>)\n    |  _______-\n541 | |     requires\n542 | |         a.view_equal(b),\n543 | |     ensures\n...   |\n556 | | }\n    | |_- previous definition of the value `lemma_option_vec_view_equal_implies_view_eq` here\n...\n642 |   proof fn lemma_option_vec_view_equal_implies_view_eq(a: &Option<Vec<u8>>, b: &Option<Vec<u8>>)\n    |  _______^\n643 | |     requires\n644 | |         a.view_equal(b),\n645 | |     ensures\n...   |\n658 | | }\n    | |_^ `lemma_option_vec_view_equal_implies_view_eq` redefined here\n    |\n    = note: `lemma_option_vec_view_equal_implies_view_eq` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_keyrange_view_equal_implies_view_eq` is defined multiple times\n   --> results/deepseek-guardfix-r3/best-of-n/0b18d2576fb3a3d0/candidate-2.rs:660:7\n    |\n558 |   proof fn lemma_keyrange_view_equal_implies_view_eq(a: &KeyRange<CKey>, b: &KeyRange<CKey>)\n    |  _______-\n559 | |     requires\n560 | |         a.view_equal(b),\n561 | |     ensures\n...   |\n590 | |     assert(a == b);\n591 | | }\n    | |_- previous definition of the value `lemma_keyrange_view_equal_implies_view_eq` here\n...\n660 |   proof fn lemma_keyrange_view_equal_implies_view_eq(a: &KeyRange<CKey>, b: &KeyRange<CKey>)\n    |  _______^\n661 | |     requires\n662 | |         a.view_equal(b),\n663 | |     ensures\n...   |\n692 | |     assert(a == b);\n693 | | }\n    | |_^ `lemma_keyrange_view_equal_implies_view_eq` redefined here\n    |\n    = note: `lemma_keyrange_view_equal_implies_view_eq` must be defined only once in the value namespace of this module\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|the name `lemma_cmessage_view_equal_implies_view_eq` is defined multiple times|the name `lemma_keyrange_view_equal_implies_view_eq` is defined multiple times|the name `lemma_option_vec_view_equal_implies_view_eq` is defined multiple times"
+}

@@ -1,0 +1,94 @@
+{
+  "role": "planner",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nSystems-proof guidance: supplied spec definitions and lemma contracts are authoritative. Do not invent library functions or import paths. Library contracts are not automatic facts: a proof-function call requires proving its preconditions.\nFor quantified/temporal goals, distinguish validity on every execution from truth on one execution. Unfold the relevant definitions, introduce the universally quantified execution/index/value, and explicitly instantiate premises at that term. Use `assert forall|x: T| P(x) implies Q(x) by { ... };` for pointwise reasoning. Use `#[trigger]` on a suitable application containing every bound variable. Prove existence before `choose`; annotate numeric witnesses as `int` or `nat`.\n\nAvailable vstd library contracts:\nvstd::multiset: proof fn lemma_multiset_empty_len < V > (m : Multiset < V >) ensures # [trigger] m . len () == 0 <==> m =~= Multiset :: empty () , # [trigger] m . len () > 0 ==> exists | v : V | 0 < m . count (v) ,\nvstd::seq_lib: proof fn to_multiset_len < A > (s : Seq < A >) ensures s . len () == # [trigger] s . to_multiset () . len () , decreases s . len () ,\nvstd::multiset: proof fn lemma_insert_len < V > (m : Multiset < V > , x : V) ensures # [trigger] m . insert (x) . len () == m . len () + 1 ,\nvstd::seq_lib: proof fn to_multiset_contains < A > (s : Seq < A > , a : A) ensures s . contains (a) <==> s . to_multiset () . count (a) > 0 , decreases s . len () ,\nvstd::multiset: uninterp spec fn count (self , value : V) -> nat\n\nFILE (complete target and transitive local dependencies; unrelated items may be explicitly omitted):\n```rust\nuse vstd::{multiset::*, prelude::*};\n\nfn main() {}\n\nverus! {\n\npub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n    ensures (forall |v| m.count(v) == 0) == (m.len() == 0),\n{\n}\n\n}\n\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n    ensures (forall |v| m.count(v) == 0) == (m.len() == 0),\n{\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 0 verified, 1 errors\nerror: postcondition not satisfied\n --> results/deepseek-guardfix-r3/bestfs/468589d40786a6f8/candidate-0.rs:8:13\n  |\n7 | pub proof fn len_is_zero_means_count_for_each_value_is_zero<V>(m: Multiset<V>)\n  | ------------------------------------------------------------------------------ at the end of the function body\n8 |     ensures (forall |v| m.count(v) == 0) == (m.len() == 0),\n  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n\n\nPlan 3 distinct next proof steps to try.\nThink about invariants, induction, quantified facts, witnesses and applicable lemmas.\nAnswer with exactly one line per approach, most promising first, in the form\n`0.6 | one concrete instruction` where the number in (0,1] is your confidence. No other text.",
+  "response": {
+    "content": "0.9 | Add two `assert(...) by { ... }` blocks: for `m.len() == 0`, call `lemma_multiset_empty_len(m)` and prove `m =~= Multiset::empty()` implies `m.count(v) == 0` for all `v`; for `forall|v| m.count(v) == 0`, assume `m.len() != 0`, derive `m.len() > 0`, call `lemma_multiset_empty_len(m)` to get `exists|v| m.count(v) > 0`, and contradict the universal fact.\n0.8 | Use `lemma_multiset_empty_len(m)` to rewrite the goal into `(forall|v| m.count(v) == 0) == (m =~= Multiset::empty())`, then prove both directions by extensional multiset equality and by contradiction using the lemma's positive-length witness.\n0.7 | Prove the forward direction by contraposition: `assert((forall|v| m.count(v) == 0) ==> m.len() == 0) by { if m.len() != 0 { assert(m.len() > 0); lemma_multiset_empty_len(m); assert(exists|v| m.count(v) > 0); } }`; prove the reverse by `lemma_multiset_empty_len(m)` and extensional equality to `Multiset::empty()`.",
+    "reasoning_content": "We need answer exactly lines. Need propose 3 proof steps. Need understand Verus. Available lemmas: lemma_multiset_empty_len: m.len()==0 <==> m =~= empty; and len>0 ==> exists v count>0. Goal equivalence forall v count==0 iff len==0.\n\nProof direction len==0 -> forall count 0: if m empty extensional then count? Need maybe lemma? Could use contraposition via lemma_multiset_empty_len and multiset extensionality? If len==0 then m =~= empty, so count(v)=empty.count(v)=0 likely by extensional equality. Other direction forall count0 -> len0: contrapositive: if len !=0 then len>0, lemma gives exists v count>0 contradict forall. So proof likely:\n\nassert(m.len() == 0 ==> (forall|v| m.count(v)==0)) by {\n if m.len()==0 {\n   lemma_multiset_empty_len(m);\n   assert(m =~= Multiset::empty());\n   assert forall|v| m.count(v)==0 by { assert(m.count(v)==Multiset::empty().count(v)); } // extensional?\n }\n}\nassert((forall|v| m.count(v)==0) ==> m.len()==0) by {\n if forall... {\n   if m.len()!=0 {\n      assert(m.len()>0);\n      lemma_multiset_empty_len(m); // gives exists\n      // lemma_multiset_empty_len ensures len>0 ==> exists v count>0, can assert\n      assert(exists|v| m.count(v)>0);\n      // contradiction instantiate? assert forall trigger count?\n   }\n }\n}\nCould simply use lemma_multiset_empty_len and assert forall.\n\nNeed output 3 distinct next proof steps, one line each. Most promising first. Confidence numeric. Need no other text. Let's craft concrete instructions.\n\n1 use lemma_multiset_empty_len and prove both implications with assert forall / contradiction. Maybe too broad? \"Add `assert(m.len() == 0 ==> ... ) by { ... }`...\" Concrete.\n\n2 direct assert equivalence via lemma_multiset_empty_len plus extensionality.\n\n3 split using by blocks.\n\nNeed ensure one line each.",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1424,
+      "completion_tokens": 763,
+      "total_tokens": 2187,
+      "cost": 0.00025436488,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00025436488,
+        "upstream_inference_prompt_cost": 3.004288e-05,
+        "upstream_inference_completions_cost": 0.000224322
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 469,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "raw": {
+      "id": "gen-1797383058-Da9GhmZpvQCegSLyJTpU",
+      "object": "chat.completion",
+      "created": 1797383058,
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "provider": "DeepInfra",
+      "system_fingerprint": null,
+      "service_tier": "default",
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "0.9 | Add two `assert(...) by { ... }` blocks: for `m.len() == 0`, call `lemma_multiset_empty_len(m)` and prove `m =~= Multiset::empty()` implies `m.count(v) == 0` for all `v`; for `forall|v| m.count(v) == 0`, assume `m.len() != 0`, derive `m.len() > 0`, call `lemma_multiset_empty_len(m)` to get `exists|v| m.count(v) > 0`, and contradict the universal fact.\n0.8 | Use `lemma_multiset_empty_len(m)` to rewrite the goal into `(forall|v| m.count(v) == 0) == (m =~= Multiset::empty())`, then prove both directions by extensional multiset equality and by contradiction using the lemma's positive-length witness.\n0.7 | Prove the forward direction by contraposition: `assert((forall|v| m.count(v) == 0) ==> m.len() == 0) by { if m.len() != 0 { assert(m.len() > 0); lemma_multiset_empty_len(m); assert(exists|v| m.count(v) > 0); } }`; prove the reverse by `lemma_multiset_empty_len(m)` and extensional equality to `Multiset::empty()`.",
+            "refusal": null,
+            "reasoning": "We need answer exactly lines. Need propose 3 proof steps. Need understand Verus. Available lemmas: lemma_multiset_empty_len: m.len()==0 <==> m =~= empty; and len>0 ==> exists v count>0. Goal equivalence forall v count==0 iff len==0.\n\nProof direction len==0 -> forall count 0: if m empty extensional then count? Need maybe lemma? Could use contraposition via lemma_multiset_empty_len and multiset extensionality? If len==0 then m =~= empty, so count(v)=empty.count(v)=0 likely by extensional equality. Other direction forall count0 -> len0: contrapositive: if len !=0 then len>0, lemma gives exists v count>0 contradict forall. So proof likely:\n\nassert(m.len() == 0 ==> (forall|v| m.count(v)==0)) by {\n if m.len()==0 {\n   lemma_multiset_empty_len(m);\n   assert(m =~= Multiset::empty());\n   assert forall|v| m.count(v)==0 by { assert(m.count(v)==Multiset::empty().count(v)); } // extensional?\n }\n}\nassert((forall|v| m.count(v)==0) ==> m.len()==0) by {\n if forall... {\n   if m.len()!=0 {\n      assert(m.len()>0);\n      lemma_multiset_empty_len(m); // gives exists\n      // lemma_multiset_empty_len ensures len>0 ==> exists v count>0, can assert\n      assert(exists|v| m.count(v)>0);\n      // contradiction instantiate? assert forall trigger count?\n   }\n }\n}\nCould simply use lemma_multiset_empty_len and assert forall.\n\nNeed output 3 distinct next proof steps, one line each. Most promising first. Confidence numeric. Need no other text. Let's craft concrete instructions.\n\n1 use lemma_multiset_empty_len and prove both implications with assert forall / contradiction. Maybe too broad? \"Add `assert(m.len() == 0 ==> ... ) by { ... }`...\" Concrete.\n\n2 direct assert equivalence via lemma_multiset_empty_len plus extensionality.\n\n3 split using by blocks.\n\nNeed ensure one line each.",
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "We need answer exactly lines. Need propose 3 proof steps. Need understand Verus. Available lemmas: lemma_multiset_empty_len: m.len()==0 <==> m =~= empty; and len>0 ==> exists v count>0. Goal equivalence forall v count==0 iff len==0.\n\nProof direction len==0 -> forall count 0: if m empty extensional then count? Need maybe lemma? Could use contraposition via lemma_multiset_empty_len and multiset extensionality? If len==0 then m =~= empty, so count(v)=empty.count(v)=0 likely by extensional equality. Other direction forall count0 -> len0: contrapositive: if len !=0 then len>0, lemma gives exists v count>0 contradict forall. So proof likely:\n\nassert(m.len() == 0 ==> (forall|v| m.count(v)==0)) by {\n if m.len()==0 {\n   lemma_multiset_empty_len(m);\n   assert(m =~= Multiset::empty());\n   assert forall|v| m.count(v)==0 by { assert(m.count(v)==Multiset::empty().count(v)); } // extensional?\n }\n}\nassert((forall|v| m.count(v)==0) ==> m.len()==0) by {\n if forall... {\n   if m.len()!=0 {\n      assert(m.len()>0);\n      lemma_multiset_empty_len(m); // gives exists\n      // lemma_multiset_empty_len ensures len>0 ==> exists v count>0, can assert\n      assert(exists|v| m.count(v)>0);\n      // contradiction instantiate? assert forall trigger count?\n   }\n }\n}\nCould simply use lemma_multiset_empty_len and assert forall.\n\nNeed output 3 distinct next proof steps, one line each. Most promising first. Confidence numeric. Need no other text. Let's craft concrete instructions.\n\n1 use lemma_multiset_empty_len and prove both implications with assert forall / contradiction. Maybe too broad? \"Add `assert(m.len() == 0 ==> ... ) by { ... }`...\" Concrete.\n\n2 direct assert equivalence via lemma_multiset_empty_len plus extensionality.\n\n3 split using by blocks.\n\nNeed ensure one line each.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1424,
+        "completion_tokens": 763,
+        "total_tokens": 2187,
+        "cost": 0.00025436488,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00025436488,
+          "upstream_inference_prompt_cost": 3.004288e-05,
+          "upstream_inference_completions_cost": 0.000224322
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 469,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    "client": {
+      "queue_seconds": 5.665999992743309e-06,
+      "seconds": 6.906459248000033,
+      "prompt_tokens": 1424,
+      "provider": "DeepInfra",
+      "reasoning_tokens": 469,
+      "retries": []
+    }
+  }
+}

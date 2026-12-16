@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "3207df2172b9ea602d4081f8cfb61e64a2796ed5dbafe496091319c9a7ceb905",
+  "parent_sha256": "16518c04fdddd6cd7d15edef83b52623c7765169346f5f64d2b0fbefdb87b355",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0403]: the name `T` is already used for a generic parameter in this item's generic parameters\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-4.rs:136:36\n    |\n111 | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - first use of `T`\n...\n136 | proof fn lemma_prefix_cancellation<T>(a: Seq<T>, b: Seq<T>, c: Seq<T>, d: Seq<T>)\n    |                                    ^ already used\n\nerror[E0407]: method `lemma_prefix_cancellation` is not a member of trait `Marshalable`\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-4.rs:136:7\n    |\n136 |   proof fn lemma_prefix_cancellation<T>(a: Seq<T>, b: Seq<T>, c: Seq<T>, d: Seq<T>)\n    |  _______^\n137 | |     requires\n138 | |         a + b == (c + d).subrange(0, a.len() + b.len()),\n139 | |         a.len() <= c.len(),\n...   |\n153 | |     assert(c.take(l) == c.subrange(0, l));\n154 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0425]: cannot find function `lemma_prefix_cancellation` in this scope\n   --> results/deepseek-guardfix24-r3/bestfs/82d92555b321ad34/candidate-4.rs:164:13\n    |\n164 |             lemma_prefix_cancellation(a, b, c, d);\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 3 previous errors\n\nSome errors have detailed explanations: E0403, E0407, E0425.\nFor more information about an error, try `rustc --explain E0403`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_prefix_cancellation` in this scope|method `lemma_prefix_cancellation` is not a member of trait `Marshalable`|the name `T` is already used for a generic parameter in this item's generic parameters"
+}

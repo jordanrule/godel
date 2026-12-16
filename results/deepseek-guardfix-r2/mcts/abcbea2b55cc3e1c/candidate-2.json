@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "8279b4ac23e9ebd611e00a4cac5eccb809260940a2f3d85ac4fb3cc5dae17c36",
+  "parent_sha256": "962c7c2656cdfdb88a36450f3db416ce076999291aa9073e0744a61d96b07137",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors\n",
+    "stderr": "note: recommendation not met\n   --> results/deepseek-guardfix-r2/mcts/abcbea2b55cc3e1c/candidate-2.rs:120:9\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n120 | /         LogRangeMatchesQueue(\n121 | |             queue,\n122 | |             log,\n123 | |             queueIndex,\n...   |\n127 | |             updates1,\n128 | |         ),\n    | |_________^\n\nerror: postcondition not satisfied\n   --> results/deepseek-guardfix-r2/mcts/abcbea2b55cc3e1c/candidate-2.rs:134:9\n    |\n107 |   proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |  _______-\n108 | |     queue: Seq<nat>,\n109 | |     log: Map<nat, LogEntry<DT>>,\n110 | |     queueIndex: nat,\n...   |\n115 | |     updates2: Map<ReqId, UpdateState<DT>>,\n116 | | )\n    | |_- at the end of the function body\n...\n134 | /         LogRangeMatchesQueue(\n135 | |             queue,\n136 | |             log,\n137 | |             queueIndex,\n...   |\n141 | |             updates2,\n142 | |         ),\n    | |_________^ failed this postcondition\n\nnote: recommendation not met\n   --> results/deepseek-guardfix-r2/mcts/abcbea2b55cc3e1c/candidate-2.rs:134:9\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n134 | /         LogRangeMatchesQueue(\n135 | |             queue,\n136 | |             log,\n137 | |             queueIndex,\n...   |\n141 | |             updates2,\n142 | |         ),\n    | |_________^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|postcondition not satisfied"
+}

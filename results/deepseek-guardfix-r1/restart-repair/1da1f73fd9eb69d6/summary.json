@@ -1,0 +1,68 @@
+{
+  "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique",
+  "family": "IronKV",
+  "method": "restart-repair",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 6,
+  "output_tokens": 28333,
+  "verifier_calls": 4,
+  "seconds": 239.91719737599988,
+  "roles": {
+    "coder": {
+      "calls": 6,
+      "prompt_tokens": 12477,
+      "completion_tokens": 28333,
+      "reasoning_tokens": 25012,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 48000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 8,
+    "seconds": 1800,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "compiler_failed": 2,
+    "unsafe_edit": 1,
+    "proof_failed": 2
+  },
+  "generated_candidate_statuses": {
+    "unsafe_edit": 1,
+    "compiler_failed": 1,
+    "proof_failed": 2
+  },
+  "diagnostic_patterns": {
+    "unsafe_edit:": 1,
+    "compiler_failed:aborting due to 1 previous error|mismatched types": 1,
+    "proof_failed:aborting due to 5 previous errors; 1 warning emitted|assertion failed": 1,
+    "proof_failed:aborting due to 2 previous errors|assertion failed|precondition not satisfied": 1
+  },
+  "event_counts": {
+    "candidate": 5,
+    "iteration": 3,
+    "proposal": 5,
+    "context": 3,
+    "model_call": 6,
+    "truncation_recovery": 2
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 5,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

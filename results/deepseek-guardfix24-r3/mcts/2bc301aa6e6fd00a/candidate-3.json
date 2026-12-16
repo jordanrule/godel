@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "7be86488365ad6dbdde805419b69d0329526100ebc2ad602830c1627755a30a6",
+  "parent_sha256": "349c1e46076278e011e0a3fa3c2dc63d7fef0f394ba1ab77e407ef6075ca5cb2",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 2 verified, 2 errors\n",
+    "stderr": "error: assertion failed\n  --> results/deepseek-guardfix24-r3/mcts/2bc301aa6e6fd00a/candidate-3.rs:30:8\n   |\n30 | assert(i == (i / b) * b + i % b) by(nonlinear_arith);\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-guardfix24-r3/mcts/2bc301aa6e6fd00a/candidate-3.rs:31:8\n   |\n31 | assert((i + b) / b == i / b + 1) by(nonlinear_arith);\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r3/mcts/2bc301aa6e6fd00a/candidate-3.rs:33:8\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n33 | assert(log_entry_alive_value(i, buffer_size) == (((i / (buffer_size as int)) % 2) == 0));\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r3/mcts/2bc301aa6e6fd00a/candidate-3.rs:34:8\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n34 | assert(log_entry_alive_value(i + (buffer_size as int), buffer_size) == ((((i + buffer_size as int) / (buffer_size as int)) % 2) == 0));\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-guardfix24-r3/mcts/2bc301aa6e6fd00a/candidate-3.rs:35:8\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n35 | assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size));\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 2,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

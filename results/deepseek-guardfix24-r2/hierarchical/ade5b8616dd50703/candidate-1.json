@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "a821bf256ce82a55f389446b05f987f83d952d6abc42ecda97afd0e8a8ad7630",
+  "parent_sha256": "eabe3799bea18b91aed2f098066fab83a551b1a29ccaa66ead628e144695cd7f",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `rids_match_congr_bools` in this scope\n  --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-1.rs:85:13\n   |\n85 |             rids_match_congr_bools(\n   |             ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `rids_match_congr_bools` in this scope\n   --> results/deepseek-guardfix24-r2/hierarchical/ade5b8616dd50703/candidate-1.rs:104:13\n    |\n104 |             rids_match_congr_bools(\n    |             ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `rids_match_congr_bools` in this scope"
+}

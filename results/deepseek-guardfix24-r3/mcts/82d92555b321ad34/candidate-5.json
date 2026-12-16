@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "be4a928807e0ffab62c85a4fdcfd8cb57422c6ae48300a972370941b7fe485dd",
+  "parent_sha256": "8c73d26f8ed20a090c1602f2f890f873d1dbf0c2af9deab713419b615d681acc",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 1 verified, 0 errors\n",
+    "stderr": "note: automatically chose triggers for this expression:\n   --> results/deepseek-guardfix24-r3/mcts/82d92555b321ad34/candidate-5.rs:150:17\n    |\n150 |                 assert forall|i: int| 0 <= i < a0.len() implies a0[i] == b0.subrange(\n    |                 ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-guardfix24-r3/mcts/82d92555b321ad34/candidate-5.rs:150:65\n    |\n150 |                 assert forall|i: int| 0 <= i < a0.len() implies a0[i] == b0.subrange(\n    |                                                                 ^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-guardfix24-r3/mcts/82d92555b321ad34/candidate-5.rs:168:17\n    |\n168 |                 assert forall|i: int| 0 <= i < b0.len() implies b0[i] == a0.subrange(\n    |                 ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-guardfix24-r3/mcts/82d92555b321ad34/candidate-5.rs:168:65\n    |\n168 |                 assert forall|i: int| 0 <= i < b0.len() implies b0[i] == a0.subrange(\n    |                                                                 ^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-guardfix24-r3/mcts/82d92555b321ad34/candidate-5.rs:194:13\n    |\n194 |             assert forall|i: int| 0 <= i < a1.len() implies a1[i] == b1.subrange(\n    |             ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-guardfix24-r3/mcts/82d92555b321ad34/candidate-5.rs:194:61\n    |\n194 |             assert forall|i: int| 0 <= i < a1.len() implies a1[i] == b1.subrange(\n    |                                                             ^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-guardfix24-r3/mcts/82d92555b321ad34/candidate-5.rs:194:13\n    |\n194 |             assert forall|i: int| 0 <= i < a1.len() implies a1[i] == b1.subrange(\n    |             ^^^^^^\n\n",
+    "verified": 1,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

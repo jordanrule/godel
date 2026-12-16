@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "48bf5bbbd19cb4e28b80ce0e40ef2fa132099ce14df2acdc1d782ab745d6d05d",
+  "parent_sha256": "16518c04fdddd6cd7d15edef83b52623c7765169346f5f64d2b0fbefdb87b355",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-4.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-4.rs:137:17\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n137 |         let s = self.ghost_serialize();\n    |                 ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-4.rs:138:17\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n138 |         let o = other.ghost_serialize();\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-4.rs:140:17\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n140 |         let a = self.0.ghost_serialize();\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-4.rs:148:50\n    |\n148 |         assert forall|x: int| 0 <= x < n implies s[x] == o.subrange(0, n)[x] by {\n    |                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-4.rs:171:24\n    |\n171 |                 assert(self.1.view_equal(&other.1));\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-4.rs:148:9\n    |\n148 |         assert forall|x: int| 0 <= x < n implies s[x] == o.subrange(0, n)[x] by {\n    |         ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-4.rs:148:50\n    |\n148 |         assert forall|x: int| 0 <= x < n implies s[x] == o.subrange(0, n)[x] by {\n    |                                                  ^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-4.rs:154:13\n    |\n154 |             assert forall|x: int| 0 <= x < n implies s[x] == o.subrange(0, n)[x] by {}\n    |             ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-4.rs:154:54\n    |\n154 |             assert forall|x: int| 0 <= x < n implies s[x] == o.subrange(0, n)[x] by {}\n    |                                                      ^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-4.rs:158:17\n    |\n158 |                 assert forall|x: int| 0 <= x < la implies a[x] == b.subrange(0, la)[x] by {\n    |                 ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-4.rs:158:59\n    |\n158 |                 assert forall|x: int| 0 <= x < la implies a[x] == b.subrange(0, la)[x] by {\n    |                                                           ^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-4.rs:184:17\n    |\n184 |                 assert forall|x: int| 0 <= x < lb implies b[x] == a.subrange(0, lb)[x] by {\n    |                 ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-4.rs:184:59\n    |\n184 |                 assert forall|x: int| 0 <= x < lb implies b[x] == a.subrange(0, lb)[x] by {\n    |                                                           ^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-guardfix24-r1/mcts/82d92555b321ad34/candidate-4.rs:184:17\n    |\n184 |                 assert forall|x: int| 0 <= x < lb implies b[x] == a.subrange(0, lb)[x] by {\n    |                 ^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

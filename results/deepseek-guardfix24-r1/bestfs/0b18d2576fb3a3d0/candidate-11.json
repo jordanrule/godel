@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "600f7618a2646389b0a896c35cc7a91f6f60dc07cda3af391d0c091f224718bc",
+  "parent_sha256": "4d9c6a31d03b9a05563a48a274a5d9f9f696c8dd772bf920ccef1392045d9a2a",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `lemma_cmessage_view_equal_implies_view_eq` is defined multiple times\n   --> results/deepseek-guardfix24-r1/bestfs/0b18d2576fb3a3d0/candidate-11.rs:549:7\n    |\n491 |   proof fn lemma_cmessage_view_equal_implies_view_eq(x: &CMessage, y: &CMessage)\n    |  _______-\n492 | |     requires\n493 | |         x.view_equal(y),\n494 | |     ensures\n...   |\n547 | | }\n    | |_- previous definition of the value `lemma_cmessage_view_equal_implies_view_eq` here\n548 |\n549 |   proof fn lemma_cmessage_view_equal_implies_view_eq(x: &CMessage, y: &CMessage)\n    |  _______^\n550 | |     requires\n551 | |         x.view_equal(y),\n552 | |     ensures\n...   |\n605 | | }\n    | |_^ `lemma_cmessage_view_equal_implies_view_eq` redefined here\n    |\n    = note: `lemma_cmessage_view_equal_implies_view_eq` must be defined only once in the value namespace of this module\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|the name `lemma_cmessage_view_equal_implies_view_eq` is defined multiple times"
+}
