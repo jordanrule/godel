@@ -1,0 +1,85 @@
+{
+  "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert",
+  "family": "IronKV",
+  "method": "mcts",
+  "solved": true,
+  "status": "solved",
+  "calls": 16,
+  "output_tokens": 20289,
+  "verifier_calls": 9,
+  "seconds": 184.5823718749998,
+  "roles": {
+    "planner": {
+      "calls": 7,
+      "prompt_tokens": 11063,
+      "completion_tokens": 11418,
+      "reasoning_tokens": 9652,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 9,
+      "prompt_tokens": 14464,
+      "completion_tokens": 8871,
+      "reasoning_tokens": 8012,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 3,
+    "compiler_failed": 5,
+    "unsafe_edit": 1,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 5,
+    "unsafe_edit": 1,
+    "proof_failed": 2,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_set_map_insert_commute` in this scope": 2,
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`": 3,
+    "unsafe_edit:": 1,
+    "proof_failed:aborting due to 1 previous error|assertion failed": 2,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 10,
+    "iteration": 3,
+    "context": 7,
+    "model_call": 16,
+    "expansion": 7,
+    "proposal": 9,
+    "backpropagation": 3
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 9,
+    "expanded_states": 7,
+    "max_depth": 3,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 6,
+    "first_solve": {
+      "iteration": 3,
+      "calls": 16,
+      "verifier_calls": 9,
+      "candidate_index": 9,
+      "seconds": 184.5821848730002
+    }
+  }
+}

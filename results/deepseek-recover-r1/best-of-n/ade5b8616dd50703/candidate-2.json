@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "e0518364eb2a9a4d471a6c6dc5760075b1062d2b3b34d732517f78b0ed808939",
+  "parent_sha256": "d0c7d5a21be26d12e499cb8e41c81479be69370f498e0c0a878a85d9cdededc1",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 3 verified, 0 errors\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-recover-r1/best-of-n/ade5b8616dd50703/candidate-2.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-recover-r1/best-of-n/ade5b8616dd50703/candidate-2.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-recover-r1/best-of-n/ade5b8616dd50703/candidate-2.rs:70:33\n   |\n70 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-recover-r1/best-of-n/ade5b8616dd50703/candidate-2.rs:72:63\n   |\n72 |             assert(rids[rids_end - 1] == bools[bools_end - 1].get_Some_0());\n   |                                                               ^^^^^^^^^^\n\nwarning: 4 warnings emitted\n\n",
+    "verified": 3,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

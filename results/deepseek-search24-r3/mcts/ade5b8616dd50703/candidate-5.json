@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "09e60b810b37d9cf1bb52d582f9fde9863da0329cb221b6206914c817c59dddc",
+  "parent_sha256": "454e0f51612c42e48df3daad4b6c8204d3f1ef062f5fa4dae24cf26d7f2cbe9d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `lemma_push_none_prefix` is defined multiple times\n  --> results/deepseek-search24-r3/mcts/ade5b8616dd50703/candidate-5.rs:64:7\n   |\n41 |   proof fn lemma_push_none_prefix(\n   |  _______-\n42 | |     bools: Seq<Option<ReqId>>,\n43 | |     n: nat,\n...  |\n62 | | }\n   | |_- previous definition of the value `lemma_push_none_prefix` here\n63 |\n64 |   proof fn lemma_push_none_prefix(\n   |  _______^\n65 | |     bools: Seq<Option<ReqId>>,\n66 | |     n: nat,\n...  |\n85 | | }\n   | |_^ `lemma_push_none_prefix` redefined here\n   |\n   = note: `lemma_push_none_prefix` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_push_none_prefix` is defined multiple times\n   --> results/deepseek-search24-r3/mcts/ade5b8616dd50703/candidate-5.rs:87:7\n    |\n41  |   proof fn lemma_push_none_prefix(\n    |  _______-\n42  | |     bools: Seq<Option<ReqId>>,\n43  | |     n: nat,\n...   |\n62  | | }\n    | |_- previous definition of the value `lemma_push_none_prefix` here\n...\n87  |   proof fn lemma_push_none_prefix(\n    |  _______^\n88  | |     bools: Seq<Option<ReqId>>,\n89  | |     n: nat,\n...   |\n108 | | }\n    | |_^ `lemma_push_none_prefix` redefined here\n    |\n    = note: `lemma_push_none_prefix` must be defined only once in the value namespace of this module\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|the name `lemma_push_none_prefix` is defined multiple times"
+}

@@ -1,0 +1,54 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "8812e275d76bb54c18eb5faccbef3f1f542c59c9a97bd2feec68ecef13dbcb09",
+  "parent_sha256": "03e2e90ea6c87775ad8887699172b388606876338519aa406712897186b6f09f",
+  "status": "helper_verified",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 1 verified, 0 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\n",
+    "verified": 1,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "helper_verified:"
+}

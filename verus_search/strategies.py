@@ -202,20 +202,21 @@ def prove_helper(session, base, helper, retry_rejected):
     extension_base = session.directory / "extension-base.rs"
     extension_base.write_text(base.source)
     fresh = replace(base, chunk=None)
-    state, instruction = fresh, helper_instruction(helper)
+    parent, instruction, state = fresh, helper_instruction(helper), None
     for _ in range(session.limits.repairs + 1):
         session.iteration("integration")
-        state = session.propose(state, instruction, helper=helper["name"],
+        state = session.propose(parent, instruction, helper=helper["name"],
                                 extension_base=extension_base)
         if state.status == "helper_verified":
             return state
+        parent = state
         if not state.expandable:
             if not retry_rejected:
                 return state
             session.event({"kind": "helper_retry", "name": helper["name"], "status": state.status})
             instruction = (helper_instruction(helper) + "\nThe previous reply was rejected ("
                            + state.status + "): " + state.feedback[:600])
-            state = fresh
+            parent = fresh  # retry from the frozen base; never return the base itself
     return state
 
 

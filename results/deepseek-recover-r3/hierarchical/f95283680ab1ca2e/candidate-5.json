@@ -1,0 +1,56 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "2769eeafd923114136d2445466e53837fdeef229a2dd15495a71cfcbf48be668",
+  "parent_sha256": "54dfd8dfbfbb30a6e19c3b550f115077bf474efd120db258afe03eb67a778d0d",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_2",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 5,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "note: verifying root module (selected functions)\n\nerror: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n   --> results/deepseek-recover-r3/hierarchical/f95283680ab1ca2e/candidate-5.rs:198:17\n    |\n198 |         let j = choose |j: nat| q.satisfied_by(ex.suffix(i + j));\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error"
+}

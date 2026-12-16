@@ -1,0 +1,78 @@
+{
+  "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert",
+  "family": "IronKV",
+  "method": "hierarchical",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 6,
+  "output_tokens": 16234,
+  "verifier_calls": 4,
+  "seconds": 221.34809366599984,
+  "roles": {
+    "planner": {
+      "calls": 2,
+      "prompt_tokens": 3211,
+      "completion_tokens": 5480,
+      "reasoning_tokens": 5071,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 4,
+      "prompt_tokens": 6557,
+      "completion_tokens": 10754,
+      "reasoning_tokens": 10185,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 6,
+    "output_tokens": 48000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 8,
+    "seconds": 1800,
+    "branches": 3,
+    "depth": 3,
+    "repairs": 1,
+    "rollout_depth": 1,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "compiler_failed": 1,
+    "helper_verified": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 1,
+    "proof_failed": 1,
+    "helper_verified": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`": 1,
+    "proof_failed:aborting due to 1 previous error|assertion failed": 1,
+    "helper_verified:": 1
+  },
+  "event_counts": {
+    "candidate": 4,
+    "context": 3,
+    "model_call": 6,
+    "hierarchy_plan": 2,
+    "iteration": 6,
+    "proposal": 5,
+    "unproved_subgoal": 1,
+    "invalid_candidate": 1,
+    "helper_retry": 1,
+    "proved_subgoal": 1
+  },
+  "search": {
+    "iterations": 6,
+    "proposals": 5,
+    "expanded_states": 0,
+    "max_depth": 2,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

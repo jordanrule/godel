@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "508322cb973ed8952a282b4291ac41a48a840e9116394d194c092dea1b86e903",
+  "parent_sha256": "dacdbc5c4fa87b160cab224752a71a0b695f10647e06377427ae199b4ea5e29d",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/restart-repair/a3a07d328c2876b3/candidate-6.rs:82:18\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                  ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/restart-repair/a3a07d328c2876b3/candidate-6.rs:82:39\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                       ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/restart-repair/a3a07d328c2876b3/candidate-6.rs:82:62\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                                              ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/restart-repair/a3a07d328c2876b3/candidate-6.rs:82:84\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                                                                    ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/restart-repair/a3a07d328c2876b3/candidate-6.rs:83:23\n   |\n83 |             && self.k.get_Some_0().cmp_spec(other.k.get_Some_0()).lt())\n   |                       ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/restart-repair/a3a07d328c2876b3/candidate-6.rs:83:53\n   |\n83 |             && self.k.get_Some_0().cmp_spec(other.k.get_Some_0()).lt())\n   |                                                     ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-search24-r1/restart-repair/a3a07d328c2876b3/candidate-6.rs:96:17\n   |\n96 |         &self.k.get_Some_0()\n   |                 ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-search24-r1/restart-repair/a3a07d328c2876b3/candidate-6.rs:100:16\n    |\n100 |         self.k.is_None()\n    |                ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-search24-r1/restart-repair/a3a07d328c2876b3/candidate-6.rs:267:45\n    |\n267 | ...                   if ki.k.is_Some() && *ki.get() == k {\n    |                               ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-search24-r1/restart-repair/a3a07d328c2876b3/candidate-6.rs:308:45\n    |\n308 | ...                   if ki.k.is_Some() && *ki.get() == k {\n    |                               ^^^^^^^\n\nerror: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n   --> results/deepseek-search24-r1/restart-repair/a3a07d328c2876b3/candidate-6.rs:261:29\n    |\n261 | ...                   assert forall|ki: KeyIterator<K>|\n    |                       ^^^^^^\n\nerror: aborting due to 1 previous error; 10 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error; 10 warnings emitted"
+}

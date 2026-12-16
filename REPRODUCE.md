@@ -54,7 +54,9 @@ Run configs:
 
 | Config | Profile | Budget |
 |---|---|---|
-| `configs/deepseek-v4.1-flash.json` (default) | DeepSeek | 6 calls, 8,000 tokens per call, reasoning included |
+| `configs/deepseek-v4.1-flash-recover.json` (default) | DeepSeek | 6 calls, 8,000 tokens per call, reasoning included; `truncation_recovery` and `hierarchy_replan` on |
+| `configs/deepseek-v4.1-flash-recover-24.json` | DeepSeek | the same at 24 calls |
+| `configs/deepseek-v4.1-flash.json` | DeepSeek | 6 calls, no features (the `deepseek-methods` run) |
 | `configs/deepseek-v4.1-flash-24.json` | DeepSeek | 24 calls |
 | `configs/screen/<model>-6.json` | the screened model | 6 calls, matched across models |
 | `configs/screen/<model>-24.json` | the screened model | 24 calls, matched across models |
@@ -124,7 +126,7 @@ index, always write to a **new** directory:
 ```bash
 python3 -m verus_search select --per-family 6 --stratify-length \
   --seed <new-seed> --out data/<new-selection>
-python3 -m verus_search index --config configs/deepseek-v4.1-flash.json \
+python3 -m verus_search index --config configs/deepseek-v4.1-flash-recover.json \
   --out data/<new-library>
 ```
 
@@ -134,9 +136,9 @@ not a held-out set.
 ## 4. Running methods
 
 ```bash
-python3 -m verus_search doctor --config configs/deepseek-v4.1-flash.json
+python3 -m verus_search doctor --config configs/deepseek-v4.1-flash-recover.json
 python3 -m unittest discover -s tests -v
-python3 -u -m verus_search run --config configs/deepseek-v4.1-flash.json \
+python3 -u -m verus_search run --config configs/deepseek-v4.1-flash-recover.json \
   --selection data/dev18 --out results/<new-run-name>-r1 --repeat 1 \
   --methods direct restart-repair best-of-n bestfs mcts hierarchical template-search
 ```
@@ -213,7 +215,23 @@ conditional on earlier additions.
   failure-class-specific repairs.
 - **Hierarchical:** plan acyclic helper lemmas, prove each with
   `--verify-root --verify-function godel_subgoal_N`, freeze established helper
-  ASTs, then integrate and verify the unrestricted original file.
+  ASTs, then integrate and verify the unrestricted original file. With the
+  `hierarchy_replan` feature, a rejected helper reply is retried from the
+  frozen base with the rejection reason. A helper that cannot be proved, or a
+  failed assembly, leads to a new plan instead of ending the search. Proved
+  helpers stay frozen, and the planner sees them and the earlier failures. There
+  are at most `branches` planning rounds within the call budget.
+
+Run features (`features` in a config; part of the comparison key):
+
+| Feature | Effect |
+|---|---|
+| `truncation_recovery` | A reply cut off at `max_tokens` by a reasoning profile is kept and counted, then retried once with reasoning disabled (`reasoning: {"enabled": false}`), which is the only reduction the DeepSeek endpoint honoured (low effort and a 1,000-token budget both still ran to the cap). The retry is a real model call against the same budgets. |
+| `hierarchy_replan` | Hierarchical retries rejected helpers and replans as described above. |
+| `compiler_feedback`, `ast_context`, `typed_retrieval`, `adaptive_restarts` | Ladder components (section 4). |
+
+Connection resets are retried like rate limits and 5xx responses: they are not
+counted as model calls, and they are logged under `client.retries`.
 - **Template search / typed library:** model-free arms that enumerate vstd
   broadcast-hint templates or type-compatible lemma calls. They are separate
   arms, never a hidden pre-solve for other methods.
@@ -244,6 +262,34 @@ trajectory SVGs (linked from `traces.md`). Each task directory keeps raw
 candidates, prompts and responses, diagnostics, timestamped `events.jsonl` and
 `summary.json`. `proof.rs` exists only for a full-file success, and
 `search.first_solve` is null for unsolved tasks.
+
+### Obligation types and the step ledger
+
+```bash
+python3 -m verus_search label --selection data/dev18 --out data/dev18-obligations
+python3 -m verus_search report --runs results/<run>-r1 results/<run>-r2 results/<run>-r3 \
+  --labels data/dev18-obligations --out results/<run>-combined
+python3 -m verus_search steps --runs results/<run>-r1 results/<run>-r2 results/<run>-r3 \
+  --labels data/dev18-obligations --out results/<run>-steps
+```
+
+`label` assigns each task one obligation type, chosen by ordered rules over the
+target's signature and contract only. The types are temporal/liveness, invariant
+preservation, marshalling, collection lemma and arithmetic. Each label records
+the rule that matched. `data/dev18-obligations` was frozen before the runs that
+use it. `report --labels` adds a method × obligation-type table.
+
+`steps` writes `steps.jsonl`, one row per generated candidate the guard or
+verifier judged, with these fields:
+
+- task, family, obligation type and method
+- parent, depth, phase and instruction
+- outcome and diagnostic categories
+- whether the candidate lies on the path to a verified full-file solve
+- for verified helper lemmas, their statement and proof text
+
+The ledger is evidence for studying step reuse. No search reads it, and feeding
+solved steps back into benchmark tasks would be answer harvesting.
 
 Policy iterations differ by method: BestFS frontier expansions, MCTS
 tree/rollout cycles, Best-of-N restarts, hierarchical helper attempts, and

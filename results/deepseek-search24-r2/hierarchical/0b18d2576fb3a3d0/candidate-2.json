@@ -1,0 +1,54 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "f1774679052354cf094429ace74871367619166eac73f2cd1292a00ea4418b2b",
+  "parent_sha256": "80d9659f097c201092ccb143dcc75a90b5e8f5b5305d2f85bdfea6539ca85cad",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0282]: type annotations needed\n   --> results/deepseek-search24-r2/hierarchical/0b18d2576fb3a3d0/candidate-2.rs:528:28\n    |\n528 |             assert(fa.0 == None);\n    |                            ^^^^ cannot infer type of the type parameter `T` declared on the enum `Option`\n    |\nhelp: consider specifying the generic argument\n    |\n528 |             assert(fa.0 == None::<T>);\n    |                                +++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|type annotations needed"
+}

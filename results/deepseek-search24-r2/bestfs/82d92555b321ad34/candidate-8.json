@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "f90f93645836428b29cdf32a6056a4cf0f5c5237f4493ca2637777d91878f34c",
+  "parent_sha256": "94a419cd63e693c097bfbafdb54a72fd63e9d984ec4e736e57dc48a57aedaed3",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/deepseek-search24-r2/bestfs/82d92555b321ad34/candidate-8.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-search24-r2/bestfs/82d92555b321ad34/candidate-8.rs:139:20\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n139 |             assert(self.0.ghost_serialize() == other.0.ghost_serialize());\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: precondition not satisfied\n   --> results/deepseek-search24-r2/bestfs/82d92555b321ad34/candidate-8.rs:160:13\n    |\n31  |             self.ghost_serialize().len() <= other.ghost_serialize().len(),\n    |             ------------------------------------------------------------- failed precondition\n...\n160 |             self.0.lemma_serialization_is_not_a_prefix_of(&other.0);\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-search24-r2/bestfs/82d92555b321ad34/candidate-8.rs:161:20\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n161 |             assert(self.0.ghost_serialize().len() <= other.0.ghost_serialize().len());\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-search24-r2/bestfs/82d92555b321ad34/candidate-8.rs:161:20\n    |\n161 |             assert(self.0.ghost_serialize().len() <= other.0.ghost_serialize().len());\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/deepseek-search24-r2/bestfs/82d92555b321ad34/candidate-8.rs:161:54\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n161 |             assert(self.0.ghost_serialize().len() <= other.0.ghost_serialize().len());\n    |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed|precondition not satisfied"
+}

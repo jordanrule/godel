@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "d47d3db7d00db073041a803767da011e74b4f15597c82653e86d430ee3ac00b3",
+  "parent_sha256": "6ac708b91f576bfb5576654784fe47fd1c21666708a8182b444149a3646cc81f",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nnote: recommendation not met\n   --> results/deepseek-recover-r2/hierarchical/abcbea2b55cc3e1c/candidate-1.rs:126:9\n    |\n63  |     recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                 ---------------------------------------------- recommendation not met\n...\n126 |         LogRangeMatchesQueue(queue, log, queueIndex + 1, lower + 1, upper, nodeId, updates1),\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-recover-r2/hierarchical/abcbea2b55cc3e1c/candidate-1.rs:144:16\n    |\n144 |           assert(LogRangeMatchesQueue(\n    |  ________________^\n145 | |             queue,\n146 | |             log,\n147 | |             queueIndex + 1,\n...   |\n151 | |             updates2,\n152 | |         ));\n    | |_________^ assertion failed\n\nnote: recommendation not met\n   --> results/deepseek-recover-r2/hierarchical/abcbea2b55cc3e1c/candidate-1.rs:144:16\n    |\n63  |       recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);\n    |                                                   ---------------------------------------------- recommendation not met\n...\n144 |           assert(LogRangeMatchesQueue(\n    |  ________________^\n145 | |             queue,\n146 | |             log,\n147 | |             queueIndex + 1,\n...   |\n151 | |             updates2,\n152 | |         ));\n    | |_________^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

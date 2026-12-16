@@ -1,0 +1,125 @@
+# Distributed-systems Verus proof search
+
+**Development results, not a held-out benchmark reproduction.**
+All selected tasks remain in the denominator, including unsupported, context-limited, already-verified, timed-out, and inference-error tasks. Only original full-file AST-guarded Verus passes with nonzero obligations count. Helper-only passes do not.
+Sequential repair/search success is not independent pass@k. Model pretraining contamination is unknown. Different model profiles are separate role ablations.
+
+| Run / method | Solved / selected | Calls | Output tokens | Verifier calls | Seconds |
+|---|---:|---:|---:|---:|---:|
+| deepseek-recover-r3 / direct | 5/18 | 21 | 67555 | 30 | 930.5 |
+| deepseek-recover-r3 / restart-repair | 8/18 | 57 | 218985 | 46 | 2723.0 |
+| deepseek-recover-r3 / best-of-n | 8/18 | 69 | 224088 | 43 | 2859.1 |
+| deepseek-recover-r3 / bestfs | 5/18 | 74 | 222818 | 43 | 2953.0 |
+| deepseek-recover-r3 / mcts | 7/18 | 70 | 188901 | 39 | 2468.6 |
+| deepseek-recover-r3 / hierarchical | 4/18 | 90 | 266381 | 50 | 3309.4 |
+
+## Model roles
+
+| Run | Role | Model ID | Serving | Context |
+|---|---|---|---|---:|
+| deepseek-recover-r3 | planner | deepseek-ai/DeepSeek-V4.1-Flash-1214 | openrouter: deepinfra/fp8 (quantization fp8, seed honored True) | 1048576 |
+| deepseek-recover-r3 | coder | deepseek-ai/DeepSeek-V4.1-Flash-1214 | openrouter: deepinfra/fp8 (quantization fp8, seed honored True) | 1048576 |
+
+## Per-role model work
+
+| Run / method | Role | Calls | Prompt tokens | Output tokens | Of which reasoning | Unknown-usage reservations |
+|---|---|---:|---:|---:|---:|---:|
+| deepseek-recover-r3 / direct | planner | 0 | 0 | 0 | 0 | 0 |
+| deepseek-recover-r3 / direct | coder | 21 | 57676 | 67555 | 60792 | 0 |
+| deepseek-recover-r3 / restart-repair | planner | 0 | 0 | 0 | 0 | 0 |
+| deepseek-recover-r3 / restart-repair | coder | 57 | 171032 | 218985 | 196196 | 0 |
+| deepseek-recover-r3 / best-of-n | planner | 16 | 42078 | 29871 | 25585 | 0 |
+| deepseek-recover-r3 / best-of-n | coder | 53 | 157581 | 194217 | 167607 | 0 |
+| deepseek-recover-r3 / bestfs | planner | 21 | 53513 | 31109 | 25604 | 0 |
+| deepseek-recover-r3 / bestfs | coder | 53 | 161778 | 191709 | 174186 | 0 |
+| deepseek-recover-r3 / mcts | planner | 25 | 71244 | 34148 | 27931 | 0 |
+| deepseek-recover-r3 / mcts | coder | 45 | 130806 | 154753 | 134054 | 0 |
+| deepseek-recover-r3 / hierarchical | planner | 29 | 85266 | 94471 | 81903 | 0 |
+| deepseek-recover-r3 / hierarchical | coder | 61 | 183844 | 171910 | 151830 | 0 |
+
+| Run / method | Family | Solved / selected |
+|---|---|---:|
+| deepseek-recover-r3 / direct | Anvil | 2/6 |
+| deepseek-recover-r3 / direct | IronKV | 1/6 |
+| deepseek-recover-r3 / direct | NodeReplication | 2/6 |
+| deepseek-recover-r3 / restart-repair | Anvil | 3/6 |
+| deepseek-recover-r3 / restart-repair | IronKV | 2/6 |
+| deepseek-recover-r3 / restart-repair | NodeReplication | 3/6 |
+| deepseek-recover-r3 / best-of-n | Anvil | 3/6 |
+| deepseek-recover-r3 / best-of-n | IronKV | 2/6 |
+| deepseek-recover-r3 / best-of-n | NodeReplication | 3/6 |
+| deepseek-recover-r3 / bestfs | Anvil | 3/6 |
+| deepseek-recover-r3 / bestfs | IronKV | 0/6 |
+| deepseek-recover-r3 / bestfs | NodeReplication | 2/6 |
+| deepseek-recover-r3 / mcts | Anvil | 3/6 |
+| deepseek-recover-r3 / mcts | IronKV | 1/6 |
+| deepseek-recover-r3 / mcts | NodeReplication | 3/6 |
+| deepseek-recover-r3 / hierarchical | Anvil | 2/6 |
+| deepseek-recover-r3 / hierarchical | IronKV | 0/6 |
+| deepseek-recover-r3 / hierarchical | NodeReplication | 2/6 |
+
+## Failures and coverage
+
+- deepseek-recover-r3 / direct: `{"context_limit": 2, "solved": 5, "unsolved": 11}`
+  Candidate outcomes: `{"compiler_failed": 6, "proof_failed": 19, "syntax_failed": 1, "unsafe_edit": 3, "verified": 5}`
+- deepseek-recover-r3 / restart-repair: `{"context_limit": 2, "model_budget": 4, "solved": 8, "unsolved": 4}`
+  Candidate outcomes: `{"compiler_failed": 14, "proof_failed": 24, "syntax_failed": 1, "unsafe_edit": 14, "verified": 8}`
+- deepseek-recover-r3 / best-of-n: `{"context_limit": 2, "invalid_candidate": 1, "model_budget": 3, "solved": 8, "unsolved": 4}`
+  Candidate outcomes: `{"compiler_failed": 16, "proof_failed": 19, "unsafe_edit": 13, "verified": 8}`
+- deepseek-recover-r3 / bestfs: `{"context_limit": 2, "invalid_candidate": 1, "model_budget": 8, "solved": 5, "unsolved": 2}`
+  Candidate outcomes: `{"compiler_failed": 11, "proof_failed": 27, "syntax_failed": 1, "unsafe_edit": 12, "verified": 5}`
+- deepseek-recover-r3 / mcts: `{"context_limit": 2, "model_budget": 5, "solved": 7, "unsolved": 4}`
+  Candidate outcomes: `{"compiler_failed": 10, "proof_failed": 22, "unsafe_edit": 14, "verified": 7}`
+- deepseek-recover-r3 / hierarchical: `{"context_limit": 2, "model_budget": 12, "solved": 4}`
+  Candidate outcomes: `{"compiler_failed": 11, "helper_verified": 12, "proof_failed": 23, "syntax_failed": 1, "unsafe_edit": 13, "verified": 4}`
+
+## Generated candidate validity
+
+Original-input checks are excluded. Logical checks include proof failures, full/helper successes, and verifier timeouts, not compiler/parse/integrity failures. This is pipeline validity, not partial proof credit.
+
+| Method | Unique generated checked | Reached logical verification | Percent | Duplicates |
+|---|---:|---:|---:|---:|
+| direct | 16 | 7 | 43.8% | 0 |
+| restart-repair | 43 | 15 | 34.9% | 1 |
+| best-of-n | 38 | 10 | 26.3% | 3 |
+| bestfs | 38 | 15 | 39.5% | 1 |
+| mcts | 35 | 12 | 34.3% | 3 |
+| hierarchical | 46 | 22 | 47.8% | 3 |
+
+Task wall-budget exhaustion (`wall_time`) is distinct from a request timeout before the task deadline (`request_timeout`) and other inference failures. Failed generations retain conservative token reservations when usage is unknown; admission timeouts and provider context rejections reserve zero generated tokens. No timed-out generation is silently retried.
+
+## Sampling and serving
+
+- deepseek-recover-r3: equal-family, equal-length-tertile development sample; workers=6, inference concurrency=6.
+Family-balanced samples describe this development selection, not the task-weighted full-pool success rate. Context-limited tasks remain selected.
+
+## Coverage of the original distributed-system pool
+
+- Anvil: 6/167 selected.
+- IronKV: 6/118 selected.
+- NodeReplication: 6/29 selected.
+
+## Plots
+
+![solved_percent](solved_percent.svg)
+![solve-calls](solve-calls.svg)
+![search-work](search-work.svg)
+![calls](calls.svg)
+![output_tokens](output_tokens.svg)
+![verifier_calls](verifier_calls.svg)
+![seconds](seconds.svg)
+
+## Search behavior
+
+Policy iterations have different units: BestFS frontier expansions, MCTS selection/expansion/rollout cycles, best-of-N restarts, hierarchical helper/integration attempts, or typed-library candidates. Compare model and verifier calls for a common cost axis. Branch work counts extra proposal attempts from a previously proposed source, including duplicates/invalid outputs; it is not the number of unique verified children.
+
+[Per-task search trajectory diagrams](traces.md)
+
+| Method | Iterations | Proposals | Extra sibling attempts | Max depth | Max fan-out |
+|---|---:|---:|---:|---:|---:|
+| direct | 18 | 18 | 0 | 1 | 1 |
+| restart-repair | 38 | 50 | 20 | 2 | 3 |
+| best-of-n | 34 | 46 | 18 | 2 | 3 |
+| bestfs | 26 | 48 | 27 | 2 | 3 |
+| mcts | 36 | 42 | 17 | 2 | 3 |
+| hierarchical | 92 | 64 | 26 | 5 | 4 |

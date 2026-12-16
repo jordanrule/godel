@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "cee3bc793000d407323f398cc87a98e9e558f0d135938c2c7515e73eda72dc4d",
+  "parent_sha256": "bd0dbe35420ed8269a22afcbea28cc1473a2cd0fcf242a6f0ff28cf2ba6852cd",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 6 verified, 0 errors\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-recover-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-recover-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-recover-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:82:31\n   |\n82 |         if bools[last as int].is_Some() {\n   |                               ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-recover-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:84:61\n   |\n84 |             assert(rids[rids_end - 1] == bools[last as int].get_Some_0());\n   |                                                             ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-recover-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:103:58\n    |\n103 |             assert(bools.push(Option::None)[last as int].is_Some());\n    |                                                          ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-recover-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:105:58\n    |\n105 |                 == bools.push(Option::None)[last as int].get_Some_0());\n    |                                                          ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-recover-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:133:59\n    |\n133 |             assert(!bools.push(Option::None)[last as int].is_Some());\n    |                                                           ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-recover-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:186:31\n    |\n186 |         if bools[last as int].is_Some() {\n    |                               ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-recover-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:188:61\n    |\n188 |             assert(rids[rids_end - 1] == bools[last as int].get_Some_0());\n    |                                                             ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-recover-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:207:58\n    |\n207 |             assert(bools.push(Option::None)[last as int].is_Some());\n    |                                                          ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-recover-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:209:58\n    |\n209 |                 == bools.push(Option::None)[last as int].get_Some_0());\n    |                                                          ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-recover-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:237:59\n    |\n237 |             assert(!bools.push(Option::None)[last as int].is_Some());\n    |                                                           ^^^^^^^\n\nwarning: 12 warnings emitted\n\n",
+    "verified": 6,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

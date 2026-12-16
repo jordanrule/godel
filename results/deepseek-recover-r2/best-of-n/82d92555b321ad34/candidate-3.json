@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "0c548e818a042a432641305e81e0940b5984f5445634e8815efbb63603b19ed9",
+  "parent_sha256": "dc90c9a3c9fb652dd22cdaa93d1a9fcb7cc760a714e5ef4786de8b74487f904b",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 1 verified, 0 errors\n",
+    "stderr": "note: automatically chose triggers for this expression:\n   --> results/deepseek-recover-r2/best-of-n/82d92555b321ad34/candidate-3.rs:158:13\n    |\n158 |             assert forall|i: int|\n    |             ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-recover-r2/best-of-n/82d92555b321ad34/candidate-3.rs:159:50\n    |\n159 |                 0 <= i < s1.len() as int implies s1[i] == o1.subrange(\n    |                                                  ^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-recover-r2/best-of-n/82d92555b321ad34/candidate-3.rs:188:17\n    |\n188 |                 assert forall|i: int|\n    |                 ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-recover-r2/best-of-n/82d92555b321ad34/candidate-3.rs:189:54\n    |\n189 |                     0 <= i < s0.len() as int implies s0[i] == o0.subrange(\n    |                                                      ^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-recover-r2/best-of-n/82d92555b321ad34/candidate-3.rs:218:17\n    |\n218 |                 assert forall|i: int|\n    |                 ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-recover-r2/best-of-n/82d92555b321ad34/candidate-3.rs:219:54\n    |\n219 |                     0 <= i < o0.len() as int implies o0[i] == s0.subrange(\n    |                                                      ^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-recover-r2/best-of-n/82d92555b321ad34/candidate-3.rs:218:17\n    |\n218 |                 assert forall|i: int|\n    |                 ^^^^^^\n\n",
+    "verified": 1,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

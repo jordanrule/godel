@@ -1,0 +1,61 @@
+{
+  "sources": [
+    {
+      "run": "deepseek-hier24-r1",
+      "results_sha256": "9d722ab75401a87663d676fb57a2981825323dac3eeb32ee5f974142c5076a24"
+    },
+    {
+      "run": "deepseek-hier24-r2",
+      "results_sha256": "1c8f7361eab0dac91547e1a40dcdbabebe7e1f96237b3805a11bf1d4d5631e3c"
+    },
+    {
+      "run": "deepseek-hier24-r3",
+      "results_sha256": "62a146c365fbf97c7ab6211b3654ea9f28dd39e955e813b01511765f001acfac"
+    }
+  ],
+  "labels": "data/dev18-obligations",
+  "steps": 381,
+  "statuses": {
+    "proof_failed": 17,
+    "helper_verified": 65,
+    "verified": 24,
+    "compiler_failed": 73,
+    "unsafe_edit": 197,
+    "syntax_failed": 5
+  },
+  "by_obligation_type": {
+    "arithmetic": {
+      "proof_failed": 7,
+      "helper_verified": 6,
+      "verified": 3
+    },
+    "collection lemma": {
+      "compiler_failed": 7,
+      "helper_verified": 34,
+      "verified": 12,
+      "unsafe_edit": 94,
+      "proof_failed": 1
+    },
+    "invariant preservation": {
+      "compiler_failed": 30,
+      "unsafe_edit": 25
+    },
+    "marshalling": {
+      "unsafe_edit": 78,
+      "helper_verified": 12,
+      "verified": 3,
+      "compiler_failed": 3
+    },
+    "temporal/liveness": {
+      "helper_verified": 13,
+      "verified": 6,
+      "compiler_failed": 33,
+      "proof_failed": 9,
+      "syntax_failed": 5
+    }
+  },
+  "solution_path_steps": 98,
+  "helpers_proved": 65,
+  "helpers_on_solution_path": 55,
+  "helper_statements_reproved_in_several_runs": 0
+}

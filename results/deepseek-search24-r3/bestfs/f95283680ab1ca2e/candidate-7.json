@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "2f98768bd31d7226e3204090ef98f8234e63fe54d32191bc8de7db2b51c438b4",
+  "parent_sha256": "4416ce9bdfb71126fc6d33d7b5f303fba6d52b68ed1acfe4df97620bd527c2e7",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 1 verified, 0 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-search24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:158:17\n    |\n158 |                 assert forall |idx: nat|\n    |                 ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-search24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:144:16\n    |\n144 |             if exists |j: nat| q.satisfied_by(ex.suffix(i).suffix(j)) {\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-search24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:144:47\n    |\n144 |             if exists |j: nat| q.satisfied_by(ex.suffix(i).suffix(j)) {\n    |                                               ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-search24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:202:17\n    |\n202 |                 assert forall |k: nat| p.satisfied_by(ex_i.suffix(k)) by {\n    |                 ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-search24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:202:55\n    |\n202 |                 assert forall |k: nat| p.satisfied_by(ex_i.suffix(k)) by {\n    |                                                       ^^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-search24-r3/bestfs/f95283680ab1ca2e/candidate-7.rs:202:17\n    |\n202 |                 assert forall |k: nat| p.satisfied_by(ex_i.suffix(k)) by {\n    |                 ^^^^^^\n\nwarning: 1 warning emitted\n\n",
+    "verified": 1,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

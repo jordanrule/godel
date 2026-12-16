@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "7228c86cfa04f1b0cf077ca91075e236ae9b232da90ca386d68f011fcef1490d",
+  "parent_sha256": "c524ad28af8f2c25f68aa2befe4347dc24c19eefd2fdbc43b988fb62c65a39ec",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `lemma_set_map_insert_membership` is defined multiple times\n  --> results/deepseek-search24-r1/hierarchical/0c005034988aff7a/candidate-7.rs:62:7\n   |\n14 |   proof fn lemma_set_map_insert_membership<A, B>(\n   |  _______-\n15 | |     s: Set<A>,\n16 | |     f: spec_fn(A) -> B,\n17 | |     x: A,\n...  |\n50 | |     };\n51 | | }\n   | |_- previous definition of the value `lemma_set_map_insert_membership` here\n...\n62 |   proof fn lemma_set_map_insert_membership<A, B>(\n   |  _______^\n63 | |     s: Set<A>,\n64 | |     f: spec_fn(A) -> B,\n65 | |     x: A,\n...  |\n73 | |     assert(s.insert(x).map(f).contains(y) <==> s.map(f).insert(f(x)).contains(y));\n74 | | }\n   | |_^ `lemma_set_map_insert_membership` redefined here\n   |\n   = note: `lemma_set_map_insert_membership` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_set_eq_from_membership` is defined multiple times\n  --> results/deepseek-search24-r1/hierarchical/0c005034988aff7a/candidate-7.rs:76:7\n   |\n53 |   proof fn lemma_set_eq_from_membership<A>(s: Set<A>, t: Set<A>)\n   |  _______-\n54 | |     requires\n55 | |         forall|a: A| s.contains(a) <==> t.contains(a),\n56 | |     ensures\n...  |\n59 | |     godel_subgoal_0(s, t);\n60 | | }\n   | |_- previous definition of the value `lemma_set_eq_from_membership` here\n...\n76 |   proof fn lemma_set_eq_from_membership<A>(s: Set<A>, t: Set<A>)\n   |  _______^\n77 | |     requires\n78 | |         forall|a: A| s.contains(a) <==> t.contains(a),\n79 | |     ensures\n...  |\n82 | |     godel_subgoal_0(s, t);\n83 | | }\n   | |_^ `lemma_set_eq_from_membership` redefined here\n   |\n   = note: `lemma_set_eq_from_membership` must be defined only once in the value namespace of this module\n\nerror[E0425]: cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`\n  --> results/deepseek-search24-r1/hierarchical/0c005034988aff7a/candidate-7.rs:71:20\n   |\n71 |     vstd::set_lib::lemma_set_map_insert_commute(s, x, f);\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::set_lib`\n\nerror: aborting due to 3 previous errors\n\nSome errors have detailed explanations: E0425, E0428.\nFor more information about an error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`|the name `lemma_set_eq_from_membership` is defined multiple times|the name `lemma_set_map_insert_membership` is defined multiple times"
+}

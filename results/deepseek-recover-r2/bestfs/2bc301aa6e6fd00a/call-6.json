@@ -1,0 +1,94 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nSystems-proof guidance: supplied spec definitions and lemma contracts are authoritative. Do not invent library functions or import paths. Library contracts are not automatic facts: a proof-function call requires proving its preconditions.\n\nAvailable vstd library contracts:\nvstd::arithmetic::div_mod: proof fn lemma_mod_mod (x : int , a : int , b : int) requires 0 < a , 0 < b , ensures 0 < a * b , (x % (a * b)) % a == x % a ,\nvstd::arithmetic::div_mod: proof fn lemma_mod_adds (a : int , b : int , d : int) requires 0 < d , ensures a % d + b % d == (a + b) % d + d * ((a % d + b % d) / d) , (a % d + b % d) < d ==> a % d + b % d == (a + b) % d ,\nvstd::arithmetic::div_mod: proof fn lemma_mod_neg_neg (x : int , d : int) requires 0 < d , ensures x % d == (x * (1 - d)) % d ,\nvstd::arithmetic::div_mod: proof fn lemma_mod_self_0 (m : int) requires m > 0 , ensures # [trigger] (m % m) == 0 ,\nvstd::arithmetic::div_mod: proof fn lemma_mod_subtraction (x : nat , s : nat , d : nat) requires 0 < d , 0 <= s <= x % d , ensures x % d - s % d == (x - s) % d as int ,\n\nFILE (complete target and transitive local dependencies; unrelated items may be explicitly omitted):\n```rust\nuse vstd::prelude::*;\n\nfn main() {}\n\npub type NodeId = nat;\npub type LogicalLogIdx = int;\n\nverus!{\n\n// File: constants.rs\npub open const LOG_SIZE: usize = 512 * 1024;\n\n// File: spec/cyclicbuffer.rs\n/// the value the alive but must have for the entry to be alive, this flips on wrap around\npub open spec fn log_entry_alive_value(logical: LogicalLogIdx, buffer_size: nat) -> bool\n    recommends\n        buffer_size == LOG_SIZE,\n{\n    ((logical / buffer_size as int) % 2) == 0\n}\n\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\n\n    reveal(log_entry_alive_value);\n    assert(((i + buffer_size as int) / buffer_size as int) == (i / buffer_size as int) + 1);\n    assert((((i / buffer_size as int) + 1) % 2) != ((i / buffer_size as int) % 2));\n    assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(\n        i + (buffer_size as int),\n        buffer_size,\n    ));\n\n}\n\n\n}\n\n```\n\nTARGET to prove (currently):\n```rust\npub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)\n    requires\n        buffer_size > 0,\n    ensures\n        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n{\n\n    reveal(log_entry_alive_value);\n    assert(((i + buffer_size as int) / buffer_size as int) == (i / buffer_size as int) + 1);\n    assert((((i / buffer_size as int) + 1) % 2) != ((i / buffer_size as int) % 2));\n    assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(\n        i + (buffer_size as int),\n        buffer_size,\n    ));\n\n}\n```\n\nVerifier feedback on the current file:\nverification results:: 1 verified, 1 errors\nnote: recommendation not met\n  --> results/deepseek-recover-r2/bestfs/2bc301aa6e6fd00a/candidate-1.rs:26:9\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-recover-r2/bestfs/2bc301aa6e6fd00a/candidate-1.rs:30:12\n   |\n30 |     assert(((i + buffer_size as int) / buffer_size as int) == (i / buffer_size as int) + 1);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/deepseek-recover-r2/bestfs/2bc301aa6e6fd00a/candidate-1.rs:32:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n32 |     assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-recover-r2/bestfs/2bc301aa6e6fd00a/candidate-1.rs:32:53\n   |\n17 |           buffer_size == LOG_SIZE,\n   |           ----------------------- recommendation not met\n...\n32 |       assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(\n   |  _____________________________________________________^\n33 | |         i + (buffer_size as int),\n34 | |         buffer_size,\n35 | |     ));\n   | |_____^\n\nerror: aborting due to 1 previous error\n\n\n\nINSTRUCTION: Replace the first quotient assertion with `assert(((i + buffer_size as int) / buffer_size as int) == (i / buffer_size as int) + 1) by { let d = buffer_size as int; assert(d > 0); assert(i == d * (i / d) + i % d); assert(0 <= i % d && i % d < d); assert(i + d == d * ((i / d) + 1) + i % d); }`.\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Call only functions with supplied declarations/contracts, using their exact types and preconditions. No prose.",
+  "response": {
+    "content": "```rust\n{\n    reveal(log_entry_alive_value);\n    assert(((i + buffer_size as int) / buffer_size as int) == (i / buffer_size as int) + 1) by {\n        let d = buffer_size as int;\n        assert(d > 0);\n        assert(i == d * (i / d) + i % d);\n        assert(0 <= i % d && i % d < d);\n        assert(i + d == d * ((i / d) + 1) + i % d);\n    }\n    assert((((i / buffer_size as int) + 1) % 2) != ((i / buffer_size as int) % 2));\n    assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(\n        i + (buffer_size as int),\n        buffer_size,\n    ));\n}\n```",
+    "reasoning_content": "We need answer exactly rust block. Need preserve target? Instruction replace first quotient assertion with by block. Need ensure proof works. Let's reason Verus arithmetic. Target body:\n\nreveal(log_entry_alive_value);\nassert(((i + buffer_size as int) / buffer_size as int) == (i / buffer_size as int) + 1) by { let d = buffer_size as int; assert(d > 0); assert(i == d * (i / d) + i % d); assert(0 <= i % d && i % d < d); assert(i + d == d * ((i / d) + 1) + i % d); }\nassert((((i / buffer_size as int) + 1) % 2) != ((i / buffer_size as int) % 2));\nassert(log_entry_alive_value...);\n\nWill Verus prove quotient from representation? Need integer division axioms. For i int, d>0, i == d*(i/d)+i%d and remainder range. Then i+d = d*(q+1)+r. To infer (i+d)/d = q+1, SMT div axioms should. likely yes. Then parity mod 2 differs for q and q+1. SMT can prove? For ints modulo 2, yes maybe. Need recommendation buffer_size == LOG_SIZE? Notes recommendation not met are warnings? Actually spec recommends buffer_size == LOG_SIZE. Calling spec fn outside recommend may generate recommendation note but not error. Feedback says note recommendation not met, not errors. Could avoid? Cannot change spec. Existing code calls with arbitrary buffer_size, recommendation note harmless. Maybe final assertion failure? Only one error quotient. Once fixed, others likely prove.\n\nNeed output statements only or helper+target. User specifically says replace first quotient assertion. So output body statements only, no signature? \"Either only the statements for TARGET's body (no signature)\" We should provide statements inside block. Exactly one ```rust block. Include reveal etc. Need syntax `let d = buffer_size as int;` in proof body allowed? Ghost let? In proof fn body, let is okay. They explicitly instruct. Use exact.\n\nPotential issue `assert(i == d * (i / d) + i % d);` for negative i? Euclidean division in Verus/SMT: Rust/SMT integer div trunc? Verus int division Euclidean? SMT div Euclidean? In SMT-LIB Int div is Euclidean? Actually div rounds toward negative infinity? Mod nonnegative for positive divisor. Verus uses Euclidean? The instruction guarantees. Let's follow.\n\nNeed include final assertion. Ensure no signature.",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2110,
+      "completion_tokens": 728,
+      "total_tokens": 2838,
+      "cost": 0.0002382968,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 1920,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0002382968,
+        "upstream_inference_prompt_cost": 2.42648e-05,
+        "upstream_inference_completions_cost": 0.000214032
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 543,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "raw": {
+      "id": "gen-1797375882-EBIbZuwnv0sE9jwEGGpS",
+      "object": "chat.completion",
+      "created": 1797375882,
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "provider": "DeepInfra",
+      "system_fingerprint": null,
+      "service_tier": "default",
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "```rust\n{\n    reveal(log_entry_alive_value);\n    assert(((i + buffer_size as int) / buffer_size as int) == (i / buffer_size as int) + 1) by {\n        let d = buffer_size as int;\n        assert(d > 0);\n        assert(i == d * (i / d) + i % d);\n        assert(0 <= i % d && i % d < d);\n        assert(i + d == d * ((i / d) + 1) + i % d);\n    }\n    assert((((i / buffer_size as int) + 1) % 2) != ((i / buffer_size as int) % 2));\n    assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(\n        i + (buffer_size as int),\n        buffer_size,\n    ));\n}\n```",
+            "refusal": null,
+            "reasoning": "We need answer exactly rust block. Need preserve target? Instruction replace first quotient assertion with by block. Need ensure proof works. Let's reason Verus arithmetic. Target body:\n\nreveal(log_entry_alive_value);\nassert(((i + buffer_size as int) / buffer_size as int) == (i / buffer_size as int) + 1) by { let d = buffer_size as int; assert(d > 0); assert(i == d * (i / d) + i % d); assert(0 <= i % d && i % d < d); assert(i + d == d * ((i / d) + 1) + i % d); }\nassert((((i / buffer_size as int) + 1) % 2) != ((i / buffer_size as int) % 2));\nassert(log_entry_alive_value...);\n\nWill Verus prove quotient from representation? Need integer division axioms. For i int, d>0, i == d*(i/d)+i%d and remainder range. Then i+d = d*(q+1)+r. To infer (i+d)/d = q+1, SMT div axioms should. likely yes. Then parity mod 2 differs for q and q+1. SMT can prove? For ints modulo 2, yes maybe. Need recommendation buffer_size == LOG_SIZE? Notes recommendation not met are warnings? Actually spec recommends buffer_size == LOG_SIZE. Calling spec fn outside recommend may generate recommendation note but not error. Feedback says note recommendation not met, not errors. Could avoid? Cannot change spec. Existing code calls with arbitrary buffer_size, recommendation note harmless. Maybe final assertion failure? Only one error quotient. Once fixed, others likely prove.\n\nNeed output statements only or helper+target. User specifically says replace first quotient assertion. So output body statements only, no signature? \"Either only the statements for TARGET's body (no signature)\" We should provide statements inside block. Exactly one ```rust block. Include reveal etc. Need syntax `let d = buffer_size as int;` in proof body allowed? Ghost let? In proof fn body, let is okay. They explicitly instruct. Use exact.\n\nPotential issue `assert(i == d * (i / d) + i % d);` for negative i? Euclidean division in Verus/SMT: Rust/SMT integer div trunc? Verus int division Euclidean? SMT div Euclidean? In SMT-LIB Int div is Euclidean? Actually div rounds toward negative infinity? Mod nonnegative for positive divisor. Verus uses Euclidean? The instruction guarantees. Let's follow.\n\nNeed include final assertion. Ensure no signature.",
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "We need answer exactly rust block. Need preserve target? Instruction replace first quotient assertion with by block. Need ensure proof works. Let's reason Verus arithmetic. Target body:\n\nreveal(log_entry_alive_value);\nassert(((i + buffer_size as int) / buffer_size as int) == (i / buffer_size as int) + 1) by { let d = buffer_size as int; assert(d > 0); assert(i == d * (i / d) + i % d); assert(0 <= i % d && i % d < d); assert(i + d == d * ((i / d) + 1) + i % d); }\nassert((((i / buffer_size as int) + 1) % 2) != ((i / buffer_size as int) % 2));\nassert(log_entry_alive_value...);\n\nWill Verus prove quotient from representation? Need integer division axioms. For i int, d>0, i == d*(i/d)+i%d and remainder range. Then i+d = d*(q+1)+r. To infer (i+d)/d = q+1, SMT div axioms should. likely yes. Then parity mod 2 differs for q and q+1. SMT can prove? For ints modulo 2, yes maybe. Need recommendation buffer_size == LOG_SIZE? Notes recommendation not met are warnings? Actually spec recommends buffer_size == LOG_SIZE. Calling spec fn outside recommend may generate recommendation note but not error. Feedback says note recommendation not met, not errors. Could avoid? Cannot change spec. Existing code calls with arbitrary buffer_size, recommendation note harmless. Maybe final assertion failure? Only one error quotient. Once fixed, others likely prove.\n\nNeed output statements only or helper+target. User specifically says replace first quotient assertion. So output body statements only, no signature? \"Either only the statements for TARGET's body (no signature)\" We should provide statements inside block. Exactly one ```rust block. Include reveal etc. Need syntax `let d = buffer_size as int;` in proof body allowed? Ghost let? In proof fn body, let is okay. They explicitly instruct. Use exact.\n\nPotential issue `assert(i == d * (i / d) + i % d);` for negative i? Euclidean division in Verus/SMT: Rust/SMT integer div trunc? Verus int division Euclidean? SMT div Euclidean? In SMT-LIB Int div is Euclidean? Actually div rounds toward negative infinity? Mod nonnegative for positive divisor. Verus uses Euclidean? The instruction guarantees. Let's follow.\n\nNeed include final assertion. Ensure no signature.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2110,
+        "completion_tokens": 728,
+        "total_tokens": 2838,
+        "cost": 0.0002382968,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0002382968,
+          "upstream_inference_prompt_cost": 2.42648e-05,
+          "upstream_inference_completions_cost": 0.000214032
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 543,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    "client": {
+      "queue_seconds": 5.804000011266908e-06,
+      "seconds": 8.42522647199985,
+      "prompt_tokens": 2110,
+      "provider": "DeepInfra",
+      "reasoning_tokens": 543,
+      "retries": []
+    }
+  }
+}

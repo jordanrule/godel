@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 13,
+  "source_sha256": "a8af068e59c83073f9e35a384f2b79c28b7088238649b7e30969c1c532138400",
+  "parent_sha256": "7348ac89fe7398b677ab3ab381d6656945af3cb82c8405d8e980319d72ff3b31",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 8,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `godel_subgoal_1` is defined multiple times\n   --> results/deepseek-search24-r1/hierarchical/ade5b8616dd50703/candidate-13.rs:301:7\n    |\n244 |   proof fn godel_subgoal_1(\n    |  _______-\n245 | |     bools: Seq<Option<ReqId>>,\n246 | |     rids: Seq<ReqId>,\n247 | |     bools_start: nat,\n...   |\n299 | | }\n    | |_- previous definition of the value `godel_subgoal_1` here\n300 |\n301 |   proof fn godel_subgoal_1(\n    |  _______^\n302 | |     bools: Seq<Option<ReqId>>,\n303 | |     rids: Seq<ReqId>,\n304 | |     bools_start: nat,\n...   |\n356 | | }\n    | |_^ `godel_subgoal_1` redefined here\n    |\n    = note: `godel_subgoal_1` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `godel_subgoal_1` is defined multiple times\n   --> results/deepseek-search24-r1/hierarchical/ade5b8616dd50703/candidate-13.rs:358:7\n    |\n244 |   proof fn godel_subgoal_1(\n    |  _______-\n245 | |     bools: Seq<Option<ReqId>>,\n246 | |     rids: Seq<ReqId>,\n247 | |     bools_start: nat,\n...   |\n299 | | }\n    | |_- previous definition of the value `godel_subgoal_1` here\n...\n358 |   proof fn godel_subgoal_1(\n    |  _______^\n359 | |     bools: Seq<Option<ReqId>>,\n360 | |     rids: Seq<ReqId>,\n361 | |     bools_start: nat,\n...   |\n413 | | }\n    | |_^ `godel_subgoal_1` redefined here\n    |\n    = note: `godel_subgoal_1` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `godel_subgoal_1` is defined multiple times\n   --> results/deepseek-search24-r1/hierarchical/ade5b8616dd50703/candidate-13.rs:415:7\n    |\n244 |   proof fn godel_subgoal_1(\n    |  _______-\n245 | |     bools: Seq<Option<ReqId>>,\n246 | |     rids: Seq<ReqId>,\n247 | |     bools_start: nat,\n...   |\n299 | | }\n    | |_- previous definition of the value `godel_subgoal_1` here\n...\n415 |   proof fn godel_subgoal_1(\n    |  _______^\n416 | |     bools: Seq<Option<ReqId>>,\n417 | |     rids: Seq<ReqId>,\n418 | |     bools_start: nat,\n...   |\n470 | | }\n    | |_^ `godel_subgoal_1` redefined here\n    |\n    = note: `godel_subgoal_1` must be defined only once in the value namespace of this module\n\nerror: aborting due to 3 previous errors\n\nFor more information about this error, try `rustc --explain E0428`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|the name `godel_subgoal_1` is defined multiple times"
+}

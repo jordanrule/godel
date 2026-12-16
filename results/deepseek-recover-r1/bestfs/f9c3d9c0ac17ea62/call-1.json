@@ -1,0 +1,94 @@
+{
+  "role": "planner",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nSystems-proof guidance: supplied spec definitions and lemma contracts are authoritative. Do not invent library functions or import paths. Library contracts are not automatic facts: a proof-function call requires proving its preconditions.\n\nAvailable vstd library contracts:\nvstd::seq_lib: proof fn lemma_exactly_one_view < S : View > (s : Seq < S > , p : spec_fn (S) -> bool , sp : spec_fn (S :: V) -> bool ,) requires forall | s : S | p (s) <==> sp (s . view ()) , injective (| x : S | x . view ()) , ensures s . exactly_one (p) <==> s . map_values (| x : S | x . view ()) . exactly_one (sp) ,\nvstd::arithmetic::mul: proof fn lemma_mul_is_distributive_add_other_way (x : int , y : int , z : int) ensures # [trigger] ((y + z) * x) == y * x + z * x ,\nvstd::arithmetic::mul: proof fn lemma_mul_is_distributive_sub_other_way (x : int , y : int , z : int) ensures # [trigger] ((y - z) * x) == y * x - z * x ,\nvstd::multiset: proof fn lemma_insert_other_elements_unchanged < V > (m : Multiset < V > , x : V , y : V) ensures x != y ==> m . count (y) == # [trigger] m . insert (x) . count (y) ,\nvstd::seq_lib: proof fn lemma_filter_view_commute < S : View > (s : Seq < S > , p : spec_fn (S) -> bool , sp : spec_fn (S :: V) -> bool ,) requires forall | s : S | p (s) <==> sp (s . view ()) , ensures s . filter (p) . map_values (| x : S | x . view ()) == s . map_values (| x : S | x . view ()) . filter (sp) , decreases s . len () ,\n\nFILE (complete target and transitive local dependencies; unrelated items may be explicitly omitted):\n```rust\nuse vstd::bytes::*;\nuse vstd::prelude::*;\nfn main() {}\nverus! {\n\npub trait Marshalable: Sized {\n    spec fn is_marshalable(&self) -> bool;\n\n    #[verifier::external_body]\n    spec fn ghost_serialize(&self) -> Seq<u8>\n        recommends\n            self.is_marshalable(),\n    {\n        unimplemented!()\n    }\n\n    spec fn view_equal(&self, other: &Self) -> bool;\n\n    #[verifier::external_body]\n    proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self)\n        requires\n            !self.view_equal(other),\n            self.ghost_serialize().len() <= other.ghost_serialize().len(),\n        ensures\n            self.ghost_serialize() != other.ghost_serialize().subrange(\n                0,\n                self.ghost_serialize().len() as int,\n            ),\n    {\n        unimplemented!()\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialize_injective(&self, other: &Self)\n        requires\n            self.is_marshalable(),\n            other.is_marshalable(),\n            self.ghost_serialize() == other.ghost_serialize(),\n        ensures\n            self.view_equal(other),\n    {\n        unimplemented!()\n    }\n}\n\nimpl Marshalable for u64 {\n    open spec fn view_equal(&self, other: &Self) -> bool {\n        self@ === other@\n    }\n\n    open spec fn is_marshalable(&self) -> bool {\n        true\n    }\n\n    open spec fn ghost_serialize(&self) -> Seq<u8> {\n        spec_u64_to_le_bytes(*self)\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n        unimplemented!()\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n        unimplemented!()\n    }\n}\n\nimpl Marshalable for usize {\n    open spec fn view_equal(&self, other: &Self) -> bool {\n        self@ === other@\n    }\n\n    open spec fn is_marshalable(&self) -> bool {\n        &&& *self as int <= u64::MAX\n    }\n\n    open spec fn ghost_serialize(&self) -> Seq<u8> {\n        (*self as u64).ghost_serialize()\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n        unimplemented!()\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n        unimplemented!()\n    }\n}\n\nimpl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    open spec fn view_equal(&self, other: &Self) -> bool {\n        self.0.view_equal(&other.0) && self.1.view_equal(&other.1)\n    }\n\n    open spec fn is_marshalable(&self) -> bool {\n        &&& self.0.is_marshalable()\n        &&& self.1.is_marshalable()\n        &&& self.0.ghost_serialize().len() + self.1.ghost_serialize().len() <= usize::MAX\n    }\n\n    open spec fn ghost_serialize(&self) -> Seq<u8> {\n        self.0.ghost_serialize() + self.1.ghost_serialize()\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n        unimplemented!()\n    }\n\n    proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    }\n}\n\n} // verus!\n\n```\n\nTARGET to prove (currently):\n```rust\n    proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    }\n```\n\nVerifier feedback on the current file:\nverification results:: 0 verified, 1 errors\nerror: postcondition not satisfied\n   --> results/deepseek-recover-r1/bestfs/f9c3d9c0ac17ea62/candidate-0.rs:40:13\n    |\n40  |             self.view_equal(other),\n    |             ^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n...\n114 |     proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    |           ------------------------------------------------------- at the end of the function body\n\nerror: aborting due to 1 previous error\n\n\n\nPlan 3 distinct next proof steps to try.\nThink about invariants, induction, quantified facts, witnesses and applicable lemmas.\nAnswer with exactly one line per approach, most promising first, in the form\n`0.6 | one concrete instruction` where the number in (0,1] is your confidence. No other text.",
+  "response": {
+    "content": "0.9 | Split on `self.0.ghost_serialize().len() <= other.0.ghost_serialize().len()`; in each case derive the shorter component serialization as the corresponding `subrange(0, len)` of the other from the concatenation equality, apply `lemma_serialization_is_not_a_prefix_of` to prove `self.0.view_equal(&other.0)`, then use `lemma_serialize_injective` on both components and cancel the equal first serialization to prove `self.1.view_equal(&other.1)`.\n0.7 | First prove componentwise equality of serialized sequences: case-split on the two first-component lengths, use the tuple `ghost_serialize` definition and `Seq::subrange` prefix facts with `lemma_serialization_is_not_a_prefix_of` to obtain `self.0.ghost_serialize() == other.0.ghost_serialize()`, then assert the remaining suffix equality and invoke `lemma_serialize_injective` on `self.0/other.0` and `self.1/other.1`.\n0.6 | Prove `self.0.view_equal(&other.0)` by contradiction using the prefix lemma in whichever first-component length ordering holds, then assert equality of the first serialized sequences, derive equality of the second serialized sequences from concatenation cancellation, and finish with `self.1.lemma_serialize_injective(&other.1)`.",
+    "reasoning_content": "We need answer exactly lines approaches. Need infer proof. Target tuple lemma_serialize_injective. Need prove view_equal from ghost_serialize equality and marshalable. Tuple serialize concatenation. Need show lengths? Given self.is_marshalable, other, self.0.ser + self.1.ser == other.0.ser + other.1.ser. Need injectivity components via prefix? We have lemma_serialization_is_not_a_prefix_of for component. Need derive component serialization equality perhaps using lengths compare cases. For two sequences concatenated equal, compare first component lengths. If self.0 len <= other.0 len, then other.0 starts with self.0 serialization. lemma not prefix says if !view_equal then self.0.ser != other.0.ser.subrange(0, self len). Equality concat implies prefix. Thus view_equal. If opposite compare other.0 <= self.0 similarly. Then first equal serialization and lengths equal, cancel to get second equality, injectivity. Need maybe seq lemma? Could assert subrange. Need concrete instructions.\n\nPlan approaches:\n1 case split lengths of self.0.ghost_serialize vs other.0. Use prefix lemma and concatenation equality to establish prefix; then component injectivity. Then cancel prefix and second injectivity. Need mention assert.\n2 Maybe use contrapositive prefix lemma directly both orientations and seq equality.\n3 Could use assert by cases and invoke lemma_serialize_injective on components.\n\nNeed output 3 lines format. Confidence. Ensure concrete.",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2237,
+      "completion_tokens": 635,
+      "total_tokens": 2872,
+      "cost": 0.00021123312,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 2048,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00021123312,
+        "upstream_inference_prompt_cost": 2.454312e-05,
+        "upstream_inference_completions_cost": 0.00018669
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 321,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "raw": {
+      "id": "gen-1797375412-xdBZ6Xo75DCLlXB42JUm",
+      "object": "chat.completion",
+      "created": 1797375412,
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "provider": "DeepInfra",
+      "system_fingerprint": null,
+      "service_tier": "default",
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "0.9 | Split on `self.0.ghost_serialize().len() <= other.0.ghost_serialize().len()`; in each case derive the shorter component serialization as the corresponding `subrange(0, len)` of the other from the concatenation equality, apply `lemma_serialization_is_not_a_prefix_of` to prove `self.0.view_equal(&other.0)`, then use `lemma_serialize_injective` on both components and cancel the equal first serialization to prove `self.1.view_equal(&other.1)`.\n0.7 | First prove componentwise equality of serialized sequences: case-split on the two first-component lengths, use the tuple `ghost_serialize` definition and `Seq::subrange` prefix facts with `lemma_serialization_is_not_a_prefix_of` to obtain `self.0.ghost_serialize() == other.0.ghost_serialize()`, then assert the remaining suffix equality and invoke `lemma_serialize_injective` on `self.0/other.0` and `self.1/other.1`.\n0.6 | Prove `self.0.view_equal(&other.0)` by contradiction using the prefix lemma in whichever first-component length ordering holds, then assert equality of the first serialized sequences, derive equality of the second serialized sequences from concatenation cancellation, and finish with `self.1.lemma_serialize_injective(&other.1)`.",
+            "refusal": null,
+            "reasoning": "We need answer exactly lines approaches. Need infer proof. Target tuple lemma_serialize_injective. Need prove view_equal from ghost_serialize equality and marshalable. Tuple serialize concatenation. Need show lengths? Given self.is_marshalable, other, self.0.ser + self.1.ser == other.0.ser + other.1.ser. Need injectivity components via prefix? We have lemma_serialization_is_not_a_prefix_of for component. Need derive component serialization equality perhaps using lengths compare cases. For two sequences concatenated equal, compare first component lengths. If self.0 len <= other.0 len, then other.0 starts with self.0 serialization. lemma not prefix says if !view_equal then self.0.ser != other.0.ser.subrange(0, self len). Equality concat implies prefix. Thus view_equal. If opposite compare other.0 <= self.0 similarly. Then first equal serialization and lengths equal, cancel to get second equality, injectivity. Need maybe seq lemma? Could assert subrange. Need concrete instructions.\n\nPlan approaches:\n1 case split lengths of self.0.ghost_serialize vs other.0. Use prefix lemma and concatenation equality to establish prefix; then component injectivity. Then cancel prefix and second injectivity. Need mention assert.\n2 Maybe use contrapositive prefix lemma directly both orientations and seq equality.\n3 Could use assert by cases and invoke lemma_serialize_injective on components.\n\nNeed output 3 lines format. Confidence. Ensure concrete.",
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "We need answer exactly lines approaches. Need infer proof. Target tuple lemma_serialize_injective. Need prove view_equal from ghost_serialize equality and marshalable. Tuple serialize concatenation. Need show lengths? Given self.is_marshalable, other, self.0.ser + self.1.ser == other.0.ser + other.1.ser. Need injectivity components via prefix? We have lemma_serialization_is_not_a_prefix_of for component. Need derive component serialization equality perhaps using lengths compare cases. For two sequences concatenated equal, compare first component lengths. If self.0 len <= other.0 len, then other.0 starts with self.0 serialization. lemma not prefix says if !view_equal then self.0.ser != other.0.ser.subrange(0, self len). Equality concat implies prefix. Thus view_equal. If opposite compare other.0 <= self.0 similarly. Then first equal serialization and lengths equal, cancel to get second equality, injectivity. Need maybe seq lemma? Could assert subrange. Need concrete instructions.\n\nPlan approaches:\n1 case split lengths of self.0.ghost_serialize vs other.0. Use prefix lemma and concatenation equality to establish prefix; then component injectivity. Then cancel prefix and second injectivity. Need mention assert.\n2 Maybe use contrapositive prefix lemma directly both orientations and seq equality.\n3 Could use assert by cases and invoke lemma_serialize_injective on components.\n\nNeed output 3 lines format. Confidence. Ensure concrete.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2237,
+        "completion_tokens": 635,
+        "total_tokens": 2872,
+        "cost": 0.00021123312,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00021123312,
+          "upstream_inference_prompt_cost": 2.454312e-05,
+          "upstream_inference_completions_cost": 0.00018669
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 321,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    "client": {
+      "queue_seconds": 6.733000191161409e-06,
+      "seconds": 9.621657352000057,
+      "prompt_tokens": 2237,
+      "provider": "DeepInfra",
+      "reasoning_tokens": 321,
+      "retries": []
+    }
+  }
+}

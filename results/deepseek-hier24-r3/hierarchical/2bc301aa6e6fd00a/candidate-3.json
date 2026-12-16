@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "726720e5b173e2266ddc79d728f8f46ecc25cc6f6c29d3c1df70761a41e52b3f",
+  "parent_sha256": "d8552f678d7c1471b7856984a1ec3ec5d305858914f5a1e74de5cdf96194d8f1",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 2 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nerror: assertion failed\n  --> results/deepseek-hier24-r3/hierarchical/2bc301aa6e6fd00a/candidate-3.rs:35:12\n   |\n35 |     assert(x + d == (q + 1) * d + r) by (nonlinear_arith);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 2,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

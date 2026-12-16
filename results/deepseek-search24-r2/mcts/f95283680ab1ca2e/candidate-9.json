@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "75791ab9e2255344cb1ed7522466aa968bda93ee769dbfc4a045c5cc342a19ee",
+  "parent_sha256": "48f46b1aa782c3c705fb9fad465ba9dd498db890451807d44367d72c50f85f3c",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/deepseek-search24-r2/mcts/f95283680ab1ca2e/candidate-9.rs:135:7\n    |\n135 | proof fn always_p_or_eventually_q<T>(ex: Execution<T>, next: TempPred<T>, p: TempPred<T>, q: TempPred<T>)\n    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-search24-r2/mcts/f95283680ab1ca2e/candidate-9.rs:151:36\n    |\n151 | ...                   assert(ex.suffix(i).suffix(j) == ex.suffix(i + j));\n    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/deepseek-search24-r2/mcts/f95283680ab1ca2e/candidate-9.rs:161:28\n    |\n161 |                     assert(ex.suffix(i).suffix(idx) == ex.suffix(i + idx));\n    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-search24-r2/mcts/f95283680ab1ca2e/candidate-9.rs:142:5\n    |\n142 |     assert forall|i: nat| p.satisfied_by(ex.suffix(i)) implies always(p).satisfied_by(ex.suffix(i)) || eventually(q).satisfied_by(ex.suff...\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-search24-r2/mcts/f95283680ab1ca2e/candidate-9.rs:142:42\n    |\n142 |     assert forall|i: nat| p.satisfied_by(ex.suffix(i)) implies always(p).satisfied_by(ex.suffix(i)) || eventually(q).satisfied_by(ex.suff...\n    |                                          ^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-search24-r2/mcts/f95283680ab1ca2e/candidate-9.rs:142:5\n    |\n142 |     assert forall|i: nat| p.satisfied_by(ex.suffix(i)) implies always(p).satisfied_by(ex.suffix(i)) || eventually(q).satisfied_by(ex.suff...\n    |     ^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

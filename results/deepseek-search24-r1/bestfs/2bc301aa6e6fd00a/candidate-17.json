@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 17,
+  "source_sha256": "287af9d514e22294a23ee6a01af07c53f446a8bdfd2d811dad85e6c61c3b3e43",
+  "parent_sha256": "8ac191bc9150a1a0af7e81a3752c10662df393e7adc32ff748af284db006b908",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 2 verified, 2 errors\n",
+    "stderr": "note: recommendation not met\n  --> results/deepseek-search24-r1/bestfs/2bc301aa6e6fd00a/candidate-17.rs:26:9\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n26 |         log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-search24-r1/bestfs/2bc301aa6e6fd00a/candidate-17.rs:30:8\n   |\n30 | assert(i == b * (i / b) + i % b) by(nonlinear_arith);\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-search24-r1/bestfs/2bc301aa6e6fd00a/candidate-17.rs:31:8\n   |\n31 | assert((i + b) / b == i / b + 1) by(nonlinear_arith);\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/deepseek-search24-r1/bestfs/2bc301aa6e6fd00a/candidate-17.rs:32:8\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n32 | assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size));\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-search24-r1/bestfs/2bc301aa6e6fd00a/candidate-17.rs:32:49\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n32 | assert(log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size));\n   |                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 2,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

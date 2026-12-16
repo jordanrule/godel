@@ -1,0 +1,195 @@
+use vstd::prelude::*;
+
+fn main() {}
+pub type ReqId=nat;
+pub type NodeId=nat;
+pub type LogIdx=nat;
+
+verus!{
+
+pub trait Dispatch: Sized {
+    /// Type of a read-only operation. Operations of this type do not mutate the data structure.
+    type ReadOperation: Sized;
+
+    /// Type of a write operation. Operations of this type may mutate the data structure.
+    /// Write operations are sent between replicas.
+    type WriteOperation: Sized + Send;
+
+    /// Type of the response of either a read or write operation.
+    type Response: Sized;
+
+    /// Type of the view of the data structure for specs and proofs.
+    type View;
+}
+
+// File: spec/types.rs
+/// This represents an entry in the abstract log
+pub tracked struct LogEntry<DT: Dispatch> {
+    pub op: DT::WriteOperation,
+    pub node_id: NodeId,
+}
+
+
+// File: spec/unbounded_log.rs
+pub ghost enum UpdateState<DT: Dispatch> {
+    /// upated request has entered the system
+    Init { op: DT::WriteOperation },
+    /// update has been placed into the log
+    Placed { op: DT::WriteOperation, idx: LogIdx },
+    /// the update has been applied to the data structure
+    Applied { ret: DT::Response, idx: LogIdx },
+    /// the update is ready to be returned
+    Done { ret: DT::Response, idx: LogIdx },
+}
+
+/// the log contains all entries up to, but not including the provided end
+pub open spec fn LogContainsEntriesUpToHere<DT: Dispatch>(
+    log: Map<LogIdx, LogEntry<DT>>,
+    end: LogIdx,
+) -> bool {
+    forall|i: nat| 0 <= i < end ==> log.contains_key(i)
+}
+
+/// predicate that the a range in the log matches the queue of updates
+pub open spec fn LogRangeMatchesQueue<DT: Dispatch>(
+    queue: Seq<ReqId>,
+    log: Map<LogIdx, LogEntry<DT>>,
+    queueIndex: nat,
+    logIndexLower: LogIdx,
+    logIndexUpper: LogIdx,
+    nodeId: NodeId,
+    updates: Map<ReqId, UpdateState<DT>>,
+) -> bool {
+    recommends([0 <= queueIndex <= queue.len(), LogContainsEntriesUpToHere(log, logIndexUpper)]);
+    decreases_when(logIndexLower <= logIndexUpper);
+    decreases(logIndexUpper - logIndexLower);
+    // if we hit the end of the log range, we should be at the end of the queue
+    &&& (logIndexLower == logIndexUpper ==> queueIndex
+        == queue.len())
+    // otherwise, we check the log
+
+    &&& (logIndexLower < logIndexUpper ==> {
+        &&& log.contains_key(
+            logIndexLower,
+        )
+        // local case: the entry has been written by the local node
+
+        &&& (log.index(logIndexLower).node_id == nodeId ==> {
+            // there must be an entry in the queue that matches the log entry
+            &&& queueIndex < queue.len()
+            &&& updates.contains_key(queue.index(queueIndex as int))
+            &&& updates.index(queue.index(queueIndex as int)) is Placed
+            &&& updates.index(queue.index(queueIndex as int)).arrow_Placed_idx() == logIndexLower
+            &&& LogRangeMatchesQueue(
+                queue,
+                log,
+                queueIndex + 1,
+                logIndexLower + 1,
+                logIndexUpper,
+                nodeId,
+                updates,
+            )
+        })
+        // remote case: the entry has been written by the local node, there is nothing to match, recourse
+
+        &&& (log.index(logIndexLower).node_id != nodeId ==> LogRangeMatchesQueue(
+            queue,
+            log,
+            queueIndex,
+            logIndexLower + 1,
+            logIndexUpper,
+            nodeId,
+            updates,
+        ))
+    })
+}
+
+proof fn godel_subgoal_0<DT: Dispatch>(
+    queue: Seq<nat>,
+    log: Map<nat, LogEntry<DT>>,
+    queueIndex: nat,
+    lower: nat,
+    upper: nat,
+    nodeId: nat,
+    updates1: Map<ReqId, UpdateState<DT>>,
+    updates2: Map<ReqId, UpdateState<DT>>,
+)
+    requires
+        0 <= queueIndex <= queue.len(),
+        lower < upper,
+        log.contains_key(lower),
+        log[lower].node_id == nodeId,
+        queueIndex < queue.len(),
+        updates1.contains_key(queue[queueIndex as int]),
+        updates1[queue[queueIndex as int]] is Placed,
+        updates1[queue[queueIndex as int]].arrow_Placed_idx() == lower,
+        LogRangeMatchesQueue(queue, log, queueIndex + 1, lower + 1, upper, nodeId, updates1),
+        updates2.contains_key(queue[queueIndex as int]),
+        updates2[queue[queueIndex as int]] === updates1[queue[queueIndex as int]],
+        forall|rid| #[trigger]
+            updates1.contains_key(rid) ==> updates1[rid] is Placed && lower + 1
+                <= updates1[rid].arrow_Placed_idx() < upper ==> updates2.contains_key(rid)
+                && updates2[rid] === updates1[rid],
+    ensures
+        LogRangeMatchesQueue(queue, log, queueIndex, lower, upper, nodeId, updates2),
+{
+    assert(LogRangeMatchesQueue(queue, log, queueIndex, lower, upper, nodeId, updates2)) by {
+        reveal(LogRangeMatchesQueue);
+        assert(log.contains_key(lower));
+        assert(log.index(lower).node_id == nodeId);
+        assert(queueIndex < queue.len());
+        assert(updates2.contains_key(queue.index(queueIndex as int)));
+        assert(updates2.index(queue.index(queueIndex as int)) is Placed);
+        assert(updates2.index(queue.index(queueIndex as int)).arrow_Placed_idx() == lower);
+        assert(LogRangeMatchesQueue(
+            queue,
+            log,
+            queueIndex + 1,
+            lower + 1,
+            upper,
+            nodeId,
+            updates2,
+        ));
+    }
+}
+
+proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(
+    queue: Seq<nat>,
+    log: Map<nat, LogEntry<DT>>,
+    queueIndex: nat,
+    logIndexLower: nat,
+    logIndexUpper: nat,
+    nodeId: nat,
+    updates1: Map<ReqId, UpdateState<DT>>,
+    updates2: Map<ReqId, UpdateState<DT>>,
+)
+    requires
+        0 <= queueIndex <= queue.len(),
+        logIndexLower <= logIndexUpper,
+        LogRangeMatchesQueue(
+            queue,
+            log,
+            queueIndex,
+            logIndexLower,
+            logIndexUpper,
+            nodeId,
+            updates1,
+        ),
+        forall|rid| #[trigger]
+            updates1.contains_key(rid) ==> updates1[rid] is Placed && logIndexLower
+                <= updates1[rid].arrow_Placed_idx() < logIndexUpper ==> updates2.contains_key(rid)
+                && updates2[rid] === updates1[rid],
+    ensures
+        LogRangeMatchesQueue(
+            queue,
+            log,
+            queueIndex,
+            logIndexLower,
+            logIndexUpper,
+            nodeId,
+            updates2,
+        ),
+{
+}
+
+}

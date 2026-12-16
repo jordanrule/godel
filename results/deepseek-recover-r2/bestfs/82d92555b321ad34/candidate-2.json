@@ -1,0 +1,39 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "fa194a75479bf5fb68729589ca02a15d393635cf42b14dfd69c5ff60e61de459",
+  "parent_sha256": "16518c04fdddd6cd7d15edef83b52623c7765169346f5f64d2b0fbefdb87b355",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/deepseek-recover-r2/bestfs/82d92555b321ad34/candidate-2.rs:163:77\n    |\n163 |                     assert((b0 + b1).subrange(0, n) =~= b0 + b1.subrange(0, a1.len()));\n    |                                                                 --------    ^^^^^^^^ expected `int`, found `nat`\n    |                                                                 |\n    |                                                                 arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/deepseek-recover-r2/bestfs/82d92555b321ad34/candidate-2.rs:164:49\n    |\n164 |                     assert(a1 == b1.subrange(0, a1.len()));\n    |                                     --------    ^^^^^^^^ expected `int`, found `nat`\n    |                                     |\n    |                                     arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/deepseek-recover-r2/bestfs/82d92555b321ad34/candidate-2.rs:173:72\n    |\n173 |                     assert((b0 + b1).subrange(0, n) =~= b0.subrange(0, a0.len()) + (b0 + b1).subrange(a0.len(), n));\n    |                                                            --------    ^^^^^^^^ expected `int`, found `nat`\n    |                                                            |\n    |                                                            arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/deepseek-recover-r2/bestfs/82d92555b321ad34/candidate-2.rs:173:103\n    |\n173 |                     assert((b0 + b1).subrange(0, n) =~= b0.subrange(0, a0.len()) + (b0 + b1).subrange(a0.len(), n));\n    |                                                                                              -------- ^^^^^^^^ expected `int`, found `nat`\n    |                                                                                              |\n    |                                                                                              arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/deepseek-recover-r2/bestfs/82d92555b321ad34/candidate-2.rs:174:49\n    |\n174 |                     assert(a0 == b0.subrange(0, a0.len()));\n    |                                     --------    ^^^^^^^^ expected `int`, found `nat`\n    |                                     |\n    |                                     arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/deepseek-recover-r2/bestfs/82d92555b321ad34/candidate-2.rs:182:56\n    |\n182 |                     assert(a0 == (b0 + b1).subrange(0, a0.len()));\n    |                                            --------    ^^^^^^^^ expected `int`, found `nat`\n    |                                            |\n    |                                            arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/deepseek-recover-r2/bestfs/82d92555b321ad34/candidate-2.rs:183:50\n    |\n183 |                     assert((b0 + b1).subrange(0, a0.len()) =~= b0 + b1.subrange(0, a0.len() - b0.len()));\n    |                                      --------    ^^^^^^^^ expected `int`, found `nat`\n    |                                      |\n    |                                      arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/deepseek-recover-r2/bestfs/82d92555b321ad34/candidate-2.rs:185:43\n    |\n185 |                     assert(a0.subrange(0, b0.len()) == b0);\n    |                               --------    ^^^^^^^^ expected `int`, found `nat`\n    |                               |\n    |                               arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror: aborting due to 8 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 8 previous errors|mismatched types"
+}

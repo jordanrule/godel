@@ -1,0 +1,73 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue",
+  "family": "NodeReplication",
+  "method": "bestfs",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 12,
+  "output_tokens": 40366,
+  "verifier_calls": 2,
+  "seconds": 324.25688720000016,
+  "roles": {
+    "planner": {
+      "calls": 2,
+      "prompt_tokens": 6672,
+      "completion_tokens": 3492,
+      "reasoning_tokens": 2714,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 10,
+      "prompt_tokens": 33330,
+      "completion_tokens": 36874,
+      "reasoning_tokens": 31630,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "unsafe_edit": 7,
+    "compiler_failed": 1
+  },
+  "generated_candidate_statuses": {
+    "unsafe_edit": 7,
+    "compiler_failed": 1
+  },
+  "diagnostic_patterns": {
+    "unsafe_edit:": 7,
+    "compiler_failed:aborting due to 1 previous error|cannot find function `concat_LogRangeNoNodeId_LogRangeMatchesQueue_aux` in this scope": 1
+  },
+  "event_counts": {
+    "candidate": 9,
+    "iteration": 2,
+    "context": 2,
+    "model_call": 12,
+    "expansion": 2,
+    "proposal": 8,
+    "truncation_recovery": 2
+  },
+  "search": {
+    "iterations": 2,
+    "proposals": 8,
+    "expanded_states": 2,
+    "max_depth": 2,
+    "max_fanout": 4,
+    "sibling_proposals": 6,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

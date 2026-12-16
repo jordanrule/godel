@@ -1,0 +1,79 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+  "family": "NodeReplication",
+  "method": "bestfs",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 51488,
+  "verifier_calls": 16,
+  "seconds": 447.99055678199966,
+  "roles": {
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 10040,
+      "completion_tokens": 11564,
+      "reasoning_tokens": 10270,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 19,
+      "prompt_tokens": 39277,
+      "completion_tokens": 39924,
+      "reasoning_tokens": 36661,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 13,
+    "unsafe_edit": 2,
+    "compiler_failed": 3
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 12,
+    "unsafe_edit": 2,
+    "compiler_failed": 3
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 1 previous error|assertion failed": 4,
+    "unsafe_edit:": 2,
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 1,
+    "proof_failed:aborting due to 2 previous errors|assertion failed": 7,
+    "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_mod_bound` in this scope": 1,
+    "compiler_failed:aborting due to 1 previous error|trigger must be a function call, a field access, or arithmetic operator": 1,
+    "proof_failed:aborting due to 2 previous errors|assertion failed|precondition not satisfied": 1
+  },
+  "event_counts": {
+    "candidate": 18,
+    "iteration": 5,
+    "context": 5,
+    "model_call": 24,
+    "expansion": 5,
+    "proposal": 18,
+    "truncation_recovery": 2
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 18,
+    "expanded_states": 5,
+    "max_depth": 3,
+    "max_fanout": 4,
+    "sibling_proposals": 13,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

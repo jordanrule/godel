@@ -1,0 +1,77 @@
+{
+  "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q",
+  "family": "Anvil",
+  "method": "restart-repair",
+  "solved": true,
+  "status": "solved",
+  "calls": 10,
+  "output_tokens": 43887,
+  "verifier_calls": 5,
+  "seconds": 322.39191441,
+  "roles": {
+    "coder": {
+      "calls": 10,
+      "prompt_tokens": 37192,
+      "completion_tokens": 43887,
+      "reasoning_tokens": 38448,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "unsafe_edit": 2,
+    "compiler_failed": 2,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "unsafe_edit": 2,
+    "compiler_failed": 2,
+    "proof_failed": 1,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "unsafe_edit:": 2,
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error; 2 warnings emitted": 1,
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 1,
+    "proof_failed:aborting due to 2 previous errors|assertion failed": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 7,
+    "iteration": 3,
+    "proposal": 6,
+    "context": 4,
+    "model_call": 10,
+    "truncation_recovery": 4
+  },
+  "search": {
+    "iterations": 3,
+    "proposals": 6,
+    "expanded_states": 0,
+    "max_depth": 4,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 3,
+      "calls": 10,
+      "verifier_calls": 5,
+      "candidate_index": 6,
+      "seconds": 322.3917767030007
+    }
+  }
+}

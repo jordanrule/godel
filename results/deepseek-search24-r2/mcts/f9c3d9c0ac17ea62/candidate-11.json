@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 11,
+  "source_sha256": "2f6c89e0f1c47bbe90f4022794707dd9cc1c9c0373064f81f78b0fb221d4b505",
+  "parent_sha256": "01d602d6a3313c0535f4ac3788986cdb2eb6c5cd01cabead1ae0c8be49abf457",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0407]: method `lemma_concat_prefix_cancel` is not a member of trait `Marshalable`\n   --> results/deepseek-search24-r2/mcts/f9c3d9c0ac17ea62/candidate-11.rs:114:7\n    |\n114 |   proof fn lemma_concat_prefix_cancel(a: Seq<u8>, b: Seq<u8>, c: Seq<u8>, d: Seq<u8>)\n    |  _______^\n115 | |     requires\n116 | |         a + b == c + d,\n117 | |         a.len() <= c.len(),\n...   |\n126 | |     assert((c + d).subrange(a.len() as int, (c + d).len() as int) == c.subrange(a.len() as int, c.len() as int) + d);\n127 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0407`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|method `lemma_concat_prefix_cancel` is not a member of trait `Marshalable`"
+}

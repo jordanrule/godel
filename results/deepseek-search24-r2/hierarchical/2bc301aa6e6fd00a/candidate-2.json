@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "f6fa97eb669500e3e939ff5333f27119817b1935da61145177737e4d8bd0158b",
+  "parent_sha256": "8d050c4a03d34977600941e47ac4fe48edf1466f089b8774baace04579205240",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_fundamental_div_mod_converse_div` in this scope\n  --> results/deepseek-search24-r2/hierarchical/2bc301aa6e6fd00a/candidate-2.rs:33:5\n   |\n33 |     lemma_fundamental_div_mod_converse_div(i + d, d, (i / d) + 1, i % d);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse_div;\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_fundamental_div_mod_converse_div` in this scope"
+}

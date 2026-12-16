@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "122ff297c6e44a12c0a79f8942a439a7c6a0cdadff0d018e4a0142be04b6c198",
+  "parent_sha256": "6ac708b91f576bfb5576654784fe47fd1c21666708a8182b444149a3646cc81f",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 3 verified, 0 errors\n",
+    "stderr": "note: automatically chose triggers for this expression:\n   --> results/deepseek-search24-r1/bestfs/abcbea2b55cc3e1c/candidate-4.rs:177:13\n    |\n177 |             assert forall|rid: ReqId|\n    |             ^^^^^^\n\nnote:   trigger 1 of 2:\n   --> results/deepseek-search24-r1/bestfs/abcbea2b55cc3e1c/candidate-4.rs:179:24\n    |\n179 |                     && updates1[rid] is Placed\n    |                        ^^^^^^^^^^^^^\n\nnote:   trigger 2 of 2:\n   --> results/deepseek-search24-r1/bestfs/abcbea2b55cc3e1c/candidate-4.rs:184:24\n    |\n184 |                     && updates2[rid] === updates1[rid])\n    |                        ^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-search24-r1/bestfs/abcbea2b55cc3e1c/candidate-4.rs:215:13\n    |\n215 |             assert forall|rid: ReqId|\n    |             ^^^^^^\n\nnote:   trigger 1 of 2:\n   --> results/deepseek-search24-r1/bestfs/abcbea2b55cc3e1c/candidate-4.rs:217:24\n    |\n217 |                     && updates1[rid] is Placed\n    |                        ^^^^^^^^^^^^^\n\nnote:   trigger 2 of 2:\n   --> results/deepseek-search24-r1/bestfs/abcbea2b55cc3e1c/candidate-4.rs:222:24\n    |\n222 |                     && updates2[rid] === updates1[rid])\n    |                        ^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-search24-r1/bestfs/abcbea2b55cc3e1c/candidate-4.rs:215:13\n    |\n215 |             assert forall|rid: ReqId|\n    |             ^^^^^^\n\n",
+    "verified": 3,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

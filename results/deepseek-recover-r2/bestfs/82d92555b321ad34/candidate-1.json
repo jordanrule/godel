@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "cd5feec416830bbb1f2ff368201b2c63a9d43c9427bbdc61f6d936c2ec4a4832",
+  "parent_sha256": "16518c04fdddd6cd7d15edef83b52623c7765169346f5f64d2b0fbefdb87b355",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/deepseek-recover-r2/bestfs/82d92555b321ad34/candidate-1.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: postcondition not satisfied\n   --> results/deepseek-recover-r2/bestfs/82d92555b321ad34/candidate-1.rs:33:13\n    |\n33  | /             self.ghost_serialize() != other.ghost_serialize().subrange(\n34  | |                 0,\n35  | |                 self.ghost_serialize().len() as int,\n36  | |             ),\n    | |_____________^ failed this postcondition\n...\n137 | /         if self.0.view_equal(&other.0) {\n138 | |             self.0.lemma_same_views_serialize_the_same(&other.0);\n139 | |             self.1.lemma_same_views_serialize_the_same(&other.1);\n140 | |             assert(!self.1.view_equal(&other.1));\n...   |\n168 | |         }\n    | |_________- at the end of the function body\n\nerror: precondition not satisfied\n   --> results/deepseek-recover-r2/bestfs/82d92555b321ad34/candidate-1.rs:139:13\n    |\n44  |             self.view_equal(other),\n    |             ---------------------- failed precondition\n...\n139 |             self.1.lemma_same_views_serialize_the_same(&other.1);\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-recover-r2/bestfs/82d92555b321ad34/candidate-1.rs:141:20\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n141 |             assert(self.1.ghost_serialize().len() <= other.1.ghost_serialize().len());\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-recover-r2/bestfs/82d92555b321ad34/candidate-1.rs:162:16\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n162 |             if self.0.ghost_serialize().len() <= other.0.ghost_serialize().len() {\n    |                ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-recover-r2/bestfs/82d92555b321ad34/candidate-1.rs:162:50\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n162 |             if self.0.ghost_serialize().len() <= other.0.ghost_serialize().len() {\n    |                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|postcondition not satisfied|precondition not satisfied"
+}

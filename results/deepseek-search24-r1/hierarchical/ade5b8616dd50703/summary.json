@@ -1,0 +1,86 @@
+{
+  "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none",
+  "family": "NodeReplication",
+  "method": "hierarchical",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 23,
+  "output_tokens": 74537,
+  "verifier_calls": 11,
+  "seconds": 559.3608299629996,
+  "roles": {
+    "planner": {
+      "calls": 4,
+      "prompt_tokens": 13744,
+      "completion_tokens": 18958,
+      "reasoning_tokens": 15949,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 19,
+      "prompt_tokens": 80742,
+      "completion_tokens": 55579,
+      "reasoning_tokens": 42807,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "helper_verified": 4,
+    "unsafe_edit": 3,
+    "compiler_failed": 6
+  },
+  "generated_candidate_statuses": {
+    "helper_verified": 4,
+    "unsafe_edit": 3,
+    "compiler_failed": 6
+  },
+  "diagnostic_patterns": {
+    "helper_verified:": 4,
+    "unsafe_edit:": 3,
+    "compiler_failed:aborting due to 1 previous error; 12 warnings emitted|recursive function must have a decreases clause": 1,
+    "compiler_failed:aborting due to 1 previous error; 15 warnings emitted|recursive function must have a decreases clause": 1,
+    "compiler_failed:aborting due to 1 previous error; 24 warnings emitted|recursive function must have a decreases clause": 1,
+    "compiler_failed:aborting due to 1 previous error|the name `godel_subgoal_1` is defined multiple times": 1,
+    "compiler_failed:aborting due to 2 previous errors|the name `godel_subgoal_1` is defined multiple times": 1,
+    "compiler_failed:aborting due to 3 previous errors|the name `godel_subgoal_1` is defined multiple times": 1
+  },
+  "event_counts": {
+    "candidate": 14,
+    "context": 11,
+    "model_call": 23,
+    "hierarchy_plan": 3,
+    "iteration": 15,
+    "proposal": 19,
+    "proved_subgoal": 5,
+    "invalid_candidate": 3,
+    "helper_retry": 6,
+    "duplicate": 3,
+    "assembly_failed": 3,
+    "invalid_hierarchy": 1
+  },
+  "search": {
+    "iterations": 15,
+    "proposals": 19,
+    "expanded_states": 0,
+    "max_depth": 9,
+    "max_fanout": 7,
+    "sibling_proposals": 8,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

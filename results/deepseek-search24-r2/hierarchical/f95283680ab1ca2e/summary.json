@@ -1,0 +1,85 @@
+{
+  "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q",
+  "family": "Anvil",
+  "method": "hierarchical",
+  "solved": true,
+  "status": "solved",
+  "calls": 8,
+  "output_tokens": 24544,
+  "verifier_calls": 7,
+  "seconds": 187.39200724600005,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 2708,
+      "completion_tokens": 3288,
+      "reasoning_tokens": 2776,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 7,
+      "prompt_tokens": 27220,
+      "completion_tokens": 21256,
+      "reasoning_tokens": 17405,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 2,
+    "helper_verified": 3,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 2,
+    "helper_verified": 3,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 2 previous errors|no method named `nat_to_state` found for struct `Execution` in the current scope": 1,
+    "helper_verified:": 3,
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error; 2 warnings emitted": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 7,
+    "context": 6,
+    "model_call": 8,
+    "hierarchy_plan": 1,
+    "iteration": 9,
+    "proposal": 7,
+    "proved_subgoal": 3,
+    "invalid_candidate": 1,
+    "helper_retry": 1
+  },
+  "search": {
+    "iterations": 9,
+    "proposals": 7,
+    "expanded_states": 0,
+    "max_depth": 6,
+    "max_fanout": 2,
+    "sibling_proposals": 1,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 9,
+      "calls": 8,
+      "verifier_calls": 7,
+      "candidate_index": 6,
+      "seconds": 187.39176178199978
+    }
+  }
+}

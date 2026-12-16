@@ -1,0 +1,54 @@
+{
+ "hierarchical": {
+  "solved": 24,
+  "task_runs": 54,
+  "per_repeat": [
+   8,
+   8,
+   8
+  ],
+  "families": {
+   "NodeReplication": 9,
+   "IronKV": 6,
+   "Anvil": 9
+  },
+  "obligation_types": {
+   "arithmetic": 3,
+   "collection lemma": 12,
+   "marshalling": 3,
+   "temporal/liveness": 6
+  },
+  "distinct": [
+   "AL__always_p_or_eventually_q",
+   "AL__leads_to_rank_step_one_usize",
+   "AL__len_is_zero_means_count_for_each_value_is_zero",
+   "IR__net_sht_v__sht_marshal_data_injective",
+   "IR__verus_extra__lemma_set_map_insert",
+   "NO__exec__utils__rids_match_add_none",
+   "NO__exec__utils__rids_match_add_rid",
+   "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around"
+  ],
+  "statuses": {
+   "solved": 24,
+   "model_budget": 24,
+   "context_limit": 6
+  },
+  "checked": 381,
+  "logical": 106,
+  "verifier_calls": 233,
+  "task_minutes": 256.6177688203667,
+  "calls": 728,
+  "cost": 0.5579,
+  "capped": 34,
+  "planner_calls": 121,
+  "resets": 5,
+  "hierarchy_plan": 115,
+  "helper_retry": 396,
+  "proved_subgoal": 65,
+  "truncation_recovery": 32,
+  "recovery_calls": 32,
+  "recovered": 32,
+  "unproved_subgoal": 69,
+  "assembly_failed": 1
+ }
+}

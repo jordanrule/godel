@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "cb34cf608687b92c4b15020348f0f11e7b2b11898c4fa4b119c112a70d576d68",
+  "parent_sha256": "802795c06d5c6c24c93f449b5d02deffb1eeb382a6fc0521e4ae8490e9b4bd93",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_concat_injective` in module `vstd::seq_lib`\n    --> results/deepseek-search24-r1/mcts/0b18d2576fb3a3d0/candidate-2.rs:514:24\n     |\n514  |         vstd::seq_lib::lemma_concat_injective(\n     |                        ^^^^^^^^^^^^^^^^^^^^^^ help: a function with a similar name exists: `lemma_concat_associative`\n     |\n    ::: /home/user/godel/.tools/verus-systems/source/vstd/seq_lib.rs:2979:1\n     |\n2979 | pub proof fn lemma_concat_associative<A>(s1: Seq<A>, s2: Seq<A>, s3: Seq<A>)\n     | ---------------------------------------------------------------------------- similarly named function `lemma_concat_associative` defined here\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_concat_injective` in module `vstd::seq_lib`"
+}

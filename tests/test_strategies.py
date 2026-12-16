@@ -617,3 +617,23 @@ class RecoveryTests(SessionTests.__base__):
         self.assertIsNotNone(session.solved)
         self.assertIn("Earlier attempts", self.planner.calls[1][0])
         self.assertIn("godel_subgoal_1();", session.solved.source)
+
+    def test_helper_rejected_on_last_attempt_after_a_proved_helper_is_not_proved(self):
+        # Regression: the reset-to-base state (status helper_verified) must never be
+        # returned as if the new helper were proved.
+        self.config["features"] = {"hierarchy_replan": True}
+        self.planner = QueueModel(["godel_subgoal_0: true\ngodel_subgoal_1: true\nINTEGRATION: x"])
+        self.coder = QueueModel([block("", "godel_subgoal_0"), "no code", "no code"])
+        session = self.session(repairs=1, calls=4, branches=2)
+        with patch("verus_search.engine.guard", return_value={"status": "accepted"}), \
+             patch("verus_search.engine.command", return_value={"returncode": 0, "stderr": ""}), \
+             patch("verus_search.engine.verify", return_value={
+                 "status": "verified", "stdout": "", "stderr": "", "errors": 0}), \
+             self.assertRaises(Exhausted):  # the replanning call finds the budget spent
+            hierarchical(session, State(ROOT, "proof_failed", ""))
+        proved = [e["name"] for e in session.events if e["kind"] == "proved_subgoal"]
+        self.assertEqual(proved, ["godel_subgoal_0"])
+        self.assertIn({"kind": "unproved_subgoal", "name": "godel_subgoal_1",
+                       "status": "invalid_output"},
+                      [{k: e.get(k) for k in ("kind", "name", "status")} for e in session.events])
+        self.assertIsNone(session.solved)

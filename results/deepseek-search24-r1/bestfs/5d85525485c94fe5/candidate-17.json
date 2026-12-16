@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 17,
+  "source_sha256": "a03cfad89370d465135b0ee6d5033c93eb80bb9a8baf7c9fee502ff9a33770c6",
+  "parent_sha256": "bb010b283cb6645dca6652aa9b64e32e986381bb846d801ac560fcb6db3048e9",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-search24-r1/bestfs/5d85525485c94fe5/candidate-17.rs:87:22\n   |\n87 |             assert(f(a, ex.head()));\n   |                      ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-search24-r1/bestfs/5d85525485c94fe5/candidate-17.rs:92:40\n   |\n92 |             assert(lift_state(|t: T| f(a, t)).satisfied_by(ex));\n   |                                        ^ help: a local variable with a similar name exists: `f`\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find value `a` in this scope"
+}
