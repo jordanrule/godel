@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "ea230f945a71071bf1ea8a9e0ff3d3432254cea9078df0086ae86089bf398086",
+  "parent_sha256": "8a373f9524c538657541d183769daa28be4a8cfa7cc09dc576e8dee5e75ceda3",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "note: verifying root module (selected functions)\n\nerror: triggers cannot contain let/forall/exists/lambda/choose\n  --> results/deepseek-hierfix24-r3/hierarchical/5d85525485c94fe5/candidate-4.rs:90:51\n   |\n90 |         <==> (exists |a: A| #[trigger] lift_state(|t: T| f(a, t)).satisfied_by(ex)));\n   |                                                   ^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "invalid_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose"
+}

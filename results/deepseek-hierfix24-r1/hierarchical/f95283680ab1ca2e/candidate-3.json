@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "407da30251fe8bd59b79c16db937b1c371836a8044df4d2b412c5431f14009c0",
+  "parent_sha256": "a0eab8b54f05e8693b2ef09143252c11121457c5435a4bb486a05a789e3b82a8",
+  "status": "syntax_failed",
+  "helper": "godel_subgoal_2",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Parse error: expected `by`\n",
+        "status": "parse_error"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Parse error: expected `by`\n",
+    "status": "parse_error"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "syntax_failed:"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "d52541449cd08475828ca584a49b43a2cdcbb173dfb408836021ead9912b1dff",
+  "parent_sha256": "8e3e5656da2c797276aecb29b1ad1f9cac8176b3d85324e33408292d5842c34d",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 2 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/deepseek-hierfix24-r1/hierarchical-fallback/1da1f73fd9eb69d6/candidate-2.rs:86:9\n   |\n86 |         assert forall|k: int|\n   |         ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nerror: invariant not satisfied at end of loop body\n  --> results/deepseek-hierfix24-r1/hierarchical-fallback/1da1f73fd9eb69d6/candidate-2.rs:63:17\n   |\n63 | /                 forall|k: int|\n64 | |                     #![trigger endpoints@[i as int]@, endpoints@[k]@]\n65 | |                     0 <= k && k < j && k != i\n66 | |                         ==> endpoints@[i as int]@ != endpoints@[k]@,\n   | |___________________________________________________________________^\n\nerror: assertion failed\n  --> results/deepseek-hierfix24-r1/hierarchical-fallback/1da1f73fd9eb69d6/candidate-2.rs:90:20\n   |\n90 |             assert(endpoints@[i as int]@ != endpoints@[k]@);\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/deepseek-hierfix24-r1/hierarchical-fallback/1da1f73fd9eb69d6/candidate-2.rs:90:45\n   |\n90 |             assert(endpoints@[i as int]@ != endpoints@[k]@);\n   |                                             ^^^^^^^^^^^^^\n   |\n  ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:62:13\n   |\n62 |             0 <= i < self.len(),\n   |             ------------------- recommendation not met\n\nnote: automatically chose triggers for this expression:\n  --> results/deepseek-hierfix24-r1/hierarchical-fallback/1da1f73fd9eb69d6/candidate-2.rs:86:9\n   |\n86 |         assert forall|k: int|\n   |         ^^^^^^\n\nnote:   trigger 1 of 1:\n  --> results/deepseek-hierfix24-r1/hierarchical-fallback/1da1f73fd9eb69d6/candidate-2.rs:88:46\n   |\n88 |                 ==> endpoints@[i as int]@ != endpoints@[k]@\n   |                                              ^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n  --> results/deepseek-hierfix24-r1/hierarchical-fallback/1da1f73fd9eb69d6/candidate-2.rs:86:9\n   |\n86 |         assert forall|k: int|\n   |         ^^^^^^\n\nerror: aborting due to 2 previous errors; 1 warning emitted\n\n",
+    "verified": 1,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors; 1 warning emitted|assertion failed|invariant not satisfied at end of loop body"
+}

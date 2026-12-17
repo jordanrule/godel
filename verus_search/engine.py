@@ -10,7 +10,7 @@ import time
 import urllib.error
 
 from .core import answer_text, code_block, command, digest, guard, save_json, verify
-from .focus import ast_context, find_target, function_span, root_insertion, slice_context, target_chunk
+from .focus import ast_context, find_target, function_span, root_insertion, slice_context, target_chunk, verus_body
 from .feedback import categories, fingerprint, focused_feedback, solver_guidance
 from .inference import ContextLimit, InferenceError, InferenceTimeout
 from .knowledge import CHEATSHEET, systems_guidance
@@ -394,6 +394,8 @@ Answer with exactly one line per approach, most promising first, in the form
                     raise ValueError("Cannot locate the helper being repaired")
                 return state.source.replace(old, code, 1), code
             at = root_insertion(state.source, self.target)
+            if at == verus_body(state.source)[1]:  # appended after the last item
+                return state.source[:at] + "\n" + code + "\n" + state.source[at:], code
             return state.source[:at] + code + "\n\n" + state.source[at:], code
         if state.source.count(old) != 1:
             raise ValueError("Cannot locate the target text")

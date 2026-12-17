@@ -1,0 +1,87 @@
+{
+  "id": "VeruSAGE-Bench/AL__tla_exists_equality",
+  "family": "Anvil",
+  "method": "hierarchical",
+  "solved": true,
+  "status": "solved",
+  "calls": 15,
+  "output_tokens": 55488,
+  "verifier_calls": 13,
+  "seconds": 652.8082769990001,
+  "roles": {
+    "planner": {
+      "calls": 2,
+      "prompt_tokens": 4330,
+      "completion_tokens": 5752,
+      "reasoning_tokens": 4996,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 13,
+      "prompt_tokens": 36141,
+      "completion_tokens": 49736,
+      "reasoning_tokens": 43934,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 4,
+    "compiler_failed": 7,
+    "helper_verified": 1,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 7,
+    "proof_failed": 3,
+    "helper_verified": 1,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 3,
+    "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose": 4,
+    "proof_failed:aborting due to 1 previous error|assertion failed": 3,
+    "helper_verified:": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 13,
+    "context": 11,
+    "model_call": 15,
+    "hierarchy_plan": 2,
+    "iteration": 13,
+    "proposal": 12,
+    "truncation_recovery": 1,
+    "unproved_subgoal": 1,
+    "proved_subgoal": 1
+  },
+  "search": {
+    "iterations": 13,
+    "proposals": 12,
+    "expanded_states": 0,
+    "max_depth": 6,
+    "max_fanout": 2,
+    "sibling_proposals": 1,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 13,
+      "calls": 15,
+      "verifier_calls": 13,
+      "candidate_index": 12,
+      "seconds": 652.808132316
+    }
+  }
+}

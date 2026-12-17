@@ -1,0 +1,56 @@
+{
+  "kind": "candidate",
+  "index": 18,
+  "source_sha256": "a2928dd6c60242e673d73f8d5a144bfa09eacee99772173105977424ba2ee3b7",
+  "parent_sha256": "822c839a0d41e0c40ae8bdad4006f818f6ecf2abacf0a65a81fede4a77916829",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_3",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `a` in this scope\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/5d85525485c94fe5/candidate-18.rs:132:35\n    |\n132 |             assert(a_to_temp_pred(a).satisfied_by(ex));\n    |                                   ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/5d85525485c94fe5/candidate-18.rs:133:22\n    |\n133 |             assert(f(a, ex.head()));\n    |                      ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/5d85525485c94fe5/candidate-18.rs:144:22\n    |\n144 |             assert(f(a, ex.head()));\n    |                      ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/5d85525485c94fe5/candidate-18.rs:145:38\n    |\n145 |             godel_subgoal_0(|t: T| f(a, t), ex);\n    |                                      ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/5d85525485c94fe5/candidate-18.rs:146:35\n    |\n146 |             assert(a_to_temp_pred(a).satisfied_by(ex));\n    |                                   ^ help: a local variable with a similar name exists: `f`\n\nerror: aborting due to 5 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 5 previous errors|cannot find value `a` in this scope"
+}

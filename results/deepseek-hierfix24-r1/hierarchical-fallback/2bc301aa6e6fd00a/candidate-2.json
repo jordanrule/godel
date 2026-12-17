@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "9ee9bcaf9224fc3ff576a4b6d7a3b836a388f7700c75814cae8582a21b157f9b",
+  "parent_sha256": "ab9816465183a28c23094521b35a89f817893b985c4457a06ed331b6bcf1b0cb",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_mod_self_0` in this scope\n  --> results/deepseek-hierfix24-r1/hierarchical-fallback/2bc301aa6e6fd00a/candidate-2.rs:34:5\n   |\n34 |     lemma_mod_self_0(b);\n   |     ^^^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_mod_self_0;\n   |\n\nerror[E0425]: cannot find function `lemma_mod_adds` in this scope\n  --> results/deepseek-hierfix24-r1/hierarchical-fallback/2bc301aa6e6fd00a/candidate-2.rs:35:5\n   |\n35 |     lemma_mod_adds(i, b, b);\n   |     ^^^^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n1  + use vstd::arithmetic::div_mod::lemma_mod_adds;\n   |\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_mod_adds` in this scope|cannot find function `lemma_mod_self_0` in this scope"
+}

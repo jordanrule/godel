@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "db57d487f2cbf462c8a768ddc34e51be84985d5ab97e9de6e3f2e90518e05a31",
+  "parent_sha256": "04ad7b05d9a865c9d859e9061a5243483f2a3cd644fe3ee23e78186925745b71",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/82d92555b321ad34/candidate-4.rs:136:11\n    |\n136 |     proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/82d92555b321ad34/candidate-4.rs:137:17\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n137 |         let s = self.ghost_serialize();\n    |                 ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/82d92555b321ad34/candidate-4.rs:138:17\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n138 |         let o = other.ghost_serialize();\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/82d92555b321ad34/candidate-4.rs:140:18\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n140 |         let a0 = self.0.ghost_serialize();\n    |                  ^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/82d92555b321ad34/candidate-4.rs:168:32\n    |\n168 |                         assert(a1 =~= b1.subrange(0, a1.len() as int));\n    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/82d92555b321ad34/candidate-4.rs:174:20\n    |\n174 |             assert(a0.len() <= b0.len()) by {\n    |                    ^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

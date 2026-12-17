@@ -1,0 +1,91 @@
+{
+  "id": "VeruSAGE-Bench/AL__tla_exists_equality",
+  "family": "Anvil",
+  "method": "hierarchical",
+  "solved": true,
+  "status": "solved",
+  "calls": 18,
+  "output_tokens": 58978,
+  "verifier_calls": 13,
+  "seconds": 725.8348146770004,
+  "roles": {
+    "planner": {
+      "calls": 3,
+      "prompt_tokens": 6755,
+      "completion_tokens": 11531,
+      "reasoning_tokens": 10550,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 15,
+      "prompt_tokens": 37797,
+      "completion_tokens": 47447,
+      "reasoning_tokens": 41643,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "compiler_failed": 9,
+    "helper_verified": 1,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 9,
+    "proof_failed": 1,
+    "helper_verified": 1,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 5,
+    "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose": 3,
+    "proof_failed:aborting due to 1 previous error|assertion failed": 1,
+    "compiler_failed:aborting due to 4 previous errors|cannot find value `a` in this scope": 1,
+    "helper_verified:": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 13,
+    "context": 10,
+    "model_call": 18,
+    "hierarchy_plan": 3,
+    "iteration": 16,
+    "proposal": 14,
+    "unproved_subgoal": 2,
+    "truncation_recovery": 1,
+    "duplicate": 1,
+    "helper_retry": 2,
+    "invalid_candidate": 1,
+    "proved_subgoal": 1
+  },
+  "search": {
+    "iterations": 16,
+    "proposals": 14,
+    "expanded_states": 0,
+    "max_depth": 6,
+    "max_fanout": 5,
+    "sibling_proposals": 4,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 16,
+      "calls": 18,
+      "verifier_calls": 13,
+      "candidate_index": 12,
+      "seconds": 725.8346878920001
+    }
+  }
+}

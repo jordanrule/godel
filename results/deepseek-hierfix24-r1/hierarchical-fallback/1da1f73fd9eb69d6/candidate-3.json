@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "fe2f349fcf71596d537979ad67f22919f9122070440a868a8da95bc4030b3810",
+  "parent_sha256": "d52541449cd08475828ca584a49b43a2cdcbb173dfb408836021ead9912b1dff",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 2 errors\n",
+    "stderr": "error: assertion failed\n  --> results/deepseek-hierfix24-r1/hierarchical-fallback/1da1f73fd9eb69d6/candidate-3.rs:90:28\n   |\n90 |                     assert(endpoints@[i as int]@ != endpoints@[k]@);\n   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/1da1f73fd9eb69d6/candidate-3.rs:104:20\n    |\n104 |             assert(endpoints@[i as int]@ != endpoints@[k]@);\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: automatically chose triggers for this expression:\n  --> results/deepseek-hierfix24-r1/hierarchical-fallback/1da1f73fd9eb69d6/candidate-3.rs:85:13\n   |\n85 |             assert forall|k: int|\n   |             ^^^^^^\n\nnote:   trigger 1 of 1:\n  --> results/deepseek-hierfix24-r1/hierarchical-fallback/1da1f73fd9eb69d6/candidate-3.rs:87:54\n   |\n87 |                     implies endpoints@[i as int]@ != endpoints@[k]@\n   |                                                      ^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/1da1f73fd9eb69d6/candidate-3.rs:100:9\n    |\n100 |         assert forall|k: int|\n    |         ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/1da1f73fd9eb69d6/candidate-3.rs:102:50\n    |\n102 |                 implies endpoints@[i as int]@ != endpoints@[k]@\n    |                                                  ^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/1da1f73fd9eb69d6/candidate-3.rs:100:9\n    |\n100 |         assert forall|k: int|\n    |         ^^^^^^\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 1,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

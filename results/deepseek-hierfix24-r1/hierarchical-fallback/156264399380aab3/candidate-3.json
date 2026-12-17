@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "a24ec375491752edc5f33d3023cdcacc19e503c832b2408475a59c4d5132ffcb",
+  "parent_sha256": "f0b0e947eb1e88a9e4526c2c905cb80232c75e46b11eec9e9a8d1e4f0eb482c4",
+  "status": "syntax_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Parse error: leading &&& must be inside a block {...}\n",
+        "status": "parse_error"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Parse error: leading &&& must be inside a block {...}\n",
+    "status": "parse_error"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "syntax_failed:"
+}

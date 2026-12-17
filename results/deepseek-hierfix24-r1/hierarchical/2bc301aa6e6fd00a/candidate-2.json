@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "5f174fd8039c6c78206a3d6acc109cac7748b743df0a63f3ac95a75d1ea1a861",
+  "parent_sha256": "707df1303afb6bd9db36a315377ea9c009bd492e899ae1fb8cd565b671b43757",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-hierfix24-r1/hierarchical/2bc301aa6e6fd00a/candidate-2.rs:22:7\n   |\n22 | proof fn godel_subgoal_0(i: int, b: int)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-hierfix24-r1/hierarchical/2bc301aa6e6fd00a/candidate-2.rs:30:12\n   |\n30 |     assert(i == b * q + r) by {\n   |            ^^^^^^^^^^^^^^ assertion failed\n\nerror: precondition not satisfied\n    --> results/deepseek-hierfix24-r1/hierarchical/2bc301aa6e6fd00a/candidate-2.rs:31:9\n     |\n31   |         vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse(i, b, q, r);\n     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n     |\n    ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/arithmetic/div_mod.rs:1342:9\n     |\n1342 |         x == q * d + r,\n     |         -------------- failed precondition\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed|precondition not satisfied"
+}

@@ -644,9 +644,9 @@ IMPL_ROOT = ("verus! {\nstruct S {}\n\n/// doc\nimpl S {\n    proof fn tgt()\n  
 
 
 class HierarchyPlacementTests(unittest.TestCase):
-    def test_helper_goes_before_the_enclosing_impl(self):
+    def test_helper_for_impl_target_goes_after_the_last_root_item(self):
         at = root_insertion(IMPL_ROOT, "tgt")
-        self.assertTrue(IMPL_ROOT[at:].startswith("/// doc\nimpl S {"))
+        self.assertEqual(IMPL_ROOT[at:], "}")
 
     def test_root_target_keeps_insertion_before_its_attributes(self):
         source = "verus! {\nstruct S {}\n#[verifier::spinoff_prover]\nproof fn tgt()\n{\n}\n}"

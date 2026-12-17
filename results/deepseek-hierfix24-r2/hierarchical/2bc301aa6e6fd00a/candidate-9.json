@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "8b3342f6802ae39edbfe597189711548e8ca7ff9e80290d37238af5543e1d07d",
+  "parent_sha256": "25d3645f4e0db688ff10ee2ab0dc41d3cc6a7a6eb35fad1387bd79c7733ba764",
+  "status": "unsafe_edit",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Changed verified helper: ::godel_subgoal_0\n",
+        "status": "rejected"
+      }
+    }
+  ],
+  "depth": 9,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Changed verified helper: ::godel_subgoal_0\n",
+    "status": "rejected"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "unsafe_edit:"
+}

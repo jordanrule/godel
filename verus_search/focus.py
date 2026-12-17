@@ -154,9 +154,10 @@ def items(source, start, end):
 def root_insertion(source, name):
     """Offset at which a new root-level helper can precede the target.
 
-    A target nested in an `impl` (or other item) gets helpers before that enclosing
-    top-level item, so they stay root-level `proof fn`s; a root-level target keeps
-    the helper directly before its own attributes."""
+    A target nested in an `impl` (or other item) gets helpers appended at the end of
+    the `verus!` body, so they stay root-level `proof fn`s; the additions guard rejects
+    a new item placed before an existing impl. A root-level target keeps the helper
+    directly before its own attributes."""
     span = function_span(source, name)
     if span is None:
         raise ValueError(f"No function body named {name}")
@@ -176,7 +177,7 @@ def root_insertion(source, name):
             i += 1
         if depth == 0:
             return span[0]
-        return begin + len(source[begin:end]) - len(source[begin:end].lstrip())
+        return body[1]
     return span[0]
 
 

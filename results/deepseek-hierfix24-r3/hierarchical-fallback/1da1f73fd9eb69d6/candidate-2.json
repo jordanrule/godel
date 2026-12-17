@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "a7d1a9d5c9d7d8d9fa02e2b1881dbfab8354a127b3807c0da479beb68e8b8d32",
+  "parent_sha256": "71cbf13eadf62e987e710b673ca160e26a660394063f80a23f11f681294f19b3",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 3 verified, 0 errors\n",
+    "stderr": "note: automatically chose triggers for this expression:\n  --> results/deepseek-hierfix24-r3/hierarchical-fallback/1da1f73fd9eb69d6/candidate-2.rs:60:17\n   |\n60 | /                 forall|a: int, b: int|\n61 | |                     0 <= a && a < i\n62 | |                         && 0 <= b && b < endpoints.len()\n63 | |                         && a != b\n64 | |                         ==> endpoints@[a]@ != endpoints@[b]@,\n   | |____________________________________________________________^\n\nnote:   trigger 1 of 1:\n  --> results/deepseek-hierfix24-r3/hierarchical-fallback/1da1f73fd9eb69d6/candidate-2.rs:64:29\n   |\n64 |                         ==> endpoints@[a]@ != endpoints@[b]@,\n   |                             ^^^^^^^^^^^^^     ^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n  --> results/deepseek-hierfix24-r3/hierarchical-fallback/1da1f73fd9eb69d6/candidate-2.rs:65:17\n   |\n65 | /                 forall|b: int|\n66 | |                     0 <= b && b < j && b != i\n67 | |                         ==> endpoints@[i as int]@ != endpoints@[b]@,\n   | |___________________________________________________________________^\n\nnote:   trigger 1 of 1:\n  --> results/deepseek-hierfix24-r3/hierarchical-fallback/1da1f73fd9eb69d6/candidate-2.rs:67:54\n   |\n67 |                         ==> endpoints@[i as int]@ != endpoints@[b]@,\n   |                                                      ^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n  --> results/deepseek-hierfix24-r3/hierarchical-fallback/1da1f73fd9eb69d6/candidate-2.rs:48:13\n   |\n48 | /             forall|a: int, b: int|\n49 | |                 0 <= a && a < i\n50 | |                     && 0 <= b && b < endpoints.len()\n51 | |                     && a != b\n52 | |                     ==> endpoints@[a]@ != endpoints@[b]@,\n   | |________________________________________________________^\n\nnote:   trigger 1 of 1:\n  --> results/deepseek-hierfix24-r3/hierarchical-fallback/1da1f73fd9eb69d6/candidate-2.rs:52:25\n   |\n52 |                     ==> endpoints@[a]@ != endpoints@[b]@,\n   |                         ^^^^^^^^^^^^^     ^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n  --> results/deepseek-hierfix24-r3/hierarchical-fallback/1da1f73fd9eb69d6/candidate-2.rs:48:13\n   |\n48 | /             forall|a: int, b: int|\n49 | |                 0 <= a && a < i\n50 | |                     && 0 <= b && b < endpoints.len()\n51 | |                     && a != b\n52 | |                     ==> endpoints@[a]@ != endpoints@[b]@,\n   | |________________________________________________________^\n\n",
+    "verified": 3,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

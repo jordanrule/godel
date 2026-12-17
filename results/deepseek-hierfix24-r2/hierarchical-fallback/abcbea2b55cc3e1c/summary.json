@@ -1,0 +1,85 @@
+{
+  "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+  "family": "NodeReplication",
+  "method": "hierarchical-fallback",
+  "solved": false,
+  "status": "unsolved",
+  "calls": 23,
+  "output_tokens": 89248,
+  "verifier_calls": 13,
+  "seconds": 1066.218918596,
+  "roles": {
+    "coder": {
+      "calls": 18,
+      "prompt_tokens": 87347,
+      "completion_tokens": 62385,
+      "reasoning_tokens": 49350,
+      "reserved_tokens": 0
+    },
+    "planner": {
+      "calls": 5,
+      "prompt_tokens": 23138,
+      "completion_tokens": 26863,
+      "reasoning_tokens": 22604,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 5,
+    "helper_verified": 7,
+    "syntax_failed": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 5,
+    "helper_verified": 7,
+    "syntax_failed": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 1 previous error; 2 warnings emitted|recursive function must have a decreases clause": 2,
+    "helper_verified:": 7,
+    "compiler_failed:aborting due to 1 previous error|recursive function must have a decreases clause": 1,
+    "syntax_failed:": 1,
+    "compiler_failed:aborting due to 1 previous error; 1 warning emitted|recursive function must have a decreases clause": 2
+  },
+  "event_counts": {
+    "candidate": 14,
+    "iteration": 17,
+    "proposal": 18,
+    "context": 14,
+    "model_call": 23,
+    "duplicate": 4,
+    "decompose": 1,
+    "hierarchy_plan": 3,
+    "proved_subgoal": 7,
+    "assembly_failed": 3,
+    "truncation_recovery": 1,
+    "invalid_hierarchy": 1,
+    "invalid_candidate": 1,
+    "helper_retry": 1
+  },
+  "search": {
+    "iterations": 17,
+    "proposals": 18,
+    "expanded_states": 0,
+    "max_depth": 10,
+    "max_fanout": 2,
+    "sibling_proposals": 4,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

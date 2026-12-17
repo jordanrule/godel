@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "91b0ac3a1267ca94d6add0a987104af95d6df981924321b3b87385e5933635bd",
+  "parent_sha256": "af768d2756de2a666426806be120dcc10f985b2fd3fa357a78c30dcbe8dd6625",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 2 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-hierfix24-r3/hierarchical/2bc301aa6e6fd00a/candidate-9.rs:22:7\n   |\n22 | proof fn godel_subgoal_1(i: int, buffer_size: nat)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-hierfix24-r3/hierarchical/2bc301aa6e6fd00a/candidate-9.rs:33:12\n   |\n33 |     assert((q + 1) * b <= i + b);\n   |            ^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-hierfix24-r3/hierarchical/2bc301aa6e6fd00a/candidate-9.rs:34:12\n   |\n34 |     assert(i + b < (q + 2) * b);\n   |            ^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 2,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}
