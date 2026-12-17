@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from verus_search.core import answer_text, code_block
-from verus_search.focus import find_target, function_span, slice_context, target_chunk
+from verus_search.focus import find_target, function_span, root_insertion, slice_context, target_chunk
 from verus_search.engine import (
     Exhausted, InvalidModelOutput, Limits, Session, State, diagnostic_excerpt, parse_actions,
     repair_instruction,
@@ -15,7 +15,7 @@ from verus_search.engine import (
 from verus_search.inference import ContextLimit, InferenceError, InferenceTimeout
 from verus_search.knowledge import systems_guidance
 from verus_search.strategies import (
-    APPROACHES, bestfs, best_of_n, direct, hierarchical, mcts, parse_helpers, restart_repair, uct,
+    APPROACHES, bestfs, best_of_n, direct, hierarchical, hierarchical_fallback, mcts, parse_helpers, restart_repair, uct,
 )
 
 
@@ -637,3 +637,57 @@ class RecoveryTests(SessionTests.__base__):
                        "status": "invalid_output"},
                       [{k: e.get(k) for k in ("kind", "name", "status")} for e in session.events])
         self.assertIsNone(session.solved)
+
+
+IMPL_ROOT = ("verus! {\nstruct S {}\n\n/// doc\nimpl S {\n    proof fn tgt()\n        ensures true,\n"
+             "    {\n    }\n}\n}")
+
+
+class HierarchyPlacementTests(unittest.TestCase):
+    def test_helper_goes_before_the_enclosing_impl(self):
+        at = root_insertion(IMPL_ROOT, "tgt")
+        self.assertTrue(IMPL_ROOT[at:].startswith("/// doc\nimpl S {"))
+
+    def test_root_target_keeps_insertion_before_its_attributes(self):
+        source = "verus! {\nstruct S {}\n#[verifier::spinoff_prover]\nproof fn tgt()\n{\n}\n}"
+        self.assertEqual(root_insertion(source, "tgt"), source.index("#[verifier"))
+        self.assertEqual(root_insertion(source, "tgt"), function_span(source, "tgt")[0])
+
+
+class FallbackTests(RecoveryTests):
+    def run_fallback(self, session, verify):
+        with patch("verus_search.engine.guard", return_value={"status": "accepted"}), \
+             patch("verus_search.engine.command", return_value={"returncode": 0, "stderr": ""}), \
+             patch("verus_search.engine.verify", side_effect=verify):
+            hierarchical_fallback(session, State(ROOT, "proof_failed", ""))
+
+    def test_attempt_solves_before_any_plan(self):
+        self.coder = QueueModel([block("good();")])
+        session = self.session(repairs=1, calls=6)
+        self.run_fallback(session, lambda c, r, p, t: {
+            "status": "verified", "stdout": "", "stderr": "", "errors": 0})
+        self.assertIsNotNone(session.solved)
+        self.assertEqual(self.planner.calls, [])
+        self.assertIn({"kind": "solved_phase", "solved_by": "attempt"},
+                      [{k: e.get(k) for k in ("kind", "solved_by")} for e in session.events])
+
+    def test_failed_attempt_is_shown_to_the_planner_then_decomposed(self):
+        self.config["features"] = {"hierarchy_replan": True}
+        self.planner = QueueModel(["godel_subgoal_0: true\nINTEGRATION: call helper"])
+        self.coder = QueueModel([block("stuck_step();"), block("", "godel_subgoal_0"),
+                                 block("godel_subgoal_0();")])
+        session = self.session(repairs=0, calls=6)
+
+        def verify(config, row, path, timeout):
+            ok = "stuck_step" not in Path(path).read_text()
+            return {"status": "verified" if ok else "failed", "stdout": "",
+                    "stderr": "" if ok else "error: assertion failed", "errors": 0 if ok else 1}
+
+        self.run_fallback(session, verify)
+        self.assertIsNotNone(session.solved)
+        self.assertIn("stuck_step();", self.planner.calls[0][0])
+        self.assertIn("A direct whole-proof attempt failed", self.planner.calls[0][0])
+        kinds = [e["kind"] for e in session.events]
+        self.assertIn("decompose", kinds)
+        self.assertIn({"kind": "solved_phase", "solved_by": "decomposition"},
+                      [{k: e.get(k) for k in ("kind", "solved_by")} for e in session.events])

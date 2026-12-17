@@ -10,7 +10,7 @@ import time
 import urllib.error
 
 from .core import answer_text, code_block, command, digest, guard, save_json, verify
-from .focus import ast_context, find_target, function_span, slice_context, target_chunk
+from .focus import ast_context, find_target, function_span, root_insertion, slice_context, target_chunk
 from .feedback import categories, fingerprint, focused_feedback, solver_guidance
 from .inference import ContextLimit, InferenceError, InferenceTimeout
 from .knowledge import CHEATSHEET, systems_guidance
@@ -393,8 +393,8 @@ Answer with exactly one line per approach, most promising first, in the form
                 if state.source.count(old) != 1:
                     raise ValueError("Cannot locate the helper being repaired")
                 return state.source.replace(old, code, 1), code
-            span = function_span(state.source, self.target)
-            return state.source[:span[0]] + code + "\n\n" + state.source[span[0]:], code
+            at = root_insertion(state.source, self.target)
+            return state.source[:at] + code + "\n\n" + state.source[at:], code
         if state.source.count(old) != 1:
             raise ValueError("Cannot locate the target text")
         return state.source.replace(old, self.rebuild(old, code), 1), self.rebuild(old, code)

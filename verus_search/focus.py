@@ -151,6 +151,35 @@ def items(source, start, end):
     return spans
 
 
+def root_insertion(source, name):
+    """Offset at which a new root-level helper can precede the target.
+
+    A target nested in an `impl` (or other item) gets helpers before that enclosing
+    top-level item, so they stay root-level `proof fn`s; a root-level target keeps
+    the helper directly before its own attributes."""
+    span = function_span(source, name)
+    if span is None:
+        raise ValueError(f"No function body named {name}")
+    body = verus_body(source)
+    if body is None:
+        return span[0]
+    for begin, end in items(source, *body):
+        if not begin <= span[0] < end:
+            continue
+        depth, i = 0, begin
+        while i < span[0]:
+            skipped = skip_atom(source, i)
+            if skipped != i:
+                i = skipped
+                continue
+            depth += {"{": 1, "}": -1}.get(source[i], 0)
+            i += 1
+        if depth == 0:
+            return span[0]
+        return begin + len(source[begin:end]) - len(source[begin:end].lstrip())
+    return span[0]
+
+
 def identifiers(text):
     return set(re.findall(r"[A-Za-z_]\w*", text))
 
