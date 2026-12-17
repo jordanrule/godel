@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "da10030c29d8cc383a6158f14c4c3f8675024612091ca61fabc6c59434a904ad",
+  "parent_sha256": "a7103662ba9df5db5959d383003fc28efef20378caa93bbcccbeff03f4264fe6",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 7,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/abcbea2b55cc3e1c/candidate-10.rs:314:5\n    |\n314 |     assert forall|rid: ReqId|\n    |     ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nerror: recursive function must have a decreases clause\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/abcbea2b55cc3e1c/candidate-10.rs:427:7\n    |\n427 |   proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |  _______^\n428 | |     queue: Seq<nat>,\n429 | |     log: Map<nat, LogEntry<DT>>,\n430 | |     queueIndex: nat,\n...   |\n435 | |     updates2: Map<ReqId, UpdateState<DT>>,\n436 | | )\n    | |_^\n\nerror: aborting due to 1 previous error; 1 warning emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 1 warning emitted|recursive function must have a decreases clause"
+}

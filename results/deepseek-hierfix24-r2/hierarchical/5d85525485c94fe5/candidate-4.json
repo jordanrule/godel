@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "3a7512122169cfda649e67a9fdeffc5e2a095a31ad2ca9569b39bfa06d24df01",
+  "parent_sha256": "30896503939aac7bfca4d71c9b1e079d472f35079ec1e92f4a284190732bc812",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nerror: assertion failed\n  --> results/deepseek-hierfix24-r2/hierarchical/5d85525485c94fe5/candidate-4.rs:89:20\n   |\n89 |             assert(tla_exists(|a: A| lift_state(|t: T| f(a, t))).satisfied_by(ex));\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

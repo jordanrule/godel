@@ -1,0 +1,57 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "c58c92fe6913b8f86f63e9ed57363ab0e78a9b5f6328356ef7817977a4f5ac47",
+  "parent_sha256": "1ca1744cff4bb9a6fd07a4a453b4eff7358eb5158acdbd7a00e5cf8594f8da61",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_3",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 5,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/deepseek-hierfix24b-r2/hierarchical/82d92555b321ad34/candidate-5.rs:184:38\n    |\n184 |         a + b == (c + d).subrange(0, a.len() + b.len()),\n    |                          --------    ^^^^^^^^^^^^^^^^^ expected `int`, found `nat`\n    |                          |\n    |                          arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/deepseek-hierfix24b-r2/hierarchical/82d92555b321ad34/candidate-5.rs:186:28\n    |\n186 |         b == d.subrange(0, b.len()),\n    |                --------    ^^^^^^^ expected `int`, found `nat`\n    |                |\n    |                arguments to this method are incorrect\n    |\nnote: method defined here\n   --> /home/user/godel/.tools/verus-systems/source/vstd/seq.rs:114:26\n    |\n114 |     pub uninterp spec fn subrange(self, start_inclusive: int, end_exclusive: int) -> Seq<A>\n    |                          ^^^^^^^^\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|mismatched types"
+}

@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "f33a468ecd49d23f7696d6c1bfdc224849092fca10f51f8509ae6f95137ea2c9",
+  "parent_sha256": "8adda964087768ad08706f0126fb7b6d96451dde6a928c42becf47a79fb953f9",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nerror: assertion failed\n  --> results/deepseek-hierfix24b-r1/hierarchical/5d85525485c94fe5/candidate-7.rs:88:12\n   |\n88 |       assert((exists |a: A| #[trigger] f(a, ex.head()))\n   |  ____________^\n89 | |         <==> tla_exists(|a: A| lift_state(|t: T| f(a, t))).satisfied_by(ex));\n   | |___________________________________________________________________________^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

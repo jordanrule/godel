@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "83ecdea1b467925caaa3bffaddb96ef920ee6dcac68bf63e98aefaecac59bd80",
+  "parent_sha256": "db57d487f2cbf462c8a768ddc34e51be84985d5ab97e9de6e3f2e90518e05a31",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 5,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: recommendation not met\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/82d92555b321ad34/candidate-5.rs:137:17\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n137 |         let s = self.ghost_serialize();\n    |                 ^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/82d92555b321ad34/candidate-5.rs:138:17\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n138 |         let o = other.ghost_serialize();\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/82d92555b321ad34/candidate-5.rs:140:18\n    |\n12  |             self.is_marshalable(),\n    |             --------------------- recommendation not met\n...\n140 |         let a0 = self.0.ghost_serialize();\n    |                  ^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/82d92555b321ad34/candidate-5.rs:181:20\n    |\n181 |             assert(a0.len() <= b0.len()) by {\n    |                    ^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/82d92555b321ad34/candidate-5.rs:170:25\n    |\n170 |                         assert forall|i: int| 0 <= i < a1.len() implies a1[i] == b1.subrange(0, a1.len() as int)[i] by {\n    |                         ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/82d92555b321ad34/candidate-5.rs:170:73\n    |\n170 |                         assert forall|i: int| 0 <= i < a1.len() implies a1[i] == b1.subrange(0, a1.len() as int)[i] by {\n    |                                                                         ^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/82d92555b321ad34/candidate-5.rs:204:21\n    |\n204 |                     assert forall|i: int| 0 <= i < a0.len() implies a0[i] == b0.subrange(0, a0.len() as int)[i] by {\n    |                     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/82d92555b321ad34/candidate-5.rs:204:69\n    |\n204 |                     assert forall|i: int| 0 <= i < a0.len() implies a0[i] == b0.subrange(0, a0.len() as int)[i] by {\n    |                                                                     ^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/82d92555b321ad34/candidate-5.rs:204:21\n    |\n204 |                     assert forall|i: int| 0 <= i < a0.len() implies a0[i] == b0.subrange(0, a0.len() as int)[i] by {\n    |                     ^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

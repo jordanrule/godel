@@ -1,0 +1,54 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "ce4f1afdbcef8b2705f18fa35cc5c4bc6853aa224a691c441753b0c536b8c980",
+  "parent_sha256": "aa2d31c812176c6c75fd443ff21fd8a4c7b0f1f4625761d3d58bbd9e6697f026",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_2",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 7,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 4 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-hierfix24b-r3/hierarchical/2bc301aa6e6fd00a/candidate-7.rs:46:7\n   |\n46 | proof fn godel_subgoal_2(i: int, buffer_size: nat)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-hierfix24b-r3/hierarchical/2bc301aa6e6fd00a/candidate-7.rs:58:12\n   |\n58 |     assert(i == q * b + r);\n   |            ^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-hierfix24b-r3/hierarchical/2bc301aa6e6fd00a/candidate-7.rs:59:12\n   |\n59 |     assert(i + b == (q + 1) * b + r) by (nonlinear_arith);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-hierfix24b-r3/hierarchical/2bc301aa6e6fd00a/candidate-7.rs:61:12\n   |\n61 |     assert(i + b < (q + 2) * b) by (nonlinear_arith);\n   |            ^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-hierfix24b-r3/hierarchical/2bc301aa6e6fd00a/candidate-7.rs:62:12\n   |\n62 |     assert(((i + b) / b) * b <= i + b);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-hierfix24b-r3/hierarchical/2bc301aa6e6fd00a/candidate-7.rs:64:12\n   |\n64 |     assert((i + b) / b == q + 1) by (nonlinear_arith);\n   |            ^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 5 previous errors\n\n",
+    "verified": 0,
+    "errors": 4,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 5 previous errors|assertion failed"
+}

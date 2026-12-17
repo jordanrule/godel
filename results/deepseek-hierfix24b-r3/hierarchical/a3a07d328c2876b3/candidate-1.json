@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 1,
+  "source_sha256": "904e1d0952747bfac0730a3f5bf51590f254b0783aaf23a07999a9a1c31ad042",
+  "parent_sha256": "dacdbc5c4fa87b160cab224752a71a0b695f10647e06377427ae199b4ea5e29d",
+  "status": "helper_verified",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 1 verified, 0 errors (partial verification with `--verify-*`)\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r3/hierarchical/a3a07d328c2876b3/candidate-1.rs:82:18\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                  ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r3/hierarchical/a3a07d328c2876b3/candidate-1.rs:82:39\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                       ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r3/hierarchical/a3a07d328c2876b3/candidate-1.rs:82:62\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                                              ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r3/hierarchical/a3a07d328c2876b3/candidate-1.rs:82:84\n   |\n82 |         (!self.k.is_None() && other.k.is_None()) || (!self.k.is_None() && !other.k.is_None()\n   |                                                                                    ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r3/hierarchical/a3a07d328c2876b3/candidate-1.rs:83:23\n   |\n83 |             && self.k.get_Some_0().cmp_spec(other.k.get_Some_0()).lt())\n   |                       ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r3/hierarchical/a3a07d328c2876b3/candidate-1.rs:83:53\n   |\n83 |             && self.k.get_Some_0().cmp_spec(other.k.get_Some_0()).lt())\n   |                                                     ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r3/hierarchical/a3a07d328c2876b3/candidate-1.rs:96:17\n   |\n96 |         &self.k.get_Some_0()\n   |                 ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_None`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-hierfix24b-r3/hierarchical/a3a07d328c2876b3/candidate-1.rs:100:16\n    |\n100 |         self.k.is_None()\n    |                ^^^^^^^\n\nnote: verifying root module (selected functions)\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24b-r3/hierarchical/a3a07d328c2876b3/candidate-1.rs:264:16\n    |\n264 |               && (forall|j: int|\n    |  ________________^\n265 | |                 0 <= j < keys.len() ==> old_m[keys[j]] == old_vals[j])\n    | |______________________________________________________________________^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24b-r3/hierarchical/a3a07d328c2876b3/candidate-1.rs:265:59\n    |\n265 |                 0 <= j < keys.len() ==> old_m[keys[j]] == old_vals[j])\n    |                                                           ^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24b-r3/hierarchical/a3a07d328c2876b3/candidate-1.rs:270:16\n    |\n270 |               && (forall|j: int|\n    |  ________________^\n271 | |                 0 <= j < keys.len() ==> old_m.insert(k, v)[keys[j]] == old_vals.update(i, v)[j]),\n    | |________________________________________________________________________________________________^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24b-r3/hierarchical/a3a07d328c2876b3/candidate-1.rs:271:72\n    |\n271 |                 0 <= j < keys.len() ==> old_m.insert(k, v)[keys[j]] == old_vals.update(i, v)[j]),\n    |                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24b-r3/hierarchical/a3a07d328c2876b3/candidate-1.rs:283:5\n    |\n283 |     assert forall|j: int|\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24b-r3/hierarchical/a3a07d328c2876b3/candidate-1.rs:284:68\n    |\n284 |         0 <= j < keys.len() implies old_m.insert(k, v)[keys[j]] == old_vals.update(i, v)[j]\n    |                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-hierfix24b-r3/hierarchical/a3a07d328c2876b3/candidate-1.rs:283:5\n    |\n283 |     assert forall|j: int|\n    |     ^^^^^^\n\nwarning: 8 warnings emitted\n\n",
+    "verified": 1,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "helper_verified:"
+}

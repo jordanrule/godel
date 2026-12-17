@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "09b4c3a0eba9e00f80b69eb38deb5ed08dc3cb07f8c115f571416c1e8384a9cb",
+  "parent_sha256": "668beebef5e05e029222cd52b16dcf6999bf55b4ed2ab6f8a49ad5f3a43db9db",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 1 verified, 0 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:164:17\n    |\n164 | ...   assert forall |idx: nat| p.satisfied_by(exj.suffix(idx)) && next.satisfied_by(exj.suffix(idx)) ==> p.satisfied_by(exj.suffix(idx + ...\n    |       ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:155:25\n    |\n155 |                     if !(exists |k: nat| !p.satisfied_by(exj.suffix(k))) {\n    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:155:58\n    |\n155 |                     if !(exists |k: nat| !p.satisfied_by(exj.suffix(k))) {\n    |                                                          ^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:154:24\n    |\n154 |                 assert(exists |k: nat| !p.satisfied_by(exj.suffix(k))) by {\n    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:154:56\n    |\n154 |                 assert(exists |k: nat| !p.satisfied_by(exj.suffix(k))) by {\n    |                                                        ^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:162:25\n    |\n162 |                 let k = choose |k: nat| !p.satisfied_by(exj.suffix(k));\n    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:162:57\n    |\n162 |                 let k = choose |k: nat| !p.satisfied_by(exj.suffix(k));\n    |                                                         ^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:208:20\n    |\n208 |                 if exists |idx: nat| q.satisfied_by(exj.suffix(idx)) {\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:208:53\n    |\n208 |                 if exists |idx: nat| q.satisfied_by(exj.suffix(idx)) {\n    |                                                     ^^^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:209:29\n    |\n209 |                     let w = choose |w: nat| q.satisfied_by(exj.suffix(w));\n    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:209:60\n    |\n209 |                     let w = choose |w: nat| q.satisfied_by(exj.suffix(w));\n    |                                                            ^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:216:36\n    |\n216 | ...                   assert(exists |i: nat| q.satisfied_by(exj.suffix(i))) by {\n    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:216:67\n    |\n216 | ...                   assert(exists |i: nat| q.satisfied_by(exj.suffix(i))) by {\n    |                                                             ^^^^^^^^^^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:144:5\n    |\n144 |     assert forall |j: nat| p.satisfied_by(ex.suffix(j)) implies always(p).or(eventually(q)).satisfied_by(ex.suffix(j)) by {\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:144:43\n    |\n144 |     assert forall |j: nat| p.satisfied_by(ex.suffix(j)) implies always(p).or(eventually(q)).satisfied_by(ex.suffix(j)) by {\n    |                                           ^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-hierfix24-r2/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:144:5\n    |\n144 |     assert forall |j: nat| p.satisfied_by(ex.suffix(j)) implies always(p).or(eventually(q)).satisfied_by(ex.suffix(j)) by {\n    |     ^^^^^^\n\nwarning: 1 warning emitted\n\n",
+    "verified": 1,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

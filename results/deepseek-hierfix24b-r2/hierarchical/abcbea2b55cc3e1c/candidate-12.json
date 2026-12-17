@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "0a56e9b2f7783269cf37575a4525839436ec8c134cd6bc842c31c93b4a1ac2d9",
+  "parent_sha256": "fd4f78bbf66653cb5daf6f2dc823bbfde3ce39f874f68c4fa1c2de2ab29d6b3c",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 7,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 9 verified, 0 errors\n",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-hierfix24b-r2/hierarchical/abcbea2b55cc3e1c/candidate-12.rs:483:13\n    |\n483 |             assert forall|rid2| #[trigger]\n    |             ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-hierfix24b-r2/hierarchical/abcbea2b55cc3e1c/candidate-12.rs:535:13\n    |\n535 |             assert forall|rid2| #[trigger]\n    |             ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: 2 warnings emitted\n\n",
+    "verified": 9,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

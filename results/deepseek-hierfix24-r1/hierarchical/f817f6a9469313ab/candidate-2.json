@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "c81fd0dd7a16310fc9e25f227e1562bcd9e3ff1562bd48f9609e5a9ee6c4090e",
+  "parent_sha256": "ff4a0072611249d5e4d4c819248d9cbf495602f917f38ab0d05d60d6ec966d21",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:77:23\n   |\n77 |         if bools1[bi].is_Some() {\n   |                       ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:79:54\n   |\n79 |             assert(rids1[rids_end - 1] == bools1[bi].get_Some_0());\n   |                                                      ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-hierfix24-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:121:54\n    |\n121 |             assert(rids2[rids_end - 1] == bools2[bi].get_Some_0());\n    |                                                      ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-hierfix24-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:167:32\n    |\n167 |             assert(!bools2[bi].is_Some());\n    |                                ^^^^^^^\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/deepseek-hierfix24-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:93:13\n   |\n93 |             assert forall|i: int| 0 <= i < bi ==> bools2[i] == bools1[i] by {\n   |             ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/deepseek-hierfix24-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:97:13\n   |\n97 |             assert forall|i: int| 0 <= i < ri ==> rids2[i] == rids1[i] by {\n   |             ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-hierfix24-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:140:13\n    |\n140 |             assert forall|i: int| 0 <= i < bi ==> bools2[i] == bools1[i] by {\n    |             ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-hierfix24-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:144:13\n    |\n144 |             assert forall|i: int| 0 <= i < rids_end ==> rids2[i] == rids1[i] by {\n    |             ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: verifying root module (selected functions)\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-hierfix24-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:40:7\n   |\n40 |   proof fn godel_subgoal_0(\n   |  _______^\n41 | |     bools1: Seq<Option<ReqId>>,\n42 | |     rids1: Seq<ReqId>,\n43 | |     bools2: Seq<Option<ReqId>>,\n...  |\n48 | |     rids_end: nat,\n49 | | )\n   | |_^\n\nerror: assertion failed\n  --> results/deepseek-hierfix24-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:94:24\n   |\n94 |                 assert(0 <= i < bools_end);\n   |                        ^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-hierfix24-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:98:24\n   |\n98 |                 assert(0 <= i < rids_end);\n   |                        ^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n   --> results/deepseek-hierfix24-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:145:24\n    |\n145 |                 assert(rids2[i] == rids1[i]);\n    |                        ^^^^^^^^\n    |\n   ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:62:13\n    |\n62  |             0 <= i < self.len(),\n    |             ------------------- recommendation not met\n\nnote: recommendation not met\n   --> results/deepseek-hierfix24-r1/hierarchical/f817f6a9469313ab/candidate-2.rs:145:36\n    |\n145 |                 assert(rids2[i] == rids1[i]);\n    |                                    ^^^^^^^^\n    |\n   ::: /home/user/godel/.tools/verus-systems/source/target-verus/release/vstd/seq.rs:62:13\n    |\n62  |             0 <= i < self.len(),\n    |             ------------------- recommendation not met\n\nerror: aborting due to 2 previous errors; 10 warnings emitted\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors; 10 warnings emitted|assertion failed"
+}

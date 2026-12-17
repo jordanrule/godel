@@ -1,0 +1,56 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "667bebc32acef740cb7846f698ba537f6b79a1bac50d18eb323ae724f9c159f3",
+  "parent_sha256": "fc719dc85b2957ed2625812d5fd842236a9e79c5aa0667730c77f253d55eb451",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_2",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/deepseek-hierfix24b-r1/hierarchical/f95283680ab1ca2e/candidate-3.rs:212:48\n    |\n212 |         godel_subgoal_2(ex, next, p, q, start, k - 1);\n    |         ---------------                        ^^^^^ expected `nat`, found `int`\n    |         |\n    |         arguments to this function are incorrect\n    |\nnote: function defined here\n   --> results/deepseek-hierfix24b-r1/hierarchical/f95283680ab1ca2e/candidate-3.rs:192:10\n    |\n192 | proof fn godel_subgoal_2<T>(\n    |          ^^^^^^^^^^^^^^^\n...\n198 |     k: nat,\n    |     ------\n\nerror[E0308]: mismatched types\n   --> results/deepseek-hierfix24b-r1/hierarchical/f95283680ab1ca2e/candidate-3.rs:213:41\n    |\n213 |         assert(p.satisfied_by(ex.suffix(start + (k - 1))));\n    |                                  ------ ^^^^^^^^^^^^^^^ expected `nat`, found `int`\n    |                                  |\n    |                                  arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/deepseek-hierfix24b-r1/hierarchical/f95283680ab1ca2e/candidate-3.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/deepseek-hierfix24b-r1/hierarchical/f95283680ab1ca2e/candidate-3.rs:214:41\n    |\n214 |         godel_subgoal_1(ex, next, p, q, start + (k - 1));\n    |         ---------------                 ^^^^^^^^^^^^^^^ expected `nat`, found `int`\n    |         |\n    |         arguments to this function are incorrect\n    |\nnote: function defined here\n   --> results/deepseek-hierfix24b-r1/hierarchical/f95283680ab1ca2e/candidate-3.rs:151:10\n    |\n151 | proof fn godel_subgoal_1<T>(\n    |          ^^^^^^^^^^^^^^^\n...\n156 |     i: nat,\n    |     ------\n\nerror[E0308]: mismatched types\n   --> results/deepseek-hierfix24b-r1/hierarchical/f95283680ab1ca2e/candidate-3.rs:216:38\n    |\n216 |             p.satisfied_by(ex.suffix(start + (k - 1) + 1))\n    |                               ------ ^^^^^^^^^^^^^^^^^^^ expected `nat`, found `int`\n    |                               |\n    |                               arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/deepseek-hierfix24b-r1/hierarchical/f95283680ab1ca2e/candidate-3.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/deepseek-hierfix24b-r1/hierarchical/f95283680ab1ca2e/candidate-3.rs:217:41\n    |\n217 |             || q.satisfied_by(ex.suffix(start + (k - 1) + 1))\n    |                                  ------ ^^^^^^^^^^^^^^^^^^^ expected `nat`, found `int`\n    |                                  |\n    |                                  arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/deepseek-hierfix24b-r1/hierarchical/f95283680ab1ca2e/candidate-3.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror: aborting due to 5 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 5 previous errors|mismatched types"
+}

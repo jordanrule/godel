@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "483e7fc36dcd484a543bb02c5e3392d4bb2c5f162fbcbe9a87c1aacdfcbe71c6",
+  "parent_sha256": "758a985aadba0ac364a697aa80da251f53e9f506d4310f2596d15666b6c6f364",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 1 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nerror: assertion failed\n  --> results/deepseek-hierfix24b-r1/hierarchical/2bc301aa6e6fd00a/candidate-10.rs:34:12\n   |\n34 |     assert(i + bi == (i / bi + 1) * bi + i % bi) by(nonlinear_arith);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 1,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

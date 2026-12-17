@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 3,
+  "source_sha256": "9f5a762d354771b825cc5c63f8ff13263e330809bee90063a4477df9fbb187b7",
+  "parent_sha256": "0caf1d8f045c54ef4e8d24045e239c59203945cb6eb273e804186c5b6ce99300",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 2 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-hierfix24b-r1/hierarchical/2bc301aa6e6fd00a/candidate-3.rs:22:7\n   |\n22 | proof fn godel_subgoal_0(i: int, b: nat)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-hierfix24b-r1/hierarchical/2bc301aa6e6fd00a/candidate-3.rs:31:12\n   |\n31 |     assert(i == d * (i / d) + i % d);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-hierfix24b-r1/hierarchical/2bc301aa6e6fd00a/candidate-3.rs:32:12\n   |\n32 |     assert(i + d == d * (i / d + 1) + i % d) by(nonlinear_arith);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-hierfix24b-r1/hierarchical/2bc301aa6e6fd00a/candidate-3.rs:33:12\n   |\n33 |     assert((i + d) / d == i / d + 1);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 3 previous errors\n\n",
+    "verified": 0,
+    "errors": 2,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 3 previous errors|assertion failed"
+}

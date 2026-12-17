@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "a723f2260ebaf937a0fdbf8ef9b9ad291c5edc1fcf0316a68e0659e551f4e291",
+  "parent_sha256": "79a06a3b7bab8c3b3fac2d2cf8858d671d2bca7ecc1aec0fb7d5e5c2e8a7962c",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "note: verifying root module (selected functions)\n\nerror: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n  --> results/deepseek-hierfix24-r3/hierarchical-fallback/5d85525485c94fe5/candidate-9.rs:92:20\n   |\n92 |               assert(exists |a: A|\n   |  ____________________^\n93 | |                 (|a: A| lift_state(|t: T| f(a, t)))(a).satisfied_by(ex)\n   | |_______________________________________________________________________^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error"
+}

@@ -1,0 +1,48 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "e60a25696d3bc69c0fc2753bde90679513b1ceb3e7046c398b845578c9fa0315",
+  "parent_sha256": "c28630e7c06477d3466cbc16b1e335e1ccf5eca400667c54a720bf20656d3cd9",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-2.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-2.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-2.rs:51:23\n   |\n51 |         bools[be - 1].is_Some(),\n   |                       ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-2.rs:55:39\n   |\n55 |         rids[re - 1] == bools[be - 1].get_Some_0(),\n   |                                       ^^^^^^^^^^\n\nerror[E0308]: arguments to this function are incorrect\n  --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-2.rs:56:9\n   |\n56 |         rids_match(bools, rids, bs, be - 1, rs, re - 1),\n   |         ^^^^^^^^^^                  ------      ------ expected `nat`, found `int`\n   |                                     |\n   |                                     expected `nat`, found `int`\n   |\nnote: function defined here\n  --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-2.rs:9:18\n   |\n9  | pub open spec fn rids_match(\n   |                  ^^^^^^^^^^\n...\n13 |     bools_end: nat,\n   |     --------------\n14 |     rids_start: nat,\n15 |     rids_end: nat,\n   |     -------------\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-2.rs:60:42\n   |\n60 |     assert(rids[re - 1] == bools[be - 1].get_Some_0());\n   |                                          ^^^^^^^^^^\n\nerror: aborting due to 1 previous error; 5 warnings emitted\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 5 warnings emitted|arguments to this function are incorrect"
+}

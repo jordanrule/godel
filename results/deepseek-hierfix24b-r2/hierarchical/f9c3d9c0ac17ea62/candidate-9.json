@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "24e846fe7b3e9dda76698c4079334dd0c06043f92794b027ccb2c85907f7c124",
+  "parent_sha256": "9d8a6810421be79deef17c2c63459671bd8736c08c5b41e4740662867d82949f",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: found a cyclic self-reference in a definition, which may result in nontermination\n   --> results/deepseek-hierfix24b-r2/hierarchical/f9c3d9c0ac17ea62/candidate-9.rs:114:11\n    |\n94  | / impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n95  | |     open spec fn view_equal(&self, other: &Self) -> bool {\n96  | |         self.0.view_equal(&other.0) && self.1.view_equal(&other.1)\n...   |\n114 | |     proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    | |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ may be part of cycle (node 1 of 4 in cycle): function definition, whose body may have dependencies\n...   |\n117 | | }\n    | |_- may be part of cycle (node 4 of 4 in cycle): implementation of trait for a type\n...\n142 |   proof fn godel_subgoal_1<T: Marshalable, U: Marshalable>(x: &(T, U), y: &(T, U))\n    |         -------------------------------------------------------------------------- may be part of cycle (node 2 of 4 in cycle): function definition, whose body may have dependencies\n...\n148 |       godel_subgoal_0(x, y);\n    |       --------------------- may be part of cycle (node 3 of 4 in cycle): application of a function to some type arguments, which may depend on other trait implementations to satisfy trait bounds\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|found a cyclic self-reference in a definition, which may result in nontermination"
+}

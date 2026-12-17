@@ -171,7 +171,8 @@ def parse_helpers(text, limit, source):
 
 HELPER_PLAN = """
 Decompose the proof: name 1-{count} helper lemmas that, once proved, make the
-TARGET easy. A helper is a root-level `proof fn` with typed parameters and requires/ensures;
+TARGET easy. A helper is a root-level `proof fn` with typed parameters and requires/ensures
+(outside any impl: no `self` or `Self`; declare the type parameters and bounds it needs);
 it may only use earlier helpers. Answer with exactly these lines and nothing else:
 godel_subgoal_0: precise typed statement (requires/ensures) and purpose
 godel_subgoal_1: ...
@@ -220,7 +221,19 @@ def prove_helper(session, base, helper, retry_rejected):
     return state
 
 
-def hierarchical(session, root):
+FAILED_ATTEMPT = """
+A direct whole-proof attempt failed. Its TARGET proof and the verifier's diagnostics
+show where the argument is stuck; plan helpers that close exactly that gap.
+Failed attempt:
+```rust
+{attempt}
+```
+Diagnostics:
+{diagnostics}
+"""
+
+
+def hierarchical(session, root, attempt_note=""):
     """Plan helpers, prove and freeze each, then assemble the full file.
 
     With the `hierarchy_replan` feature, a failed helper or failed assembly does not end
@@ -229,11 +242,12 @@ def hierarchical(session, root):
     replan = session.features.get("hierarchy_replan", False)
     base, proved, notes = root, [], []
     for round_index in range(session.limits.branches if replan else 1):
-        prompt = HELPER_PLAN.format(count=session.limits.branches)
+        prompt = attempt_note + HELPER_PLAN.format(count=session.limits.branches)
         if round_index:
             prompt = REPLAN.format(count=session.limits.branches,
                                    proved="\n".join(proved) or "(none)",
                                    notes="\n".join(notes[-3:]))
+            prompt = attempt_note + prompt
         try:
             text = session.ask("planner", SAFETY + "\n\n" + session.context(replace(base, chunk=None))
                                + prompt)
@@ -275,6 +289,33 @@ def hierarchical(session, root):
         session.event({"kind": "assembly_failed", "status": attempt.status, "round": round_index})
 
 
+def hierarchical_fallback(session, root):
+    """Attempt first, decompose on failure (after Hilbert and DeepSeek-Prover-V2).
+
+    Phase 1 is one whole-proof attempt with its bounded repair chain, identical to the
+    first restart of restart-repair. Only if it fails does the planner decompose,
+    seeing the failed attempt and its diagnostics; the rest is `hierarchical`."""
+    session.iteration("attempt")
+    state = session.propose(root, APPROACHES[0], whole=True)
+    for _ in range(session.limits.repairs):
+        if session.solved or not state.expandable:
+            break
+        session.phase = "repair"
+        state = session.propose(state, repair_instruction(state), whole=True)
+    if session.solved:
+        session.event({"kind": "solved_phase", "solved_by": "attempt"})
+        return
+    note = ""
+    if state.status in ("proof_failed", "compiler_failed", "syntax_failed", "timeout"):
+        chunk = state.chunk or ""
+        note = FAILED_ATTEMPT.format(attempt=chunk[-4000:],
+                                     diagnostics=diagnostic_excerpt(state.feedback, 1500))
+    session.event({"kind": "decompose", "after_status": state.status, "with_attempt": bool(note)})
+    hierarchical(session, root, note)
+    if session.solved:
+        session.event({"kind": "solved_phase", "solved_by": "decomposition"})
+
+
 def typed_library(session, root):
     from .library_search import candidates
     attempted = False
@@ -309,6 +350,7 @@ MODEL_FREE = {"typed-library", "template-search"}
 
 METHODS = {
     "bestfs": bestfs, "mcts": mcts, "best-of-n": best_of_n,
-    "hierarchical": hierarchical, "typed-library": typed_library,
+    "hierarchical": hierarchical, "hierarchical-fallback": hierarchical_fallback,
+    "typed-library": typed_library,
     "direct": direct, "restart-repair": restart_repair, "template-search": template_search,
 }

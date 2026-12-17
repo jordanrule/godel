@@ -1,0 +1,57 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "87bed60ac2ed230447298ded4046ee59f8d9afb76389748822f68181bbba5edf",
+  "parent_sha256": "a7df7e36668bd199a41c5bbe6e01dc5003128843880f3723ced128af58c09c61",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_2",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:24:33\n   |\n24 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:26:60\n   |\n26 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:91:31\n   |\n91 |         !bools[bools_end - 1].is_Some(),\n   |                               ^^^^^^^\n\nerror[E0308]: mismatched types\n  --> results/deepseek-hierfix24b-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:96:13\n   |\n92 |         rids_match(\n   |         ---------- arguments to this function are incorrect\n...\n96 |             bools_end - 1,\n   |             ^^^^^^^^^^^^^ expected `nat`, found `int`\n   |\nnote: function defined here\n  --> results/deepseek-hierfix24b-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:10:18\n   |\n10 | pub open spec fn rids_match(\n   |                  ^^^^^^^^^^\n...\n14 |     bools_end: nat,\n   |     --------------\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-hierfix24b-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:113:35\n    |\n113 |     assert(!pushed[bools_end - 1].is_Some());\n    |                                   ^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/deepseek-hierfix24b-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:118:9\n    |\n114 |     assert(rids_match(\n    |            ---------- arguments to this function are incorrect\n...\n118 |         bools_end - 1,\n    |         ^^^^^^^^^^^^^ expected `nat`, found `int`\n    |\nnote: function defined here\n   --> results/deepseek-hierfix24b-r1/hierarchical/ade5b8616dd50703/candidate-4.rs:10:18\n    |\n10  | pub open spec fn rids_match(\n    |                  ^^^^^^^^^^\n...\n14  |     bools_end: nat,\n    |     --------------\n\nerror: aborting due to 2 previous errors; 4 warnings emitted\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch",
+    "return_value"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors; 4 warnings emitted|mismatched types"
+}

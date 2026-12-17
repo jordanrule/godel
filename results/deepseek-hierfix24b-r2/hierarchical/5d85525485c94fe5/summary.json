@@ -1,0 +1,76 @@
+{
+  "id": "VeruSAGE-Bench/AL__tla_exists_equality",
+  "family": "Anvil",
+  "method": "hierarchical",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 89192,
+  "verifier_calls": 16,
+  "seconds": 1129.3521817769997,
+  "roles": {
+    "planner": {
+      "calls": 3,
+      "prompt_tokens": 6725,
+      "completion_tokens": 11499,
+      "reasoning_tokens": 10251,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 21,
+      "prompt_tokens": 54728,
+      "completion_tokens": 77693,
+      "reasoning_tokens": 70512,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 3,
+    "compiler_failed": 13
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 13,
+    "proof_failed": 2
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 7,
+    "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose": 6,
+    "proof_failed:aborting due to 1 previous error|assertion failed": 2
+  },
+  "event_counts": {
+    "candidate": 16,
+    "context": 13,
+    "model_call": 24,
+    "hierarchy_plan": 3,
+    "iteration": 21,
+    "proposal": 18,
+    "truncation_recovery": 3,
+    "duplicate": 3,
+    "helper_retry": 3,
+    "unproved_subgoal": 3
+  },
+  "search": {
+    "iterations": 21,
+    "proposals": 18,
+    "expanded_states": 0,
+    "max_depth": 4,
+    "max_fanout": 6,
+    "sibling_proposals": 5,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

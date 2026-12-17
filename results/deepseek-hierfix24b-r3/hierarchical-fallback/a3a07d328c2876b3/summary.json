@@ -1,0 +1,83 @@
+{
+  "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set",
+  "family": "IronKV",
+  "method": "hierarchical-fallback",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 92804,
+  "verifier_calls": 10,
+  "seconds": 1287.8729351690004,
+  "roles": {
+    "coder": {
+      "calls": 20,
+      "prompt_tokens": 116960,
+      "completion_tokens": 74496,
+      "reasoning_tokens": 67718,
+      "reserved_tokens": 0
+    },
+    "planner": {
+      "calls": 4,
+      "prompt_tokens": 22110,
+      "completion_tokens": 18308,
+      "reasoning_tokens": 15116,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 6,
+    "unsafe_edit": 1,
+    "helper_verified": 2,
+    "compiler_failed": 2
+  },
+  "generated_candidate_statuses": {
+    "unsafe_edit": 1,
+    "proof_failed": 5,
+    "helper_verified": 2,
+    "compiler_failed": 2
+  },
+  "diagnostic_patterns": {
+    "unsafe_edit:": 1,
+    "proof_failed:aborting due to 1 previous error; 8 warnings emitted|assertion failed": 5,
+    "helper_verified:": 2,
+    "compiler_failed:aborting due to 6 previous errors; 8 warnings emitted|no function or associated item named `arbitrary` found for struct `EndPoint` in the current scope": 2
+  },
+  "event_counts": {
+    "candidate": 11,
+    "iteration": 20,
+    "proposal": 16,
+    "context": 9,
+    "model_call": 24,
+    "truncation_recovery": 7,
+    "decompose": 1,
+    "hierarchy_plan": 2,
+    "invalid_candidate": 5,
+    "helper_retry": 5,
+    "unproved_subgoal": 1,
+    "proved_subgoal": 2
+  },
+  "search": {
+    "iterations": 20,
+    "proposals": 16,
+    "expanded_states": 0,
+    "max_depth": 5,
+    "max_fanout": 7,
+    "sibling_proposals": 7,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

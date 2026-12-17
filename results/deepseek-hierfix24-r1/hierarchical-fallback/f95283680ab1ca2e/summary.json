@@ -1,0 +1,91 @@
+{
+  "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q",
+  "family": "Anvil",
+  "method": "hierarchical-fallback",
+  "solved": true,
+  "status": "solved",
+  "calls": 12,
+  "output_tokens": 46790,
+  "verifier_calls": 8,
+  "seconds": 568.7005854489998,
+  "roles": {
+    "coder": {
+      "calls": 11,
+      "prompt_tokens": 45266,
+      "completion_tokens": 41168,
+      "reasoning_tokens": 32277,
+      "reserved_tokens": 0
+    },
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 2735,
+      "completion_tokens": 5622,
+      "reasoning_tokens": 4893,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "unsafe_edit": 1,
+    "helper_verified": 3,
+    "compiler_failed": 3,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "unsafe_edit": 1,
+    "helper_verified": 3,
+    "compiler_failed": 3,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "unsafe_edit:": 1,
+    "helper_verified:": 3,
+    "compiler_failed:aborting due to 4 previous errors|no method named `nat_to_state` found for struct `Execution` in the current scope": 1,
+    "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 2,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 9,
+    "iteration": 12,
+    "proposal": 10,
+    "context": 7,
+    "model_call": 12,
+    "truncation_recovery": 1,
+    "decompose": 1,
+    "hierarchy_plan": 1,
+    "proved_subgoal": 3,
+    "invalid_candidate": 2,
+    "helper_retry": 2,
+    "solved_phase": 1
+  },
+  "search": {
+    "iterations": 12,
+    "proposals": 10,
+    "expanded_states": 0,
+    "max_depth": 7,
+    "max_fanout": 3,
+    "sibling_proposals": 3,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 12,
+      "calls": 12,
+      "verifier_calls": 8,
+      "candidate_index": 8,
+      "seconds": 568.700257403
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "kind": "candidate",
+  "index": 12,
+  "source_sha256": "94d9dc7e6483a4aa0656d1ff1b6eba8072a8702cc79bc81e73be7b7903996327",
+  "parent_sha256": "24122386deb48175fa6a292d049356e2c3c7d639520be9ab2d5adc305fb3a3e0",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_2",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n  --> results/deepseek-hierfix24b-r1/hierarchical-fallback/5d85525485c94fe5/candidate-12.rs:97:5\n   |\n97 |     assert forall |a: A| #[trigger] lift_state(|t: T| f(a, t)).satisfied_by(ex)\n   |     ^^^^^^\n   |\n   = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-hierfix24b-r1/hierarchical-fallback/5d85525485c94fe5/candidate-12.rs:102:5\n    |\n102 |     assert forall |a: A| #[trigger] f(a, ex.head())\n    |     ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nnote: verifying root module (selected functions)\n\nerror: triggers cannot contain let/forall/exists/lambda/choose\n  --> results/deepseek-hierfix24b-r1/hierarchical-fallback/5d85525485c94fe5/candidate-12.rs:97:48\n   |\n97 |     assert forall |a: A| #[trigger] lift_state(|t: T| f(a, t)).satisfied_by(ex)\n   |                                                ^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error; 2 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "invalid_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 2 warnings emitted|triggers cannot contain let/forall/exists/lambda/choose"
+}

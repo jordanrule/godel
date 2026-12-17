@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "fec83cf6a100f38a3e0e097a4f599b6762267197d6f278ff3ad89dc64160ef21",
+  "parent_sha256": "c9f2aae5ba0dc753bf9cb10e6de106bc5c9f36f57f97b4cea2327565959a1cfd",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-hierfix24-r3/hierarchical/5d85525485c94fe5/candidate-7.rs:86:22\n   |\n86 |             assert(f(a, ex.head()));\n   |                      ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-hierfix24-r3/hierarchical/5d85525485c94fe5/candidate-7.rs:87:40\n   |\n87 |             assert(lift_state(|t: T| f(a, t)).satisfied_by(ex));\n   |                                        ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-hierfix24-r3/hierarchical/5d85525485c94fe5/candidate-7.rs:92:40\n   |\n92 |             assert(lift_state(|t: T| f(a, t)).satisfied_by(ex));\n   |                                        ^ help: a local variable with a similar name exists: `f`\n\nerror[E0425]: cannot find value `a` in this scope\n  --> results/deepseek-hierfix24-r3/hierarchical/5d85525485c94fe5/candidate-7.rs:93:22\n   |\n93 |             assert(f(a, ex.head()));\n   |                      ^ help: a local variable with a similar name exists: `f`\n\nerror: aborting due to 4 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 4 previous errors|cannot find value `a` in this scope"
+}

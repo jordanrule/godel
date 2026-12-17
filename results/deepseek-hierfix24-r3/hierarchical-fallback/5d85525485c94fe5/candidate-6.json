@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "ad597d8b47fa49d418e244fed29ac862567c99d496db01ff8afe491a3d7487dc",
+  "parent_sha256": "c9f2aae5ba0dc753bf9cb10e6de106bc5c9f36f57f97b4cea2327565959a1cfd",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 1,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0615]: attempted to take value of method `satisfied_by` on type `TempPred<T>`\n   --> results/deepseek-hierfix24-r3/hierarchical-fallback/5d85525485c94fe5/candidate-6.rs:100:10\n    |\n100 |         .satisfied_by);\n    |          ^^^^^^^^^^^^ method, not a field\n    |\nhelp: use parentheses to call the method\n    |\n100 |         .satisfied_by(_));\n    |                      +++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0615`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|attempted to take value of method `satisfied_by` on type `TempPred<T>`"
+}

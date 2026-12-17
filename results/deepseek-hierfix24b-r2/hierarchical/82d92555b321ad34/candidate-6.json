@@ -1,0 +1,54 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "910a927bfdcb3279fbec1edb1aea26a4c12f318b9c1aced400180c4def81c94c",
+  "parent_sha256": "c58c92fe6913b8f86f63e9ed57363ab0e78a9b5f6328356ef7817977a4f5ac47",
+  "status": "helper_verified",
+  "helper": "godel_subgoal_3",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 6,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 1 verified, 0 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24b-r2/hierarchical/82d92555b321ad34/candidate-6.rs:150:5\n    |\n150 |     assert forall|i: int| 0 <= i < (a.len() as int) implies a[i] == c.subrange(0, a.len() as int)[i] by {\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24b-r2/hierarchical/82d92555b321ad34/candidate-6.rs:150:61\n    |\n150 |     assert forall|i: int| 0 <= i < (a.len() as int) implies a[i] == c.subrange(0, a.len() as int)[i] by {\n    |                                                             ^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24b-r2/hierarchical/82d92555b321ad34/candidate-6.rs:168:5\n    |\n168 |     assert forall|i: int| 0 <= i < (c.len() as int) implies c[i] == a.subrange(0, c.len() as int)[i] by {\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24b-r2/hierarchical/82d92555b321ad34/candidate-6.rs:168:61\n    |\n168 |     assert forall|i: int| 0 <= i < (c.len() as int) implies c[i] == a.subrange(0, c.len() as int)[i] by {\n    |                                                             ^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24b-r2/hierarchical/82d92555b321ad34/candidate-6.rs:190:5\n    |\n190 |     assert forall|i: int| 0 <= i < (b.len() as int) implies b[i] == d.subrange(0, b.len() as int)[i] by {\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24b-r2/hierarchical/82d92555b321ad34/candidate-6.rs:190:61\n    |\n190 |     assert forall|i: int| 0 <= i < (b.len() as int) implies b[i] == d.subrange(0, b.len() as int)[i] by {\n    |                                                             ^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-hierfix24b-r2/hierarchical/82d92555b321ad34/candidate-6.rs:190:5\n    |\n190 |     assert forall|i: int| 0 <= i < (b.len() as int) implies b[i] == d.subrange(0, b.len() as int)[i] by {\n    |     ^^^^^^\n\n",
+    "verified": 1,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "helper_verified:"
+}

@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "a1326e9a2b0a17571d45682cfee66d6ef4c88f8a9b061eb07083c7101f353042",
+  "parent_sha256": "cd46e58334dca50fdd677c3770597cfdbb1117f4e9db475e7aada20d5457928b",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 7,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_div_add_buffer` in this scope\n  --> results/deepseek-hierfix24-r2/hierarchical/2bc301aa6e6fd00a/candidate-7.rs:85:5\n   |\n85 |     lemma_div_add_buffer(i, buffer_size);\n   |     ^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `lemma_mod2_zero_flips` in this scope\n  --> results/deepseek-hierfix24-r2/hierarchical/2bc301aa6e6fd00a/candidate-7.rs:87:5\n   |\n87 |     lemma_mod2_zero_flips(q);\n   |     ^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_div_add_buffer` in this scope|cannot find function `lemma_mod2_zero_flips` in this scope"
+}

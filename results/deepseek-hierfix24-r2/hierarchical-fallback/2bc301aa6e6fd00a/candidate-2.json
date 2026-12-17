@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "ade36003c476b78c426e15de04755883131b53ea11500cfbd888600054db5e7b",
+  "parent_sha256": "e86c8aa51983209bded61b5f870afacdc868d0b8b2a45be2aaa52dd153f1e848",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0282]: type annotations needed\n  --> results/deepseek-hierfix24-r2/hierarchical-fallback/2bc301aa6e6fd00a/candidate-2.rs:38:12\n   |\n38 |     assert(1 % 2 == 1);\n   |            ^ cannot infer type of the type parameter `hint_please_add_suffix_on_literal_like_100u32_or_100int_or_100nat` declared on the function `spec_literal_integer`\n   |\nhelp: consider specifying the generic argument\n   |\n38 |     assert(1::<hint_please_add_suffix_on_literal_like_100u32_or_100int_or_100nat> % 2 == 1);\n   |             +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|type annotations needed"
+}

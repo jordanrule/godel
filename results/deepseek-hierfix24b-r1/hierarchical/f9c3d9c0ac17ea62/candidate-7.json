@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "ec4d4238695bb51db2900b35df672eb3f5b2c35ab2d0422db763fb3b6e169dbf",
+  "parent_sha256": "97ecfc1596b3e551ba894bc167d76e275026b231827a24b997c54f7aa182fa4e",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 7,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0403]: the name `T` is already used for a generic parameter in this item's generic parameters\n   --> results/deepseek-hierfix24b-r1/hierarchical/f9c3d9c0ac17ea62/candidate-7.rs:114:52\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - first use of `T`\n...\n114 | proof fn lemma_prefix_free_serialization_injective<T: Marshalable>(x: &T, y: &T)\n    |                                                    ^ already used\n\nerror[E0407]: method `lemma_prefix_free_serialization_injective` is not a member of trait `Marshalable`\n   --> results/deepseek-hierfix24b-r1/hierarchical/f9c3d9c0ac17ea62/candidate-7.rs:114:7\n    |\n114 |   proof fn lemma_prefix_free_serialization_injective<T: Marshalable>(x: &T, y: &T)\n    |  _______^\n115 | |     requires\n116 | |         x.is_marshalable(),\n117 | |         y.is_marshalable(),\n...   |\n122 | |     godel_subgoal_1(x, y);\n123 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0403]: the name `T` is already used for a generic parameter in this item's generic parameters\n   --> results/deepseek-hierfix24b-r1/hierarchical/f9c3d9c0ac17ea62/candidate-7.rs:125:52\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - first use of `T`\n...\n125 | proof fn lemma_prefix_free_serialization_injective<T: Marshalable>(x: &T, y: &T)\n    |                                                    ^ already used\n\nerror[E0407]: method `lemma_prefix_free_serialization_injective` is not a member of trait `Marshalable`\n   --> results/deepseek-hierfix24b-r1/hierarchical/f9c3d9c0ac17ea62/candidate-7.rs:125:7\n    |\n125 |   proof fn lemma_prefix_free_serialization_injective<T: Marshalable>(x: &T, y: &T)\n    |  _______^\n126 | |     requires\n127 | |         x.is_marshalable(),\n128 | |         y.is_marshalable(),\n...   |\n133 | |     godel_subgoal_1(x, y);\n134 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0403]: the name `T` is already used for a generic parameter in this item's generic parameters\n   --> results/deepseek-hierfix24b-r1/hierarchical/f9c3d9c0ac17ea62/candidate-7.rs:136:52\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - first use of `T`\n...\n136 | proof fn lemma_prefix_free_serialization_injective<T: Marshalable>(x: &T, y: &T)\n    |                                                    ^ already used\n\nerror[E0407]: method `lemma_prefix_free_serialization_injective` is not a member of trait `Marshalable`\n   --> results/deepseek-hierfix24b-r1/hierarchical/f9c3d9c0ac17ea62/candidate-7.rs:136:7\n    |\n136 |   proof fn lemma_prefix_free_serialization_injective<T: Marshalable>(x: &T, y: &T)\n    |  _______^\n137 | |     requires\n138 | |         x.is_marshalable(),\n139 | |         y.is_marshalable(),\n...   |\n144 | |     godel_subgoal_1(x, y);\n145 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0425]: cannot find function `lemma_prefix_free_serialization_injective` in this scope\n   --> results/deepseek-hierfix24b-r1/hierarchical/f9c3d9c0ac17ea62/candidate-7.rs:148:5\n    |\n148 |     lemma_prefix_free_serialization_injective(self, other);\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-------------\n    |     |\n    |     help: try calling `lemma_prefix_free_serialization_injective` as a method: `self.lemma_prefix_free_serialization_injective(other)`\n\nerror: aborting due to 7 previous errors\n\nSome errors have detailed explanations: E0403, E0407, E0425.\nFor more information about an error, try `rustc --explain E0403`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 7 previous errors|cannot find function `lemma_prefix_free_serialization_injective` in this scope|method `lemma_prefix_free_serialization_injective` is not a member of trait `Marshalable`|the name `T` is already used for a generic parameter in this item's generic parameters"
+}

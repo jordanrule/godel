@@ -1,0 +1,83 @@
+{
+  "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none",
+  "family": "NodeReplication",
+  "method": "hierarchical",
+  "solved": true,
+  "status": "solved",
+  "calls": 6,
+  "output_tokens": 18907,
+  "verifier_calls": 6,
+  "seconds": 224.54256400300028,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 2314,
+      "completion_tokens": 2287,
+      "reasoning_tokens": 1776,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 5,
+      "prompt_tokens": 19056,
+      "completion_tokens": 16620,
+      "reasoning_tokens": 14055,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 2,
+    "helper_verified": 2,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 2,
+    "helper_verified": 2,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 11 previous errors; 7 warnings emitted|mismatched types": 1,
+    "helper_verified:": 2,
+    "compiler_failed:aborting due to 4 previous errors; 7 warnings emitted|mismatched types": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 6,
+    "context": 5,
+    "model_call": 6,
+    "hierarchy_plan": 1,
+    "iteration": 6,
+    "proposal": 5,
+    "proved_subgoal": 2
+  },
+  "search": {
+    "iterations": 6,
+    "proposals": 5,
+    "expanded_states": 0,
+    "max_depth": 5,
+    "max_fanout": 1,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 6,
+      "calls": 6,
+      "verifier_calls": 6,
+      "candidate_index": 5,
+      "seconds": 224.54244257100027
+    }
+  }
+}

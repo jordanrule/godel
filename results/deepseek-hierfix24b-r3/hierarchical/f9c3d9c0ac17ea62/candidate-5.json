@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "acbb875a252bcf8030573f37d18fb5e5cd1844eb357d1a2f9a2c9e9a29fc2888",
+  "parent_sha256": "2f439cd32a3f6a8da68a55667b34433b95fa10a45b0fe02157f2e6491976d1ec",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 5,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0403]: the name `T` is already used for a generic parameter in this item's generic parameters\n   --> results/deepseek-hierfix24b-r3/hierarchical/f9c3d9c0ac17ea62/candidate-5.rs:114:52\n    |\n94  | impl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    |      - first use of `T`\n...\n114 | proof fn lemma_serialization_eq_implies_view_equal<T: Marshalable>(a: &T, b: &T)\n    |                                                    ^ already used\n\nerror[E0407]: method `lemma_serialization_eq_implies_view_equal` is not a member of trait `Marshalable`\n   --> results/deepseek-hierfix24b-r3/hierarchical/f9c3d9c0ac17ea62/candidate-5.rs:114:7\n    |\n114 |   proof fn lemma_serialization_eq_implies_view_equal<T: Marshalable>(a: &T, b: &T)\n    |  _______^\n115 | |     requires\n116 | |         a.ghost_serialize() == b.ghost_serialize(),\n117 | |     ensures\n...   |\n120 | |     godel_subgoal_1(a, b);\n121 | | }\n    | |_^ not a member of trait `Marshalable`\n\nerror[E0425]: cannot find function `lemma_serialization_eq_implies_view_equal` in this scope\n   --> results/deepseek-hierfix24b-r3/hierarchical/f9c3d9c0ac17ea62/candidate-5.rs:124:9\n    |\n124 |         lemma_serialization_eq_implies_view_equal(self, other);\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-------------\n    |         |\n    |         help: try calling `lemma_serialization_eq_implies_view_equal` as a method: `self.lemma_serialization_eq_implies_view_equal(other)`\n\nerror: aborting due to 3 previous errors\n\nSome errors have detailed explanations: E0403, E0407, E0425.\nFor more information about an error, try `rustc --explain E0403`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_serialization_eq_implies_view_equal` in this scope|method `lemma_serialization_eq_implies_view_equal` is not a member of trait `Marshalable`|the name `T` is already used for a generic parameter in this item's generic parameters"
+}

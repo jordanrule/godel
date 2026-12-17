@@ -1,0 +1,82 @@
+{
+  "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q",
+  "family": "Anvil",
+  "method": "hierarchical",
+  "solved": true,
+  "status": "solved",
+  "calls": 6,
+  "output_tokens": 25560,
+  "verifier_calls": 5,
+  "seconds": 324.93490002199997,
+  "roles": {
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 2734,
+      "completion_tokens": 4111,
+      "reasoning_tokens": 3695,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 5,
+      "prompt_tokens": 18738,
+      "completion_tokens": 21449,
+      "reasoning_tokens": 18452,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 2,
+    "helper_verified": 2,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "helper_verified": 2,
+    "proof_failed": 1,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "helper_verified:": 2,
+    "proof_failed:aborting due to 2 previous errors; 1 warning emitted|precondition not satisfied": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 5,
+    "context": 4,
+    "model_call": 6,
+    "hierarchy_plan": 1,
+    "iteration": 5,
+    "proposal": 4,
+    "proved_subgoal": 2,
+    "truncation_recovery": 1
+  },
+  "search": {
+    "iterations": 5,
+    "proposals": 4,
+    "expanded_states": 0,
+    "max_depth": 4,
+    "max_fanout": 1,
+    "sibling_proposals": 0,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 5,
+      "calls": 6,
+      "verifier_calls": 5,
+      "candidate_index": 4,
+      "seconds": 324.93471370099996
+    }
+  }
+}

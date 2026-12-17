@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "40d698d3e192af6c918172abc56531f1bafddfd2d6c833559472cf755ffcb53f",
+  "parent_sha256": "05124ebc3d57ce83e8f2e36c2ee061d154d104b8e6c1a0c580d2f887c040a775",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 2 verified, 0 errors\n",
+    "stderr": "note: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24b-r1/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:222:17\n    |\n222 |                 assert forall |j: nat| p.satisfied_by(exi.suffix(j)) by {\n    |                 ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24b-r1/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:222:55\n    |\n222 |                 assert forall |j: nat| p.satisfied_by(exi.suffix(j)) by {\n    |                                                       ^^^^^^^^^^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-hierfix24b-r1/hierarchical-fallback/f95283680ab1ca2e/candidate-2.rs:222:17\n    |\n222 |                 assert forall |j: nat| p.satisfied_by(exi.suffix(j)) by {\n    |                 ^^^^^^\n\n",
+    "verified": 2,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

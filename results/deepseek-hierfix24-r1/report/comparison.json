@@ -1,0 +1,3486 @@
+{
+  "runs": [
+    {
+      "config": {
+        "seed": 20261207,
+        "guard": "proof-guard/target/release/proof-guard",
+        "library": "data/vstd-index",
+        "rag": {
+          "cheatsheet": true,
+          "examples": false,
+          "contracts": true,
+          "slice_chars": 32000
+        },
+        "z3_version": "4.12.5",
+        "verifiers": {
+          "VeruSAGE-Bench": {
+            "binary": ".tools/verus-systems/source/target-verus/release/verus",
+            "args": [],
+            "expected_commit": "ddc66116aa7a844a9e19cc50922fe85c84b8b4a5"
+          }
+        },
+        "request_timeout": 600,
+        "verify_timeout": 15,
+        "models": {
+          "planner": "configs/profiles/deepseek-v4.1-flash-1214-deepinfra.json",
+          "coder": null
+        },
+        "limits": {
+          "calls": 24,
+          "output_tokens": 192000,
+          "tokens_per_call": 8000,
+          "planner_tokens": 8000,
+          "verifier_calls": 32,
+          "seconds": 5400,
+          "branches": 4,
+          "depth": 6,
+          "repairs": 5,
+          "rollout_depth": 2,
+          "exploration": 1.41421356237,
+          "temperature": 0.6
+        },
+        "workers": 6,
+        "inference_concurrency": 6,
+        "features": {
+          "truncation_recovery": true,
+          "hierarchy_replan": true
+        },
+        "repeat": 1
+      },
+      "verifiers": {
+        "VeruSAGE-Bench": {
+          "version": "Verus\n  Version: 0.2025.09.11.ddc6611\n  Profile: release\n  Platform: linux_x86_64\n  Toolchain: 1.88.0-x86_64-unknown-linux-gnu",
+          "binary_sha256": "b40c7b79918ce91cf92002bc6f4d37b562bb4ab3049e76d8446f1e0f52d77635",
+          "z3_version": "Z3 version 4.12.5 - 64 bit",
+          "z3_sha256": "260a93f9ad37363d880d251c79e3af07888ef3b2171eb8ec8d4d3808678a3e84"
+        }
+      },
+      "guard_sha256": "08680f5d29f023a498c10a135595107801963fd497b0ad32a4eb16a770f6765b",
+      "application_sha256": {
+        "verus_search/__init__.py": "99a125731c394dd4bfdc22f23766d768eb99cd8c17ed02fb1b93767b8542e975",
+        "verus_search/__main__.py": "55a76f087d8e8a17d2f26be8d77277b1dcbd0de37fd126d577c394691a1e326e",
+        "verus_search/core.py": "ecad78167300b5a94c641bbcd989481da25e01d7a0e7103fede42095d1d57889",
+        "verus_search/engine.py": "428b14dcfd74b0ab50887158f8436e61e27d28d382f3ef9415336c54801b8086",
+        "verus_search/experiment.py": "0f46771390b533cf66263758c10ca1885ec38c6c69686fc7ac57eed34ab9bcdb",
+        "verus_search/feedback.py": "e4127e4d7b91c0a54cf62a8c1471550b7c4e4fb6fc40bae9b0f42caadc3a9df5",
+        "verus_search/focus.py": "6a2902691da862a715963b4cdd956276e4f3591edcd282fb928be88bce60f821",
+        "verus_search/inference.py": "9f4d290b7868dfd8f459c6b6806e2227d888338daaab0af4bd914877383e0ed2",
+        "verus_search/knowledge.py": "12b963b96a2a4e39dc7305a32535a2f6b3856ff98721931543e9bc7ebfb866c4",
+        "verus_search/library.py": "e824d94c0fe5cc809e4ed97876fea464eebe87fac8880043c4904607df582f36",
+        "verus_search/library_search.py": "f600e5499dcdb1bce8aa81bf27d2119a23e07682fbce0cca269c0a744bc31ff0",
+        "verus_search/obligations.py": "4795dce9313285bc02c17371d2c257083ee92befb690ea2b1641591d5f497139",
+        "verus_search/reporting.py": "24c00de964d7d12122f51f5b631fe612b4cc8107c4484141e2483bcaf54c35ce",
+        "verus_search/runner.py": "ce4f5636341ae6ff11078671dc6712a9d2276c19356445302d12e8ecd226cbcb",
+        "verus_search/steps.py": "4a7aad1a0a4249d7234f8bd81833c6c96981f34a1f8e9d5e2ade112850919473",
+        "verus_search/strategies.py": "e8c1759b78243c0096ed3db2d587f8ccfa37462814f0f27f7a26d12224d3d240",
+        "verus_search/tasks.py": "4aa413e6256047ff344f5385a5249f748a3e2e02b0bf99cd5ab219a8d1883c9f",
+        "verus_search/templates.py": "ca7e291919e66a58248f5cc3db10f6f422f148f913b6ecbf138377ebbfbf630c",
+        "verus_search/trajectories.py": "c1999eb72e68814f7cf4f181547f7c79946d4558decea60081ec33d83727a0a1",
+        "proof-guard/src/main.rs": "075c2ed85ee39ffe5bbf0771a753cdd5d3452092d0cea7610bd57cc4f55be257",
+        "proof-guard/Cargo.lock": "eb374d892972212d695f80dc1df3da524a72fec3b056ffd746ee9c07c68849ed"
+      },
+      "platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "schema": 1,
+      "status": "completed",
+      "selection": {
+        "schema": 1,
+        "benchmark_commit": "cbf9c0c6337b224fd8e5b7cb4e01ae65c0f98bc1",
+        "input_files_sha256": "8ca99ccf50f6eb5fa12be47a0b6dc5a7b1e8d2b87efee8aee5c6b30435c03d3d",
+        "seed": 20261207,
+        "tasks_sha256": "8bf668a83ee196b2fea27a80e732837f39bf4d04c86e8f8930525e1b6b327be5",
+        "per_family": 6,
+        "available": {
+          "Anvil": 167,
+          "IronKV": 118,
+          "NodeReplication": 29
+        },
+        "max_chars": null,
+        "eligible": {
+          "Anvil": 167,
+          "IronKV": 118,
+          "NodeReplication": 29
+        },
+        "selected": {
+          "Anvil": 6,
+          "IronKV": 6,
+          "NodeReplication": 6
+        },
+        "sampling": "equal-family, equal-length-tertile development sample",
+        "length_strata": {
+          "Anvil": [
+            {
+              "available": 55,
+              "selected": 2,
+              "min_chars": 171,
+              "max_chars": 1893
+            },
+            {
+              "available": 56,
+              "selected": 2,
+              "min_chars": 1895,
+              "max_chars": 23760
+            },
+            {
+              "available": 56,
+              "selected": 2,
+              "min_chars": 24053,
+              "max_chars": 223425
+            }
+          ],
+          "IronKV": [
+            {
+              "available": 39,
+              "selected": 2,
+              "min_chars": 171,
+              "max_chars": 1536
+            },
+            {
+              "available": 39,
+              "selected": 2,
+              "min_chars": 1644,
+              "max_chars": 6383
+            },
+            {
+              "available": 40,
+              "selected": 2,
+              "min_chars": 6894,
+              "max_chars": 64580
+            }
+          ],
+          "NodeReplication": [
+            {
+              "available": 9,
+              "selected": 2,
+              "min_chars": 219,
+              "max_chars": 884
+            },
+            {
+              "available": 10,
+              "selected": 2,
+              "min_chars": 965,
+              "max_chars": 2536
+            },
+            {
+              "available": 10,
+              "selected": 2,
+              "min_chars": 2702,
+              "max_chars": 4846
+            }
+          ]
+        },
+        "excluded": "Other domains and overlapping no-lemma variants",
+        "exposure": "All selections are development: this repository has used this benchmark before. AL/AC are one family. Pretraining contamination is unknown. No new held-out claim."
+      },
+      "models": {
+        "planner": {
+          "profile": {
+            "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "provider": "deepinfra/fp8",
+            "quantization": "fp8",
+            "context_tokens": 1048576,
+            "backend": "openrouter",
+            "endpoint": "https://openrouter.ai/api/v1",
+            "sampling": {
+              "top_p": 0.95,
+              "top_k": 40
+            },
+            "send_seed": true,
+            "data_collection": "deny",
+            "api_key_env": "OPENROUTER_API_KEY",
+            "proxy_credential": true,
+            "max_retries": 4,
+            "concurrency": 8,
+            "reasoning": {
+              "max_tokens": 4000
+            }
+          },
+          "backend": "openrouter",
+          "provider_endpoint": {
+            "name": "DeepInfra | deepseek/deepseek-v4.1-flash-20261214",
+            "model_id": "deepseek/deepseek-v4.1-flash-1214",
+            "model_name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+            "context_length": 1048576,
+            "pricing": {
+              "prompt": "0.000000098",
+              "completion": "0.000000294",
+              "input_cache_read": "0.00000000294",
+              "discount": 0.51
+            },
+            "provider_name": "DeepInfra",
+            "tag": "deepinfra/fp8",
+            "service_tier": null,
+            "quantization": "fp8",
+            "max_completion_tokens": 393216,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "stop",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "top_k",
+              "seed",
+              "min_p",
+              "logit_bias",
+              "response_format",
+              "structured_outputs",
+              "tools",
+              "tool_choice",
+              "reasoning_effort"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 885,
+              "p75": 1343,
+              "p90": 2011.9000000000005,
+              "p99": 4784.170000000002
+            },
+            "throughput_last_30m": {
+              "p50": 70,
+              "p75": 57,
+              "p90": 45,
+              "p99": 28
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 885,
+                  "p75": 1343,
+                  "p90": 2011.9000000000005,
+                  "p99": 4784.170000000002
+                },
+                "throughput": {
+                  "p50": 70,
+                  "p75": 57,
+                  "p90": 45,
+                  "p99": 28
+                },
+                "request_count": 196948
+              }
+            }
+          },
+          "listed_at": "2026-12-17T16:42:50Z",
+          "seed_honored": true,
+          "concurrency": 6
+        },
+        "coder": {
+          "profile": {
+            "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "provider": "deepinfra/fp8",
+            "quantization": "fp8",
+            "context_tokens": 1048576,
+            "backend": "openrouter",
+            "endpoint": "https://openrouter.ai/api/v1",
+            "sampling": {
+              "top_p": 0.95,
+              "top_k": 40
+            },
+            "send_seed": true,
+            "data_collection": "deny",
+            "api_key_env": "OPENROUTER_API_KEY",
+            "proxy_credential": true,
+            "max_retries": 4,
+            "concurrency": 8,
+            "reasoning": {
+              "max_tokens": 4000
+            }
+          },
+          "backend": "openrouter",
+          "provider_endpoint": {
+            "name": "DeepInfra | deepseek/deepseek-v4.1-flash-20261214",
+            "model_id": "deepseek/deepseek-v4.1-flash-1214",
+            "model_name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+            "context_length": 1048576,
+            "pricing": {
+              "prompt": "0.000000098",
+              "completion": "0.000000294",
+              "input_cache_read": "0.00000000294",
+              "discount": 0.51
+            },
+            "provider_name": "DeepInfra",
+            "tag": "deepinfra/fp8",
+            "service_tier": null,
+            "quantization": "fp8",
+            "max_completion_tokens": 393216,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "stop",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "top_k",
+              "seed",
+              "min_p",
+              "logit_bias",
+              "response_format",
+              "structured_outputs",
+              "tools",
+              "tool_choice",
+              "reasoning_effort"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 885,
+              "p75": 1343,
+              "p90": 2011.9000000000005,
+              "p99": 4784.170000000002
+            },
+            "throughput_last_30m": {
+              "p50": 70,
+              "p75": 57,
+              "p90": 45,
+              "p99": 28
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 885,
+                  "p75": 1343,
+                  "p90": 2011.9000000000005,
+                  "p99": 4784.170000000002
+                },
+                "throughput": {
+                  "p50": 70,
+                  "p75": 57,
+                  "p90": 45,
+                  "p99": 28
+                },
+                "request_count": 196948
+              }
+            }
+          },
+          "listed_at": "2026-12-17T16:42:50Z",
+          "seed_honored": true,
+          "concurrency": 6
+        }
+      },
+      "library": {
+        "files": {
+          "/home/user/godel/.tools/verus-systems/source/vstd/seq_lib.rs": "50d2d63e15868fa1404ee945d06b0ed298c0e978e35ef8c9ddb2fe49a3af81ca",
+          "/home/user/godel/.tools/verus-systems/source/vstd/set_lib.rs": "aafde9e8441be778fb26d970678c7d937c08b0e221926f8349498f053ec43a8b",
+          "/home/user/godel/.tools/verus-systems/source/vstd/map_lib.rs": "1832f96fb40012d7087b5b409eb8c2b8acb5f1e2b71bc60d5d9b1557d6834e12",
+          "/home/user/godel/.tools/verus-systems/source/vstd/multiset.rs": "bd6fa95066a3af0fbddc97528fced26c34d78af4dbde4194c675b74b866fb0cc",
+          "/home/user/godel/.tools/verus-systems/source/vstd/seq.rs": "cac4355a0b80d831d08986dffc96003a0e8deae3950ecf720eac946047426642",
+          "/home/user/godel/.tools/verus-systems/source/vstd/set.rs": "d01e32977672ed20d081ded975c3c4f6bc8a9cb9488828610c79d38c2434e71b",
+          "/home/user/godel/.tools/verus-systems/source/vstd/map.rs": "1d418797ff9d50d2202a4f6de087060c49ca72858e355f37003c140bef5de5d1",
+          "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/div_mod.rs": "be1e17174cf7b8eb083caa512a1f1e1903bafa0a47151627e3c79fee17e37f50",
+          "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/logarithm.rs": "b27f12aba5351402ae458793912887a966a882eb6943439ce1dd57d20646fdc4",
+          "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/mod.rs": "2a2fe9b694880a4a43753a6c520899e2786f39388ca7c2e9166969f681e66e48",
+          "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/mul.rs": "5e70abd01449b207f358ec69e6f83760ccfc2fa32aa08d32ca168db53ec5ca04",
+          "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/overflow.rs": "f5316a606c7bc5e756b7883cc0833066a0b39288e597b25d787c5725b202efeb",
+          "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/power.rs": "cd00b1318597a0d60685f714ac4eb0c24ce9cf7bcf65520fb756de6a2dc259f7",
+          "/home/user/godel/.tools/verus-systems/source/vstd/arithmetic/power2.rs": "8bfd1c23bccbeb7a6225911935a0183dd54ed66809f0df24f1e3c3b7a15a3b62"
+        },
+        "entries_sha256": "fe0d02708ed6c30b25dd9636a045dfd6838d896a855fe52ea9911cac90fddbd0",
+        "guard_sha256": "08680f5d29f023a498c10a135595107801963fd497b0ad32a4eb16a770f6765b",
+        "verifiers": {
+          "VeruSAGE-Bench": {
+            "version": "Verus\n  Version: 0.2025.09.11.ddc6611\n  Profile: release\n  Platform: linux_x86_64\n  Toolchain: 1.88.0-x86_64-unknown-linux-gnu",
+            "binary_sha256": "b40c7b79918ce91cf92002bc6f4d37b562bb4ab3049e76d8446f1e0f52d77635",
+            "z3_version": "Z3 version 4.12.5 - 64 bit",
+            "z3_sha256": "260a93f9ad37363d880d251c79e3af07888ef3b2171eb8ec8d4d3808678a3e84"
+          }
+        },
+        "policy": "Exported pinned vstd signatures/contracts only; no proof bodies"
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "methods": [
+        "hierarchical",
+        "hierarchical-fallback"
+      ],
+      "seed": 20261207,
+      "knowledge": {
+        "rag": {
+          "cheatsheet": true,
+          "examples": false,
+          "contracts": true,
+          "slice_chars": 32000
+        }
+      },
+      "schedule": [
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/AL__tla_exists_equality"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__liveness__proof__spec_before_phase_n_entails_true_leads_to_current_state_matches"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__helper_invariants__proof__lemma_always_every_msg_from_vrs_controller_carries_vrs_key"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__helper_invariants__proof__lemma_always_every_msg_from_vrs_controller_carries_vrs_key"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/AL__tla_exists_equality"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change"
+        },
+        {
+          "method": "hierarchical",
+          "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize"
+        },
+        {
+          "method": "hierarchical-fallback",
+          "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__liveness__proof__spec_before_phase_n_entails_true_leads_to_current_state_matches"
+        }
+      ],
+      "runtime": {
+        "role": "hosted OpenRouter inference pinned to one provider; no fallbacks, no prompt transforms; the provider listing is recorded per model",
+        "backend": "openrouter"
+      },
+      "workers": 6,
+      "search_elapsed_seconds": 2251.7446741100002
+    }
+  ],
+  "summary": [
+    {
+      "run": "deepseek-hierfix24-r1",
+      "method": "hierarchical",
+      "selected": 18,
+      "solved": 11,
+      "calls": 197,
+      "output_tokens": 555505,
+      "verifier_calls": 87,
+      "seconds": 6866.568673567,
+      "statuses": {
+        "context_limit": 2,
+        "solved": 11,
+        "model_budget": 4,
+        "invalid_hierarchy": 1
+      },
+      "candidate_statuses": {
+        "proof_failed": 24,
+        "helper_verified": 26,
+        "verified": 11,
+        "compiler_failed": 26,
+        "unsafe_edit": 38,
+        "syntax_failed": 3
+      },
+      "roles": {
+        "planner": {
+          "calls": 35,
+          "prompt_tokens": 108845,
+          "completion_tokens": 145672,
+          "reasoning_tokens": 128223,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 162,
+          "prompt_tokens": 550654,
+          "completion_tokens": 409833,
+          "reasoning_tokens": 362015,
+          "reserved_tokens": 0
+        }
+      },
+      "families": {
+        "Anvil": {
+          "solved": 3,
+          "selected": 6
+        },
+        "IronKV": {
+          "solved": 2,
+          "selected": 6
+        },
+        "NodeReplication": {
+          "solved": 6,
+          "selected": 6
+        }
+      },
+      "solved_percent": 61.111111111111114,
+      "generated_candidate_statuses": {
+        "proof_failed": 7,
+        "helper_verified": 26,
+        "verified": 11,
+        "compiler_failed": 25,
+        "unsafe_edit": 38,
+        "syntax_failed": 3
+      },
+      "generated_checked": 110,
+      "generated_logical_checks": 44,
+      "generated_logical_percent": 40.0,
+      "duplicates": 12,
+      "iterations": 198,
+      "proposals": 163,
+      "expanded_states": 0,
+      "sibling_proposals": 89,
+      "rollout_proposals": 0,
+      "max_depth": 7,
+      "max_fanout": 21,
+      "planner_calls": 35,
+      "planner_prompt_tokens": 108845,
+      "planner_completion_tokens": 145672,
+      "planner_reasoning_tokens": 128223,
+      "planner_reserved_tokens": 0,
+      "coder_calls": 162,
+      "coder_prompt_tokens": 550654,
+      "coder_completion_tokens": 409833,
+      "coder_reasoning_tokens": 362015,
+      "coder_reserved_tokens": 0
+    },
+    {
+      "run": "deepseek-hierfix24-r1",
+      "method": "hierarchical-fallback",
+      "selected": 18,
+      "solved": 13,
+      "calls": 127,
+      "output_tokens": 376541,
+      "verifier_calls": 82,
+      "seconds": 4824.560948716,
+      "statuses": {
+        "solved": 13,
+        "context_limit": 2,
+        "model_budget": 3
+      },
+      "candidate_statuses": {
+        "proof_failed": 30,
+        "verified": 13,
+        "compiler_failed": 24,
+        "unsafe_edit": 18,
+        "helper_verified": 15,
+        "syntax_failed": 3
+      },
+      "roles": {
+        "planner": {
+          "calls": 13,
+          "prompt_tokens": 52204,
+          "completion_tokens": 63240,
+          "reasoning_tokens": 54942,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 114,
+          "prompt_tokens": 428590,
+          "completion_tokens": 313301,
+          "reasoning_tokens": 268762,
+          "reserved_tokens": 0
+        }
+      },
+      "families": {
+        "Anvil": {
+          "solved": 3,
+          "selected": 6
+        },
+        "IronKV": {
+          "solved": 4,
+          "selected": 6
+        },
+        "NodeReplication": {
+          "solved": 6,
+          "selected": 6
+        }
+      },
+      "solved_percent": 72.22222222222223,
+      "generated_candidate_statuses": {
+        "verified": 13,
+        "proof_failed": 13,
+        "compiler_failed": 23,
+        "unsafe_edit": 18,
+        "helper_verified": 15,
+        "syntax_failed": 3
+      },
+      "generated_checked": 85,
+      "generated_logical_checks": 41,
+      "generated_logical_percent": 48.23529411764706,
+      "duplicates": 10,
+      "iterations": 99,
+      "proposals": 107,
+      "expanded_states": 0,
+      "sibling_proposals": 37,
+      "rollout_proposals": 0,
+      "max_depth": 9,
+      "max_fanout": 17,
+      "planner_calls": 13,
+      "planner_prompt_tokens": 52204,
+      "planner_completion_tokens": 63240,
+      "planner_reasoning_tokens": 54942,
+      "planner_reserved_tokens": 0,
+      "coder_calls": 114,
+      "coder_prompt_tokens": 428590,
+      "coder_completion_tokens": 313301,
+      "coder_reasoning_tokens": 268762,
+      "coder_reserved_tokens": 0
+    }
+  ],
+  "per_task": [
+    {
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none",
+      "family": "NodeReplication",
+      "method": "hierarchical-fallback",
+      "solved": true,
+      "status": "solved",
+      "calls": 1,
+      "output_tokens": 3613,
+      "verifier_calls": 2,
+      "seconds": 47.52508063000005,
+      "roles": {
+        "coder": {
+          "calls": 1,
+          "prompt_tokens": 2283,
+          "completion_tokens": 3613,
+          "reasoning_tokens": 2755,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 2,
+        "iteration": 1,
+        "proposal": 1,
+        "context": 1,
+        "model_call": 1,
+        "solved_phase": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 1,
+        "expanded_states": 0,
+        "max_depth": 1,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 1,
+          "calls": 1,
+          "verifier_calls": 2,
+          "candidate_index": 1,
+          "seconds": 47.52479944299989
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid",
+      "family": "NodeReplication",
+      "method": "hierarchical-fallback",
+      "solved": true,
+      "status": "solved",
+      "calls": 1,
+      "output_tokens": 5973,
+      "verifier_calls": 2,
+      "seconds": 78.95696710700008,
+      "roles": {
+        "coder": {
+          "calls": 1,
+          "prompt_tokens": 2336,
+          "completion_tokens": 5973,
+          "reasoning_tokens": 5060,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 2,
+        "iteration": 1,
+        "proposal": 1,
+        "context": 1,
+        "model_call": 1,
+        "solved_phase": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 1,
+        "expanded_states": 0,
+        "max_depth": 1,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 1,
+          "calls": 1,
+          "verifier_calls": 2,
+          "candidate_index": 1,
+          "seconds": 78.95652515400002
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__liveness__proof__spec_before_phase_n_entails_true_leads_to_current_state_matches",
+      "family": "Anvil",
+      "method": "hierarchical",
+      "solved": false,
+      "status": "context_limit",
+      "calls": 0,
+      "output_tokens": 0,
+      "verifier_calls": 1,
+      "seconds": 2.3224972529999377,
+      "roles": {},
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1
+      },
+      "generated_candidate_statuses": {},
+      "diagnostic_patterns": {},
+      "event_counts": {
+        "candidate": 1,
+        "task_error": 1
+      },
+      "search": {
+        "iterations": 0,
+        "proposals": 0,
+        "expanded_states": 0,
+        "max_depth": 0,
+        "max_fanout": 0,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+      "family": "NodeReplication",
+      "method": "hierarchical-fallback",
+      "solved": true,
+      "status": "solved",
+      "calls": 4,
+      "output_tokens": 11392,
+      "verifier_calls": 5,
+      "seconds": 161.1831661660001,
+      "roles": {
+        "coder": {
+          "calls": 4,
+          "prompt_tokens": 9125,
+          "completion_tokens": 11392,
+          "reasoning_tokens": 10111,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 3,
+        "compiler_failed": 1,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "proof_failed": 2,
+        "compiler_failed": 1,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "proof_failed:aborting due to 1 previous error|assertion failed": 1,
+        "compiler_failed:aborting due to 2 previous errors|cannot find function `lemma_mod_adds` in this scope|cannot find function `lemma_mod_self_0` in this scope": 1,
+        "proof_failed:aborting due to 2 previous errors|assertion failed": 1,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 5,
+        "iteration": 1,
+        "proposal": 4,
+        "context": 4,
+        "model_call": 4,
+        "solved_phase": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 4,
+        "expanded_states": 0,
+        "max_depth": 4,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 1,
+          "calls": 4,
+          "verifier_calls": 5,
+          "candidate_index": 4,
+          "seconds": 161.18295933600007
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique",
+      "family": "IronKV",
+      "method": "hierarchical-fallback",
+      "solved": true,
+      "status": "solved",
+      "calls": 4,
+      "output_tokens": 20354,
+      "verifier_calls": 5,
+      "seconds": 288.910211098,
+      "roles": {
+        "coder": {
+          "calls": 4,
+          "prompt_tokens": 14512,
+          "completion_tokens": 20354,
+          "reasoning_tokens": 16915,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "compiler_failed": 2,
+        "proof_failed": 2,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 1,
+        "proof_failed": 2,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 10 previous errors|mismatched types": 1,
+        "proof_failed:aborting due to 2 previous errors; 1 warning emitted|assertion failed|invariant not satisfied at end of loop body": 1,
+        "proof_failed:aborting due to 2 previous errors|assertion failed": 1,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 5,
+        "iteration": 1,
+        "proposal": 4,
+        "context": 4,
+        "model_call": 4,
+        "solved_phase": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 4,
+        "expanded_states": 0,
+        "max_depth": 4,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 1,
+          "calls": 4,
+          "verifier_calls": 5,
+          "candidate_index": 4,
+          "seconds": 288.9100021259999
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__helper_invariants__proof__lemma_always_every_msg_from_vrs_controller_carries_vrs_key",
+      "family": "Anvil",
+      "method": "hierarchical-fallback",
+      "solved": false,
+      "status": "context_limit",
+      "calls": 0,
+      "output_tokens": 0,
+      "verifier_calls": 1,
+      "seconds": 2.268426932000011,
+      "roles": {},
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1
+      },
+      "generated_candidate_statuses": {},
+      "diagnostic_patterns": {},
+      "event_counts": {
+        "candidate": 1,
+        "iteration": 1,
+        "proposal": 1,
+        "task_error": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 1,
+        "expanded_states": 0,
+        "max_depth": 1,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+      "family": "NodeReplication",
+      "method": "hierarchical",
+      "solved": true,
+      "status": "solved",
+      "calls": 9,
+      "output_tokens": 20266,
+      "verifier_calls": 8,
+      "seconds": 293.693576353,
+      "roles": {
+        "planner": {
+          "calls": 1,
+          "prompt_tokens": 1856,
+          "completion_tokens": 1842,
+          "reasoning_tokens": 1623,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 8,
+          "prompt_tokens": 15551,
+          "completion_tokens": 18424,
+          "reasoning_tokens": 16974,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 5,
+        "helper_verified": 2,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "proof_failed": 4,
+        "helper_verified": 2,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "proof_failed:aborting due to 2 previous errors|assertion failed": 1,
+        "proof_failed:aborting due to 2 previous errors|assertion failed|precondition not satisfied": 1,
+        "proof_failed:aborting due to 1 previous error|assertion failed": 2,
+        "helper_verified:": 2,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 8,
+        "context": 7,
+        "model_call": 9,
+        "hierarchy_plan": 1,
+        "iteration": 8,
+        "proposal": 7,
+        "truncation_recovery": 1,
+        "proved_subgoal": 2
+      },
+      "search": {
+        "iterations": 8,
+        "proposals": 7,
+        "expanded_states": 0,
+        "max_depth": 7,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 8,
+          "calls": 9,
+          "verifier_calls": 8,
+          "candidate_index": 7,
+          "seconds": 293.69344440300006
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero",
+      "family": "Anvil",
+      "method": "hierarchical-fallback",
+      "solved": true,
+      "status": "solved",
+      "calls": 1,
+      "output_tokens": 1037,
+      "verifier_calls": 2,
+      "seconds": 15.289965994000113,
+      "roles": {
+        "coder": {
+          "calls": 1,
+          "prompt_tokens": 1446,
+          "completion_tokens": 1037,
+          "reasoning_tokens": 917,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 2,
+        "iteration": 1,
+        "proposal": 1,
+        "context": 1,
+        "model_call": 1,
+        "solved_phase": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 1,
+        "expanded_states": 0,
+        "max_depth": 1,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 1,
+          "calls": 1,
+          "verifier_calls": 2,
+          "candidate_index": 1,
+          "seconds": 15.289751857000056
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert",
+      "family": "IronKV",
+      "method": "hierarchical-fallback",
+      "solved": true,
+      "status": "solved",
+      "calls": 2,
+      "output_tokens": 5420,
+      "verifier_calls": 3,
+      "seconds": 75.24916256300003,
+      "roles": {
+        "coder": {
+          "calls": 2,
+          "prompt_tokens": 3084,
+          "completion_tokens": 5420,
+          "reasoning_tokens": 5098,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "compiler_failed": 1,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 1,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`": 1,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 3,
+        "iteration": 1,
+        "proposal": 2,
+        "context": 2,
+        "model_call": 2,
+        "solved_phase": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 2,
+        "expanded_states": 0,
+        "max_depth": 2,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 1,
+          "calls": 2,
+          "verifier_calls": 3,
+          "candidate_index": 2,
+          "seconds": 75.248929546
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set",
+      "family": "NodeReplication",
+      "method": "hierarchical",
+      "solved": true,
+      "status": "solved",
+      "calls": 3,
+      "output_tokens": 1606,
+      "verifier_calls": 3,
+      "seconds": 25.62184200699994,
+      "roles": {
+        "planner": {
+          "calls": 1,
+          "prompt_tokens": 1507,
+          "completion_tokens": 664,
+          "reasoning_tokens": 501,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 2,
+          "prompt_tokens": 3068,
+          "completion_tokens": 942,
+          "reasoning_tokens": 723,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "helper_verified": 1,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "helper_verified": 1,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "helper_verified:": 1,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 3,
+        "context": 2,
+        "model_call": 3,
+        "hierarchy_plan": 1,
+        "iteration": 2,
+        "proposal": 2,
+        "proved_subgoal": 1
+      },
+      "search": {
+        "iterations": 2,
+        "proposals": 2,
+        "expanded_states": 0,
+        "max_depth": 2,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 2,
+          "calls": 3,
+          "verifier_calls": 3,
+          "candidate_index": 2,
+          "seconds": 25.621730913999954
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__verus_extra__lemma_set_map_insert",
+      "family": "IronKV",
+      "method": "hierarchical",
+      "solved": true,
+      "status": "solved",
+      "calls": 8,
+      "output_tokens": 24007,
+      "verifier_calls": 6,
+      "seconds": 322.2422316940001,
+      "roles": {
+        "planner": {
+          "calls": 1,
+          "prompt_tokens": 1513,
+          "completion_tokens": 5061,
+          "reasoning_tokens": 4814,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 7,
+          "prompt_tokens": 13861,
+          "completion_tokens": 18946,
+          "reasoning_tokens": 16969,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 2,
+        "compiler_failed": 1,
+        "helper_verified": 2,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 1,
+        "proof_failed": 1,
+        "helper_verified": 2,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`": 1,
+        "proof_failed:aborting due to 2 previous errors|assertion failed": 1,
+        "helper_verified:": 2,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 6,
+        "context": 5,
+        "model_call": 8,
+        "hierarchy_plan": 1,
+        "iteration": 8,
+        "proposal": 7,
+        "invalid_candidate": 2,
+        "helper_retry": 2,
+        "proved_subgoal": 2
+      },
+      "search": {
+        "iterations": 8,
+        "proposals": 7,
+        "expanded_states": 0,
+        "max_depth": 5,
+        "max_fanout": 2,
+        "sibling_proposals": 2,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 8,
+          "calls": 8,
+          "verifier_calls": 6,
+          "candidate_index": 5,
+          "seconds": 322.24200220500006
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q",
+      "family": "Anvil",
+      "method": "hierarchical-fallback",
+      "solved": true,
+      "status": "solved",
+      "calls": 12,
+      "output_tokens": 46790,
+      "verifier_calls": 8,
+      "seconds": 568.7005854489998,
+      "roles": {
+        "coder": {
+          "calls": 11,
+          "prompt_tokens": 45266,
+          "completion_tokens": 41168,
+          "reasoning_tokens": 32277,
+          "reserved_tokens": 0
+        },
+        "planner": {
+          "calls": 1,
+          "prompt_tokens": 2735,
+          "completion_tokens": 5622,
+          "reasoning_tokens": 4893,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "unsafe_edit": 1,
+        "helper_verified": 3,
+        "compiler_failed": 3,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "unsafe_edit": 1,
+        "helper_verified": 3,
+        "compiler_failed": 3,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "unsafe_edit:": 1,
+        "helper_verified:": 3,
+        "compiler_failed:aborting due to 4 previous errors|no method named `nat_to_state` found for struct `Execution` in the current scope": 1,
+        "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 2,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 9,
+        "iteration": 12,
+        "proposal": 10,
+        "context": 7,
+        "model_call": 12,
+        "truncation_recovery": 1,
+        "decompose": 1,
+        "hierarchy_plan": 1,
+        "proved_subgoal": 3,
+        "invalid_candidate": 2,
+        "helper_retry": 2,
+        "solved_phase": 1
+      },
+      "search": {
+        "iterations": 12,
+        "proposals": 10,
+        "expanded_states": 0,
+        "max_depth": 7,
+        "max_fanout": 3,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 12,
+          "calls": 12,
+          "verifier_calls": 8,
+          "candidate_index": 8,
+          "seconds": 568.700257403
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__element_outside_set",
+      "family": "NodeReplication",
+      "method": "hierarchical-fallback",
+      "solved": true,
+      "status": "solved",
+      "calls": 1,
+      "output_tokens": 404,
+      "verifier_calls": 2,
+      "seconds": 7.909459095000102,
+      "roles": {
+        "coder": {
+          "calls": 1,
+          "prompt_tokens": 1472,
+          "completion_tokens": 404,
+          "reasoning_tokens": 347,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 2,
+        "iteration": 1,
+        "proposal": 1,
+        "context": 1,
+        "model_call": 1,
+        "solved_phase": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 1,
+        "expanded_states": 0,
+        "max_depth": 1,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 1,
+          "calls": 1,
+          "verifier_calls": 2,
+          "candidate_index": 1,
+          "seconds": 7.9092028330001085
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize",
+      "family": "Anvil",
+      "method": "hierarchical-fallback",
+      "solved": true,
+      "status": "solved",
+      "calls": 1,
+      "output_tokens": 198,
+      "verifier_calls": 2,
+      "seconds": 3.8392174279999836,
+      "roles": {
+        "coder": {
+          "calls": 1,
+          "prompt_tokens": 2185,
+          "completion_tokens": 198,
+          "reasoning_tokens": 142,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 2,
+        "iteration": 1,
+        "proposal": 1,
+        "context": 1,
+        "model_call": 1,
+        "solved_phase": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 1,
+        "expanded_states": 0,
+        "max_depth": 1,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 1,
+          "calls": 1,
+          "verifier_calls": 2,
+          "candidate_index": 1,
+          "seconds": 3.8390593930000705
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+      "family": "NodeReplication",
+      "method": "hierarchical",
+      "solved": true,
+      "status": "solved",
+      "calls": 5,
+      "output_tokens": 18380,
+      "verifier_calls": 5,
+      "seconds": 242.85263055399992,
+      "roles": {
+        "planner": {
+          "calls": 1,
+          "prompt_tokens": 3172,
+          "completion_tokens": 5297,
+          "reasoning_tokens": 4533,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 4,
+          "prompt_tokens": 14068,
+          "completion_tokens": 13083,
+          "reasoning_tokens": 11612,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "helper_verified": 3,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "helper_verified": 3,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "helper_verified:": 3,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 5,
+        "context": 4,
+        "model_call": 5,
+        "hierarchy_plan": 1,
+        "iteration": 6,
+        "proposal": 4,
+        "proved_subgoal": 3
+      },
+      "search": {
+        "iterations": 6,
+        "proposals": 4,
+        "expanded_states": 0,
+        "max_depth": 4,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 6,
+          "calls": 5,
+          "verifier_calls": 5,
+          "candidate_index": 4,
+          "seconds": 242.85222179499988
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__tla_exists_equality",
+      "family": "Anvil",
+      "method": "hierarchical-fallback",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 56827,
+      "verifier_calls": 19,
+      "seconds": 750.228224536,
+      "roles": {
+        "coder": {
+          "calls": 22,
+          "prompt_tokens": 60098,
+          "completion_tokens": 50306,
+          "reasoning_tokens": 42748,
+          "reserved_tokens": 0
+        },
+        "planner": {
+          "calls": 2,
+          "prompt_tokens": 5737,
+          "completion_tokens": 6521,
+          "reasoning_tokens": 5595,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 3,
+        "compiler_failed": 12,
+        "helper_verified": 4,
+        "syntax_failed": 2
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 12,
+        "proof_failed": 2,
+        "helper_verified": 4,
+        "syntax_failed": 2
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 6,
+        "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose": 5,
+        "proof_failed:aborting due to 1 previous error|assertion failed": 2,
+        "helper_verified:": 4,
+        "syntax_failed:": 2,
+        "compiler_failed:aborting due to 5 previous errors|cannot find value `a` in this scope": 1
+      },
+      "event_counts": {
+        "candidate": 21,
+        "iteration": 21,
+        "proposal": 22,
+        "context": 19,
+        "model_call": 24,
+        "decompose": 1,
+        "hierarchy_plan": 2,
+        "proved_subgoal": 4,
+        "unproved_subgoal": 1,
+        "truncation_recovery": 1,
+        "duplicate": 1,
+        "helper_retry": 1
+      },
+      "search": {
+        "iterations": 21,
+        "proposals": 22,
+        "expanded_states": 0,
+        "max_depth": 9,
+        "max_fanout": 3,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective",
+      "family": "IronKV",
+      "method": "hierarchical-fallback",
+      "solved": true,
+      "status": "solved",
+      "calls": 1,
+      "output_tokens": 3521,
+      "verifier_calls": 2,
+      "seconds": 50.50342454199995,
+      "roles": {
+        "coder": {
+          "calls": 1,
+          "prompt_tokens": 2260,
+          "completion_tokens": 3521,
+          "reasoning_tokens": 3424,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 2,
+        "iteration": 1,
+        "proposal": 1,
+        "context": 1,
+        "model_call": 1,
+        "solved_phase": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 1,
+        "expanded_states": 0,
+        "max_depth": 1,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 1,
+          "calls": 1,
+          "verifier_calls": 2,
+          "candidate_index": 1,
+          "seconds": 50.50319473200011
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective",
+      "family": "IronKV",
+      "method": "hierarchical",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 32623,
+      "verifier_calls": 1,
+      "seconds": 443.7637088529998,
+      "roles": {
+        "planner": {
+          "calls": 4,
+          "prompt_tokens": 9582,
+          "completion_tokens": 15085,
+          "reasoning_tokens": 14117,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 20,
+          "prompt_tokens": 46489,
+          "completion_tokens": 17538,
+          "reasoning_tokens": 15583,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "unsafe_edit": 8
+      },
+      "generated_candidate_statuses": {
+        "unsafe_edit": 8
+      },
+      "diagnostic_patterns": {
+        "unsafe_edit:": 8
+      },
+      "event_counts": {
+        "candidate": 9,
+        "context": 1,
+        "model_call": 24,
+        "hierarchy_plan": 4,
+        "iteration": 25,
+        "proposal": 21,
+        "helper_retry": 20,
+        "duplicate": 1,
+        "unproved_subgoal": 3,
+        "invalid_candidate": 11
+      },
+      "search": {
+        "iterations": 25,
+        "proposals": 21,
+        "expanded_states": 0,
+        "max_depth": 1,
+        "max_fanout": 21,
+        "sibling_proposals": 20,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__helper_invariants__proof__lemma_always_every_msg_from_vrs_controller_carries_vrs_key",
+      "family": "Anvil",
+      "method": "hierarchical",
+      "solved": false,
+      "status": "context_limit",
+      "calls": 0,
+      "output_tokens": 0,
+      "verifier_calls": 1,
+      "seconds": 2.259100544000148,
+      "roles": {},
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1
+      },
+      "generated_candidate_statuses": {},
+      "diagnostic_patterns": {},
+      "event_counts": {
+        "candidate": 1,
+        "task_error": 1
+      },
+      "search": {
+        "iterations": 0,
+        "proposals": 0,
+        "expanded_states": 0,
+        "max_depth": 0,
+        "max_fanout": 0,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__always_p_or_eventually_q",
+      "family": "Anvil",
+      "method": "hierarchical",
+      "solved": true,
+      "status": "solved",
+      "calls": 6,
+      "output_tokens": 17526,
+      "verifier_calls": 5,
+      "seconds": 209.5225778209999,
+      "roles": {
+        "planner": {
+          "calls": 1,
+          "prompt_tokens": 2733,
+          "completion_tokens": 5498,
+          "reasoning_tokens": 4995,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 5,
+          "prompt_tokens": 18015,
+          "completion_tokens": 12028,
+          "reasoning_tokens": 10117,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "helper_verified": 3,
+        "syntax_failed": 1,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "helper_verified": 3,
+        "syntax_failed": 1,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "helper_verified:": 3,
+        "syntax_failed:": 1,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 6,
+        "context": 5,
+        "model_call": 6,
+        "hierarchy_plan": 1,
+        "iteration": 7,
+        "proposal": 5,
+        "proved_subgoal": 3
+      },
+      "search": {
+        "iterations": 7,
+        "proposals": 5,
+        "expanded_states": 0,
+        "max_depth": 5,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 7,
+          "calls": 6,
+          "verifier_calls": 5,
+          "candidate_index": 5,
+          "seconds": 209.52245509
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set",
+      "family": "IronKV",
+      "method": "hierarchical-fallback",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 72516,
+      "verifier_calls": 2,
+      "seconds": 988.8227952960001,
+      "roles": {
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 103946,
+          "completion_tokens": 48875,
+          "reasoning_tokens": 45092,
+          "reserved_tokens": 0
+        },
+        "planner": {
+          "calls": 5,
+          "prompt_tokens": 27512,
+          "completion_tokens": 23641,
+          "reasoning_tokens": 20722,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 2,
+        "unsafe_edit": 13
+      },
+      "generated_candidate_statuses": {
+        "proof_failed": 1,
+        "unsafe_edit": 13
+      },
+      "diagnostic_patterns": {
+        "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|postcondition not satisfied": 1,
+        "unsafe_edit:": 13
+      },
+      "event_counts": {
+        "candidate": 15,
+        "iteration": 20,
+        "proposal": 18,
+        "context": 2,
+        "model_call": 24,
+        "truncation_recovery": 4,
+        "decompose": 1,
+        "hierarchy_plan": 3,
+        "helper_retry": 15,
+        "duplicate": 1,
+        "unproved_subgoal": 2,
+        "invalid_candidate": 2
+      },
+      "search": {
+        "iterations": 20,
+        "proposals": 18,
+        "expanded_states": 0,
+        "max_depth": 2,
+        "max_fanout": 17,
+        "sibling_proposals": 16,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__seq_is_unique__test_unique",
+      "family": "IronKV",
+      "method": "hierarchical",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 49723,
+      "verifier_calls": 10,
+      "seconds": 656.091968401,
+      "roles": {
+        "planner": {
+          "calls": 5,
+          "prompt_tokens": 9816,
+          "completion_tokens": 21006,
+          "reasoning_tokens": 18586,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 38165,
+          "completion_tokens": 28717,
+          "reasoning_tokens": 25642,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "compiler_failed": 10
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 9
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 1 previous error|loop must have a decreases clause": 9
+      },
+      "event_counts": {
+        "candidate": 10,
+        "context": 10,
+        "model_call": 24,
+        "hierarchy_plan": 4,
+        "iteration": 24,
+        "proposal": 20,
+        "duplicate": 9,
+        "helper_retry": 10,
+        "unproved_subgoal": 3,
+        "truncation_recovery": 1,
+        "invalid_candidate": 1
+      },
+      "search": {
+        "iterations": 24,
+        "proposals": 20,
+        "expanded_states": 0,
+        "max_depth": 2,
+        "max_fanout": 11,
+        "sibling_proposals": 10,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_none",
+      "family": "NodeReplication",
+      "method": "hierarchical",
+      "solved": true,
+      "status": "solved",
+      "calls": 6,
+      "output_tokens": 14363,
+      "verifier_calls": 5,
+      "seconds": 167.3082351989999,
+      "roles": {
+        "planner": {
+          "calls": 1,
+          "prompt_tokens": 2314,
+          "completion_tokens": 3971,
+          "reasoning_tokens": 3433,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 5,
+          "prompt_tokens": 18712,
+          "completion_tokens": 10392,
+          "reasoning_tokens": 7922,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "compiler_failed": 1,
+        "helper_verified": 2,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 1,
+        "helper_verified": 2,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 8 previous errors; 8 warnings emitted|mismatched types": 1,
+        "helper_verified:": 2,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 5,
+        "context": 4,
+        "model_call": 6,
+        "hierarchy_plan": 1,
+        "iteration": 6,
+        "proposal": 5,
+        "proved_subgoal": 2,
+        "invalid_candidate": 1,
+        "helper_retry": 1
+      },
+      "search": {
+        "iterations": 6,
+        "proposals": 5,
+        "expanded_states": 0,
+        "max_depth": 4,
+        "max_fanout": 2,
+        "sibling_proposals": 1,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 6,
+          "calls": 6,
+          "verifier_calls": 5,
+          "candidate_index": 4,
+          "seconds": 167.30807587000004
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__len_is_zero_means_count_for_each_value_is_zero",
+      "family": "Anvil",
+      "method": "hierarchical",
+      "solved": true,
+      "status": "solved",
+      "calls": 4,
+      "output_tokens": 8722,
+      "verifier_calls": 4,
+      "seconds": 112.88359132100004,
+      "roles": {
+        "planner": {
+          "calls": 1,
+          "prompt_tokens": 1481,
+          "completion_tokens": 3474,
+          "reasoning_tokens": 3223,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 3,
+          "prompt_tokens": 4793,
+          "completion_tokens": 5248,
+          "reasoning_tokens": 4943,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "helper_verified": 2,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "helper_verified": 2,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "helper_verified:": 2,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 4,
+        "context": 3,
+        "model_call": 4,
+        "hierarchy_plan": 1,
+        "iteration": 4,
+        "proposal": 3,
+        "proved_subgoal": 2
+      },
+      "search": {
+        "iterations": 4,
+        "proposals": 3,
+        "expanded_states": 0,
+        "max_depth": 3,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 4,
+          "calls": 4,
+          "verifier_calls": 4,
+          "candidate_index": 3,
+          "seconds": 112.88341083700016
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__exec__utils__rids_match_add_rid",
+      "family": "NodeReplication",
+      "method": "hierarchical",
+      "solved": true,
+      "status": "solved",
+      "calls": 7,
+      "output_tokens": 20375,
+      "verifier_calls": 6,
+      "seconds": 226.51647833200013,
+      "roles": {
+        "planner": {
+          "calls": 1,
+          "prompt_tokens": 2367,
+          "completion_tokens": 3207,
+          "reasoning_tokens": 2704,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 6,
+          "prompt_tokens": 24884,
+          "completion_tokens": 17168,
+          "reasoning_tokens": 12296,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 2,
+        "compiler_failed": 1,
+        "helper_verified": 2,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 1,
+        "proof_failed": 1,
+        "helper_verified": 2,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 11 previous errors; 6 warnings emitted|mismatched types": 1,
+        "proof_failed:aborting due to 2 previous errors; 10 warnings emitted|assertion failed": 1,
+        "helper_verified:": 2,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 6,
+        "context": 5,
+        "model_call": 7,
+        "hierarchy_plan": 1,
+        "iteration": 7,
+        "proposal": 6,
+        "invalid_candidate": 1,
+        "helper_retry": 1,
+        "proved_subgoal": 2
+      },
+      "search": {
+        "iterations": 7,
+        "proposals": 6,
+        "expanded_states": 0,
+        "max_depth": 5,
+        "max_fanout": 2,
+        "sibling_proposals": 1,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 7,
+          "calls": 7,
+          "verifier_calls": 6,
+          "candidate_index": 5,
+          "seconds": 226.51631246000034
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of",
+      "family": "IronKV",
+      "method": "hierarchical",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 59881,
+      "verifier_calls": 1,
+      "seconds": 682.187561558,
+      "roles": {
+        "planner": {
+          "calls": 4,
+          "prompt_tokens": 11506,
+          "completion_tokens": 18334,
+          "reasoning_tokens": 15444,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 20,
+          "prompt_tokens": 56474,
+          "completion_tokens": 41547,
+          "reasoning_tokens": 35777,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "unsafe_edit": 17
+      },
+      "generated_candidate_statuses": {
+        "unsafe_edit": 17
+      },
+      "diagnostic_patterns": {
+        "unsafe_edit:": 17
+      },
+      "event_counts": {
+        "candidate": 18,
+        "context": 1,
+        "model_call": 24,
+        "hierarchy_plan": 4,
+        "iteration": 25,
+        "proposal": 21,
+        "helper_retry": 20,
+        "invalid_candidate": 3,
+        "unproved_subgoal": 3
+      },
+      "search": {
+        "iterations": 25,
+        "proposals": 21,
+        "expanded_states": 0,
+        "max_depth": 1,
+        "max_fanout": 21,
+        "sibling_proposals": 20,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue",
+      "family": "NodeReplication",
+      "method": "hierarchical",
+      "solved": true,
+      "status": "solved",
+      "calls": 5,
+      "output_tokens": 11914,
+      "verifier_calls": 5,
+      "seconds": 138.65350831900014,
+      "roles": {
+        "planner": {
+          "calls": 1,
+          "prompt_tokens": 2974,
+          "completion_tokens": 2013,
+          "reasoning_tokens": 1467,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 4,
+          "prompt_tokens": 12567,
+          "completion_tokens": 9901,
+          "reasoning_tokens": 8824,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "helper_verified": 3,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "helper_verified": 3,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "helper_verified:": 3,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 5,
+        "context": 4,
+        "model_call": 5,
+        "hierarchy_plan": 1,
+        "iteration": 6,
+        "proposal": 4,
+        "proved_subgoal": 3
+      },
+      "search": {
+        "iterations": 6,
+        "proposals": 4,
+        "expanded_states": 0,
+        "max_depth": 4,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 6,
+          "calls": 5,
+          "verifier_calls": 5,
+          "candidate_index": 4,
+          "seconds": 138.6533595589999
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective",
+      "family": "IronKV",
+      "method": "hierarchical-fallback",
+      "solved": true,
+      "status": "solved",
+      "calls": 4,
+      "output_tokens": 14047,
+      "verifier_calls": 4,
+      "seconds": 166.86672928400003,
+      "roles": {
+        "coder": {
+          "calls": 4,
+          "prompt_tokens": 27687,
+          "completion_tokens": 14047,
+          "reasoning_tokens": 12736,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 2,
+        "compiler_failed": 1,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "proof_failed": 1,
+        "compiler_failed": 1,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "proof_failed:aborting due to 1 previous error|precondition not satisfied": 1,
+        "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_concat_injective` in module `vstd::seq_lib`": 1,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 4,
+        "iteration": 1,
+        "proposal": 3,
+        "context": 3,
+        "model_call": 4,
+        "truncation_recovery": 1,
+        "solved_phase": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 3,
+        "expanded_states": 0,
+        "max_depth": 3,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 1,
+          "calls": 4,
+          "verifier_calls": 4,
+          "candidate_index": 3,
+          "seconds": 166.86651868199988
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set",
+      "family": "IronKV",
+      "method": "hierarchical",
+      "solved": false,
+      "status": "invalid_hierarchy",
+      "calls": 24,
+      "output_tokens": 96378,
+      "verifier_calls": 1,
+      "seconds": 1131.203735675,
+      "roles": {
+        "planner": {
+          "calls": 6,
+          "prompt_tokens": 33389,
+          "completion_tokens": 32829,
+          "reasoning_tokens": 28106,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 18,
+          "prompt_tokens": 101017,
+          "completion_tokens": 63549,
+          "reasoning_tokens": 55874,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "unsafe_edit": 13
+      },
+      "generated_candidate_statuses": {
+        "unsafe_edit": 13
+      },
+      "diagnostic_patterns": {
+        "unsafe_edit:": 13
+      },
+      "event_counts": {
+        "candidate": 14,
+        "context": 1,
+        "model_call": 24,
+        "hierarchy_plan": 3,
+        "iteration": 21,
+        "proposal": 18,
+        "helper_retry": 18,
+        "invalid_candidate": 4,
+        "unproved_subgoal": 3,
+        "truncation_recovery": 2,
+        "duplicate": 1,
+        "invalid_hierarchy": 1
+      },
+      "search": {
+        "iterations": 21,
+        "proposals": 18,
+        "expanded_states": 0,
+        "max_depth": 1,
+        "max_fanout": 18,
+        "sibling_proposals": 17,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__leads_to_rank_step_one_usize",
+      "family": "Anvil",
+      "method": "hierarchical",
+      "solved": true,
+      "status": "solved",
+      "calls": 3,
+      "output_tokens": 3676,
+      "verifier_calls": 3,
+      "seconds": 45.375918477999676,
+      "roles": {
+        "planner": {
+          "calls": 1,
+          "prompt_tokens": 2220,
+          "completion_tokens": 1450,
+          "reasoning_tokens": 1205,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 2,
+          "prompt_tokens": 4575,
+          "completion_tokens": 2226,
+          "reasoning_tokens": 2052,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "helper_verified": 1,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "helper_verified": 1,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "helper_verified:": 1,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 3,
+        "context": 2,
+        "model_call": 3,
+        "hierarchy_plan": 1,
+        "iteration": 2,
+        "proposal": 2,
+        "proved_subgoal": 1
+      },
+      "search": {
+        "iterations": 2,
+        "proposals": 2,
+        "expanded_states": 0,
+        "max_depth": 2,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 2,
+          "calls": 3,
+          "verifier_calls": 3,
+          "candidate_index": 2,
+          "seconds": 45.37577047099967
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AC__vreplicaset_controller__proof__liveness__proof__spec_before_phase_n_entails_true_leads_to_current_state_matches",
+      "family": "Anvil",
+      "method": "hierarchical-fallback",
+      "solved": false,
+      "status": "context_limit",
+      "calls": 0,
+      "output_tokens": 0,
+      "verifier_calls": 1,
+      "seconds": 2.2004211309999846,
+      "roles": {},
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1
+      },
+      "generated_candidate_statuses": {},
+      "diagnostic_patterns": {},
+      "event_counts": {
+        "candidate": 1,
+        "iteration": 1,
+        "proposal": 1,
+        "task_error": 1
+      },
+      "search": {
+        "iterations": 1,
+        "proposals": 1,
+        "expanded_states": 0,
+        "max_depth": 1,
+        "max_fanout": 1,
+        "sibling_proposals": 0,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of",
+      "family": "IronKV",
+      "method": "hierarchical-fallback",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 73862,
+      "verifier_calls": 6,
+      "seconds": 871.7218037669998,
+      "roles": {
+        "coder": {
+          "calls": 22,
+          "prompt_tokens": 77662,
+          "completion_tokens": 61131,
+          "reasoning_tokens": 54285,
+          "reserved_tokens": 0
+        },
+        "planner": {
+          "calls": 2,
+          "prompt_tokens": 5562,
+          "completion_tokens": 12731,
+          "reasoning_tokens": 11255,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 6,
+        "unsafe_edit": 4
+      },
+      "generated_candidate_statuses": {
+        "proof_failed": 5,
+        "unsafe_edit": 4
+      },
+      "diagnostic_patterns": {
+        "proof_failed:aborting due to 3 previous errors|assertion failed|precondition not satisfied": 1,
+        "proof_failed:aborting due to 2 previous errors|assertion failed": 3,
+        "proof_failed:aborting due to 1 previous error|assertion failed": 1,
+        "unsafe_edit:": 4
+      },
+      "event_counts": {
+        "candidate": 10,
+        "iteration": 14,
+        "proposal": 17,
+        "context": 6,
+        "model_call": 24,
+        "truncation_recovery": 6,
+        "duplicate": 5,
+        "decompose": 1,
+        "hierarchy_plan": 2,
+        "helper_retry": 10,
+        "invalid_candidate": 2,
+        "unproved_subgoal": 1
+      },
+      "search": {
+        "iterations": 14,
+        "proposals": 17,
+        "expanded_states": 0,
+        "max_depth": 6,
+        "max_fanout": 12,
+        "sibling_proposals": 11,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue",
+      "family": "NodeReplication",
+      "method": "hierarchical-fallback",
+      "solved": true,
+      "status": "solved",
+      "calls": 9,
+      "output_tokens": 16585,
+      "verifier_calls": 7,
+      "seconds": 201.70941753600027,
+      "roles": {
+        "coder": {
+          "calls": 8,
+          "prompt_tokens": 26736,
+          "completion_tokens": 11460,
+          "reasoning_tokens": 8746,
+          "reserved_tokens": 0
+        },
+        "planner": {
+          "calls": 1,
+          "prompt_tokens": 2980,
+          "completion_tokens": 5125,
+          "reasoning_tokens": 4574,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "compiler_failed": 2,
+        "helper_verified": 3,
+        "syntax_failed": 1,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 2,
+        "helper_verified": 3,
+        "syntax_failed": 1,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 1 previous error|recursive function must have a decreases clause": 1,
+        "helper_verified:": 3,
+        "syntax_failed:": 1,
+        "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_concat_LogRangeNoNodeId_LogRangeMatchesQueue` in this scope": 1,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 8,
+        "iteration": 8,
+        "proposal": 8,
+        "context": 7,
+        "model_call": 9,
+        "duplicate": 1,
+        "decompose": 1,
+        "hierarchy_plan": 1,
+        "proved_subgoal": 3,
+        "solved_phase": 1
+      },
+      "search": {
+        "iterations": 8,
+        "proposals": 8,
+        "expanded_states": 0,
+        "max_depth": 6,
+        "max_fanout": 2,
+        "sibling_proposals": 1,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 8,
+          "calls": 9,
+          "verifier_calls": 7,
+          "candidate_index": 7,
+          "seconds": 201.7091000989999
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/AL__tla_exists_equality",
+      "family": "Anvil",
+      "method": "hierarchical",
+      "solved": false,
+      "status": "model_budget",
+      "calls": 24,
+      "output_tokens": 70311,
+      "verifier_calls": 15,
+      "seconds": 856.9298761679997,
+      "roles": {
+        "planner": {
+          "calls": 4,
+          "prompt_tokens": 9177,
+          "completion_tokens": 11536,
+          "reasoning_tokens": 10117,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 20,
+          "prompt_tokens": 48053,
+          "completion_tokens": 58775,
+          "reasoning_tokens": 53081,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 2,
+        "compiler_failed": 13,
+        "syntax_failed": 2
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 13,
+        "syntax_failed": 2,
+        "proof_failed": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error": 8,
+        "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose": 5,
+        "syntax_failed:": 2,
+        "proof_failed:aborting due to 1 previous error|assertion failed": 1
+      },
+      "event_counts": {
+        "candidate": 17,
+        "context": 14,
+        "model_call": 24,
+        "hierarchy_plan": 4,
+        "iteration": 24,
+        "proposal": 20,
+        "unproved_subgoal": 3,
+        "invalid_candidate": 2,
+        "helper_retry": 3,
+        "truncation_recovery": 1,
+        "duplicate": 1
+      },
+      "search": {
+        "iterations": 24,
+        "proposals": 20,
+        "expanded_states": 0,
+        "max_depth": 6,
+        "max_fanout": 7,
+        "sibling_proposals": 6,
+        "rollout_proposals": 0,
+        "first_solve": null
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/IR__net_sht_v__sht_marshal_data_injective",
+      "family": "IronKV",
+      "method": "hierarchical",
+      "solved": true,
+      "status": "solved",
+      "calls": 21,
+      "output_tokens": 105754,
+      "verifier_calls": 7,
+      "seconds": 1307.1396350370003,
+      "roles": {
+        "planner": {
+          "calls": 2,
+          "prompt_tokens": 13238,
+          "completion_tokens": 14405,
+          "reasoning_tokens": 13355,
+          "reserved_tokens": 0
+        },
+        "coder": {
+          "calls": 19,
+          "prompt_tokens": 130362,
+          "completion_tokens": 91349,
+          "reasoning_tokens": 83626,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "helper_verified": 5,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "helper_verified": 5,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "helper_verified:": 5,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 7,
+        "context": 6,
+        "model_call": 21,
+        "hierarchy_plan": 2,
+        "iteration": 23,
+        "proposal": 18,
+        "invalid_candidate": 12,
+        "helper_retry": 12,
+        "proved_subgoal": 5,
+        "truncation_recovery": 1,
+        "unproved_subgoal": 1
+      },
+      "search": {
+        "iterations": 23,
+        "proposals": 18,
+        "expanded_states": 0,
+        "max_depth": 6,
+        "max_fanout": 7,
+        "sibling_proposals": 12,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 23,
+          "calls": 21,
+          "verifier_calls": 7,
+          "candidate_index": 6,
+          "seconds": 1307.1394349150003
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    },
+    {
+      "id": "VeruSAGE-Bench/NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+      "family": "NodeReplication",
+      "method": "hierarchical-fallback",
+      "solved": true,
+      "status": "solved",
+      "calls": 14,
+      "output_tokens": 44002,
+      "verifier_calls": 9,
+      "seconds": 542.6758901619996,
+      "roles": {
+        "coder": {
+          "calls": 12,
+          "prompt_tokens": 48492,
+          "completion_tokens": 34402,
+          "reasoning_tokens": 28109,
+          "reserved_tokens": 0
+        },
+        "planner": {
+          "calls": 2,
+          "prompt_tokens": 7678,
+          "completion_tokens": 9600,
+          "reasoning_tokens": 7903,
+          "reserved_tokens": 0
+        }
+      },
+      "limits": {
+        "calls": 24,
+        "output_tokens": 192000,
+        "tokens_per_call": 8000,
+        "planner_tokens": 8000,
+        "verifier_calls": 32,
+        "seconds": 5400,
+        "branches": 4,
+        "depth": 6,
+        "repairs": 5,
+        "rollout_depth": 2,
+        "exploration": 1.41421356237,
+        "temperature": 0.6
+      },
+      "candidate_statuses": {
+        "proof_failed": 1,
+        "compiler_failed": 2,
+        "helper_verified": 5,
+        "verified": 1
+      },
+      "generated_candidate_statuses": {
+        "compiler_failed": 2,
+        "helper_verified": 5,
+        "verified": 1
+      },
+      "diagnostic_patterns": {
+        "compiler_failed:aborting due to 1 previous error|recursive function must have a decreases clause": 1,
+        "helper_verified:": 5,
+        "compiler_failed:aborting due to 1 previous error; 2 warnings emitted|recursive function must have a decreases clause": 1,
+        "verified:": 1
+      },
+      "event_counts": {
+        "candidate": 9,
+        "iteration": 12,
+        "proposal": 11,
+        "context": 8,
+        "model_call": 14,
+        "duplicate": 2,
+        "decompose": 1,
+        "hierarchy_plan": 2,
+        "proved_subgoal": 5,
+        "truncation_recovery": 1,
+        "assembly_failed": 1,
+        "invalid_candidate": 1,
+        "helper_retry": 1,
+        "solved_phase": 1
+      },
+      "search": {
+        "iterations": 12,
+        "proposals": 11,
+        "expanded_states": 0,
+        "max_depth": 6,
+        "max_fanout": 3,
+        "sibling_proposals": 3,
+        "rollout_proposals": 0,
+        "first_solve": {
+          "iteration": 12,
+          "calls": 14,
+          "verifier_calls": 9,
+          "candidate_index": 8,
+          "seconds": 542.6756531609999
+        }
+      },
+      "run": "deepseek-hierfix24-r1"
+    }
+  ],
+  "obligation_labels": null
+}

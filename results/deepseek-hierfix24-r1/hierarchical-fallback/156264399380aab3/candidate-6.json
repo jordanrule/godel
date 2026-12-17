@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 6,
+  "source_sha256": "e3c484a55033d48c481b06e439b1c85920be67dc74b8409731a0090f9a604dcd",
+  "parent_sha256": "3564ead075eefcb463bf9eae301df5f425d47f0d59370b0e3979888beb3a5366",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 5,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_concat_LogRangeNoNodeId_LogRangeMatchesQueue` in this scope\n   --> results/deepseek-hierfix24-r1/hierarchical-fallback/156264399380aab3/candidate-6.rs:254:5\n    |\n254 |     lemma_concat_LogRangeNoNodeId_LogRangeMatchesQueue(\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_concat_LogRangeNoNodeId_LogRangeMatchesQueue` in this scope"
+}

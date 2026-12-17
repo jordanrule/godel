@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "f5eb2b2a1c500dbc993d6c6060230be99cad3e9996343713060b7ecb2be8a635",
+  "parent_sha256": "8962753f4560f1dd27fb11972d1cb9960118d85752c2101fcdcb88f526dad329",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 8,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0428]: the name `lemma_set_map_insert_eq` is defined multiple times\n  --> results/deepseek-hierfix24-r3/hierarchical/0c005034988aff7a/candidate-8.rs:22:1\n   |\n13 | / pub proof fn lemma_set_map_insert_eq<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n14 | |     ensures\n15 | |         s.insert(x).map(f) == s.map(f).insert(f(x)),\n...  |\n19 | |     assert(s.insert(x).map(f) == s.map(f).insert(f(x)));\n20 | | }\n   | |_- previous definition of the value `lemma_set_map_insert_eq` here\n21 |\n22 | / pub proof fn lemma_set_map_insert_eq<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n23 | |     ensures\n24 | |         s.insert(x).map(f) == s.map(f).insert(f(x)),\n...  |\n28 | |     assert(s.insert(x).map(f) == s.map(f).insert(f(x)));\n29 | | }\n   | |_^ `lemma_set_map_insert_eq` redefined here\n   |\n   = note: `lemma_set_map_insert_eq` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_set_map_insert_eq` is defined multiple times\n  --> results/deepseek-hierfix24-r3/hierarchical/0c005034988aff7a/candidate-8.rs:31:1\n   |\n13 | / pub proof fn lemma_set_map_insert_eq<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n14 | |     ensures\n15 | |         s.insert(x).map(f) == s.map(f).insert(f(x)),\n...  |\n19 | |     assert(s.insert(x).map(f) == s.map(f).insert(f(x)));\n20 | | }\n   | |_- previous definition of the value `lemma_set_map_insert_eq` here\n...\n31 | / pub proof fn lemma_set_map_insert_eq<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n32 | |     ensures\n33 | |         s.insert(x).map(f) == s.map(f).insert(f(x)),\n...  |\n37 | |     assert(s.insert(x).map(f) == s.map(f).insert(f(x)));\n38 | | }\n   | |_^ `lemma_set_map_insert_eq` redefined here\n   |\n   = note: `lemma_set_map_insert_eq` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_set_map_insert_eq` is defined multiple times\n  --> results/deepseek-hierfix24-r3/hierarchical/0c005034988aff7a/candidate-8.rs:40:1\n   |\n13 | / pub proof fn lemma_set_map_insert_eq<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n14 | |     ensures\n15 | |         s.insert(x).map(f) == s.map(f).insert(f(x)),\n...  |\n19 | |     assert(s.insert(x).map(f) == s.map(f).insert(f(x)));\n20 | | }\n   | |_- previous definition of the value `lemma_set_map_insert_eq` here\n...\n40 | / pub proof fn lemma_set_map_insert_eq<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n41 | |     ensures\n42 | |         s.insert(x).map(f) == s.map(f).insert(f(x)),\n...  |\n46 | |     assert(s.insert(x).map(f) == s.map(f).insert(f(x)));\n47 | | }\n   | |_^ `lemma_set_map_insert_eq` redefined here\n   |\n   = note: `lemma_set_map_insert_eq` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_set_map_insert_eq` is defined multiple times\n  --> results/deepseek-hierfix24-r3/hierarchical/0c005034988aff7a/candidate-8.rs:49:1\n   |\n13 | / pub proof fn lemma_set_map_insert_eq<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n14 | |     ensures\n15 | |         s.insert(x).map(f) == s.map(f).insert(f(x)),\n...  |\n19 | |     assert(s.insert(x).map(f) == s.map(f).insert(f(x)));\n20 | | }\n   | |_- previous definition of the value `lemma_set_map_insert_eq` here\n...\n49 | / pub proof fn lemma_set_map_insert_eq<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n50 | |     ensures\n51 | |         s.insert(x).map(f) == s.map(f).insert(f(x)),\n...  |\n55 | |     assert(s.insert(x).map(f) == s.map(f).insert(f(x)));\n56 | | }\n   | |_^ `lemma_set_map_insert_eq` redefined here\n   |\n   = note: `lemma_set_map_insert_eq` must be defined only once in the value namespace of this module\n\nerror[E0428]: the name `lemma_set_map_insert_eq` is defined multiple times\n  --> results/deepseek-hierfix24-r3/hierarchical/0c005034988aff7a/candidate-8.rs:58:1\n   |\n13 | / pub proof fn lemma_set_map_insert_eq<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n14 | |     ensures\n15 | |         s.insert(x).map(f) == s.map(f).insert(f(x)),\n...  |\n19 | |     assert(s.insert(x).map(f) == s.map(f).insert(f(x)));\n20 | | }\n   | |_- previous definition of the value `lemma_set_map_insert_eq` here\n...\n58 | / pub proof fn lemma_set_map_insert_eq<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n59 | |     ensures\n60 | |         s.insert(x).map(f) == s.map(f).insert(f(x)),\n...  |\n64 | |     assert(s.insert(x).map(f) == s.map(f).insert(f(x)));\n65 | | }\n   | |_^ `lemma_set_map_insert_eq` redefined here\n   |\n   = note: `lemma_set_map_insert_eq` must be defined only once in the value namespace of this module\n\nerror[E0425]: cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`\n  --> results/deepseek-hierfix24-r3/hierarchical/0c005034988aff7a/candidate-8.rs:44:20\n   |\n44 |     vstd::set_lib::lemma_set_map_insert_commute(s, x, f);\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::set_lib`\n\nerror[E0425]: cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`\n  --> results/deepseek-hierfix24-r3/hierarchical/0c005034988aff7a/candidate-8.rs:53:20\n   |\n53 |     vstd::set_lib::lemma_set_map_insert_commute(s, x, f);\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in `vstd::set_lib`\n\nerror[E0425]: cannot find function `lemma_set_map_insert_commute` in this scope\n  --> results/deepseek-hierfix24-r3/hierarchical/0c005034988aff7a/candidate-8.rs:62:5\n   |\n13 | / pub proof fn lemma_set_map_insert_eq<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n14 | |     ensures\n15 | |         s.insert(x).map(f) == s.map(f).insert(f(x)),\n...  |\n19 | |     assert(s.insert(x).map(f) == s.map(f).insert(f(x)));\n20 | | }\n   | |_- similarly named function `lemma_set_map_insert_eq` defined here\n...\n62 |       lemma_set_map_insert_commute(s, x, f);\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: a function with a similar name exists: `lemma_set_map_insert_eq`\n\nerror: aborting due to 8 previous errors\n\nSome errors have detailed explanations: E0425, E0428.\nFor more information about an error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 8 previous errors|cannot find function `lemma_set_map_insert_commute` in module `vstd::set_lib`|cannot find function `lemma_set_map_insert_commute` in this scope|the name `lemma_set_map_insert_eq` is defined multiple times"
+}

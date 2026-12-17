@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "8a25c227d30d4e720dcf4929546b4aa78ed4506fb05ecbb050ad041209b69cb2",
+  "parent_sha256": "caf605c02488f275f958fab2e602af90137187fc952acea06fd75a091e103566",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 5,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-hierfix24-r3/hierarchical/abcbea2b55cc3e1c/candidate-5.rs:707:13\n    |\n707 |             assert forall|rid2: ReqId| #[trigger]\n    |             ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-hierfix24-r3/hierarchical/abcbea2b55cc3e1c/candidate-5.rs:757:13\n    |\n757 |             assert forall|rid2: ReqId| #[trigger]\n    |             ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nerror: recursive function must have a decreases clause\n   --> results/deepseek-hierfix24-r3/hierarchical/abcbea2b55cc3e1c/candidate-5.rs:620:7\n    |\n620 |   proof fn LogRangeMatchesQueue_update_change<DT: Dispatch>(\n    |  _______^\n621 | |     queue: Seq<nat>,\n622 | |     log: Map<nat, LogEntry<DT>>,\n623 | |     queueIndex: nat,\n...   |\n628 | |     updates2: Map<ReqId, UpdateState<DT>>,\n629 | | )\n    | |_^\n\nerror: aborting due to 1 previous error; 2 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 2 warnings emitted|recursive function must have a decreases clause"
+}

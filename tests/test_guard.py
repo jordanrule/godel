@@ -44,3 +44,32 @@ class GuardMacroTests(unittest.TestCase):
         self.assertEqual(self.check("#[verifier::spinoff_prover] let x = a;")[0]["status"],
                          "rejected")
         self.assertEqual(self.check("assume(false);")[0]["stderr"], "New trusted construct or bypass")
+
+
+GUARD_BINARY = Path(__file__).resolve().parents[1] / "proof-guard/target/release/proof-guard"
+IMPL_ORIGINAL = ("verus! {\nstruct S {}\n\nproof fn root_lemma()\n    ensures true,\n{\n}\n\n"
+                 "impl S {\n    proof fn tgt(&self)\n        ensures true,\n    {\n    }\n}\n}\n")
+
+
+@unittest.skipUnless(GUARD_BINARY.is_file(), "Build the pinned guard")
+class ImplHelperPlacementTests(unittest.TestCase):
+    def run_guard(self, mode, source, *extra):
+        import subprocess
+        from verus_search.focus import root_insertion
+        helper = "proof fn godel_subgoal_0(a: int)\n    ensures a == a,\n{\n}\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            before, after = Path(tmp) / "a.rs", Path(tmp) / "b.rs"
+            before.write_text(IMPL_ORIGINAL)
+            at = root_insertion(IMPL_ORIGINAL, "tgt") if source is None else source
+            after.write_text(IMPL_ORIGINAL[:at] + "\n" + helper + "\n" + IMPL_ORIGINAL[at:])
+            return subprocess.run([str(GUARD_BINARY), mode, str(before), str(after), *extra],
+                                  capture_output=True, text=True)
+
+    def test_root_helper_for_impl_target_passes_both_guard_checks(self):
+        self.assertEqual(self.run_guard("additions", None).returncode, 0)
+        self.assertEqual(self.run_guard("extend-helper", None, "godel_subgoal_0").returncode, 0)
+
+    def test_helper_inserted_before_the_impl_is_rejected(self):
+        # Documents why helpers for impl targets are appended rather than placed earlier.
+        result = self.run_guard("additions", IMPL_ORIGINAL.index("impl S"))
+        self.assertNotEqual(result.returncode, 0)

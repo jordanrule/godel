@@ -1,0 +1,56 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "f32a3a13bc72838e101e2582421207a26cb725c010eb271f9fe2bb8a6e81c323",
+  "parent_sha256": "ab38dcfe70d95460ee6e1a20b1de7c9b9517d251e56d2f21c959374aadcd8403",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_set_map_insert_commute` in this scope\n  --> results/deepseek-hierfix24-r3/hierarchical/0c005034988aff7a/candidate-10.rs:18:5\n   |\n18 |       lemma_set_map_insert_commute(s, x, f);\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: a function with a similar name exists: `lemma_set_map_insert`\n...\n21 | / pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n22 | |     ensures\n23 | |         s.insert(x).map(f) == s.map(f).insert(f(x)),\n24 | | {\n25 | | }\n   | |_- similarly named function `lemma_set_map_insert` defined here\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_set_map_insert_commute` in this scope"
+}
