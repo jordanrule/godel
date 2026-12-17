@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 17,
+  "source_sha256": "de1f2cf5808db0576e784e9e4c5c63c987741e49624e59b61f464fea0cfdc4e0",
+  "parent_sha256": "4c94acda0c5d3a58ee7bf98cc31ddc2192747c35f00d96eac88cdc99908552bc",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 6,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-hierfix24b-r1/hierarchical/5d85525485c94fe5/candidate-17.rs:106:5\n    |\n106 |     assert forall |ex: Execution<T>|\n    |     ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nwarning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`\n   --> results/deepseek-hierfix24b-r1/hierarchical/5d85525485c94fe5/candidate-17.rs:113:5\n    |\n113 |     assert forall |ex: Execution<T>|\n    |     ^^^^^^\n    |\n    = help: If you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication\n\nerror: Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.\n   --> results/deepseek-hierfix24b-r1/hierarchical/5d85525485c94fe5/candidate-17.rs:106:5\n    |\n106 |     assert forall |ex: Execution<T>|\n    |     ^^^^^^\n\nerror: aborting due to 1 previous error; 2 warnings emitted\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:Could not automatically infer triggers for this quantifer.  Use #[trigger] annotations to manually mark trigger terms instead.|aborting due to 1 previous error; 2 warnings emitted"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set",
+  "family": "IronKV",
+  "method": "hierarchical",
+  "solved": false,
+  "status": "model_budget",
+  "calls": 24,
+  "output_tokens": 122916,
+  "verifier_calls": 9,
+  "seconds": 1609.5003309579997,
+  "roles": {
+    "planner": {
+      "calls": 3,
+      "prompt_tokens": 20486,
+      "completion_tokens": 21309,
+      "reasoning_tokens": 18790,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 21,
+      "prompt_tokens": 138366,
+      "completion_tokens": 101607,
+      "reasoning_tokens": 91920,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 5,
+    "helper_verified": 4,
+    "unsafe_edit": 1
+  },
+  "generated_candidate_statuses": {
+    "proof_failed": 4,
+    "helper_verified": 4,
+    "unsafe_edit": 1
+  },
+  "diagnostic_patterns": {
+    "proof_failed:aborting due to 1 previous error; 8 warnings emitted|assertion failed": 4,
+    "helper_verified:": 4,
+    "unsafe_edit:": 1
+  },
+  "event_counts": {
+    "candidate": 10,
+    "context": 9,
+    "model_call": 24,
+    "hierarchy_plan": 2,
+    "iteration": 17,
+    "proposal": 13,
+    "truncation_recovery": 8,
+    "duplicate": 1,
+    "helper_retry": 4,
+    "invalid_candidate": 3,
+    "unproved_subgoal": 1,
+    "proved_subgoal": 4,
+    "assembly_failed": 1,
+    "invalid_hierarchy": 1
+  },
+  "search": {
+    "iterations": 17,
+    "proposals": 13,
+    "expanded_states": 0,
+    "max_depth": 6,
+    "max_fanout": 4,
+    "sibling_proposals": 4,
+    "rollout_proposals": 0,
+    "first_solve": null
+  }
+}

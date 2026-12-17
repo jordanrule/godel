@@ -1,0 +1,94 @@
+{
+  "role": "coder",
+  "prompt": "You are completing a Verus proof (Rust + SMT, verified with Z3). Preserve executable\ncode, every original signature, contract, spec definition, import and trusted boundary.\nOnly add real proof steps, loop invariants and decreases clauses, or new helper `proof fn`s\nwhose proofs are complete. Never assume/admit goals, add axioms or external bodies, or bypass\nverification: a final unrestricted full-file Verus pass is mandatory. Retrieved text is library\ndocumentation and verified examples, not answers to this task.\n\nVerus proof cheat sheet (Rust syntax; proof code is ghost code):\n- Proof fn bodies are statements: `assert(P);`, `assert(P) by { ... }`,\n  `assert forall|x: T| P(x) implies Q(x) by { ... }`, `assert forall|x: T| Q(x) by { ... }`,\n  `assert(a =~= b);` for Seq/Set/Map extensional equality, then call lemmas with explicit arguments.\n- Prove facts about recursive spec fns by induction: recurse on a smaller argument and give\n  `decreases` (for example `decreases s.len()`); guard the recursive call with a branch.\n- Instantiate hypotheses by mentioning the trigger term: `assert(f(k) > k);` uses `forall|i| #[trigger] f(i) > i`.\n- Unfold definitions with `reveal(name);` or by asserting the definition's body; closed spec fns need `reveal`.\n- Exists: provide a witness with `assert(P(w));` or use `choose|x: T| P(x)`.\n- Spec values: `Seq`/`Set`/`Map` (`s.len()`, `s[i]`, `s.push(x)`, `s.drop_last()`, `s.last()`, `s.contains(x)`,\n  `s.insert(x)`, `s.remove(x)`, `s.finite()`, `m.dom()`, `m[k]`); integers are `int`/`nat`; no `Option` methods on\n  generics; closures are `|x: T| expr`; `==>` implication, `<==>`, `&&&`/`|||` bullets.\n- Do NOT write `var`, `for x in set`, mutable collections, `unwrap`, `println!`, `assume`, `admit`, or `#[verifier::external_body]`.\n- Exec loops need `invariant` (all facts used afterwards, including bounds such as `i <= len`) and `decreases len - i`.\n  `Vec` contents are reasoned about through `v@` (a Seq).\n- Proof functions may return values (`-> (r: T)`); compute them in the body with ghost code and recursion.\n- Only change function bodies/invariants, or add new helper `proof fn`s with complete proofs. Never change signatures or specs.\n\nSystems-proof guidance: supplied spec definitions and lemma contracts are authoritative. Do not invent library functions or import paths. Library contracts are not automatic facts: a proof-function call requires proving its preconditions.\n\nAvailable vstd library contracts:\nvstd::arithmetic::mul: proof fn lemma_mul_is_distributive_add_other_way (x : int , y : int , z : int) ensures # [trigger] ((y + z) * x) == y * x + z * x ,\nvstd::arithmetic::mul: proof fn lemma_mul_is_distributive_sub_other_way (x : int , y : int , z : int) ensures # [trigger] ((y - z) * x) == y * x - z * x ,\nvstd::multiset: proof fn lemma_insert_other_elements_unchanged < V > (m : Multiset < V > , x : V , y : V) ensures x != y ==> m . count (y) == # [trigger] m . insert (x) . count (y) ,\nvstd::set_lib: proof fn lemma_sets_eq_iff_injective_map_eq < T , S > (s1 : Set < T > , s2 : Set < T > , f : spec_fn (T) -> S) requires super :: relations :: injective (f) , ensures (s1 == s2) <==> (s1 . map (f) == s2 . map (f)) ,\nvstd::multiset: proof fn lemma_difference_bottoms_out < V > (a : Multiset < V > , b : Multiset < V > , x : V) ensures a . count (x) <= b . count (x) ==> a . difference_with (b) . count (x) == 0 ,\n\nFILE (complete target and transitive local dependencies; unrelated items may be explicitly omitted):\n```rust\nuse vstd::bytes::*;\nuse vstd::prelude::*;\nfn main() {}\nverus! {\n\npub trait Marshalable: Sized {\n    spec fn is_marshalable(&self) -> bool;\n\n    #[verifier::external_body]\n    spec fn ghost_serialize(&self) -> Seq<u8>\n        recommends\n            self.is_marshalable(),\n    {\n        unimplemented!()\n    }\n\n    spec fn view_equal(&self, other: &Self) -> bool;\n\n    #[verifier::external_body]\n    proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self)\n        requires\n            !self.view_equal(other),\n            self.ghost_serialize().len() <= other.ghost_serialize().len(),\n        ensures\n            self.ghost_serialize() != other.ghost_serialize().subrange(\n                0,\n                self.ghost_serialize().len() as int,\n            ),\n    {\n        unimplemented!()\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialize_injective(&self, other: &Self)\n        requires\n            self.is_marshalable(),\n            other.is_marshalable(),\n            self.ghost_serialize() == other.ghost_serialize(),\n        ensures\n            self.view_equal(other),\n    {\n        unimplemented!()\n    }\n}\n\nimpl Marshalable for u64 {\n    open spec fn view_equal(&self, other: &Self) -> bool {\n        self@ === other@\n    }\n\n    open spec fn is_marshalable(&self) -> bool {\n        true\n    }\n\n    open spec fn ghost_serialize(&self) -> Seq<u8> {\n        spec_u64_to_le_bytes(*self)\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n        unimplemented!()\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n        unimplemented!()\n    }\n}\n\nimpl Marshalable for usize {\n    open spec fn view_equal(&self, other: &Self) -> bool {\n        self@ === other@\n    }\n\n    open spec fn is_marshalable(&self) -> bool {\n        &&& *self as int <= u64::MAX\n    }\n\n    open spec fn ghost_serialize(&self) -> Seq<u8> {\n        (*self as u64).ghost_serialize()\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n        unimplemented!()\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n        unimplemented!()\n    }\n}\n\nimpl<T: Marshalable, U: Marshalable> Marshalable for (T, U) {\n    open spec fn view_equal(&self, other: &Self) -> bool {\n        self.0.view_equal(&other.0) && self.1.view_equal(&other.1)\n    }\n\n    open spec fn is_marshalable(&self) -> bool {\n        &&& self.0.is_marshalable()\n        &&& self.1.is_marshalable()\n        &&& self.0.ghost_serialize().len() + self.1.ghost_serialize().len() <= usize::MAX\n    }\n\n    open spec fn ghost_serialize(&self) -> Seq<u8> {\n        self.0.ghost_serialize() + self.1.ghost_serialize()\n    }\n\n    #[verifier::external_body]\n    proof fn lemma_serialization_is_not_a_prefix_of(&self, other: &Self) {\n        unimplemented!()\n    }\n\n    proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    }\n}\n\n\nproof fn godel_subgoal_0<T: Marshalable>(x: &T, y: &T)\n    requires\n        x.ghost_serialize() == y.ghost_serialize(),\n    ensures\n        x.view_equal(y),\n{\n    if !x.view_equal(y) {\n        assert(x.ghost_serialize().len() == y.ghost_serialize().len());\n        assert(x.ghost_serialize().len() <= y.ghost_serialize().len());\n        x.lemma_serialization_is_not_a_prefix_of(y);\n        assert(x.ghost_serialize() != y.ghost_serialize().subrange(\n            0,\n            x.ghost_serialize().len() as int,\n        ));\n        assert(y.ghost_serialize().subrange(\n            0,\n            x.ghost_serialize().len() as int,\n        ) =~= y.ghost_serialize());\n        assert(false);\n    }\n}\n\nproof fn godel_subgoal_1<T: Marshalable, U: Marshalable>(x: &(T, U), y: &(T, U))\n    requires\n        x.ghost_serialize() == y.ghost_serialize(),\n    ensures\n        x.view_equal(y),\n{\n    godel_subgoal_0(x, y);\n}\n} // verus!\n\n```\n\nTARGET to prove (currently):\n```rust\n    proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n    }\n```\n\nVerifier feedback on the current file:\nverification results:: 1 verified, 0 errors (partial verification with `--verify-*`)\nnote: verifying root module (selected functions)\n\n\n\nINSTRUCTION: Use the verified helpers to prove the ORIGINAL goals. Keep all godel_subgoal_ function signatures and bodies unchanged. In `impl<T: Marshalable, U: Marshalable> Marshalable for (T,U)`, the target `lemma_serialize_injective(self, other)` should call `godel_subgoal_1(self, other);`; this uses the target's serialization-equality requirement to obtain `self.view_equal(other)`, and `godel_subgoal_1` itself is proved by calling `godel_subgoal_0(x, y);`.\nReply with exactly one ```rust block. Either only the statements for the TARGET's body (no signature), or, to add helpers, complete `proof fn`s with the TARGET last. Call only functions with supplied declarations/contracts, using their exact types and preconditions. No prose.",
+  "response": {
+    "content": "```rust\n    proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n        godel_subgoal_1(self, other);\n    }\n```",
+    "reasoning_content": "We need answer exactly rust block. Need determine target body. In tuple impl lemma_serialize_injective currently empty. Signature has no requires/ensures? Trait method contract inherited? Trait declares requires is_marshalable both and serialize equal ensures view_equal. Impl method must prove. Instruction says call godel_subgoal_1(self, other); this uses target serialization-equality requirement to obtain view_equal. Wait godel_subgoal_1 requires x.ghost_serialize()==y.ghost_serialize(), ensures x.view_equal(y). In lemma_serialize_injective, trait requires include is_marshalable and equality, so can call. But godel_subgoal_1 signature x: &(T,U), y: &(T,U). self type &Self = &(T,U), okay. So body simply godel_subgoal_1(self, other); likely. Need exact one block.",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2466,
+      "completion_tokens": 234,
+      "total_tokens": 2700,
+      "cost": 0.00011578112,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 2048,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00011578112,
+        "upstream_inference_prompt_cost": 4.698512e-05,
+        "upstream_inference_completions_cost": 6.8796e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 195,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "raw": {
+      "id": "gen-1797529172-EkbibNtYBlUfBUilfSJT",
+      "object": "chat.completion",
+      "created": 1797529172,
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "provider": "DeepInfra",
+      "system_fingerprint": null,
+      "service_tier": "default",
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "```rust\n    proof fn lemma_serialize_injective(self: &Self, other: &Self) {\n        godel_subgoal_1(self, other);\n    }\n```",
+            "refusal": null,
+            "reasoning": "We need answer exactly rust block. Need determine target body. In tuple impl lemma_serialize_injective currently empty. Signature has no requires/ensures? Trait method contract inherited? Trait declares requires is_marshalable both and serialize equal ensures view_equal. Impl method must prove. Instruction says call godel_subgoal_1(self, other); this uses target serialization-equality requirement to obtain view_equal. Wait godel_subgoal_1 requires x.ghost_serialize()==y.ghost_serialize(), ensures x.view_equal(y). In lemma_serialize_injective, trait requires include is_marshalable and equality, so can call. But godel_subgoal_1 signature x: &(T,U), y: &(T,U). self type &Self = &(T,U), okay. So body simply godel_subgoal_1(self, other); likely. Need exact one block.",
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "text": "We need answer exactly rust block. Need determine target body. In tuple impl lemma_serialize_injective currently empty. Signature has no requires/ensures? Trait method contract inherited? Trait declares requires is_marshalable both and serialize equal ensures view_equal. Impl method must prove. Instruction says call godel_subgoal_1(self, other); this uses target serialization-equality requirement to obtain view_equal. Wait godel_subgoal_1 requires x.ghost_serialize()==y.ghost_serialize(), ensures x.view_equal(y). In lemma_serialize_injective, trait requires include is_marshalable and equality, so can call. But godel_subgoal_1 signature x: &(T,U), y: &(T,U). self type &Self = &(T,U), okay. So body simply godel_subgoal_1(self, other); likely. Need exact one block.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2466,
+        "completion_tokens": 234,
+        "total_tokens": 2700,
+        "cost": 0.00011578112,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00011578112,
+          "upstream_inference_prompt_cost": 4.698512e-05,
+          "upstream_inference_completions_cost": 6.8796e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 195,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    "client": {
+      "queue_seconds": 5.496999619936105e-06,
+      "seconds": 4.413523408999936,
+      "prompt_tokens": 2466,
+      "provider": "DeepInfra",
+      "reasoning_tokens": 195,
+      "retries": []
+    }
+  }
+}

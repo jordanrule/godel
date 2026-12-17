@@ -1,0 +1,49 @@
+use vstd::prelude::*;
+
+fn main() {}
+
+pub type NodeId = nat;
+pub type LogicalLogIdx = int;
+
+verus!{
+
+// File: constants.rs
+pub open const LOG_SIZE: usize = 512 * 1024;
+
+// File: spec/cyclicbuffer.rs
+/// the value the alive but must have for the entry to be alive, this flips on wrap around
+pub open spec fn log_entry_alive_value(logical: LogicalLogIdx, buffer_size: nat) -> bool
+    recommends
+        buffer_size == LOG_SIZE,
+{
+    ((logical / buffer_size as int) % 2) == 0
+}
+
+proof fn godel_subgoal_1(i: int, b: nat)
+    requires
+        b > 0,
+    ensures
+        (i + b as int) / (b as int) == i / (b as int) + 1,
+{
+    let bi: int = b as int;
+    assert(bi > 0);
+    assert(0 <= i % bi);
+    assert(i % bi < bi);
+    vstd::arithmetic::div_mod::lemma_fundamental_div_mod(i, bi);
+    assert(i == bi * (i / bi) + i % bi);
+    assert(i + bi == (i / bi + 1) * bi + i % bi);
+    vstd::arithmetic::div_mod::lemma_fundamental_div_mod_converse_div(
+        i + bi, bi, i / bi + 1, i % bi
+    );
+}
+
+pub proof fn log_entry_alive_value_wrap_around(i: LogicalLogIdx, buffer_size: nat)
+    requires
+        buffer_size > 0,
+    ensures
+        log_entry_alive_value(i, buffer_size) != log_entry_alive_value(i + (buffer_size as int), buffer_size),
+{
+}
+
+
+}

@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "08955bfeb2eac222309425d6b10f35584a901e3ab957e42e3e3d245a443c7edd",
+  "parent_sha256": "910a927bfdcb3279fbec1edb1aea26a4c12f318b9c1aced400180c4def81c94c",
+  "status": "verified",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 7,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 0,
+    "stdout": "verification results:: 4 verified, 0 errors\n",
+    "stderr": "note: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24b-r2/hierarchical/82d92555b321ad34/candidate-7.rs:223:5\n    |\n223 |     assert forall|i: int| 0 <= i < (b.len() as int) implies b[i] == d.subrange(0, b.len() as int)[i] by {\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24b-r2/hierarchical/82d92555b321ad34/candidate-7.rs:223:61\n    |\n223 |     assert forall|i: int| 0 <= i < (b.len() as int) implies b[i] == d.subrange(0, b.len() as int)[i] by {\n    |                                                             ^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24b-r2/hierarchical/82d92555b321ad34/candidate-7.rs:183:5\n    |\n183 |     assert forall|i: int| 0 <= i < (a.len() as int) implies a[i] == c.subrange(0, a.len() as int)[i] by {\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24b-r2/hierarchical/82d92555b321ad34/candidate-7.rs:183:61\n    |\n183 |     assert forall|i: int| 0 <= i < (a.len() as int) implies a[i] == c.subrange(0, a.len() as int)[i] by {\n    |                                                             ^^^^\n\nnote: automatically chose triggers for this expression:\n   --> results/deepseek-hierfix24b-r2/hierarchical/82d92555b321ad34/candidate-7.rs:201:5\n    |\n201 |     assert forall|i: int| 0 <= i < (c.len() as int) implies c[i] == a.subrange(0, c.len() as int)[i] by {\n    |     ^^^^^^\n\nnote:   trigger 1 of 1:\n   --> results/deepseek-hierfix24b-r2/hierarchical/82d92555b321ad34/candidate-7.rs:201:61\n    |\n201 |     assert forall|i: int| 0 <= i < (c.len() as int) implies c[i] == a.subrange(0, c.len() as int)[i] by {\n    |                                                             ^^^^\n\nnote: Verus printed one or more automatically chosen quantifier triggers\n      because it had low confidence in the chosen triggers.\n      To suppress these messages, do one of the following:\n        (1) manually annotate a single desired trigger using #[trigger]\n            (example: forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)),\n        (2) manually annotate multiple desired triggers using #![trigger ...]\n            (example: forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)),\n        (3) accept the automatically chosen trigger using #![auto]\n            (example: forall|i: int, j: int| #![auto] f(i) && g(i) && h(j))\n        (4) use the --triggers-mode silent command-line option to suppress all printing of triggers.\n      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;\n      the theorem prover instantiates a quantifier whenever some expression matches the\n      pattern specified by one of the quantifier's triggers.)\n   --> results/deepseek-hierfix24b-r2/hierarchical/82d92555b321ad34/candidate-7.rs:201:5\n    |\n201 |     assert forall|i: int| 0 <= i < (c.len() as int) implies c[i] == a.subrange(0, c.len() as int)[i] by {\n    |     ^^^^^^\n\n",
+    "verified": 4,
+    "errors": 0,
+    "status": "verified"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "verified:"
+}

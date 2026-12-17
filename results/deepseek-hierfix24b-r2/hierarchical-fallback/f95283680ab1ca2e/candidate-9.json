@@ -1,0 +1,29 @@
+{
+  "kind": "candidate",
+  "index": 9,
+  "source_sha256": "7735a1f6da6306cf5078f7e5ed33adef5dfeda38ee42d623076cc17a9ee5823b",
+  "parent_sha256": "69de1c4b4fd5bd6687f1d87b94cbea15b5e4b617521bd81eb5575ba130743520",
+  "status": "syntax_failed",
+  "helper": "godel_subgoal_0",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Parse error: expected one of: `broadcast`, `assume_specification`, `fn`, `extern`, `use`, `static`, `const`, `unsafe`, `mod`, `type`, `struct`, `enum`, `union`, `trait`, `auto`, `impl`, `default`, `global`, `broadcast`, `macro`, identifier, `self`, `super`, `crate`, `::`\n",
+        "status": "parse_error"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Parse error: expected one of: `broadcast`, `assume_specification`, `fn`, `extern`, `use`, `static`, `const`, `unsafe`, `mod`, `type`, `struct`, `enum`, `union`, `trait`, `auto`, `impl`, `default`, `global`, `broadcast`, `macro`, identifier, `self`, `super`, `crate`, `::`\n",
+    "status": "parse_error"
+  },
+  "verification": null,
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "syntax_failed:"
+}

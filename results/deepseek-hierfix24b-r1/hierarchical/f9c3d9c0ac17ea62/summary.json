@@ -1,0 +1,91 @@
+{
+  "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective",
+  "family": "IronKV",
+  "method": "hierarchical",
+  "solved": true,
+  "status": "solved",
+  "calls": 16,
+  "output_tokens": 63210,
+  "verifier_calls": 10,
+  "seconds": 907.9880614009999,
+  "roles": {
+    "planner": {
+      "calls": 2,
+      "prompt_tokens": 4816,
+      "completion_tokens": 8975,
+      "reasoning_tokens": 8548,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 14,
+      "prompt_tokens": 41948,
+      "completion_tokens": 54235,
+      "reasoning_tokens": 53008,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "helper_verified": 3,
+    "compiler_failed": 5,
+    "syntax_failed": 1,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "helper_verified": 3,
+    "compiler_failed": 5,
+    "syntax_failed": 1,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "helper_verified:": 3,
+    "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_prefix_free_serialization_injective` in this scope|method `lemma_prefix_free_serialization_injective` is not a member of trait `Marshalable`|the name `T` is already used for a generic parameter in this item's generic parameters": 2,
+    "syntax_failed:": 1,
+    "compiler_failed:aborting due to 5 previous errors|cannot find function `lemma_prefix_free_serialization_injective` in this scope|method `lemma_prefix_free_serialization_injective` is not a member of trait `Marshalable`|the name `T` is already used for a generic parameter in this item's generic parameters": 1,
+    "compiler_failed:aborting due to 7 previous errors|cannot find function `lemma_prefix_free_serialization_injective` in this scope|method `lemma_prefix_free_serialization_injective` is not a member of trait `Marshalable`|the name `T` is already used for a generic parameter in this item's generic parameters": 1,
+    "compiler_failed:aborting due to 1 previous error|found a cyclic self-reference in a definition, which may result in nontermination": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 11,
+    "context": 10,
+    "model_call": 16,
+    "hierarchy_plan": 2,
+    "iteration": 6,
+    "proposal": 11,
+    "proved_subgoal": 3,
+    "truncation_recovery": 3,
+    "duplicate": 1,
+    "assembly_failed": 1
+  },
+  "search": {
+    "iterations": 6,
+    "proposals": 11,
+    "expanded_states": 0,
+    "max_depth": 8,
+    "max_fanout": 2,
+    "sibling_proposals": 1,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 6,
+      "calls": 16,
+      "verifier_calls": 10,
+      "candidate_index": 10,
+      "seconds": 907.9878598109999
+    }
+  }
+}

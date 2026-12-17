@@ -1,0 +1,86 @@
+{
+  "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of",
+  "family": "IronKV",
+  "method": "hierarchical",
+  "solved": true,
+  "status": "solved",
+  "calls": 18,
+  "output_tokens": 34342,
+  "verifier_calls": 8,
+  "seconds": 456.45699355099987,
+  "roles": {
+    "planner": {
+      "calls": 2,
+      "prompt_tokens": 5566,
+      "completion_tokens": 9062,
+      "reasoning_tokens": 7561,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 16,
+      "prompt_tokens": 52677,
+      "completion_tokens": 25280,
+      "reasoning_tokens": 20575,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "compiler_failed": 3,
+    "helper_verified": 3,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "compiler_failed": 3,
+    "helper_verified": 3,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "compiler_failed:aborting due to 7 previous errors|mismatched types": 1,
+    "helper_verified:": 3,
+    "compiler_failed:aborting due to 2 previous errors|mismatched types": 2,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 8,
+    "context": 7,
+    "model_call": 18,
+    "hierarchy_plan": 2,
+    "iteration": 19,
+    "proposal": 16,
+    "invalid_candidate": 9,
+    "helper_retry": 9,
+    "unproved_subgoal": 1,
+    "proved_subgoal": 3
+  },
+  "search": {
+    "iterations": 19,
+    "proposals": 16,
+    "expanded_states": 0,
+    "max_depth": 7,
+    "max_fanout": 7,
+    "sibling_proposals": 9,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 19,
+      "calls": 18,
+      "verifier_calls": 8,
+      "candidate_index": 7,
+      "seconds": 456.4568598120004
+    }
+  }
+}

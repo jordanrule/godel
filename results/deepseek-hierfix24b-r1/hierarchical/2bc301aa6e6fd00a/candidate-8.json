@@ -1,0 +1,45 @@
+{
+  "kind": "candidate",
+  "index": 8,
+  "source_sha256": "8e8d86439dc15830e57ff56bbebbe1b3050d3d81f51d17d8ad0d6f80f2a43761",
+  "parent_sha256": "05f74f08cbac462cf8d7eb0d29f18be30533177ec0cbca1ebed054fe0539da1e",
+  "status": "proof_failed",
+  "helper": "godel_subgoal_1",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors (partial verification with `--verify-*`)\n",
+    "stderr": "note: verifying root module (selected functions)\n\nnote: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n  --> results/deepseek-hierfix24b-r1/hierarchical/2bc301aa6e6fd00a/candidate-8.rs:22:7\n   |\n22 | proof fn godel_subgoal_1(i: int, b: nat)\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-hierfix24b-r1/hierarchical/2bc301aa6e6fd00a/candidate-8.rs:32:12\n   |\n32 |     assert(i == (i / bi) * bi + i % bi);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: assertion failed\n  --> results/deepseek-hierfix24b-r1/hierarchical/2bc301aa6e6fd00a/candidate-8.rs:33:12\n   |\n33 |     assert(i + bi == (i / bi + 1) * bi + i % bi);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

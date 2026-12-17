@@ -1,0 +1,56 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "d3970b72e0d2c007b064f508ff4a3e6e520c347d2630a75a43703762bf5a7186",
+  "parent_sha256": "6e61c68f9459f2782776192d2add09905ecb11822a7990fe94bde0ac99f797c2",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_2",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 3,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0308]: mismatched types\n   --> results/deepseek-hierfix24b-r3/hierarchical-fallback/f95283680ab1ca2e/candidate-4.rs:220:48\n    |\n220 |         godel_subgoal_2(ex, next, p, q, start, steps - 1);\n    |         ---------------                        ^^^^^^^^^ expected `nat`, found `int`\n    |         |\n    |         arguments to this function are incorrect\n    |\nnote: function defined here\n   --> results/deepseek-hierfix24b-r3/hierarchical-fallback/f95283680ab1ca2e/candidate-4.rs:196:10\n    |\n196 | proof fn godel_subgoal_2<T>(\n    |          ^^^^^^^^^^^^^^^\n...\n202 |     steps: nat,\n    |     ----------\n\nerror[E0308]: mismatched types\n   --> results/deepseek-hierfix24b-r3/hierarchical-fallback/f95283680ab1ca2e/candidate-4.rs:221:41\n    |\n221 |         assert(p.satisfied_by(ex.suffix(start + (steps - 1))));\n    |                                  ------ ^^^^^^^^^^^^^^^^^^^ expected `nat`, found `int`\n    |                                  |\n    |                                  arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/deepseek-hierfix24b-r3/hierarchical-fallback/f95283680ab1ca2e/candidate-4.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/deepseek-hierfix24b-r3/hierarchical-fallback/f95283680ab1ca2e/candidate-4.rs:223:41\n    |\n223 |         godel_subgoal_1(ex, next, p, q, start + (steps - 1));\n    |         ---------------                 ^^^^^^^^^^^^^^^^^^^ expected `nat`, found `int`\n    |         |\n    |         arguments to this function are incorrect\n    |\nnote: function defined here\n   --> results/deepseek-hierfix24b-r3/hierarchical-fallback/f95283680ab1ca2e/candidate-4.rs:151:10\n    |\n151 | proof fn godel_subgoal_1<T>(\n    |          ^^^^^^^^^^^^^^^\n...\n156 |     i: nat,\n    |     ------\n\nerror[E0308]: mismatched types\n   --> results/deepseek-hierfix24b-r3/hierarchical-fallback/f95283680ab1ca2e/candidate-4.rs:225:38\n    |\n225 |             p.satisfied_by(ex.suffix((start + (steps - 1)) + 1))\n    |                               ------ ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `nat`, found `int`\n    |                               |\n    |                               arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/deepseek-hierfix24b-r3/hierarchical-fallback/f95283680ab1ca2e/candidate-4.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror[E0308]: mismatched types\n   --> results/deepseek-hierfix24b-r3/hierarchical-fallback/f95283680ab1ca2e/candidate-4.rs:226:45\n    |\n226 |                 || q.satisfied_by(ex.suffix((start + (steps - 1)) + 1))\n    |                                      ------ ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `nat`, found `int`\n    |                                      |\n    |                                      arguments to this method are incorrect\n    |\nnote: method defined here\n   --> results/deepseek-hierfix24b-r3/hierarchical-fallback/f95283680ab1ca2e/candidate-4.rs:14:22\n    |\n14  |     pub open spec fn suffix(self, pos: nat) -> Self {\n    |                      ^^^^^^       --------\n\nerror: aborting due to 5 previous errors\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 5 previous errors|mismatched types"
+}

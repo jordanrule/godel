@@ -1,0 +1,93 @@
+{
+  "id": "VeruSAGE-Bench/IR__delegation_map_v__impl3__set",
+  "family": "IronKV",
+  "method": "hierarchical-fallback",
+  "solved": true,
+  "status": "solved",
+  "calls": 12,
+  "output_tokens": 58851,
+  "verifier_calls": 8,
+  "seconds": 785.0104072600002,
+  "roles": {
+    "coder": {
+      "calls": 11,
+      "prompt_tokens": 75227,
+      "completion_tokens": 51829,
+      "reasoning_tokens": 44603,
+      "reserved_tokens": 0
+    },
+    "planner": {
+      "calls": 1,
+      "prompt_tokens": 5431,
+      "completion_tokens": 7022,
+      "reasoning_tokens": 5957,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 3,
+    "unsafe_edit": 1,
+    "helper_verified": 3,
+    "compiler_failed": 1,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "unsafe_edit": 1,
+    "proof_failed": 2,
+    "helper_verified": 3,
+    "compiler_failed": 1,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "unsafe_edit:": 1,
+    "proof_failed:aborting due to 2 previous errors; 9 warnings emitted|assertion failed": 1,
+    "helper_verified:": 3,
+    "proof_failed:aborting due to 2 previous errors; 8 warnings emitted|assertion failed": 1,
+    "compiler_failed:aborting due to 1 previous error; 10 warnings emitted|cannot call function `candidate_7::VerusClone::clone` with mode exec": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 9,
+    "iteration": 10,
+    "proposal": 9,
+    "context": 7,
+    "model_call": 12,
+    "truncation_recovery": 2,
+    "decompose": 1,
+    "hierarchy_plan": 1,
+    "invalid_candidate": 1,
+    "helper_retry": 1,
+    "proved_subgoal": 3,
+    "solved_phase": 1
+  },
+  "search": {
+    "iterations": 10,
+    "proposals": 9,
+    "expanded_states": 0,
+    "max_depth": 7,
+    "max_fanout": 3,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 10,
+      "calls": 12,
+      "verifier_calls": 8,
+      "candidate_index": 8,
+      "seconds": 785.0102350010006
+    }
+  }
+}

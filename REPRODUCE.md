@@ -147,6 +147,12 @@ python3 -u -m verus_search run --config configs/deepseek-v4.1-flash-recover.json
 provider without generating anything. Output directories are immutable: a run
 refuses to start if its directory exists.
 
+The latest hierarchical runs (`deepseek-hierfix24b`) used
+`--config configs/deepseek-v4.1-flash-recover-24.json --methods hierarchical
+hierarchical-fallback` with `--repeat 1`, `2` and `3`. Paired comparisons against
+another run use `results/deepseek-hierfix24b-combined/paired.py PREFIX:method
+PREFIX:method`.
+
 `--repeat N` (default 0) shifts every per-call sampling seed while keeping the frozen
 selection and schedule; reports combine several repeat directories with
 `report --runs a b c`.

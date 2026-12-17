@@ -1,0 +1,56 @@
+{
+  "kind": "candidate",
+  "index": 7,
+  "source_sha256": "d39391c7ecffcf9ae54f9a0018df4e3434b7ac012a3868422a68c0325b46e4df",
+  "parent_sha256": "c05e719d99a6f21d286d9701851febcb2e81568b123cc776f0492dc328a7a2e5",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_3",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 7,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "warning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-7.rs:23:33\n   |\n23 |         if bools[bools_end - 1].is_Some() {\n   |                                 ^^^^^^^\n   |\n   = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-7.rs:25:60\n   |\n25 |             &&& rids[rids_end - 1] == bools[bools_end - 1].get_Some_0()\n   |                                                            ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-7.rs:51:23\n   |\n51 |         bools[be - 1].is_Some(),\n   |                       ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-7.rs:55:39\n   |\n55 |         rids[re - 1] == bools[be - 1].get_Some_0(),\n   |                                       ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-7.rs:71:42\n   |\n71 |     assert(rids[re - 1] == bools[be - 1].get_Some_0());\n   |                                          ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n  --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-7.rs:93:24\n   |\n93 |         !bools[be - 1].is_Some(),\n   |                        ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-7.rs:116:23\n    |\n116 |         bools[be - 1].is_Some(),\n    |                       ^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-7.rs:117:39\n    |\n117 |         rids[re - 1] == bools[be - 1].get_Some_0(),\n    |                                       ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::get_Some_0`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-7.rs:128:42\n    |\n128 |     assert(rids[re - 1] == bools[be - 1].get_Some_0());\n    |                                          ^^^^^^^^^^\n\nwarning: use of deprecated method `vstd::prelude::OptionAdditionalFns::is_Some`: is_Variant is deprecated - use `->` or `matches` instead: https://verus-lang.github.io/verus/guide/datatypes_enum.html\n   --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-7.rs:144:24\n    |\n144 |         !bools[be - 1].is_Some(),\n    |                        ^^^^^^^\n\nerror[E0308]: mismatched types\n   --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-7.rs:145:37\n    |\n145 |         rids_match(bools, rids, bs, be - 1, rs, re),\n    |         ----------                  ^^^^^^ expected `nat`, found `int`\n    |         |\n    |         arguments to this function are incorrect\n    |\nnote: function defined here\n   --> results/deepseek-hierfix24b-r2/hierarchical/f817f6a9469313ab/candidate-7.rs:9:18\n    |\n9   | pub open spec fn rids_match(\n    |                  ^^^^^^^^^^\n...\n13  |     bools_end: nat,\n    |     --------------\n\nerror: aborting due to 1 previous error; 10 warnings emitted\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "type_mismatch"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error; 10 warnings emitted|mismatched types"
+}

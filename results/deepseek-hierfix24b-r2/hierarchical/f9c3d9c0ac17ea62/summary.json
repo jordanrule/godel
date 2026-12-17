@@ -1,0 +1,92 @@
+{
+  "id": "VeruSAGE-Bench/IR__marshal_v__impl5__lemma_serialize_injective",
+  "family": "IronKV",
+  "method": "hierarchical",
+  "solved": true,
+  "status": "solved",
+  "calls": 16,
+  "output_tokens": 46482,
+  "verifier_calls": 9,
+  "seconds": 638.338624002,
+  "roles": {
+    "planner": {
+      "calls": 3,
+      "prompt_tokens": 7287,
+      "completion_tokens": 14373,
+      "reasoning_tokens": 13848,
+      "reserved_tokens": 0
+    },
+    "coder": {
+      "calls": 13,
+      "prompt_tokens": 34466,
+      "completion_tokens": 32109,
+      "reasoning_tokens": 31081,
+      "reserved_tokens": 0
+    }
+  },
+  "limits": {
+    "calls": 24,
+    "output_tokens": 192000,
+    "tokens_per_call": 8000,
+    "planner_tokens": 8000,
+    "verifier_calls": 32,
+    "seconds": 5400,
+    "branches": 4,
+    "depth": 6,
+    "repairs": 5,
+    "rollout_depth": 2,
+    "exploration": 1.41421356237,
+    "temperature": 0.6
+  },
+  "candidate_statuses": {
+    "proof_failed": 1,
+    "helper_verified": 3,
+    "compiler_failed": 4,
+    "syntax_failed": 1,
+    "unsafe_edit": 1,
+    "verified": 1
+  },
+  "generated_candidate_statuses": {
+    "helper_verified": 3,
+    "compiler_failed": 4,
+    "syntax_failed": 1,
+    "unsafe_edit": 1,
+    "verified": 1
+  },
+  "diagnostic_patterns": {
+    "helper_verified:": 3,
+    "compiler_failed:aborting due to 3 previous errors|cannot find function `lemma_serialization_eq_implies_view_equal` in this scope|method `lemma_serialization_eq_implies_view_equal` is not a member of trait `Marshalable`|the name `T` is already used for a generic parameter in this item's generic parameters": 1,
+    "compiler_failed:aborting due to 1 previous error|found a cyclic self-reference in a definition, which may result in nontermination": 3,
+    "syntax_failed:": 1,
+    "unsafe_edit:": 1,
+    "verified:": 1
+  },
+  "event_counts": {
+    "candidate": 11,
+    "context": 9,
+    "model_call": 16,
+    "hierarchy_plan": 3,
+    "iteration": 6,
+    "proposal": 11,
+    "proved_subgoal": 3,
+    "duplicate": 1,
+    "assembly_failed": 2,
+    "truncation_recovery": 2
+  },
+  "search": {
+    "iterations": 6,
+    "proposals": 11,
+    "expanded_states": 0,
+    "max_depth": 6,
+    "max_fanout": 2,
+    "sibling_proposals": 2,
+    "rollout_proposals": 0,
+    "first_solve": {
+      "iteration": 6,
+      "calls": 16,
+      "verifier_calls": 9,
+      "candidate_index": 10,
+      "seconds": 638.3384968119999
+    }
+  }
+}

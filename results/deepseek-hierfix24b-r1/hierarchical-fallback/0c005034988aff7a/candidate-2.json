@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 2,
+  "source_sha256": "53d97bcac5fab13fcf594349e3faedd44cce67ac654ccf0897ea9481b20ab7db",
+  "parent_sha256": "4fb1099f0011d07b96d5453efd4f8b0791416667d20d0f518ecf793fec1a003f",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 2,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 0 verified, 1 errors\n",
+    "stderr": "note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function\n --> results/deepseek-hierfix24b-r1/hierarchical-fallback/0c005034988aff7a/candidate-2.rs:5:1\n  |\n5 | pub proof fn lemma_set_map_insert<A, B>(s: Set<A>, f: spec_fn(A) -> B, x: A)\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-hierfix24b-r1/hierarchical-fallback/0c005034988aff7a/candidate-2.rs:13:20\n   |\n13 |             assert(exists|a: A| (a == x || s.contains(a)) && f(a) == y);\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met: cannot prove that there exists values that satisfy the condition of the choose expression\n  --> results/deepseek-hierfix24b-r1/hierarchical-fallback/0c005034988aff7a/candidate-2.rs:14:37\n   |\n14 |             let a: A = choose|a: A| (a == x || s.contains(a)) && f(a) == y;\n   |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: assertion failed\n  --> results/deepseek-hierfix24b-r1/hierarchical-fallback/0c005034988aff7a/candidate-2.rs:15:20\n   |\n15 |             assert((a == x || s.contains(a)) && f(a) == y);\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nerror: aborting due to 2 previous errors\n\n",
+    "verified": 0,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 2 previous errors|assertion failed"
+}

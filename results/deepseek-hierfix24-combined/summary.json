@@ -1,0 +1,122 @@
+{
+ "hierarchical-fallback": {
+  "solved": 40,
+  "task_runs": 54,
+  "per_repeat": [
+   13,
+   13,
+   14
+  ],
+  "families": {
+   "NodeReplication": 17,
+   "IronKV": 13,
+   "Anvil": 10
+  },
+  "obligation_types": {
+   "collection lemma": 20,
+   "arithmetic": 3,
+   "invariant preservation": 2,
+   "temporal/liveness": 7,
+   "marshalling": 8
+  },
+  "distinct": [
+   "AL__always_p_or_eventually_q",
+   "AL__leads_to_rank_step_one_usize",
+   "AL__len_is_zero_means_count_for_each_value_is_zero",
+   "AL__tla_exists_equality",
+   "IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of",
+   "IR__marshal_v__impl5__lemma_serialize_injective",
+   "IR__net_sht_v__sht_marshal_data_injective",
+   "IR__seq_is_unique__test_unique",
+   "IR__verus_extra__lemma_set_map_insert",
+   "NO__exec__utils__rids_match_add_none",
+   "NO__exec__utils__rids_match_add_rid",
+   "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+   "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+   "NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue",
+   "NO__spec__unbounded_log__element_outside_set"
+  ],
+  "statuses": {
+   "solved": 40,
+   "model_budget": 7,
+   "context_limit": 6,
+   "unsolved": 1
+  },
+  "checked": 221,
+  "logical": 112,
+  "verifier_calls": 235,
+  "task_minutes": 227.43875044949996,
+  "calls": 334,
+  "cost": 0.3459,
+  "capped": 35,
+  "planner_calls": 40,
+  "resets": 2,
+  "truncation_recovery": 35,
+  "recovery_calls": 35,
+  "recovered": 35,
+  "hierarchy_plan": 32,
+  "proved_subgoal": 31,
+  "assembly_failed": 6,
+  "helper_retry": 63,
+  "unproved_subgoal": 13,
+  "invalid_hierarchy": 1
+ },
+ "hierarchical": {
+  "solved": 33,
+  "task_runs": 54,
+  "per_repeat": [
+   11,
+   11,
+   11
+  ],
+  "families": {
+   "NodeReplication": 17,
+   "IronKV": 5,
+   "Anvil": 11
+  },
+  "obligation_types": {
+   "arithmetic": 2,
+   "collection lemma": 20,
+   "temporal/liveness": 8,
+   "marshalling": 3
+  },
+  "distinct": [
+   "AL__always_p_or_eventually_q",
+   "AL__leads_to_rank_step_one_usize",
+   "AL__len_is_zero_means_count_for_each_value_is_zero",
+   "AL__tla_exists_equality",
+   "IR__net_sht_v__sht_marshal_data_injective",
+   "IR__verus_extra__lemma_set_map_insert",
+   "NO__exec__utils__rids_match_add_none",
+   "NO__exec__utils__rids_match_add_rid",
+   "NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around",
+   "NO__spec__unbounded_log__LogRangeMatchesQueue_update_change",
+   "NO__spec__unbounded_log__concat_LogRangeNoNodeId_LogRangeMatchesQueue",
+   "NO__spec__unbounded_log__element_outside_set"
+  ],
+  "statuses": {
+   "context_limit": 6,
+   "solved": 33,
+   "model_budget": 13,
+   "invalid_hierarchy": 2
+  },
+  "checked": 365,
+  "logical": 152,
+  "verifier_calls": 289,
+  "task_minutes": 360.45378840366664,
+  "calls": 609,
+  "cost": 0.557,
+  "capped": 39,
+  "planner_calls": 108,
+  "resets": 0,
+  "hierarchy_plan": 97,
+  "helper_retry": 229,
+  "proved_subgoal": 89,
+  "truncation_recovery": 36,
+  "recovery_calls": 36,
+  "recovered": 36,
+  "unproved_subgoal": 44,
+  "invalid_hierarchy": 2,
+  "assembly_failed": 7
+ }
+}

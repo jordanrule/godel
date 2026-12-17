@@ -1,0 +1,54 @@
+{
+  "kind": "candidate",
+  "index": 10,
+  "source_sha256": "743091bf8d89756a424b4fb84188b0656b52dd544c0bf0f27dff538b590a3eec",
+  "parent_sha256": "c8fef4a57885306a12c7755b9e0daef1d575a7e140a386b128c080402188e40e",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_4",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 5,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0282]: type annotations needed\n   --> results/deepseek-hierfix24b-r3/hierarchical/0b18d2576fb3a3d0/candidate-10.rs:786:20\n    |\n786 |             assert(a@ == SingleMessage::Ack { ack_seqno: *aack as nat });\n    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot infer type of the type parameter `Rhs` declared on the function `spec_eq`\n    |\nhelp: consider specifying the generic arguments\n    |\n786 |             assert(a@ == SingleMessage::Ack { ack_seqno: *aack as nat }::<SingleMessage<Message>, SingleMessage<MT>>);\n    |                                                                        +++++++++++++++++++++++++++++++++++++++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|type annotations needed"
+}

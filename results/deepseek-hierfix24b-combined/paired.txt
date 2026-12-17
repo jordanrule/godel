@@ -1,0 +1,24 @@
+A=results/deepseek-hierfix24b:hierarchical 40/54  B=results/deepseek-guardfix24:restart-repair 42/54  diff=-2
+  -2 AL__tla_exists_equality
+  +1 IR__delegation_map_v__impl3__set
+  -1 IR__seq_is_unique__test_unique
+task-clustered bootstrap 95% CI for A-B task-run solves: [-7, 2]
+exact sign-flip permutation p (two-sided, 3 discordant tasks): 0.750
+A=results/deepseek-hierfix24b:hierarchical-fallback 43/54  B=results/deepseek-guardfix24:restart-repair 42/54  diff=1
+  +2 IR__delegation_map_v__impl3__set
+  -1 IR__seq_is_unique__test_unique
+task-clustered bootstrap 95% CI for A-B task-run solves: [-3, 6]
+exact sign-flip permutation p (two-sided, 2 discordant tasks): 1.000
+A=results/deepseek-hierfix24b:hierarchical 40/54  B=results/deepseek-guardfix24:hierarchical 30/54  diff=10
+  +1 IR__delegation_map_v__impl3__set
+  +3 IR__marshal_v__impl5__lemma_serialization_is_not_a_prefix_of
+  +3 IR__marshal_v__impl5__lemma_serialize_injective
+  +2 NO__spec__cyclicbuffer__log_entry_alive_value_wrap_around
+  +1 NO__spec__unbounded_log__LogRangeMatchesQueue_update_change
+task-clustered bootstrap 95% CI for A-B task-run solves: [3, 19]
+exact sign-flip permutation p (two-sided, 5 discordant tasks): 0.062
+A=results/deepseek-hierfix24b:hierarchical-fallback 43/54  B=results/deepseek-hierfix24b:hierarchical 40/54  diff=3
+  +2 AL__tla_exists_equality
+  +1 IR__delegation_map_v__impl3__set
+task-clustered bootstrap 95% CI for A-B task-run solves: [0, 8]
+exact sign-flip permutation p (two-sided, 2 discordant tasks): 0.500

@@ -1,0 +1,54 @@
+{
+  "kind": "candidate",
+  "index": 5,
+  "source_sha256": "41e0f23b7445776659ccf7d01765b5ba778749f0bc3392952efd3395e44b4e4c",
+  "parent_sha256": "378e77a57e2bd917bd5f5b66664c46101df487a5faa7193d09f47b84a171cb01",
+  "status": "compiler_failed",
+  "helper": "godel_subgoal_3",
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "extend-helper",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 5,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0282]: type annotations needed\n   --> results/deepseek-hierfix24b-r2/hierarchical/0b18d2576fb3a3d0/candidate-5.rs:826:28\n    |\n826 |                       assert(a@ == SingleMessage::Ack {\n    |  ____________________________^\n827 | |                         ack_seqno: ack_seqno as nat,\n828 | |                     });\n    | |_____________________^ cannot infer type of the type parameter `Rhs` declared on the function `spec_eq`\n    |\nhelp: consider specifying the generic arguments\n    |\n828 |                     }::<SingleMessage<Message>, SingleMessage<MT>>);\n    |                      +++++++++++++++++++++++++++++++++++++++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0282`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|type annotations needed"
+}

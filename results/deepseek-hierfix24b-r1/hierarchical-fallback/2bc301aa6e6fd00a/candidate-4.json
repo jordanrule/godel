@@ -1,0 +1,36 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "d8ca5fe10bab494fe36623b4e24fe27736a13a235f52cd6940e4e1582b057a6a",
+  "parent_sha256": "1cc4732c3da6377c5a9dad6a61a519d1ea08e10c1d606115a1a524948d6fcd0f",
+  "status": "proof_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "verification results:: 2 verified, 1 errors\n",
+    "stderr": "error: assertion failed\n  --> results/deepseek-hierfix24b-r1/hierarchical-fallback/2bc301aa6e6fd00a/candidate-4.rs:36:12\n   |\n36 |     assert(i + b == (q + 1) * b + r) by(nonlinear_arith);\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed\n\nnote: recommendation not met\n  --> results/deepseek-hierfix24b-r1/hierarchical-fallback/2bc301aa6e6fd00a/candidate-4.rs:59:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n59 |     assert(log_entry_alive_value(i, buffer_size) == (q % 2 == 0));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nnote: recommendation not met\n  --> results/deepseek-hierfix24b-r1/hierarchical-fallback/2bc301aa6e6fd00a/candidate-4.rs:60:12\n   |\n17 |         buffer_size == LOG_SIZE,\n   |         ----------------------- recommendation not met\n...\n60 |     assert(log_entry_alive_value(i + b, buffer_size) == ((q + 1) % 2 == 0));\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 2,
+    "errors": 1,
+    "status": "failed"
+  },
+  "diagnostic_categories": [],
+  "diagnostic_pattern": "proof_failed:aborting due to 1 previous error|assertion failed"
+}

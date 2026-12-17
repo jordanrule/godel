@@ -1,0 +1,38 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "94cf4fa1b085f168226e5fee30c51d7007fc8fc9aa698bbaef949a386d742591",
+  "parent_sha256": "2fd021f0fe079a3d4d9f6e84d3c551874e66417f73db529c8a4ce7820e6af044",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: triggers cannot contain let/forall/exists/lambda/choose\n  --> results/deepseek-hierfix24b-r2/hierarchical-fallback/5d85525485c94fe5/candidate-4.rs:95:57\n   |\n95 |             let a = choose |a: A| #[trigger] lift_state(|t: T| f(a, t)).satisfied_by(ex);\n   |                                                         ^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "invalid_trigger"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|triggers cannot contain let/forall/exists/lambda/choose"
+}

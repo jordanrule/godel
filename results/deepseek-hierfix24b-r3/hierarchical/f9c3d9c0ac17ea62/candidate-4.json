@@ -1,0 +1,47 @@
+{
+  "kind": "candidate",
+  "index": 4,
+  "source_sha256": "2f439cd32a3f6a8da68a55667b34433b95fa10a45b0fe02157f2e6491976d1ec",
+  "parent_sha256": "790c58032b0d439cceacc5bfe29647376ed50901a1da48f24387e21eec8a3bd0",
+  "status": "compiler_failed",
+  "helper": null,
+  "guard_checks": [
+    {
+      "kind": "original",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    },
+    {
+      "kind": "freeze-helpers",
+      "result": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "accepted"
+      }
+    }
+  ],
+  "depth": 4,
+  "guard": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "accepted"
+  },
+  "verification": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error[E0425]: cannot find function `lemma_serialization_eq_implies_view_equal` in this scope\n   --> results/deepseek-hierfix24b-r3/hierarchical/f9c3d9c0ac17ea62/candidate-4.rs:115:1\n    |\n115 | lemma_serialization_eq_implies_view_equal(self, other);\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-------------\n    | |\n    | help: try calling `lemma_serialization_eq_implies_view_equal` as a method: `self.lemma_serialization_eq_implies_view_equal(other)`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0425`.\n",
+    "verified": 0,
+    "errors": null,
+    "status": "failed"
+  },
+  "diagnostic_categories": [
+    "missing_name"
+  ],
+  "diagnostic_pattern": "compiler_failed:aborting due to 1 previous error|cannot find function `lemma_serialization_eq_implies_view_equal` in this scope"
+}
